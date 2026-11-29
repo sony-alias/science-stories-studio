@@ -138,6 +138,12 @@ PRONOUNCE = {
     "Wien": "vˈiːn",
     "Boltzmann": "bˈoʊltsmɑːn",
     "times nu": "tˈaɪmz nˈuː",
+    "Lorenz's": "lˈɔːɹənzɪz",
+    "Lorenz": "lˈɔːɹənz",
+    "Saltzman's": "sˈɔːltsmənz",
+    "Merilees": "mˈɛɹɪliːz",
+    "McBee": "məkbˈiː",
+    "does the flap": "dˈʌz ðə flˈæp",
 }
 _kokoro = None
 
