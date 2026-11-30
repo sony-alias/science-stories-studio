@@ -144,6 +144,15 @@ PRONOUNCE = {
     "Merilees": "mˈɛɹɪliːz",
     "McBee": "məkbˈiː",
     "does the flap": "dˈʌz ðə flˈæp",
+    "Rivest": "ɹɪvˈɛst",
+    "Adi Shamir": "ˈɑːdi ʃɑːmˈɪɹ",
+    "Shamir": "ʃɑːmˈɪɹ",
+    "Adleman": "ˈædəlmən",
+    "Diffie": "dˈɪfi",
+    "Gidney": "ɡˈɪdni",
+    "qubits": "kjˈuːbɪts",
+    "NIST's": "nˈɪsts",
+    "RSA": "ˌɑːɹˌɛsˈeɪ",
 }
 _kokoro = None
 
