@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check that every narration line of an episode is really in the finished video's audio, in order.
 
-Usage:  python3 scripts/check_narration.py episodes/<file>.py out/<video>.mp4
+Usage:  python3 scripts/check_narration.py episodes/<file>.py out/<video>.mp4 [SceneName]
+
+Give SceneName when the file holds more than one narrated scene (for example the episode and its Short).
 
 It collects the text of every line(...), say(...) and self.vo(...) call in the episode file, finds each line's
 cached Kokoro audio, and locates it in the video's soundtrack by cross-correlation. It fails (exit 1) when a line
@@ -23,12 +25,17 @@ sys.path.insert(0, os.path.join(HERE, "..", "kit"))
 SR = 8000
 
 
-def episode_lines(path):
+def episode_lines(path, scene=None):
     import importlib.util
     spec = importlib.util.spec_from_file_location("episode", path)   # runs the file, so its PRONOUNCE entries apply
     spec.loader.exec_module(importlib.util.module_from_spec(spec))
     out = []
-    for n in ast.walk(ast.parse(open(path).read())):
+    tree = ast.parse(open(path).read())
+    if scene:
+        tree = next((c for c in ast.walk(tree) if isinstance(c, ast.ClassDef) and c.name == scene), None)
+        if tree is None:
+            sys.exit(f"no class {scene} in {path}")
+    for n in ast.walk(tree):
         if isinstance(n, ast.Call) and n.args and isinstance(n.args[0], ast.Constant) \
                 and isinstance(n.args[0].value, str):
             name = getattr(n.func, "attr", None) or getattr(n.func, "id", None)
@@ -42,7 +49,7 @@ def episode_lines(path):
     return uniq
 
 
-def main(ep, video):
+def main(ep, video, scene=None):
     from worlds_of_flow import speak
     tmp = tempfile.mktemp(suffix=".wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vn", "-ac", "1", "-ar", str(SR), tmp], check=True)
@@ -52,7 +59,7 @@ def main(ep, video):
                                  "stream=duration", "-of", "csv=p=0", video], capture_output=True, text=True)
                  .stdout.strip())
     bad, last = [], -1.0
-    for ln, text in episode_lines(ep):
+    for ln, text in episode_lines(ep, scene):
         path, dur = speak(text)
         a, sr = sf.read(path)
         a = resample_poly(a.mean(1) if a.ndim > 1 else a, SR, sr)
@@ -95,6 +102,6 @@ def main(ep, video):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:])

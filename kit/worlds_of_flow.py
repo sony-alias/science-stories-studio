@@ -433,6 +433,52 @@ def paper_background():
     return VGroup(vignette, grain, fibres), VGroup(frame, corners)
 
 
+# ---------------- vertical Shorts (render with  -r 1080,1920 : the frame is 4.5 wide and 8 high) ----------------
+SHORT_W, SHORT_H = 4.5, 8.0
+SHORT_SAFE_TOP, SHORT_SAFE_BOTTOM = 3.3, -2.5   # keep text clear of the Shorts title bar and the caption/buttons
+
+
+def paper_background_vertical():
+    """The engraved-paper look for a 9:16 Short."""
+    rng = np.random.default_rng(1975)
+    vignette = VGroup(*[
+        Rectangle(width=SHORT_W + 0.05 - 2 * 0.04 * i, height=SHORT_H + 0.05 - 2 * 0.04 * i, stroke_color="#a88a5a",
+                  stroke_width=6, stroke_opacity=0.16 * (1 - i / 16) ** 2, fill_opacity=0)
+        for i in range(16)
+    ])
+    grain = VGroup(*[
+        Dot([rng.uniform(-2.25, 2.25), rng.uniform(-4, 4), 0], radius=rng.uniform(0.004, 0.012),
+            color=INK, fill_opacity=rng.uniform(0.04, 0.1))
+        for _ in range(260)
+    ])
+    frame = VGroup(Rectangle(width=4.3, height=7.8, color=INK, stroke_width=1.4),
+                   Rectangle(width=4.18, height=7.68, color=INK, stroke_width=0.6))
+    corners = VGroup(*[Square(0.07, fill_color=INK, fill_opacity=1, stroke_width=0).rotate(PI / 4)
+                       .move_to([sx * 2.15, sy * 3.9, 0]) for sx in (-1, 1) for sy in (-1, 1)])
+    return VGroup(vignette, grain), VGroup(frame, corners)
+
+
+class ShortScene(NarratedScene):
+    """A narrated 9:16 Short. Render with  -r 1080,1920 ; the frame is SHORT_W x SHORT_H units, centred on 0."""
+
+    def setup(self):
+        super().setup()
+        self.camera.frame_width = SHORT_W
+        self.camera.frame_height = SHORT_H
+
+
+def wrap_lines(text, width=30):
+    """Split a Short's subtitle into lines of at most about `width` characters."""
+    lines, cur = [], ""
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    return lines + ([cur] if cur else [])
+
+
 def serif(text, size=28, color=INK, italic=False, bold=False):
     text = tr(text)
     if is_ml(text):   # Malayalam has no italics; set it upright in Noto Sans Malayalam, a touch smaller

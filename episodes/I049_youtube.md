@@ -3,6 +3,7 @@
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I049-20261201-v2/I049_feigenbaum_number.mp4
 Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I049-20261201-v2/I049_thumb.png
 Length 3:57 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (28 of 28 lines)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I049-20261201-short/I049_short.mp4 (0:43 · 1080×1920 · narration check passed, 7 of 7 lines)
 
 ## Title (78 characters, the limit is 100)
 
@@ -72,7 +73,30 @@ Feigenbaum constant, Mitchell Feigenbaum, chaos theory, logistic map, period dou
 
 Try it in a spreadsheet: A1 = 0.5, B1 = r, A2 = =$B$1*A1*(1-A1), fill down to A200. At r = 3.56 you should see 8 values repeating. Which r gives you 16?
 
-## Instagram (optional, if you cut a short)
+## Short
 
-Caption: A slow calculator, a patient physicist, and the number 4.669… that shows up on almost every one-humped road to chaos. Full story on YouTube.
+Upload the full video first, then the Short, so the Short can link to it.
+
+Title (36 characters): A Number Hiding Inside Chaos: 4.669…
+
+Description (copy everything between the lines)
+
+---
+In 1975, Mitchell Feigenbaum found a number hiding inside chaos with a slow pocket calculator. Then a completely different rule gave him the same number. The full story is in "Feigenbaum's Number" on the channel.
+
+Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
+
+#chaostheory #feigenbaum #mathematics #shorts
+---
+
+Settings
+- Related video: Feigenbaum's Number (the full video). This shows a link to it on the Short.
+- Category Education · not made for kids · same "altered or synthetic content" answer as the full video.
+- Thumbnail: pick the frame with "4.669…" at the top (the opening seconds).
+
+Pinned comment: Two different rules, one number. Why? The full story is in "Feigenbaum's Number" on the channel.
+
+## Instagram Reel (the same Short file works)
+
+Caption: In 1975, a slow pocket calculator showed Mitchell Feigenbaum a number hiding inside chaos: 4.669… Then a completely different rule gave the same number. Full story on YouTube: Ideas, Figured Out.
 Hashtags: #chaostheory #math #physics #sciencehistory #feigenbaum

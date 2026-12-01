@@ -37,6 +37,18 @@ spreadsheet), so the video ends with one.
 27. Then try three point nine, and watch the pattern vanish.
 28. A slow calculator, a patient physicist, and a number shared by almost every one-humped road to chaos.
 
+## Short (0:43, vertical, `FeigenbaumShort`)
+
+1. In 1975, Mitchell Feigenbaum found a number hiding inside chaos, with a slow pocket calculator.
+2. Take x, multiply by r, and by one minus x. Then repeat.
+3. Turn r up, and the numbers settle on one value. Then flip between two. Then four, eight, sixteen, then chaos.
+4. His calculator was so slow that he stared at where each doubling happened.
+5. The gaps between them shrink by the same factor every time: about four point six six nine.
+6. Then he tried a completely different rule. The same number came back.
+7. Why would two different rules share one number? The full story is on the channel.
+
+Every line is drawn from the checked narration above; the Short adds no new facts.
+
 ## On-screen facts and where they come from
 
 | Claim | Source |

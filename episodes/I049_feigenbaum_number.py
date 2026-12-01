@@ -6,6 +6,7 @@ Script and sources: episodes/I049_script.md
 Render:  manim -qh --frame_rate 30 episodes/I049_feigenbaum_number.py FeigenbaumNumber
 Then:    scripts/finish_video.sh media/videos/I049_feigenbaum_number/1080p30/FeigenbaumNumber.mp4 out/I049_feigenbaum_number.mp4
 Thumb:   manim -qh -s episodes/I049_feigenbaum_number.py Thumbnail
+Short:   manim -qh -r 1080,1920 --frame_rate 30 episodes/I049_feigenbaum_number.py FeigenbaumShort
 """
 import os
 import sys
@@ -659,3 +660,149 @@ class Thumbnail(Scene):
             txt.scale_to_fit_width(5.6)
         txt.move_to(P(3.55, 0.0))
         self.add(im, txt)
+
+
+class FeigenbaumShort(ShortScene):
+    """Vertical Short (about 45 s).
+    Render:  manim -qh -r 1080,1920 --frame_rate 30 episodes/I049_feigenbaum_number.py FeigenbaumShort
+    """
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background_vertical()
+        self.add(paper, frame)
+        caption = [None]
+
+        def say(text):
+            self.vo(text)
+            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text, 25)]).arrange(DOWN, buff=0.07)
+            if new.width > 3.6:
+                new.scale_to_fit_width(3.6)
+            new.move_to([0, -1.85, 0])
+            bg = BackgroundRectangle(new, color=PAPER, fill_opacity=0.85, buff=0.08)
+            new = VGroup(bg, new)
+            anim = FadeIn(new, shift=UP * 0.08) if caption[0] is None else \
+                AnimationGroup(FadeOut(caption[0], run_time=0.25), FadeIn(new, shift=UP * 0.08), lag_ratio=0.5)
+            caption[0] = new
+            return anim
+
+        def line(text, *anims, run_time=0.8):
+            self.play(say(text), *anims, run_time=run_time)
+
+        # ---- hook ----
+        big = serif("4.669…", 72, RED_INK, bold=True).move_to(P(0, 2.2))
+        name = serif("Feigenbaum's number", 26, INK).next_to(big, DOWN, buff=0.15)
+        fg = no_moustache_cameo(0.42).move_to(P(-1.05, 0.0))
+        calc = calculator(0.55).move_to(P(1.05, 0.0))
+        disp = screen_text(calc, "4.669201")
+        tag = note("Los Alamos, 1975 · silhouette stylised", 11).move_to(P(0, -0.95))
+        line("In 1975, Mitchell Feigenbaum found a number hiding inside chaos, with a slow pocket calculator.",
+             FadeIn(big, scale=1.3), FadeIn(name), run_time=1.0)
+        self.play(FadeIn(fg), FadeIn(calc), FadeIn(disp), FadeIn(tag), run_time=0.8)
+        self.vo_wait()
+
+        # ---- the rule ----
+        rule = ink_card(MathTex(r"x_{\text{next}} = r\,x\,(1-x)", color=INK, font_size=40), pad=0.16) \
+            .move_to(P(0, 2.95))
+        line("Take x, multiply by r, and by one minus x. Then repeat.",
+             FadeOut(VGroup(big, name, fg, calc, disp, tag)), FadeIn(rule, shift=DOWN * 0.1), run_time=0.9)
+        self.vo_wait()
+
+        # ---- the cascade ----
+        R0, R1 = 2.8, 4.0
+        ax = Axes(x_range=[R0, R1, 0.2], y_range=[0, 1, 0.5], x_length=3.7, y_length=3.0, tips=False,
+                  axis_config={"color": INK, "stroke_width": 1.6, "include_ticks": False}).move_to(P(0.1, 0.65))
+        xl = VGroup(*[note(f"{v:.1f}", 11, INK).next_to(ax.c2p(v, 0), DOWN, buff=0.06) for v in (3.0, 3.5, 4.0)])
+        xn = note("the knob r →", 11, INK).next_to(ax.c2p(3.25, 0), DOWN, buff=0.06)
+        arr, rs = bif_array(logistic, R0, R1, 0, 1, W=700, H=600)
+        img = ImageMobject(arr)
+        img.stretch_to_fit_width(ax.x_length).stretch_to_fit_height(ax.y_length).move_to(ax.c2p((R0 + R1) / 2, 0.5))
+        knob = ValueTracker(R0 + 0.001)
+
+        def reveal(m):
+            a = arr.copy()
+            a[:, rs > knob.get_value(), 3] = 0
+            m.pixel_array = a
+
+        img.add_updater(reveal)
+        cur = always_redraw(lambda: DashedLine(ax.c2p(knob.get_value(), 0), ax.c2p(knob.get_value(), 1),
+                                               color=RED_INK, stroke_width=2))
+
+        def count():
+            r = knob.get_value()
+            k = len(set(round(v, 3) for v in sheet(r, 3000)[-64:]))
+            t = {1: "1 value", 2: "2 values", 4: "4 values", 8: "8 values", 16: "16 values"}.get(k, "chaos")
+            return serif(t, 22, RED_INK).move_to(P(0, 2.35))
+
+        cnt = always_redraw(count)
+        line("Turn r up, and the numbers settle on one value. Then flip between two. Then four, eight, sixteen, "
+             "then chaos.", FadeIn(ax), FadeIn(xl), FadeIn(xn), FadeIn(img), FadeIn(cur), FadeIn(cnt), run_time=0.6)
+        self.play(knob.animate.set_value(2.98), run_time=1.6, rate_func=linear)
+        self.play(knob.animate.set_value(3.4), run_time=1.6, rate_func=linear)
+        self.play(knob.animate.set_value(3.5), run_time=1.0, rate_func=linear)
+        self.play(knob.animate.set_value(3.56), run_time=1.0, rate_func=linear)
+        self.play(knob.animate.set_value(3.566), run_time=0.8, rate_func=linear)
+        self.play(knob.animate.set_value(3.95), run_time=1.6, rate_func=linear)
+        self.vo_wait()
+        for m in (img, cur, cnt):
+            m.clear_updaters()
+        self.play(FadeOut(VGroup(cur, cnt)), run_time=0.3)
+
+        # ---- the doublings and the ratio ----
+        ticks = VGroup(*[Line(ax.c2p(r, -0.03), ax.c2p(r, 1.0), color=RED_INK, stroke_width=1.6, stroke_opacity=0.8)
+                         for r in RL[:5]])
+        line("His calculator was so slow that he stared at where each doubling happened.",
+             LaggedStart(*[Create(t) for t in ticks], lag_ratio=0.4), run_time=2.0)
+        self.vo_wait()
+        ratios = VGroup(*[serif(f"{q:.3f}", 22, RED_INK) for q in QL[:3]], serif("→ 4.669…", 26, RED_INK, bold=True)) \
+            .arrange(RIGHT, buff=0.18).move_to(P(0, 2.35))
+        if ratios.width > 4.0:
+            ratios.scale_to_fit_width(4.0)
+        rl = note("each gap ÷ the next gap", 12, INK).move_to(P(0, -1.12))
+        line("The gaps between them shrink by the same factor every time: about four point six six nine.",
+             FadeOut(xn), FadeIn(rl), run_time=0.5)
+        for m in ratios:
+            self.play(FadeIn(m, scale=1.3), run_time=0.55)
+        self.vo_wait()
+
+        # ---- a different rule ----
+        sarr, _ = bif_array(sine_map, 0.65, 1.0, 0, 1, W=700, H=600, color=SEPIA)
+        simg = ImageMobject(sarr)
+        simg.stretch_to_fit_width(3.7).stretch_to_fit_height(3.0).move_to(ax.c2p((R0 + R1) / 2, 0.5))
+        sbox = Rectangle(width=3.7, height=3.0, stroke_color=SEPIA, stroke_width=1.2).move_to(simg)
+        se = MathTex(r"r\,\sin(\pi x)", color=SEPIA, font_size=40)
+        se_c = ink_card(se, pad=0.16).move_to(P(0, 2.95))
+        sticks = VGroup(*[Line(sbox.get_bottom() + RIGHT * (3.7 * (r - 0.65) / 0.35 - 1.85),
+                               sbox.get_bottom() + RIGHT * (3.7 * (r - 0.65) / 0.35 - 1.85) + UP * 3.0,
+                               color=RED_INK, stroke_width=1.6, stroke_opacity=0.8) for r in RS[:5]])
+        sr = VGroup(*[serif(f"{q:.3f}", 22, RED_INK) for q in QS[:3]], serif("→ 4.669…", 26, RED_INK, bold=True)) \
+            .arrange(RIGHT, buff=0.18).move_to(P(0, 2.35))
+        if sr.width > 4.0:
+            sr.scale_to_fit_width(4.0)
+        sn = note("a different rule (our version of his sine test)", 11, SEPIA).next_to(sbox, DOWN, buff=0.08)
+        line("Then he tried a completely different rule. The same number came back.",
+             FadeOut(Group(ax, xl, img, ticks, ratios, rl, rule)), FadeIn(simg), FadeIn(sbox), FadeIn(se_c),
+             FadeIn(sn), run_time=0.9)
+        self.play(LaggedStart(*[Create(t) for t in sticks], lag_ratio=0.3), run_time=1.0)
+        for m in sr:
+            self.play(FadeIn(m, scale=1.3), run_time=0.45)
+        self.vo_wait()
+
+        # ---- the question ----
+        q1 = serif("Why would two different rules", 26, INK)
+        q2 = serif("share one number?", 26, INK)
+        qg = VGroup(q1, q2).arrange(DOWN, buff=0.1).move_to(P(0, 1.9))
+        qg.scale_to_fit_width(min(qg.width, 3.8))
+        d = MathTex(r"\delta = 4.669\,201\ldots", color=RED_INK, font_size=56).move_to(P(0, 0.75))
+        d.scale_to_fit_width(min(d.width, 3.6))
+        full = ink_card(VGroup(note("full story on the channel", 14, SEPIA), serif("Feigenbaum's Number", 24, INK))
+                        .arrange(DOWN, buff=0.06), pad=0.16).move_to(P(0, -0.55))
+        line("Why would two different rules share one number? The full story is on the channel.",
+             FadeOut(Group(simg, sbox, se_c, sticks, sr, sn)), FadeIn(qg), Write(d), run_time=1.2)
+        self.play(FadeIn(full, shift=UP * 0.1), run_time=0.7)
+        self.vo_wait()
+        chan = VGroup(serif("Ideas, Figured Out", 26, INK), note("the people behind the ideas", 14)) \
+            .arrange(DOWN, buff=0.06).move_to(P(0, -1.85))
+        self.play(FadeOut(caption[0]), run_time=0.4)
+        self.play(FadeIn(chan), run_time=0.6)
+        self.wait(1.6)
