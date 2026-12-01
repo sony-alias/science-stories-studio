@@ -78,12 +78,21 @@ Write `episodes/<IdeaID>_youtube.md` so the owner can upload by hand without wri
 `episodes/I049_youtube.md` as the model. It needs:
 
 - **Title**: under 100 characters (aim for about 70), naming the person or the hook. Give two shorter options.
-- **Description**, ready to paste between two `---` lines: a two- or three-sentence hook on the person and the
-  puzzle; a short "In this episode" list; **chapters** (first at `0:00`, at least three, each at least 10 seconds
-  long, times taken from the narration check); the *Try it yourself* step written out in full; the sources
-  (same URLs as the Log) and the book credit; a line on what is stylised, schematic or computed, and that the
-  narration is a synthetic voice made with Kokoro and the animation with Manim; at most three hashtags.
+- **Description**, ready to paste between two `---` lines, in the owner's style (see `episodes/I049_youtube.md`):
+  plain paragraphs, no bullet lists, no headings, no links.
+  1. The story: two to four sentences on the person and the moment, with the concrete detail that makes the
+     puzzle (a date, a place, a number).
+  2. "This video follows that story to/through ... It also covers ...": the idea and the "why it matters now".
+  3. "Try it yourself: ..." written out in full as prose (for every video that has one).
+  4. "Story after <author>, <book> (<year>). Sources: ..." naming each source by publication, title and year,
+     separated by semicolons. Put the URLs in a separate "Source links" section of the file, not the description.
+  5. One sentence on what on screen is an illustration, a schematic or stylised.
+  6. The channel line, word for word: "Ideas, Figured Out: the people behind the ideas. New explainers on
+     mathematics, physics, engineering and art."
+  7. Four hashtags on one line, topic first (for example `#chaostheory #feigenbaum #mathematics #physics`).
   Stay under 5,000 characters, and include no claim that isn't in the checked script.
+- **Chapters** in a separate section, for the owner to paste if wanted: first at `0:00`, at least three, each
+  at least 10 seconds long, times taken from the narration check.
 - **Tags**: comma-separated, under 500 characters in total.
 - **Settings**: category (Education), language, not made for kids, the altered or synthetic content answer and
   why, the playlist by field, and the end-screen video to link.
