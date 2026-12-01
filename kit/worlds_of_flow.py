@@ -363,7 +363,12 @@ class NarratedScene(Scene):
             return
         text = tr(text)
         path, dur = speak_ml(text) if is_ml(text) else speak(text)
-        self.add_sound(path)
+        # Not self.add_sound(): Manim drops a sound whenever the previous play() came from the partial-movie
+        # cache (skip_animations stays True after a cached animation), so re-renders lost whole narration lines.
+        # Write the line straight to the file writer unless this render really skips (e.g. -s for a still).
+        r = self.renderer
+        if not getattr(r, "_original_skipping_status", False):
+            r.file_writer.add_sound(path, r.time)
         self._vo_end = self.renderer.time + dur + self.VO_GAP
 
     def vo_wait(self):
