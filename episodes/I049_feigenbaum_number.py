@@ -675,10 +675,12 @@ class FeigenbaumShort(ShortScene):
 
         def say(text):
             self.vo(text)
-            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text, 25)]).arrange(DOWN, buff=0.07)
-            if new.width > 3.6:
-                new.scale_to_fit_width(3.6)
+            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text, 27)]).arrange(DOWN, buff=0.07)
+            if new.width > 3.8:
+                new.scale_to_fit_width(3.8)
             new.move_to([0, -1.85, 0])
+            if new.get_top()[1] > -1.15:            # long lines: hang from just below the diagram's labels
+                new.shift(DOWN * (new.get_top()[1] + 1.15))
             bg = BackgroundRectangle(new, color=PAPER, fill_opacity=0.85, buff=0.08)
             new = VGroup(bg, new)
             anim = FadeIn(new, shift=UP * 0.08) if caption[0] is None else \
@@ -735,14 +737,10 @@ class FeigenbaumShort(ShortScene):
             return serif(t, 22, RED_INK).move_to(P(0, 2.35))
 
         cnt = always_redraw(count)
-        line("Turn r up, and the numbers settle on one value. Then flip between two. Then four, eight, sixteen, "
-             "then chaos.", FadeIn(ax), FadeIn(xl), FadeIn(xn), FadeIn(img), FadeIn(cur), FadeIn(cnt), run_time=0.6)
-        self.play(knob.animate.set_value(2.98), run_time=1.6, rate_func=linear)
-        self.play(knob.animate.set_value(3.4), run_time=1.6, rate_func=linear)
-        self.play(knob.animate.set_value(3.5), run_time=1.0, rate_func=linear)
-        self.play(knob.animate.set_value(3.56), run_time=1.0, rate_func=linear)
-        self.play(knob.animate.set_value(3.566), run_time=0.8, rate_func=linear)
-        self.play(knob.animate.set_value(3.95), run_time=1.6, rate_func=linear)
+        line("Turn r up, and the numbers settle on one value. Then they flip between two. Then four. Then eight. "
+             "Then sixteen. Then chaos.", FadeIn(ax), FadeIn(xl), FadeIn(xn), FadeIn(img), FadeIn(cur), FadeIn(cnt), run_time=0.6)
+        for r_to, t in ((2.98, 1.8), (3.4, 1.4), (3.5, 0.9), (3.56, 0.9), (3.566, 0.8), (3.95, 1.4)):
+            self.play(knob.animate.set_value(r_to), run_time=t, rate_func=linear)
         self.vo_wait()
         for m in (img, cur, cnt):
             m.clear_updaters()

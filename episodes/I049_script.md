@@ -41,7 +41,7 @@ spreadsheet), so the video ends with one.
 
 1. In 1975, Mitchell Feigenbaum found a number hiding inside chaos, with a slow pocket calculator.
 2. Take x, multiply by r, and by one minus x. Then repeat.
-3. Turn r up, and the numbers settle on one value. Then flip between two. Then four, eight, sixteen, then chaos.
+3. Turn r up, and the numbers settle on one value. Then they flip between two. Then four. Then eight. Then sixteen. Then chaos.
 4. His calculator was so slow that he stared at where each doubling happened.
 5. The gaps between them shrink by the same factor every time: about four point six six nine.
 6. Then he tried a completely different rule. The same number came back.

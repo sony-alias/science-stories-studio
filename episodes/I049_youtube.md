@@ -3,7 +3,7 @@
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I049-20261201-v2/I049_feigenbaum_number.mp4
 Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I049-20261201-v2/I049_thumb.png
 Length 3:57 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (28 of 28 lines)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I049-20261201-short/I049_short.mp4 (0:43 · 1080×1920 · narration check passed, 7 of 7 lines)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I049-20261201-short-v2/I049_short.mp4 (0:43 · 1080×1920 · narration check passed, 7 of 7 lines)
 
 ## Title (78 characters, the limit is 100)
 
