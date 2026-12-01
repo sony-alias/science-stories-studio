@@ -14,9 +14,10 @@ Publishing to YouTube and Instagram is done by hand after review.
 | Path | What it is |
 |---|---|
 | `kit/worlds_of_flow.py` | The style kit: engraved paper look, narrated scenes (`NarratedScene.vo`), offline voice, pronunciation fixes, flow and vortex helpers. Also holds the four *Worlds of Flow* plates and the series intro and outro. |
-| `episodes/` | One file per new video. Start from `episodes/TEMPLATE.py`. |
+| `episodes/` | One file per new video (start from `episodes/TEMPLATE.py`), its script `<IdeaID>_script.md` and its upload details `<IdeaID>_youtube.md`. |
 | `scripts/setup.sh` | Installs Manim, LaTeX, the Kokoro voice and checks narration works. |
 | `scripts/finish_video.sh` | Brings a rendered video to YouTube loudness (-16 LUFS). |
+| `scripts/check_narration.py` | Checks that every narration line is in a finished video's soundtrack, in order. Required before storing. |
 | `scripts/store_video.sh` | Stores a finished video on its own `video/...` branch and prints its link. |
 | `scripts/make_episode.py` | Joins several narrated parts with crossfades and exact audio sync. |
 | `NIGHTLY.md` | The step-by-step procedure each nightly run follows. |

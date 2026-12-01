@@ -60,10 +60,39 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 
 1. `manim -qh --frame_rate 30 episodes/<file>.py <Scene>`
 2. `scripts/finish_video.sh <rendered>.mp4 out/<IdeaID>_<short_name>.mp4`
-3. Make a thumbnail still (`out/<IdeaID>_thumb.png`) from the strongest frame.
-4. Commit the episode file, script, any kit changes, and push to `main`.
+3. **Check the narration (required).** `python3 scripts/check_narration.py episodes/<file>.py out/<IdeaID>_<short_name>.mp4`
+   It finds every narration line in the finished soundtrack and must end with
+   `all narration lines present, in order`. Still frames cannot show missing audio, so this check is not optional.
+   - If it fails, delete `media/videos/<file>/1080p30/partial_movie_files/`, render again with
+     `manim -qh --frame_rate 30 --disable_caching ...`, finish the video again and check again.
+   - If it still fails, do not store the video as a draft: log the row with Status *Failed check*, put the
+     checker's output in Self-check notes, and set the Idea back to *Queued* with a note.
+   - Look at every `note: ... of silence` line too. A pause longer than about 3 seconds should be deliberate.
+   - Keep the times it prints: they are the chapter times for step 8.
+4. Make a thumbnail still (`out/<IdeaID>_thumb.png`) from the strongest frame.
+5. Commit the episode file, script, any kit changes, and push to `main`.
 
-## 8. Store the video
+## 8. Write the YouTube details
+
+Write `episodes/<IdeaID>_youtube.md` so the owner can upload by hand without writing anything. Follow
+`episodes/I049_youtube.md` as the model. It needs:
+
+- **Title**: under 100 characters (aim for about 70), naming the person or the hook. Give two shorter options.
+- **Description**, ready to paste between two `---` lines: a two- or three-sentence hook on the person and the
+  puzzle; a short "In this episode" list; **chapters** (first at `0:00`, at least three, each at least 10 seconds
+  long, times taken from the narration check); the *Try it yourself* step written out in full; the sources
+  (same URLs as the Log) and the book credit; a line on what is stylised, schematic or computed, and that the
+  narration is a synthetic voice made with Kokoro and the animation with Manim; at most three hashtags.
+  Stay under 5,000 characters, and include no claim that isn't in the checked script.
+- **Tags**: comma-separated, under 500 characters in total.
+- **Settings**: category (Education), language, not made for kids, the altered or synthetic content answer and
+  why, the playlist by field, and the end-screen video to link.
+- **Pinned comment** (a question or challenge from the *Try it yourself* step) and an optional Instagram caption.
+
+Commit it to `main` with the episode. Send it into the run's conversation with the video and thumbnail, and
+include the suggested title in the final message.
+
+## 9. Store the video
 
 1. `scripts/store_video.sh <IdeaID>-<YYYYMMDD> out/<IdeaID>_<short_name>.mp4 out/<IdeaID>_thumb.png`
    It puts the files on their own branch, `video/<IdeaID>-<YYYYMMDD>`, and prints a link for each file.
@@ -73,16 +102,19 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 3. If storing fails, also attach the video and thumbnail to the run's own conversation, and say so in
    *Run notes*.
 
-## 9. Log it
+## 10. Log it
 
 Append one row to **Log**: Date (today, IST), Idea ID, leave Title (it is a formula), Status
-*Draft ready* (or *Failed check* if the video could not pass step 6), Length (m:ss), Video link, Script link
-(the file on GitHub), Sources (URLs separated by new lines), Self-check notes (what was checked, anything
-still doubtful), leave the review columns empty, Run notes (decisions taken, problems hit).
+*Draft ready* (or *Failed check* if the video could not pass step 6 or the narration check in step 7),
+Length (m:ss), Video link, Script link (the file on GitHub), Sources (URLs separated by new lines), Self-check
+notes (what was checked, the narration check result such as "28 of 28 lines present", anything still
+doubtful), leave the review columns empty, Run notes (decisions taken, problems hit), YouTube details (the
+link to `episodes/<IdeaID>_youtube.md` on GitHub). Write the row with explicit cell ranges on the first empty
+row: the Log has checkboxes filled down columns L and M, so appending can land far below the table.
 
 Set the Idea's Status to *Draft ready* (or back to *Queued* with a note if it failed).
 
-## 10. Never
+## 11. Never
 
 - Never upload to YouTube or Instagram. Publishing is done by hand after review.
 - Never delete or rewrite earlier Log rows, review columns or the owner's feedback.
