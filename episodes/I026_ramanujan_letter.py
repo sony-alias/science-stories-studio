@@ -631,3 +631,51 @@ class RamanujanShort(ShortScene):
         self.play(FadeOut(caption[0]), run_time=0.4)
         self.play(FadeIn(chan), run_time=0.6)
         self.wait(3.0)
+
+
+class LetterToHardyThumb(Scene):
+    """Thumbnail still: '1 term beats 1,000'.
+    Render:  manim -s -qh episodes/I026_ramanujan_letter.py LetterToHardyThumb
+    """
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        dull = Rectangle(width=7.1, height=8.2, stroke_width=0, fill_color="#cbc2b0", fill_opacity=0.85).move_to(P(-3.55, 0))
+        band = Rectangle(width=14.3, height=1.75, stroke_width=0, fill_color=INK, fill_opacity=1).move_to(P(0, 3.15))
+        divider = Line(P(0, -3.6), P(0, 2.27), color=INK, stroke_width=4)
+        self.add(paper, dull, band, divider)
+
+        head = VGroup(Text("1 TERM", font=SERIF, weight=BOLD, font_size=104, color="#f2a541"),
+                      Text("BEATS 1,000", font=SERIF, weight=BOLD, font_size=104, color=PAPER)).arrange(RIGHT, buff=0.45)
+        head.scale_to_fit_width(12.4).move_to(P(0, 3.12))
+        self.add(head)
+
+        # left: the classic series, a thousand terms, only 3.14
+        l_lab = serif("1,000 terms", 46, "#6f6758", italic=True).move_to(P(-3.5, 1.55))
+        l_num = Text("3.14", font=MONO, font_size=170, color="#8a8273").move_to(P(-3.5, 0.15))
+        sums, s = [], 0.0
+        for n in range(30):
+            s += 4 * (-1) ** n / (2 * n + 1)
+            sums.append(s)
+        zig = VMobject(stroke_color="#8a8273", stroke_width=5).set_points_as_corners(
+            [P(-6.2 + 5.4 * i / 29, -2.0 + 1.0 * (v - np.pi)) for i, v in enumerate(sums)])
+        zline = DashedLine(P(-6.3, -2.0), P(-0.7, -2.0), color=RED_INK, stroke_width=2.5, stroke_opacity=0.7)
+        self.add(l_lab, l_num, zline, zig)
+
+        # right: Ramanujan's series, one term, seven digits
+        r_lab = serif("1 term", 50, RED_INK, italic=True, bold=True).move_to(P(3.55, 1.55))
+        r_num = Text("3.141592", font=MONO, font_size=150, color=INK, weight=BOLD)
+        r_num.scale_to_fit_width(6.4).move_to(P(3.55, 0.15))
+        glow = VGroup(*[RoundedRectangle(corner_radius=0.25, width=r_num.width + 0.4 + 0.14 * i,
+                                         height=r_num.height + 0.5 + 0.14 * i, stroke_width=0,
+                                         fill_color="#f6cf86", fill_opacity=0.13).move_to(r_num) for i in range(6)])
+        under = Line(r_num.get_corner(DL) + DOWN * 0.2, r_num.get_corner(DR) + DOWN * 0.2, color=RED_INK,
+                     stroke_width=9)
+        self.add(glow, r_lab, r_num, under)
+
+        # bottom right: the person and the clue
+        cam = plain_cameo(0.72).move_to(P(5.25, -2.4))
+        env = envelope(2.9, 1.75).rotate(-5 * DEGREES).move_to(P(2.45, -2.35))
+        pm = serif("MADRAS 1913", 26, RED_INK, bold=True).rotate(-5 * DEGREES).move_to(env.get_center() + DOWN * 0.42)
+        self.add(env, pm, cam)

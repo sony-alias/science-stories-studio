@@ -1,7 +1,7 @@
 # I026 The Letter to Hardy: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202-v2/I026_ramanujan_letter.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202-v2/I026_thumb.png
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202-thumb/I026_thumb.png (1280×720, '1 term beats 1,000'; rendered by LetterToHardyThumb in the episode file. The one on the v2 branch is the older version.)
 Length 3:30 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (29 of 29 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202-v2/I026_short.mp4 (0:35 · 1080×1920 · narration check passed, 4 of 4 lines)
 
