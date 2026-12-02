@@ -43,8 +43,12 @@ def wave(x0, x1, y, amp, cycles=3, color=RED_INK, width=3):
                          color=color, stroke_width=width)
 
 
-def note(text, size=17):
-    return serif(text, size, FADED, italic=True)
+def note(text, size=17, color=FADED):
+    return serif(text, size, color, italic=True)
+
+
+def P(x, y):
+    return np.array([x, y, 0.0])
 
 
 def battery_h(x, y, label="9 V"):
@@ -922,3 +926,169 @@ class ThumbnailArcs(Scene):
                          for p in (p1, p2)])
         pts = VGroup(*[Dot(p, radius=0.07, color=GOLD) for p in (p1, p2)])
         self.add(dots, clip_ok, *hi, surface, ge, wedge, foil, glows, pts, thumb_title())
+
+
+def wave_bundle(x0, x1, y0, a0, a1, lam=0.45, n=40, seed=1947, fade=0.5):
+    """A soft bundle of thin waves swelling from amplitude a0 to a1, with one red and one dark strand."""
+    rng = np.random.default_rng(seed)
+    k = np.log(a1 / a0) / (x1 - x0)
+
+    def curve(phase, sc, lm, color, width, op):
+        f = lambda x: y0 + sc * a0 * np.exp(k * (x - x0)) * np.sin(TAU * (x - x0) / lm + phase)
+        xf = x1 - fade
+        g = VGroup(FunctionGraph(f, x_range=[x0, xf, 0.006], color=color, stroke_width=width, stroke_opacity=op))
+        edges = np.linspace(xf, x1, 16)
+        for u, v in zip(edges[:-1], edges[1:]):
+            g.add(FunctionGraph(f, x_range=[u, v + 0.003, 0.003], color=color, stroke_width=width,
+                                stroke_opacity=op * (1 - (u - xf) / fade) ** 1.6))
+        return g
+
+    g = VGroup(*[curve(rng.uniform(-0.5, 0.5), rng.uniform(0.75, 1.05), lam * rng.uniform(0.95, 1.05), SEPIA, 0.9,
+                       rng.uniform(0.25, 0.55)) for _ in range(n)])
+    g.add(curve(0.0, 1.0, lam, INK, 2.0, 0.9), curve(0.35, 0.92, lam, RED_INK, 3.4, 1.0))
+    return g
+
+
+class TransistorShort(ShortScene):
+    """Vertical Short (about 45 s).
+    Render:  manim -qh -r 1080,1920 --frame_rate 30 episodes/I014_transistor_birth.py TransistorShort
+    """
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background_vertical()
+        self.add(paper, frame)
+        caption = [None]
+
+        def say(text):
+            self.vo(text)
+            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text, 25)]).arrange(DOWN, buff=0.07)
+            if new.width > 3.8:
+                new.scale_to_fit_width(3.8)
+            new.move_to([0, -1.85, 0])
+            if new.get_top()[1] > -1.3:
+                new.shift(DOWN * (new.get_top()[1] + 1.3))
+            bg = BackgroundRectangle(new, color=PAPER, fill_opacity=0.85, buff=0.08)
+            new = VGroup(bg, new)
+            anim = FadeIn(new, shift=UP * 0.08) if caption[0] is None else \
+                AnimationGroup(FadeOut(caption[0], run_time=0.25), FadeIn(new, shift=UP * 0.08), lag_ratio=0.5)
+            caption[0] = new
+            return anim
+
+        def line(text, *anims, run_time=0.8):
+            self.play(say(text), *anims, run_time=run_time)
+
+        def rest():
+            return max(0.3, self._vo_end - self.renderer.time)
+
+        # ---- hook: Brattain and the gold foil ----
+        top = VGroup(serif("December 1947", 28, RED_INK, bold=True), note("Bell Labs", 15, INK)) \
+            .arrange(DOWN, buff=0.06).move_to(P(0, 2.95))
+        br = cameo("modern", 0.36)
+        brn = VGroup(serif("Walter Brattain", 15, INK), note("silhouette stylised", 10)).arrange(DOWN, buff=0.03)
+        brn.next_to(br, DOWN, buff=0.06)
+        who = VGroup(br, brn).move_to(P(-1.05, 1.5))
+        tip = P(0.75, 0.25)
+        wl, wr = tip + P(-0.62, 1.55), tip + P(0.62, 1.55)
+        wedge = Polygon(wl, wr, tip, color=FADED, stroke_width=1.6, fill_color="#ddd4c2", fill_opacity=0.95)
+        g = 0.04
+        foil_full = VGroup(Line(wl + (tip - wl) * 0.12, tip, color=GOLD, stroke_width=6),
+                           Line(tip, wr + (tip - wr) * 0.12, color=GOLD, stroke_width=6))
+        foil_cut = VGroup(Line(wl + (tip - wl) * 0.12, tip + LEFT * g, color=GOLD, stroke_width=6),
+                          Line(tip + RIGHT * g, wr + (tip - wr) * 0.12, color=GOLD, stroke_width=6))
+        razor = Rectangle(width=0.07, height=0.8, color=INK, stroke_width=1, fill_color="#9aa3ab",
+                          fill_opacity=1).move_to(tip + UP * 1.3)
+        line("In December 1947, Walter Brattain took a razor blade to a strip of gold foil, and made the first "
+             "transistor.", FadeIn(top), FadeIn(who), FadeIn(wedge), FadeIn(foil_full), run_time=1.0)
+        self.play(FadeIn(razor), run_time=0.4)
+        self.play(razor.animate.move_to(tip + UP * 0.3), run_time=0.7)
+        self.play(ReplacementTransform(foil_full, foil_cut), razor.animate.move_to(tip + UP * 1.4).set_opacity(0),
+                  run_time=0.7)
+        self.remove(razor)
+        self.vo_wait()
+
+        mag = Circle(radius=0.22, color=RED_INK, stroke_width=2.5).move_to(tip + UP * 0.08)
+        mag_l = note("a paper's width apart", 14, RED_INK).next_to(mag, DOWN, buff=0.1).set_x(0.45)
+        line("The foil was glued around a plastic wedge, and one cut split it into two gold points, a paper's "
+             "width apart.", Create(mag), FadeIn(mag_l), run_time=0.9)
+        self.vo_wait()
+
+        # ---- the amplifier: a faint signal swells ----
+        dev = VGroup(wedge, foil_cut, mag)
+        slab = Rectangle(width=1.2, height=0.3, color=FADED, stroke_width=1.5, fill_color="#b9b2a4",
+                         fill_opacity=1)
+        ge = note("germanium", 12)
+        self.play(FadeOut(VGroup(who, mag_l, top)), dev.animate.scale(0.62).move_to(P(-1.25, 2.55)), run_time=0.8)
+        slab.next_to(dev, DOWN, buff=0).align_to(dev, LEFT).shift(LEFT * 0.3)
+        slab.move_to(P(-1.25, dev.get_bottom()[1] - 0.16))
+        ge.next_to(slab, DOWN, buff=0.06)
+        bundle = wave_bundle(-1.9, 1.85, 0.55, 0.035, 0.95, lam=0.42)
+        x100 = serif("×100", 48, RED_INK, bold=True).move_to(P(1.1, 2.55))
+        rough = note("roughly", 13, RED_INK).next_to(x100, UP, buff=0.04)
+        line("Pressed onto a slab of germanium, it took a faint signal and made it roughly a hundred times bigger.",
+             FadeIn(slab), FadeIn(ge), run_time=0.7)
+        self.play(Create(bundle, lag_ratio=0.0), run_time=2.2, rate_func=linear)
+        self.play(FadeIn(x100, scale=1.3), FadeIn(rough), run_time=0.6)
+        self.vo_wait()
+
+        # ---- Shockley ----
+        sh = cameo("modern", 0.42)
+        sh[2][1][0].set_fill(opacity=0)
+        shn = serif("William Shockley", 17, INK).next_to(sh, DOWN, buff=0.08)
+        shr = note("their boss · silhouette stylised", 11).next_to(shn, DOWN, buff=0.04)
+        shw = VGroup(sh, shn, shr).move_to(P(0, 2.35))
+        gift = VGroup(serif("“a magnificent", 22, RED_INK, italic=True),
+                      serif("Christmas present”", 22, RED_INK, italic=True)).arrange(DOWN, buff=0.05).move_to(P(0, 0.55))
+        line("Their boss, William Shockley, called it a magnificent Christmas present.",
+             FadeOut(VGroup(dev, slab, ge, bundle, x100, rough)), FadeIn(shw), run_time=0.9)
+        self.play(FadeIn(gift, shift=UP * 0.1), run_time=0.7)
+        self.vo_wait()
+        notme = stamp(r"\text{not one of the inventors}", size=22).move_to(P(0, -0.45))
+        line("But he was frustrated not to be one of the inventors.", gift.animate.set_opacity(0.35),
+             run_time=0.6)
+        self.play(FadeIn(notme, scale=1.3), run_time=0.5)
+        self.vo_wait()
+
+        # ---- New Year's Eve ----
+        place = VGroup(serif("New Year's Eve", 24, RED_INK, bold=True), note("a Chicago hotel, 1947", 14, INK)) \
+            .arrange(DOWN, buff=0.05).move_to(P(0, 2.95))
+        pages = VGroup()
+        for k in range(30):
+            pg = VGroup(Rectangle(width=0.62, height=0.82, color=INK, stroke_width=0.9, fill_color=PAPER,
+                                  fill_opacity=1),
+                        *[Line(P(-0.22, 0.28 - 0.1 * j), P(0.22 - 0.06 * ((j + k) % 3), 0.28 - 0.1 * j),
+                               color=FADED, stroke_width=0.7) for j in range(6)])
+            pg.rotate((k % 5 - 2) * 4 * DEGREES).move_to(P(-1.35 + (k % 6) * 0.54, 1.75 - (k // 6) * 0.5 - 0.01 * k))
+            pages.add(pg)
+        cnt = note("about 30 pages of notes", 15, RED_INK).move_to(P(0, -0.75))
+        line("He spent New Year's Eve alone in a Chicago hotel, filling about thirty pages of notes.",
+             FadeOut(VGroup(shw, gift, notme)), FadeIn(place), run_time=0.8)
+        self.play(LaggedStart(*[FadeIn(p, shift=DOWN * 0.08) for p in pages], lag_ratio=0.15),
+                  run_time=max(1.5, rest() - 0.6))
+        self.play(FadeIn(cnt), run_time=0.5)
+        self.vo_wait()
+
+        # ---- the tease ----
+        q = VGroup(serif("What did he", 26, INK), serif("come up with?", 26, RED_INK)).arrange(DOWN, buff=0.08) \
+            .move_to(P(0, 2.7))
+        full = ink_card(VGroup(note("full story on the channel", 14, SEPIA),
+                               serif("The Transistor's Messy Birth", 19, INK)).arrange(DOWN, buff=0.06),
+                        pad=0.16).move_to(P(0, 1.2))
+        chip = VGroup(Square(1.1, color=INK, stroke_width=2, fill_color=PAPER_DARK, fill_opacity=1))
+        for k in range(6):
+            o = -0.42 + 0.168 * k
+            for d in (UP, DOWN, LEFT, RIGHT):
+                base = d * 0.55 + (RIGHT * o if abs(d[1]) > 0 else UP * o)
+                chip.add(Line(base, base + d * 0.14, color=INK, stroke_width=2))
+        chip.add(serif("?", 44, RED_INK, bold=True))
+        chip.move_to(P(0, -0.2))
+        line("What did he come up with? And why does his failed first idea run almost every chip today? "
+             "The full story is on the channel.", FadeOut(VGroup(pages, cnt, place)), FadeIn(q), run_time=1.0)
+        self.play(FadeIn(full, shift=UP * 0.1), run_time=0.7)
+        self.play(FadeIn(chip, shift=UP * 0.1), run_time=0.6)
+        self.vo_wait()
+        chan = VGroup(serif("Ideas, Figured Out", 26, INK), note("the people behind the ideas", 14)) \
+            .arrange(DOWN, buff=0.06).move_to(P(0, -1.85))
+        self.play(FadeOut(caption[0]), FadeOut(chip), run_time=0.4)
+        self.play(FadeIn(chan), run_time=0.6)
+        self.wait(2.2)

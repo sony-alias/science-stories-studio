@@ -50,6 +50,22 @@ Field: Engineering. Scene file: `episodes/I014_transistor_birth.py`, scene `Tran
 41. The tiny current through your skin switches on a much larger one, and the L.E.D. lights.
 42. If the glow is faint, dampen your fingertip.
 
+## Short
+
+Scene `TransistorShort` in `episodes/I014_transistor_birth.py`, 0:46, 1080x1920. Every line is from the checked
+episode script; it teases the junction transistor and the MOS twist without resolving them.
+
+1. In December 1947, Walter Brattain took a razor blade to a strip of gold foil, and made the first transistor.
+2. The foil was glued around a plastic wedge, and one cut split it into two gold points, a paper's width apart.
+3. Pressed onto a slab of germanium, it took a faint signal and made it roughly a hundred times bigger.
+4. Their boss, William Shockley, called it a magnificent Christmas present.
+5. But he was frustrated not to be one of the inventors.
+6. He spent New Year's Eve alone in a Chicago hotel, filling about thirty pages of notes.
+7. What did he come up with? And why does his failed first idea run almost every chip today? The full story is on the channel.
+
+Notes: "the first transistor" is the point-contact transistor (CHM: "the first successful semiconductor amplifier").
+"Almost every chip" rests on CHM's "over 99 percent of microchips produced today use MOS transistors".
+
 ## On-screen labels that hedge
 
 - "roughly 100×" for the point-contact gain (CHM: "up to 100 times"; Brattain: "order of magnitude of 100").
