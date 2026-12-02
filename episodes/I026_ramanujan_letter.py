@@ -445,16 +445,20 @@ class LetterToHardy(NarratedScene):
         self.wait(1.2)
         self.play(FadeIn(evm[2]), FadeIn(evm[3]), run_time=0.7)
         self.vo_wait()
-        line("In 1918 he was elected a Fellow of the Royal Society. Two years later, back in India, he died. He was "
-             "thirty-two.", FadeIn(evm[4]), run_time=0.8)
-        self.wait(2.0)
-        self.play(FadeIn(evm[5]), run_time=0.8)
+        line("In 1918 he was elected a Fellow of the Royal Society.", FadeIn(evm[4]), run_time=0.8)
         self.vo_wait()
+        # a quiet moment for his death: the rest of the timeline fades back, then a held pause
+        self.play(clear(), VGroup(tl, *evm[:5]).animate.set_opacity(0.25), run_time=1.0)
+        line("Two years later, back home in India, Ramanujan died. He was only thirty-two.",
+             FadeIn(evm[5]), run_time=1.2)
+        self.vo_wait()
+        self.wait(1.2)
         today = VGroup(serif("Series built on his ideas", 34, INK),
                        serif("still chase digits of π today.", 34, RED_INK)).arrange(DOWN, buff=0.2).move_to(P(0, 0.8))
         today_n = note("e.g. the Chudnovsky series (1988), used in record computations", 15).next_to(today, DOWN,
                                                                                                     buff=0.3)
-        line("Series built on his ideas are still used to chase digits of pi today.", FadeOut(VGroup(tl, evm)),
+        self.play(FadeOut(VGroup(tl, evm)), run_time=0.7)
+        line("Series built on his ideas are still used to chase digits of pi today.",
              FadeIn(today, lag_ratio=0.2), FadeIn(today_n), run_time=1.0)
         self.vo_wait()
         self.play(clear(), FadeOut(VGroup(today, today_n)), run_time=0.7)
@@ -634,48 +638,44 @@ class RamanujanShort(ShortScene):
 
 
 class LetterToHardyThumb(Scene):
-    """Thumbnail still: '1 term beats 1,000'.
+    """Thumbnail still in the channel's style: engraved illustration left, big serif title right.
     Render:  manim -s -qh episodes/I026_ramanujan_letter.py LetterToHardyThumb
     """
 
     def construct(self):
         self.camera.background_color = PAPER
         paper, frame = paper_background()
-        dull = Rectangle(width=7.1, height=8.2, stroke_width=0, fill_color="#cbc2b0", fill_opacity=0.85).move_to(P(-3.55, 0))
-        band = Rectangle(width=14.3, height=1.75, stroke_width=0, fill_color=INK, fill_opacity=1).move_to(P(0, 3.15))
-        divider = Line(P(0, -3.6), P(0, 2.27), color=INK, stroke_width=4)
-        self.add(paper, dull, band, divider)
+        self.add(paper, frame)
 
-        head = VGroup(Text("1 TERM", font=SERIF, weight=BOLD, font_size=104, color="#f2a541"),
-                      Text("BEATS 1,000", font=SERIF, weight=BOLD, font_size=104, color=PAPER)).arrange(RIGHT, buff=0.45)
-        head.scale_to_fit_width(12.4).move_to(P(0, 3.12))
-        self.add(head)
+        # left: the Madras envelope behind a tilted letter page with the 1/pi series written large
+        env = envelope(4.2, 2.6).rotate(9 * DEGREES).move_to(P(-4.55, -2.0))
+        pm = serif("MADRAS", 30, RED_INK, bold=True).rotate(9 * DEGREES).move_to(env.get_center() + P(-0.95, -0.85))
+        sheet = Rectangle(width=6.0, height=5.6, stroke_color=INK, stroke_width=2.5, fill_color="#f4ead2",
+                          fill_opacity=1)
+        rng = np.random.default_rng(26)
+        lines = VGroup()
+        for y in list(np.arange(2.35, 0.75, -0.3)) + list(np.arange(-1.15, -2.6, -0.3)):
+            x = -2.65
+            while x < 2.4:
+                seg = rng.uniform(0.25, 0.8)
+                lines.add(Line(P(x, y), P(min(x + seg, 2.6), y), color=SEPIA, stroke_width=2, stroke_opacity=0.55))
+                x += seg + rng.uniform(0.1, 0.25)
+        f = MathTex(r"\frac{1}{\pi}=\frac{2\sqrt{2}}{9801}\sum_{k=0}^{\infty}"
+                    r"\frac{(4k)!\,(1103+26390k)}{(k!)^4\,396^{4k}}", color=INK).scale_to_fit_width(5.5)
+        f.move_to(P(0, -0.2))
+        page = VGroup(sheet, lines, f).rotate(-6 * DEGREES).move_to(P(-3.0, 0.35))
+        env[5].set_opacity(0)   # no address lines under the stamp
+        shadow = page[0].copy().set_fill(INK, opacity=0.18).set_stroke(width=0).shift(P(0.12, -0.12))
+        self.add(env, pm, shadow, page)
 
-        # left: the classic series, a thousand terms, only 3.14
-        l_lab = serif("1,000 terms", 46, "#6f6758", italic=True).move_to(P(-3.5, 1.55))
-        l_num = Text("3.14", font=MONO, font_size=170, color="#8a8273").move_to(P(-3.5, 0.15))
-        sums, s = [], 0.0
-        for n in range(30):
-            s += 4 * (-1) ** n / (2 * n + 1)
-            sums.append(s)
-        zig = VMobject(stroke_color="#8a8273", stroke_width=5).set_points_as_corners(
-            [P(-6.2 + 5.4 * i / 29, -2.0 + 1.0 * (v - np.pi)) for i, v in enumerate(sums)])
-        zline = DashedLine(P(-6.3, -2.0), P(-0.7, -2.0), color=RED_INK, stroke_width=2.5, stroke_opacity=0.7)
-        self.add(l_lab, l_num, zline, zig)
-
-        # right: Ramanujan's series, one term, seven digits
-        r_lab = serif("1 term", 50, RED_INK, italic=True, bold=True).move_to(P(3.55, 1.55))
-        r_num = Text("3.141592", font=MONO, font_size=150, color=INK, weight=BOLD)
-        r_num.scale_to_fit_width(6.4).move_to(P(3.55, 0.15))
-        glow = VGroup(*[RoundedRectangle(corner_radius=0.25, width=r_num.width + 0.4 + 0.14 * i,
-                                         height=r_num.height + 0.5 + 0.14 * i, stroke_width=0,
-                                         fill_color="#f6cf86", fill_opacity=0.13).move_to(r_num) for i in range(6)])
-        under = Line(r_num.get_corner(DL) + DOWN * 0.2, r_num.get_corner(DR) + DOWN * 0.2, color=RED_INK,
-                     stroke_width=9)
-        self.add(glow, r_lab, r_num, under)
-
-        # bottom right: the person and the clue
-        cam = plain_cameo(0.72).move_to(P(5.25, -2.4))
-        env = envelope(2.9, 1.75).rotate(-5 * DEGREES).move_to(P(2.45, -2.35))
-        pm = serif("MADRAS 1913", 26, RED_INK, bold=True).rotate(-5 * DEGREES).move_to(env.get_center() + DOWN * 0.42)
-        self.add(env, pm, cam)
+        # right: title, red hook number, tagline, place and year
+        t1 = Text("The Letter", font=SERIF, weight=BOLD, font_size=92, color=INK)
+        t2 = Text("to Hardy", font=SERIF, weight=BOLD, font_size=92, color=INK)
+        title = VGroup(t1, t2).arrange(DOWN, buff=0.22, aligned_edge=LEFT)
+        num = Text("3.141592…", font=SERIF, weight=BOLD, font_size=84, color=RED_INK)
+        tag = serif("seven digits of π from one term", 30, INK, italic=True)
+        place = serif("Madras, 1913", 28, FADED, italic=True)
+        block = VGroup(title, num, tag, place).arrange(DOWN, buff=0.3, aligned_edge=LEFT)
+        block[2].shift(UP * 0.12)
+        block.scale_to_fit_width(5.15).move_to(P(3.55, 0.1)).align_to(P(1.25, 0), LEFT)
+        self.add(block)

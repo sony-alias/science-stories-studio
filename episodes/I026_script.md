@@ -29,7 +29,8 @@ Format: plate, about 3 minutes, Kokoro `af_heart`. Field: mathematics.
 21. Every new term adds about eight more correct digits. Where the classic series crawls, this one leaps.
 22. Ramanujan gave no proof of it. Seventy years later, in 1985, Bill Gosper used this series to compute more than seventeen million digits of pi.
 23. And Hardy? He replied to the letter in February 1913, and in April 1914 Ramanujan arrived in England.
-24. In 1918 he was elected a Fellow of the Royal Society. Two years later, back in India, he died. He was thirty-two.
+24. In 1918 he was elected a Fellow of the Royal Society.
+24a. (pause; the timeline fades back) Two years later, back home in India, Ramanujan died. He was only thirty-two.
 25. Series built on his ideas are still used to chase digits of pi today.
 26. Try it yourself. Open a spreadsheet. In one column, add up the classic series, term by term.
 27. In another, add up Ramanujan's series. You will only need two rows. By then, the spreadsheet has run out of digits.
@@ -50,6 +51,14 @@ Every line is drawn from the checked narration above; the Short adds no new fact
 The first draft (video/I026-20261121) lost its narration from 0:44 to 2:08 and from 2:13 to 2:24: Manim dropped
 narration lines that followed cached animations (the kit bug fixed in 01fc2fb). Re-rendered with the fixed kit and
 checked with scripts/check_narration.py. Facts unchanged; line 13 now says the terms as separate sentences (Style Notes lesson on number lists).
+
+## Revision, 2 December 2026 (owner feedback)
+
+- "G. H. Hardy" had an awkward pause between the initials: the voice read each full stop as a sentence end. Added
+  "G. H. Hardy" (and "J. E. Littlewood") to PRONOUNCE without stops.
+- "He died" sounded casual: his death now has its own line, after the timeline fades back and a short pause, and
+  reads "back home in India, Ramanujan died. He was only thirty-two." with a held pause after it.
+- New thumbnail in the channel's style (LetterToHardyThumb).
 
 ## Decisions
 

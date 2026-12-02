@@ -1,11 +1,11 @@
 # I026 The Letter to Hardy: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202-v2/I026_ramanujan_letter.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202-thumb/I026_thumb.png (1280×720, '1 term beats 1,000'; rendered by LetterToHardyThumb in the episode file. The one on the v2 branch is the older version.)
-Length 3:30 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (29 of 29 lines)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202-v2/I026_short.mp4 (0:35 · 1080×1920 · narration check passed, 4 of 4 lines)
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202-v3/I026_ramanujan_letter.mp4
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202-v3/I026_thumb.png (1280×720, in the channel's thumbnail style; rendered by LetterToHardyThumb in the episode file)
+Length 3:34 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (30 of 30 lines)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202-v3/I026_short.mp4 (0:35 · 1080×1920 · narration check passed, 4 of 4 lines)
 
-The first draft (video/I026-20261121) lost its narration after 0:44, and video/I026-20261202 was an intermediate re-render; upload only the files on video/I026-20261202-v2.
+The first draft (video/I026-20261121) lost its narration after 0:44; video/I026-20261202 and -v2 are earlier re-renders. Upload only the files on video/I026-20261202-v3.
 
 ## Title (62 characters, the limit is 100)
 
@@ -40,10 +40,10 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 0:45 Genius or nonsense?
 0:58 Hardy and Littlewood read it
 1:21 Pi as an infinite sum
-1:53 Ramanujan's 1914 series
+1:52 Ramanujan's 1914 series
 2:24 Gosper, Hardy and what came after
-2:57 Try it yourself: a spreadsheet race
-3:17 Ending
+3:01 Try it yourself: a spreadsheet race
+3:21 Ending
 
 ## Source links (for your records or a pinned comment; not in the description)
 

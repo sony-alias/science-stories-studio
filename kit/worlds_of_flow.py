@@ -79,6 +79,8 @@ PRONOUNCE = {
     "Gaudí": "ɡaʊdˈiː",
     "catenary": "kˈætənˌɛɹi",
     "Srinivasa": "ʃɹˌiːnɪvˈɑːsə",
+    "G. H. Hardy": "dʒˌiː ˌeɪtʃ hˈɑːɹdi",
+    "J. E. Littlewood": "dʒˌeɪ ˌiː lˈɪɾəlwˌʊd",
     "Ramanujan's": "ɹɑːmˈɑːnʊdʒənz",
     "Ramanujan": "ɹɑːmˈɑːnʊdʒən",
     "Fermat's": "fɛɹmˈɑːz",
