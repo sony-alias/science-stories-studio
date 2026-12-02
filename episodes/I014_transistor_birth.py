@@ -756,3 +756,61 @@ class TransistorBirth(NarratedScene):
         self.play(FadeIn(end, lag_ratio=0.15), run_time=1.4)
         self.wait(1.6)
         self.play(FadeOut(end), FadeOut(frame), run_time=1.0)
+
+
+class Thumbnail(Scene):
+    """Still for YouTube: manim -s -qh episodes/I014_transistor_birth.py Thumbnail"""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+
+        # ---- left: the gold wedge on germanium, signal in and amplified out ----
+        cx = -3.45
+        slab = Rectangle(width=4.6, height=0.9, color=INK, stroke_width=4, fill_color="#b9b2a4",
+                         fill_opacity=1).move_to([cx, -2.0, 0])
+        base = Rectangle(width=5.0, height=0.22, color=INK, stroke_width=3, fill_color=INK,
+                         fill_opacity=0.85).next_to(slab, DOWN, buff=0)
+        hatch = VGroup(*[Line([cx - 2.1 + 0.3 * i, -2.35, 0], [cx - 1.85 + 0.3 * i, -1.65, 0], color=FADED,
+                              stroke_width=1.2, stroke_opacity=0.6) for i in range(14)])
+        ge = serif("germanium", 24, FADED, italic=True).next_to(base, DOWN, buff=0.15)
+        apex = np.array([cx, slab.get_top()[1] + 0.02, 0])
+        wl, wr = np.array([cx - 1.35, 1.55, 0]), np.array([cx + 1.35, 1.55, 0])
+        wedge = Polygon(wl, wr, apex, color=INK, stroke_width=4, fill_color="#d8d0c0", fill_opacity=1)
+        gap = 0.09
+        a0, a1 = wl + (apex - wl) * 0.12, wr + (apex - wr) * 0.12
+        halo = VGroup(Line(a0, apex + LEFT * gap, color=GLOW, stroke_width=34, stroke_opacity=0.35),
+                      Line(apex + RIGHT * gap, a1, color=GLOW, stroke_width=34, stroke_opacity=0.35))
+        foil = VGroup(Line(a0, apex + LEFT * gap, color=GOLD, stroke_width=14),
+                      Line(apex + RIGHT * gap, a1, color=GOLD, stroke_width=14))
+        spring = zigzag([cx, 1.55, 0], [cx, 2.75, 0], n=6, amp=0.26, width=4)
+        bracket = Line([cx - 1.0, 2.75, 0], [cx + 1.0, 2.75, 0], color=INK, stroke_width=8)
+        mag = Circle(radius=0.42, color=RED_INK, stroke_width=4).move_to(apex + UP * 0.18)
+
+        ty = -0.45
+        lin = VGroup(wire((cx - 0.47, ty), (cx - 2.25, ty), width=4),
+                     Circle(radius=0.1, color=INK, stroke_width=4, fill_color=PAPER, fill_opacity=1).move_to(
+                         [cx - 2.35, ty, 0]))
+        lout = VGroup(wire((cx + 0.47, ty), (cx + 2.25, ty), width=4),
+                      Circle(radius=0.1, color=INK, stroke_width=4, fill_color=PAPER, fill_opacity=1).move_to(
+                          [cx + 2.35, ty, 0]))
+        w_in = wave(cx - 3.0, cx - 2.5, ty, 0.1, cycles=2, width=5)
+        w_out = wave(cx + 2.5, cx + 3.05, ty, 0.95, cycles=2, width=7)
+        drawing = VGroup(hatch, slab, base, ge, lin, lout, wedge, halo, foil, spring, bracket, mag, w_in, w_out)
+        self.add(drawing)
+
+        # ---- right: title block ----
+        t1 = serif("Brattain's", 92, INK, bold=True)
+        t2 = serif("Gold Wedge", 92, INK, bold=True)
+        hook = serif("×100", 128, RED_INK, bold=True)
+        s1 = serif("two gold points,", 34, INK, italic=True)
+        s2 = serif("a paper's width apart", 34, INK, italic=True)
+        s3 = serif("Bell Labs, 1947", 30, FADED, italic=True)
+        block = VGroup(t1, t2, hook, s1, s2, s3).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+        hook.shift(DOWN * 0.05)
+        VGroup(s1, s2, s3).shift(DOWN * 0.12)
+        s3.shift(DOWN * 0.1)
+        block.scale_to_fit_width(5.55)
+        block.move_to([0, 0.05, 0]).align_to([0.6, 0, 0], LEFT)
+        self.add(block)
