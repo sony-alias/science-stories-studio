@@ -1,0 +1,104 @@
+# I026 The Letter to Hardy: YouTube details
+
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202/I026_ramanujan_letter.mp4
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202/I026_thumb.png
+Length 3:29 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (29 of 29 lines)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I026-20261202/I026_short.mp4 (0:35 · 1080×1920 · narration check passed, 4 of 4 lines)
+
+The first draft (video/I026-20261121) lost its narration after 0:44; do not upload that file.
+
+## Title (62 characters, the limit is 100)
+
+The Letter to Hardy: Ramanujan and a Series That Hunts Down Pi
+
+Shorter options:
+- Ramanujan's Letter: A Clerk, Hardy, and Pi
+- The Clerk Who Wrote to Hardy
+
+## Description (copy everything between the lines)
+
+---
+In January 1913, a clerk in the accounts department of the Madras Port Trust, earning twenty pounds a year, sent a letter to the Cambridge mathematician G. H. Hardy. Inside were pages of formulas, more than a hundred results and almost no proofs. The writer, Srinivasa Ramanujan, had no degree, and two other Cambridge mathematicians had not replied to him. Hardy read the letter with John Littlewood and decided the formulas must be true, because no one would have had the imagination to invent them.
+
+This video follows that story from the letter to Ramanujan's arrival in England in 1914, his election to the Royal Society in 1918 and his death in 1920, aged thirty-two. It also covers one of his most famous results: a series for pi, published in 1914, in which every term adds about eight more correct digits, against a classic series that still only gives 3.14 after a thousand terms. In 1985 Bill Gosper used Ramanujan's series to compute more than seventeen million digits of pi.
+
+Try it yourself: open a spreadsheet. In one column, add up the classic series four, minus four thirds, plus four fifths, minus four sevenths, and so on, term by term. In another column, add up Ramanujan's series and turn the sum into pi with 9801 divided by two times the square root of two times the sum. You only need two rows: by then the spreadsheet, which keeps about fifteen digits, has run out of digits. Then count how many digits each one gets right.
+
+Story after Robert Kanigel, The Man Who Knew Infinity (1991). Sources: Ramanujan's letter to Hardy, January 1913; MacTutor History of Mathematics, Srinivasa Aiyangar Ramanujan; Stephen Wolfram, Who Was Ramanujan? (2016); Adrian Rice, Srinivasa Ramanujan (1887–1920): The Centenary of a Remarkable Mathematician, Mathematics Today (2020); G. H. Hardy, Ramanujan: Twelve Lectures (1940); Jonathan M. Borwein, Ramanujan and Pi (2012); Vishaka Datta, Ramanujan and pi, Bhavana (2017); S. Ramanujan, Modular equations and approximations to π, Quarterly Journal of Mathematics (1914).
+
+The silhouettes are stylised, not likenesses; the envelopes and letter pages are drawn schematically; every digit shown on screen is computed.
+
+Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
+
+#ramanujan #pi #mathematics #mathhistory
+---
+
+## Chapters (optional: paste at the end of the description if you want chapter markers)
+
+0:00 Cambridge, 1913: a letter from Madras
+0:28 A clerk with no degree
+0:45 Genius or nonsense?
+0:58 Hardy and Littlewood read it
+1:21 Pi as an infinite sum
+1:52 Ramanujan's 1914 series
+2:24 Gosper, Hardy and what came after
+2:57 Try it yourself: a spreadsheet race
+3:16 Ending
+
+## Source links (for your records or a pinned comment; not in the description)
+
+- https://www.globalindian.com/opinion/letter-from-s-ramanujan-to-g-h-hardy-16-january-1913-linkedin/
+- https://writings.stephenwolfram.com/2016/04/who-was-ramanujan/
+- https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan
+- https://ima.org.uk/13780/srinivasa-ramanujan-1887-1920-the-centenary-of-a-remarkable-mathematician/
+- https://mathshistory.st-andrews.ac.uk/Strick/Ramanujan.pdf
+- https://cse.iitk.ac.in/users/amit/books/hardy-1999-ramanujan-twelve-lectures.html
+- https://bhavana.org.in/ramanujan-pi/
+- https://gtts.ehu.es/German/Docencia/assets/TAP/RamanujanAndPi.pdf
+
+## Tags (about 330 characters, the limit is 500)
+
+Ramanujan, Srinivasa Ramanujan, G. H. Hardy, Ramanujan letter to Hardy, The Man Who Knew Infinity, pi, digits of pi, Ramanujan pi series, infinite series, 1/pi formula, Littlewood, Madras Port Trust, Bill Gosper, history of mathematics, math story, mathematics explained, Indian mathematician, Manim
+
+## Settings
+
+- Category: Education
+- Language: English · Caption language: English
+- Audience: No, it's not made for kids
+- Altered or synthetic content: No. The narration is a synthetic voice, but it doesn't depict a real person saying something, and the visuals are animations, so YouTube's disclosure rule shouldn't apply. Check YouTube's current wording when you upload.
+- Subtitles: the narration lines are in episodes/I026_script.md. You can paste them and use YouTube's auto-sync, or keep the burnt-in subtitles alone.
+- Playlist: Mathematics (alongside I030 Seven Years in Secret, I032 Archimedes Traps Pi and I036 Eight Pages from Riemann)
+- Licence: Standard YouTube Licence
+- End screen: link I032 Archimedes Traps Pi as the next video
+
+## Pinned comment (optional)
+
+Race the two series in a spreadsheet. How many terms of the classic series does it take to match what Ramanujan's gets from just one?
+
+## Short
+
+Upload the full video first, then the Short, so the Short can link to it.
+
+Title (35 characters): The Clerk Who Wrote to Hardy (1913)
+
+Description (copy everything between the lines)
+
+---
+In 1913, a clerk in Madras named Srinivasa Ramanujan sent a letter of formulas to G. H. Hardy in Cambridge. A year later he published a series for pi that gains about eight correct digits with every term. The full story is in "The Letter to Hardy" on the channel.
+
+Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
+
+#ramanujan #pi #mathematics #shorts
+---
+
+Settings
+- Related video: The Letter to Hardy (the full video). This shows a link to it on the Short.
+- Category Education · not made for kids · same "altered or synthetic content" answer as the full video.
+- Thumbnail: pick a frame from the last part, with Ramanujan's series and the two rows of digits.
+
+Pinned comment: How could anyone find a formula like that? The full story is in "The Letter to Hardy" on the channel.
+
+## Instagram Reel (the same Short file works)
+
+Caption: In 1913, a clerk in Madras wrote to G. H. Hardy in Cambridge. A year later he published a series for pi that adds about eight correct digits with every term. Full story on YouTube: Ideas, Figured Out.
+Hashtags: #ramanujan #pi #mathematics #mathhistory #india

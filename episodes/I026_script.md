@@ -36,6 +36,21 @@ Format: plate, about 3 minutes, Kokoro `af_heart`. Field: mathematics.
 28. Then count how many digits each one gets right. One crawls. One leaps.
 29. A clerk's letter, a reader willing to take it seriously, and an idea that still runs on our computers.
 
+## Short (vertical, `RamanujanShort`)
+
+1. In 1913, a clerk in Madras named Srinivasa Ramanujan sent a letter of formulas to G. H. Hardy in Cambridge.
+2. Pi can be written as an infinite sum. This classic one crawls: after a thousand terms, you still only have three point one four.
+3. A year later, Ramanujan published this series. Its first term alone gives seven correct digits.
+4. Each new term adds about eight more. How could anyone find a formula like that? The full story is on the channel.
+
+Every line is drawn from the checked narration above; the Short adds no new facts ("a year later" is 1913 to the 1914 paper).
+
+## Re-render, 2 December 2026
+
+The first draft (video/I026-20261121) lost its narration from 0:44 to 2:08 and from 2:13 to 2:24: Manim dropped
+narration lines that followed cached animations (the kit bug fixed in 01fc2fb). Re-rendered with the fixed kit and
+checked with scripts/check_narration.py. Script and facts are unchanged.
+
 ## Decisions
 
 - The 1/pi series is not in the 1913 letter; the video says it was published in 1914, "the year after his letter".

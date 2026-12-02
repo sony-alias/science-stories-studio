@@ -528,3 +528,106 @@ class LetterToHardy(NarratedScene):
         self.play(FadeIn(end, lag_ratio=0.15), run_time=1.4)
         self.wait(3.0)
         self.play(FadeOut(end), FadeOut(frame), run_time=1.0)
+
+
+class RamanujanShort(ShortScene):
+    """Vertical Short (about 40 s).
+    Render:  manim -qh -r 1080,1920 --frame_rate 30 episodes/I026_ramanujan_letter.py RamanujanShort
+    """
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background_vertical()
+        self.add(paper, frame)
+        caption = [None]
+
+        def say(text):
+            self.vo(text)
+            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text, 25)]).arrange(DOWN, buff=0.07)
+            if new.width > 3.8:
+                new.scale_to_fit_width(3.8)
+            new.move_to([0, -1.85, 0])
+            if new.get_top()[1] > -1.3:
+                new.shift(DOWN * (new.get_top()[1] + 1.3))
+            bg = BackgroundRectangle(new, color=PAPER, fill_opacity=0.85, buff=0.08)
+            new = VGroup(bg, new)
+            anim = FadeIn(new, shift=UP * 0.08) if caption[0] is None else \
+                AnimationGroup(FadeOut(caption[0], run_time=0.25), FadeIn(new, shift=UP * 0.08), lag_ratio=0.5)
+            caption[0] = new
+            return anim
+
+        def line(text, *anims, run_time=0.8, **kw):
+            self.play(say(text), *anims, run_time=run_time, **kw)
+
+        # 1. the letter
+        yr = VGroup(serif("1913", 34, RED_INK, bold=True), note("Madras  →  Cambridge", 16, INK)) \
+            .arrange(DOWN, buff=0.08).move_to(P(0, 2.75))
+        env = envelope(2.2, 1.3).move_to(P(-0.6, 1.5))
+        ram = plain_cameo(0.45).move_to(P(-1.3, 0.05))
+        hardy = plain_cameo(0.45).move_to(P(1.3, 0.05))
+        lab_r = note("a clerk, Madras", 13, INK).next_to(ram, DOWN, buff=0.05)
+        lab_h = note("G. H. Hardy", 13, INK).next_to(hardy, DOWN, buff=0.05)
+        line("In 1913, a clerk in Madras named Srinivasa Ramanujan sent a letter of formulas to G. H. Hardy in "
+             "Cambridge.", FadeIn(yr), FadeIn(env, shift=RIGHT * 0.3), FadeIn(ram), FadeIn(lab_r), run_time=1.0)
+        self.wait(1.5)
+        self.play(env.animate.scale(0.7).move_to(P(1.0, 1.5)), FadeIn(hardy), FadeIn(lab_h), run_time=1.2)
+        self.vo_wait()
+
+        # 2. the classic series crawls
+        self.play(FadeOut(VGroup(yr, env, ram, hardy, lab_r, lab_h)), run_time=0.5)
+        leib = MathTex(r"\pi = 4-\tfrac{4}{3}+\tfrac{4}{5}-\tfrac{4}{7}+\cdots", font_size=36, color=INK) \
+            .move_to(P(0, 2.75))
+        sums, s = [], 0.0
+        for n in range(16):
+            s += 4 * (-1) ** n / (2 * n + 1)
+            sums.append(s)
+        ax = Axes(x_range=[0, 16, 4], y_range=[2.6, 4.1, 0.5], x_length=3.4, y_length=2.0,
+                  axis_config={"color": INK, "stroke_width": 2, "include_tip": False},
+                  ).move_to(P(0.1, 1.1))
+        piline = DashedLine(ax.c2p(0, np.pi), ax.c2p(16, np.pi), color=RED_INK, stroke_width=2)
+        pil = MathTex(r"\pi", font_size=24, color=RED_INK).next_to(piline, RIGHT, buff=0.06)
+        zig = VMobject(stroke_color=BLUE_INK, stroke_width=2.5).set_points_as_corners(
+            [ax.c2p(i + 1, v) for i, v in enumerate(sums)])
+        k1000 = VGroup(note("after 1,000 terms", 14, INK), digit_line("3.1406", 3, 22)).arrange(RIGHT, buff=0.15) \
+            .move_to(P(0, -0.25))
+        line("Pi can be written as an infinite sum. This classic one crawls: after a thousand terms, you still only "
+             "have three point one four.", FadeIn(leib), Create(ax), Create(piline), FadeIn(pil), run_time=1.0)
+        self.play(Create(zig), run_time=2.5, rate_func=linear)
+        self.play(FadeIn(k1000), run_time=0.6)
+        self.vo_wait()
+
+        # 3. Ramanujan's series leaps
+        self.play(FadeOut(VGroup(leib, ax, piline, pil, zig, k1000)), run_time=0.5)
+        rf = MathTex(r"\frac{1}{\pi}=\frac{2\sqrt{2}}{9801}\sum_{k=0}^{\infty}"
+                     r"\frac{(4k)!\,(1103+26390k)}{(k!)^4\,396^{4k}}", font_size=40, color=INK)
+        rf.scale_to_fit_width(3.8).move_to(P(0, 2.55))
+        rn = note("Ramanujan, 1914", 13).next_to(rf, DOWN, buff=0.12)
+        rows = VGroup()
+        for k in range(2):
+            v = ramanujan_partial(k)
+            g = correct_digits(v)
+            num = digit_line(mp.nstr(v, 19, strip_zeros=False), g, 18)
+            rows.add(VGroup(note(f"{k + 1} term" + ("s" if k else "") + f" · {g} digits", 14, BLUE_INK), num)
+                     .arrange(DOWN, buff=0.06))
+        rows.arrange(DOWN, buff=0.25).move_to(P(0, 0.55))
+        for r in rows:
+            if r.width > 3.8:
+                r.scale_to_fit_width(3.8)
+        line("A year later, Ramanujan published this series. Its first term alone gives seven correct digits.",
+             Write(rf), FadeIn(rn), run_time=1.6)
+        self.play(FadeIn(rows[0]), run_time=0.7)
+        self.vo_wait()
+
+        # 4. the open question
+        line("Each new term adds about eight more. How could anyone find a formula like that? The full story is on "
+             "the channel.", FadeIn(rows[1]), run_time=0.8)
+        self.wait(2.0)
+        full = ink_card(VGroup(note("full story on the channel", 14, SEPIA), serif("The Letter to Hardy", 22, INK))
+                        .arrange(DOWN, buff=0.06), pad=0.16).move_to(P(0, -0.65))
+        self.play(FadeIn(full, shift=UP * 0.1), run_time=0.7)
+        self.vo_wait()
+        chan = VGroup(serif("Ideas, Figured Out", 26, INK), note("the people behind the ideas", 14)) \
+            .arrange(DOWN, buff=0.06).move_to(P(0, -1.85))
+        self.play(FadeOut(caption[0]), run_time=0.4)
+        self.play(FadeIn(chan), run_time=0.6)
+        self.wait(2.4)
