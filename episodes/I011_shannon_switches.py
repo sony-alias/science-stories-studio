@@ -11,6 +11,14 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kit"))
 from worlds_of_flow import *  # noqa: E402,F401,F403  palette, NarratedScene, helpers
 
+# The voice reads a lone capital "A" as the article "uh". Say the switch names as letters ("ay", "bee", "see").
+PRONOUNCE.update({
+    "A is closed": "ˈeɪ ɪz klˈoʊzd",
+    "A and B": "ˈeɪ ænd bˈiː",
+    "A and C": "ˈeɪ ænd sˈiː",
+    "A or B": "ˈeɪ ɔːɹ bˈiː",
+})
+
 GLOW = "#e8b14a"
 OPEN_ANGLE = 32 * DEGREES
 
@@ -713,3 +721,178 @@ class ShannonSwitches(NarratedScene):
         self.play(FadeIn(end, lag_ratio=0.15), run_time=1.4)
         self.wait(2.5)
         self.play(FadeOut(end), FadeOut(frame), run_time=1.0)
+
+
+# ================= vertical Short =================
+def P(x, y):
+    return np.array([x, y, 0])
+
+
+def note(text, size=14, color=FADED):
+    return serif(text, size, color, italic=True)
+
+
+class ShannonShort(ShortScene):
+    """Vertical Short (about 45 s).
+    Render:  manim -qh -r 1080,1920 --frame_rate 30 episodes/I011_shannon_switches.py ShannonShort
+    """
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background_vertical()
+        self.add(paper, frame)
+        caption = [None]
+
+        def say(text):
+            self.vo(text)
+            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text, 27)]).arrange(DOWN, buff=0.07)
+            if new.width > 3.8:
+                new.scale_to_fit_width(3.8)
+            new.move_to([0, -1.85, 0])
+            if new.get_top()[1] > -1.2:
+                new.shift(DOWN * (new.get_top()[1] + 1.2))
+            bg = BackgroundRectangle(new, color=PAPER, fill_opacity=0.85, buff=0.08)
+            new = VGroup(bg, new)
+            anim = FadeIn(new, shift=UP * 0.08) if caption[0] is None else \
+                AnimationGroup(FadeOut(caption[0], run_time=0.25), FadeIn(new, shift=UP * 0.08), lag_ratio=0.5)
+            caption[0] = new
+            return anim
+
+        def line(text, *anims, run_time=0.8):
+            self.play(say(text), *anims, run_time=run_time)
+
+        # ---- hook: the person and the puzzle ----
+        year = serif("1937", 64, RED_INK, bold=True).move_to(P(0, 2.7))
+        sh = cameo("modern", 0.5)
+        sh[2][1][0].set_fill(opacity=0)
+        sh.move_to(P(-1.0, 0.75))
+        sw = Switch(0.45, 1.65, 0.6, closed=False)
+        q = serif("= a sentence?", 22, INK, italic=True).move_to(P(1.05, -0.2))
+        tag = note("Claude Shannon, aged 21 · silhouette stylised", 11).move_to(P(0, -0.85))
+        line("In 1937, a twenty-one-year-old student named Claude Shannon looked at a switch and saw a sentence of logic.",
+             FadeIn(year, scale=1.3), FadeIn(sh), FadeIn(tag), run_time=1.0)
+        self.play(FadeIn(sw), FadeIn(q), run_time=0.8)
+        self.vo_wait()
+
+        # ---- Boole ----
+        boole = cameo("beard", 0.45).move_to(P(-1.1, 2.3))
+        bl = VGroup(serif("George Boole", 20, INK), note("logic as algebra, 1847 and 1854", 11)) \
+            .arrange(DOWN, buff=0.05).next_to(boole, RIGHT, buff=0.2)
+        tf = serif("true  ·  false", 26, SEPIA, italic=True).move_to(P(0, 0.85))
+        words = VGroup(*[serif(w, 34, RED_INK, bold=True) for w in ("AND", "OR", "NOT")]).arrange(RIGHT, buff=0.35)
+        words.move_to(P(0, 0.05))
+        line("He had met George Boole's logic in a philosophy class.",
+             FadeOut(VGroup(year, sh, sw, q, tag)), FadeIn(boole), FadeIn(bl), run_time=0.9)
+        self.vo_wait()
+        line("True or false. And, or, not.", FadeIn(tf), run_time=0.5)
+        self.play(LaggedStart(*[FadeIn(w, shift=UP * 0.1) for w in words], lag_ratio=0.4), run_time=1.0)
+        self.vo_wait()
+
+        # ---- a switch is a statement ----
+        big = Switch(-0.9, 0.9, 1.4, closed=False)
+        st = serif("open = false", 26, INK).move_to(P(0, 0.2))
+        line("A closed switch is true. An open one is false.",
+             FadeOut(VGroup(boole, bl, tf)), words.animate.scale(0.6).move_to(P(0, 3.05)), FadeIn(big), run_time=0.8)
+        st2 = serif("closed = true", 26, RED_INK).move_to(P(0, 0.2))
+        self.play(big.set(True), FadeIn(st2), run_time=0.6)
+        self.wait(0.6)
+        self.play(big.set(False), FadeOut(st2), FadeIn(st), run_time=0.6)
+        self.vo_wait()
+
+        # ---- series ----
+        sc, sa, sb, slamp = series_circuit()
+        sc.scale(0.66).move_to(P(0, 1.35))
+        stt = note("in a row", 16, SEPIA).move_to(P(0, 2.55))
+        eq_and = MathTex(r"\text{lamp} = A \text{ and } B", font_size=40, color=RED_INK).move_to(P(0, -0.2))
+        line("Two switches in a row: the lamp lights only if A and B are closed.",
+             FadeOut(VGroup(big, st)), FadeIn(sc), FadeIn(stt), run_time=0.8)
+        self.play(sa.set(True), run_time=0.4)
+        self.wait(0.3)
+        self.play(sb.set(True), slamp.set(True), FadeIn(eq_and), run_time=0.5)
+        self.vo_wait()
+
+        # ---- parallel ----
+        pc, pa, pb, plamp = parallel_circuit()
+        pc.scale(0.66).move_to(P(-0.05, 1.3))
+        ptt = note("side by side", 16, SEPIA).move_to(P(0, 2.55))
+        eq_or = MathTex(r"\text{lamp} = A \text{ or } B", font_size=40, color=RED_INK).move_to(P(0, -0.2))
+        line("Side by side: A or B.", FadeOut(VGroup(sc, stt, eq_and)), FadeIn(pc), FadeIn(ptt), run_time=0.7)
+        self.play(pb.set(True), plamp.set(True), FadeIn(eq_or), run_time=0.5)
+        self.vo_wait()
+
+        # ---- circuits become algebra ----
+        alg = VGroup(MathTex(r"(A \text{ and } B) \text{ or } (A \text{ and } C)", font_size=30, color=INK),
+                     MathTex(r"=", font_size=36, color=INK),
+                     MathTex(r"A \text{ and } (B \text{ or } C)", font_size=34, color=RED_INK),
+                     note("4 switches become 3", 15, RED_INK)).arrange(DOWN, buff=0.22)
+        alg.scale_to_fit_width(min(alg.width, 3.8)).move_to(P(0, 1.2))
+        line("Suddenly a circuit was an equation, and you could do algebra on it.",
+             FadeOut(VGroup(pc, ptt, eq_or)), FadeIn(alg[0]), run_time=0.8)
+        self.play(FadeIn(alg[1]), TransformFromCopy(alg[0], alg[2]), run_time=1.0)
+        self.play(FadeIn(alg[3]), run_time=0.4)
+        self.vo_wait()
+
+        # ---- his remark ----
+        quote = VGroup(serif("“It just happened that", 22, INK, italic=True),
+                       serif("no one else was familiar", 22, INK, italic=True),
+                       serif("with both those fields", 22, INK, italic=True),
+                       serif("at the same time.”", 22, INK, italic=True),
+                       note("Shannon to John Horgan, IEEE Spectrum, 1992", 11)).arrange(DOWN, buff=0.08)
+        qc = ink_card(quote, pad=0.2).move_to(P(0, 1.3))
+        fields = VGroup(serif("philosophy", 20, SEPIA, italic=True), serif("+", 26, RED_INK, bold=True),
+                        serif("circuits", 20, SEPIA, italic=True)).arrange(RIGHT, buff=0.18).move_to(P(0, -0.35))
+        line("Years later he said it just happened that no one else was familiar with both those fields at the same time.",
+             FadeOut(alg), FadeIn(qc, shift=UP * 0.1), FadeIn(fields), run_time=0.9)
+        self.vo_wait()
+
+        # ---- the open question ----
+        qq = VGroup(serif("So what did that", 26, INK), serif("algebra let him build?", 26, INK)) \
+            .arrange(DOWN, buff=0.1).move_to(P(0, 2.0))
+        full = ink_card(VGroup(note("full story on the channel", 14, SEPIA),
+                               serif("The Most Important", 22, INK), serif("Master's Thesis", 22, INK))
+                        .arrange(DOWN, buff=0.05), pad=0.16).move_to(P(0, 0.4))
+        line("So what did that algebra let him build? The full story is on the channel.",
+             FadeOut(VGroup(qc, fields)), FadeIn(qq), run_time=0.9)
+        self.play(FadeIn(full, shift=UP * 0.1), run_time=0.7)
+        self.vo_wait()
+        chan = VGroup(serif("Ideas, Figured Out", 26, INK), note("the people behind the ideas", 14)) \
+            .arrange(DOWN, buff=0.06).move_to(P(0, -1.85))
+        self.play(FadeOut(caption[0]), run_time=0.4)
+        self.play(FadeIn(chan), run_time=0.6)
+        self.wait(1.6)
+
+
+# ================= thumbnails (one still frame each) =================
+class ShannonThumb(Scene):
+    """Render:  manim -qh -s --frame_rate 30 episodes/I011_shannon_switches.py ShannonThumb"""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        # left: the philosophy class
+        lpan = Rectangle(width=5.6, height=4.3, stroke_color=SEPIA, stroke_width=2, fill_color=PAPER_DARK,
+                         fill_opacity=0.55).move_to(P(-3.55, 0.15))
+        lh = serif("PHILOSOPHY", 46, INK, bold=True).move_to(P(-3.55, 1.75))
+        logic = VGroup(serif("true · false", 34, SEPIA, italic=True),
+                       serif("AND  OR  NOT", 44, RED_INK, bold=True)).arrange(DOWN, buff=0.3).move_to(P(-3.55, 0.25))
+        lsub = serif("a logic class, 1930s", 22, FADED, italic=True).move_to(P(-3.55, -1.4))
+        # right: the circuit
+        rpan = lpan.copy().move_to(P(3.55, 0.15))
+        rh = serif("CIRCUITS", 46, INK, bold=True).move_to(P(3.55, 1.75))
+        sc, sa, sb, lamp = series_circuit()
+        sa.set(True)
+        sb.set(True)
+        sa.lever.rotate(-OPEN_ANGLE, about_point=sa.t0.get_center())
+        sb.lever.rotate(-OPEN_ANGLE, about_point=sb.t0.get_center())
+        lamp.glow.set_fill(opacity=0.6)
+        lamp.bulb.set_fill(GLOW, opacity=1)
+        lamp.rays.set_stroke(opacity=1)
+        sc.scale(0.82).move_to(P(3.55, 0.05))
+        rsub = serif("relay switches", 22, FADED, italic=True).move_to(P(3.55, -1.4))
+        plus = VGroup(Circle(radius=0.55, stroke_color=RED_INK, stroke_width=5, fill_color=PAPER, fill_opacity=1),
+                      serif("+", 72, RED_INK, bold=True)).move_to(P(0, 0.15))
+        # bottom: the result
+        res = serif("= every computer", 60, RED_INK, bold=True).move_to(P(0, -2.55))
+        who = serif("Claude Shannon, 1937", 26, INK, italic=True).move_to(P(0, 2.95))
+        self.add(lpan, rpan, lh, logic, lsub, rh, sc, rsub, plus, res, who)

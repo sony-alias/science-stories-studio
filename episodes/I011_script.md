@@ -53,3 +53,36 @@ Field: Engineering. Scene file: `episodes/I011_shannon_switches.py`, scene `Shan
 - George Boole 200, University College Cork, "Boole and engineering": https://georgeboole.com/boole/legacy/engineering
 - C. Fedde, "How Claude Shannon's master thesis changed our world", Christian Science Monitor (2016): https://www.csmonitor.com/Technology/2016/0430/How-Claude-Shannon-s-master-thesis-changed-our-world
 - Book credited for the story (not consulted directly in this run): J. Soni and R. Goodman, *A Mind at Play* (Simon & Schuster, 2017).
+
+## Short (vertical, about 42 s; scene `ShannonShort`)
+
+1. In 1937, a twenty-one-year-old student named Claude Shannon looked at a switch and saw a sentence of logic.
+2. He had met George Boole's logic in a philosophy class.
+3. True or false. And, or, not.
+4. A closed switch is true. An open one is false.
+5. Two switches in a row: the lamp lights only if A and B are closed.
+6. Side by side: A or B.
+7. Suddenly a circuit was an equation, and you could do algebra on it.
+8. Years later he said it just happened that no one else was familiar with both those fields at the same time.
+9. So what did that algebra let him build? The full story is on the channel.
+
+All lines are taken from facts already checked for the episode. "Saw a sentence of logic" is our framing of the thesis's analogy between switches and the calculus of propositions.
+
+## Try it yourself: the lock, as an illustration (for the video details)
+
+A two-way switch has three pins: a middle pin, a "1" side and a "0" side. The middle pin connects to one side or the other.
+
+Secret code 1-0-1, so lamp = A and (not B) and C.
+
+Wiring, pin by pin:
+battery + → A middle
+A "1" side → B middle
+B "0" side → C middle
+C "1" side → resistor (about 330 ohms) → LED long leg → LED short leg → battery −
+Leave A "0", B "1" and C "0" unconnected.
+
+Predict before you test (A B C → lamp): 000 off, 001 off, 010 off, 011 off, 100 off, 101 ON, 110 off, 111 off. Only one of the eight settings lights it.
+
+Next: change the code to 0-1-1. Write the new equation first, then decide which three wires move.
+
+Pronunciation note (2026-12-02 revision): the voice read the switch name "A" as the article "uh" ("simply A and B" at about 2:37). The episode file now sets "A is closed", "A and B", "A and C" and "A or B" to the letter name.
