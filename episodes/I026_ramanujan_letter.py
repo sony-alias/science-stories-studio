@@ -322,8 +322,8 @@ class LetterToHardy(NarratedScene):
         dots = VGroup(*[Dot(ax.c2p(i + 1, v), radius=0.05, color=BLUE_INK) for i, v in enumerate(sums)])
         zig = VMobject(stroke_color=BLUE_INK, stroke_width=2).set_points_as_corners(
             [ax.c2p(i + 1, v) for i, v in enumerate(sums)])
-        line("Pi can be written as an infinite sum. Here is a classic one: four, minus four thirds, plus four "
-             "fifths, minus four sevenths, and on forever.", FadeIn(leib[:3]), FadeIn(leib_n), run_time=1.0)
+        line("Pi can be written as an infinite sum. Here is a classic one. Four. Minus four thirds. Plus four "
+             "fifths. Minus four sevenths. And on, forever.", FadeIn(leib[:3]), FadeIn(leib_n), run_time=1.0)
         self.wait(1.2)
         for part in leib[3:]:
             self.play(FadeIn(part, shift=LEFT * 0.15), run_time=0.55)
@@ -630,4 +630,4 @@ class RamanujanShort(ShortScene):
             .arrange(DOWN, buff=0.06).move_to(P(0, -1.85))
         self.play(FadeOut(caption[0]), run_time=0.4)
         self.play(FadeIn(chan), run_time=0.6)
-        self.wait(2.4)
+        self.wait(3.0)

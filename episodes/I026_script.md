@@ -18,7 +18,7 @@ Format: plate, about 3 minutes, Kokoro `af_heart`. Field: mathematics.
 10. Some formulas they recognise. Some they can prove. And some, Hardy later wrote, defeated him completely. He had never seen anything in the least like them.
 11. His verdict: they must be true, because if they were not true, no one would have had the imagination to invent them.
 12. To see what kind of mind this was, look at what Ramanujan did with one of the oldest problems there is. Pi.
-13. Pi can be written as an infinite sum. Here is a classic one: four, minus four thirds, plus four fifths, minus four sevenths, and on forever.
+13. Pi can be written as an infinite sum. Here is a classic one. Four. Minus four thirds. Plus four fifths. Minus four sevenths. And on, forever.
 14. Each new term pulls the total back and forth across pi. But it closes in painfully slowly.
 15. After ten terms, you have three point oh four. After a thousand terms, you still only have three point one four.
 16. Now here is a series Ramanujan published in 1914, the year after his letter.
@@ -49,7 +49,7 @@ Every line is drawn from the checked narration above; the Short adds no new fact
 
 The first draft (video/I026-20261121) lost its narration from 0:44 to 2:08 and from 2:13 to 2:24: Manim dropped
 narration lines that followed cached animations (the kit bug fixed in 01fc2fb). Re-rendered with the fixed kit and
-checked with scripts/check_narration.py. Script and facts are unchanged.
+checked with scripts/check_narration.py. Facts unchanged; line 13 now says the terms as separate sentences (Style Notes lesson on number lists).
 
 ## Decisions
 
