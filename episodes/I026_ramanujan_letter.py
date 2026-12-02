@@ -638,7 +638,7 @@ class RamanujanShort(ShortScene):
 
 
 class LetterToHardyThumb(Scene):
-    """Thumbnail still in the channel's style: engraved illustration left, big serif title right.
+    """Crawl -> leap, in the channel's thumbnail style (see ShannonThumb in I011).
     Render:  manim -s -qh episodes/I026_ramanujan_letter.py LetterToHardyThumb
     """
 
@@ -646,36 +646,53 @@ class LetterToHardyThumb(Scene):
         self.camera.background_color = PAPER
         paper, frame = paper_background()
         self.add(paper, frame)
+        y0 = 0.45
 
-        # left: the Madras envelope behind a tilted letter page with the 1/pi series written large
-        env = envelope(4.2, 2.6).rotate(9 * DEGREES).move_to(P(-4.55, -2.0))
-        pm = serif("MADRAS", 30, RED_INK, bold=True).rotate(9 * DEGREES).move_to(env.get_center() + P(-0.95, -0.85))
-        sheet = Rectangle(width=6.0, height=5.6, stroke_color=INK, stroke_width=2.5, fill_color="#f4ead2",
-                          fill_opacity=1)
-        rng = np.random.default_rng(26)
-        lines = VGroup()
-        for y in list(np.arange(2.35, 0.75, -0.3)) + list(np.arange(-1.15, -2.6, -0.3)):
-            x = -2.65
-            while x < 2.4:
-                seg = rng.uniform(0.25, 0.8)
-                lines.add(Line(P(x, y), P(min(x + seg, 2.6), y), color=SEPIA, stroke_width=2, stroke_opacity=0.55))
-                x += seg + rng.uniform(0.1, 0.25)
-        f = MathTex(r"\frac{1}{\pi}=\frac{2\sqrt{2}}{9801}\sum_{k=0}^{\infty}"
-                    r"\frac{(4k)!\,(1103+26390k)}{(k!)^4\,396^{4k}}", color=INK).scale_to_fit_width(5.5)
-        f.move_to(P(0, -0.2))
-        page = VGroup(sheet, lines, f).rotate(-6 * DEGREES).move_to(P(-3.0, 0.35))
-        env[5].set_opacity(0)   # no address lines under the stamp
-        shadow = page[0].copy().set_fill(INK, opacity=0.18).set_stroke(width=0).shift(P(0.12, -0.12))
-        self.add(env, pm, shadow, page)
+        # ---- left: the classic series crawling towards pi (real partial sums) ----
+        N = 42
+        sums, acc = [], 0.0
+        for n in range(N):
+            acc += 4 * (-1) ** n / (2 * n + 1)
+            sums.append(acc)
+        x0, x1, amp = -6.2, -2.65, 2.7
 
-        # right: title, red hook number, tagline, place and year
-        t1 = Text("The Letter", font=SERIF, weight=BOLD, font_size=92, color=INK)
-        t2 = Text("to Hardy", font=SERIF, weight=BOLD, font_size=92, color=INK)
-        title = VGroup(t1, t2).arrange(DOWN, buff=0.22, aligned_edge=LEFT)
-        num = Text("3.141592…", font=SERIF, weight=BOLD, font_size=84, color=RED_INK)
-        tag = serif("seven digits of π from one term", 30, INK, italic=True)
-        place = serif("Madras, 1913", 28, FADED, italic=True)
-        block = VGroup(title, num, tag, place).arrange(DOWN, buff=0.3, aligned_edge=LEFT)
-        block[2].shift(UP * 0.12)
-        block.scale_to_fit_width(5.15).move_to(P(3.55, 0.1)).align_to(P(1.25, 0), LEFT)
-        self.add(block)
+        def pt(n, v):          # n from 0; terms spread out early, packed later, like a slow crawl
+            return np.array([x0 + (x1 - x0) * n / (N - 1), y0 + amp * (v - np.pi), 0])
+
+        P_ = [pt(n, v) for n, v in enumerate(sums)]
+        pi_line = DashedLine([x0 - 0.1, y0, 0], [-0.1, y0, 0], dash_length=0.08, color=RED_INK, stroke_width=2.2,
+                             stroke_opacity=0.6)
+        pi_lab = MathTex(r"\pi", font_size=44, color=RED_INK).move_to([0.05, y0 + 0.3, 0])
+        crawl = VMobject(stroke_color=INK, stroke_width=2.4).set_points_as_corners(P_)
+        dots = VGroup(*[Dot(P_[n], radius=0.05, color=INK) for n in range(N)])
+        crawl_lab = serif("the classic series crawls", 21, FADED, italic=True).move_to([(x0 + x1) / 2, -1.55, 0])
+
+        arrow = Arrow([-2.35, y0, 0], [-1.75, y0, 0], buff=0, color=RED_INK, stroke_width=6,
+                      max_tip_length_to_length_ratio=0.5)
+
+        # ---- the leap: one term lands on pi ----
+        hit = Dot([-0.95, y0, 0], radius=0.13, color=RED_INK)
+        rings = VGroup(*[Circle(radius=0.24 + 0.15 * k, color=RED_INK, stroke_width=2.6 - 0.6 * k,
+                                stroke_opacity=0.85 - 0.25 * k).move_to(hit) for k in range(3)])
+        one_lab = serif("one term", 22, RED_INK, italic=True).next_to(rings, UP, buff=0.1)
+        eq = MathTex(r"\frac{1}{\pi}=\frac{2\sqrt{2}}{9801}\sum_{k}\frac{(4k)!\,(1103+26390k)}{(k!)^4\,396^{4k}}",
+                     color=RED_INK).scale_to_fit_width(4.3).move_to([-3.25, -2.35, 0])
+
+        # ---- right: title ----
+        t1 = serif("The Letter", 74, INK, bold=True)
+        t2 = serif("to Hardy", 74, INK, bold=True)
+        hook = VGroup(serif("3.14", 60, RED_INK, bold=True), MathTex(r"\rightarrow", font_size=64, color=RED_INK),
+                      serif("3.141592", 60, RED_INK, bold=True)).arrange(RIGHT, buff=0.18)
+        sub1 = serif("a thousand terms, or just one", 24, INK, italic=True)
+        sub2 = serif("a clerk's letter from Madras", 24, SEPIA, italic=True)
+        sub3 = serif("Cambridge, 1913", 22, FADED, italic=True)
+        title = VGroup(t1, t2).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+        hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
+        subs = VGroup(sub1, sub2, sub3).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.28,
+                                                                                             aligned_edge=LEFT)
+        block = VGroup(title, hook, subs)
+        block.scale_to_fit_width(min(block.width, 5.0))
+        block.move_to([4.0, 0.15, 0]).align_to(np.array([1.35, 0, 0]), LEFT)
+        left = VGroup(pi_line, pi_lab, crawl, dots, crawl_lab, arrow, rings, hit, one_lab, eq)
+        VGroup(left, block).shift(DOWN * 0.1)
+        self.add(left, block)

@@ -58,7 +58,9 @@ checked with scripts/check_narration.py. Facts unchanged; line 13 now says the t
   "G. H. Hardy" (and "J. E. Littlewood") to PRONOUNCE without stops.
 - "He died" sounded casual: his death now has its own line, after the timeline fades back and a short pause, and
   reads "back home in India, Ramanujan died. He was only thirty-two." with a held pause after it.
-- New thumbnail in the channel's style (LetterToHardyThumb).
+- New thumbnail in the channel's style (LetterToHardyThumb), then reworked after the I011 thumbnail: a
+  before-and-after illustration (the classic series crawling towards π, an arrow, one red term on π) with the
+  series in red beneath, and '3.14 → 3.141592' as the red hook.
 
 ## Decisions
 
