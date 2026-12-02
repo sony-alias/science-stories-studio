@@ -1,7 +1,7 @@
 # I011 The Most Important Master's Thesis: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I011-20261202/I011_shannon_switches.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I011-20261202/I011_thumb.png
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I011-20261202-thumb2/I011_thumb.png ("Shannon's Shortcut": a tangle of relays becoming A·(B+C), 4 → 3. The earlier "Philosophy + Circuits" thumbnail is on video/I011-20261202.)
 Length 3:23 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (all lines present, in order)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I011-20261202/I011_short.mp4 (0:42 · 1080×1920 · narration check passed, 9 of 9 lines)
 

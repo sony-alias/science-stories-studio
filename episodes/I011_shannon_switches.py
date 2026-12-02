@@ -864,35 +864,60 @@ class ShannonShort(ShortScene):
 
 # ================= thumbnails (one still frame each) =================
 class ShannonThumb(Scene):
-    """Render:  manim -qh -s --frame_rate 30 episodes/I011_shannon_switches.py ShannonThumb"""
+    """Tangle -> equation. Render:  manim -qh -s --frame_rate 30 episodes/I011_shannon_switches.py ShannonThumb"""
 
     def construct(self):
         self.camera.background_color = PAPER
         paper, frame = paper_background()
         self.add(paper, frame)
-        # left: the philosophy class
-        lpan = Rectangle(width=5.6, height=4.3, stroke_color=SEPIA, stroke_width=2, fill_color=PAPER_DARK,
-                         fill_opacity=0.55).move_to(P(-3.55, 0.15))
-        lh = serif("PHILOSOPHY", 46, INK, bold=True).move_to(P(-3.55, 1.75))
-        logic = VGroup(serif("true · false", 34, SEPIA, italic=True),
-                       serif("AND  OR  NOT", 44, RED_INK, bold=True)).arrange(DOWN, buff=0.3).move_to(P(-3.55, 0.25))
-        lsub = serif("a logic class, 1930s", 22, FADED, italic=True).move_to(P(-3.55, -1.4))
-        # right: the circuit
-        rpan = lpan.copy().move_to(P(3.55, 0.15))
-        rh = serif("CIRCUITS", 46, INK, bold=True).move_to(P(3.55, 1.75))
-        sc, sa, sb, lamp = series_circuit()
-        sa.set(True)
-        sb.set(True)
-        sa.lever.rotate(-OPEN_ANGLE, about_point=sa.t0.get_center())
-        sb.lever.rotate(-OPEN_ANGLE, about_point=sb.t0.get_center())
-        lamp.glow.set_fill(opacity=0.6)
-        lamp.bulb.set_fill(GLOW, opacity=1)
-        lamp.rays.set_stroke(opacity=1)
-        sc.scale(0.82).move_to(P(3.55, 0.05))
-        rsub = serif("relay switches", 22, FADED, italic=True).move_to(P(3.55, -1.4))
-        plus = VGroup(Circle(radius=0.55, stroke_color=RED_INK, stroke_width=5, fill_color=PAPER, fill_opacity=1),
-                      serif("+", 72, RED_INK, bold=True)).move_to(P(0, 0.15))
-        # bottom: the result
-        res = serif("= every computer", 60, RED_INK, bold=True).move_to(P(0, -2.55))
-        who = serif("Claude Shannon, 1937", 26, INK, italic=True).move_to(P(0, 2.95))
-        self.add(lpan, rpan, lh, logic, lsub, rh, sc, rsub, plus, res, who)
+        rng = np.random.default_rng(1937)
+
+        # ---- left: a knot of relay wiring ----
+        kc = np.array([-4.95, 0.3, 0])
+        knot = VGroup()
+        pts = [kc + np.array([rng.uniform(-1.25, 1.25), rng.uniform(-1.5, 1.5), 0]) for _ in range(46)]
+        for k in range(85):
+            a, b = rng.choice(len(pts), 2, replace=False)
+            knot.add(ArcBetweenPoints(pts[a], pts[b], angle=rng.uniform(-2.2, 2.2), color=SEPIA,
+                                      stroke_width=rng.uniform(1.4, 2.6), stroke_opacity=rng.uniform(0.45, 0.85)))
+        sws = VGroup()
+        for p in pts[:11]:
+            sw = Switch(p[0] - 0.2, p[0] + 0.2, p[1], closed=bool(rng.integers(0, 2))).scale(0.7)
+            sws.add(sw.rotate(rng.uniform(-0.8, 0.8)))
+        knot_lab = serif("a tangle of relays", 20, FADED, italic=True).move_to(kc + DOWN * 1.95)
+
+        # wires gathering out of the knot into one line
+        exit_pt = np.array([-3.05, 0.3, 0])
+        gather = VGroup(*[CubicBezier(kc + np.array([0.9, dy, 0]), kc + np.array([1.4, dy, 0]),
+                                      exit_pt + np.array([-0.5, 0, 0]), exit_pt, color=SEPIA,
+                                      stroke_width=1.8, stroke_opacity=0.7)
+                          for dy in np.linspace(-1.1, 1.1, 9)])
+        arrow = Arrow([-3.05, 0.3, 0], [-2.55, 0.3, 0], buff=0, color=RED_INK, stroke_width=6,
+                      max_tip_length_to_length_ratio=0.5)
+
+        # ---- the neat circuit and its equation ----
+        net = two_terminal("factored")
+        for sw in net.switches:
+            sw.label.set_color(INK)
+        net.scale(0.58).move_to([-1.15, 0.3, 0])
+        eq = MathTex(r"A\cdot(B+C)", font_size=60, color=RED_INK).move_to([-1.15, -1.0, 0])
+
+        # ---- right: title ----
+        t1 = serif("Shannon's", 74, INK, bold=True)
+        t2 = serif("Shortcut", 74, INK, bold=True)
+        hook = MathTex(r"4 \rightarrow 3", font_size=96, color=RED_INK)
+        sub1 = serif("switches that obey algebra", 24, INK, italic=True)
+        sub2 = serif("logic from a philosophy class", 24, SEPIA, italic=True)
+        sub3 = serif("M.I.T., 1937", 22, FADED, italic=True)
+        title = VGroup(t1, t2).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+        hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
+        subs = VGroup(sub1, sub2, sub3).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.28,
+                                                                                             aligned_edge=LEFT)
+        block = VGroup(title, hook, subs)
+        block.scale_to_fit_width(min(block.width, 5.0))
+        block.move_to([4.0, 0.15, 0]).align_to(np.array([1.35, 0, 0]), LEFT)
+        left = VGroup(knot, sws, gather, arrow, net, eq, knot_lab)
+        for sw in net.switches:
+            sw.lever.set_stroke(width=6)
+        VGroup(left, block).shift(DOWN * 0.3)
+        self.add(left, block)
