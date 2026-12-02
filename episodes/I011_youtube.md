@@ -7,26 +7,26 @@ Short: https://github.com/sony-alias/science-stories-studio/blob/video/I011-2026
 
 Revision of 2026-12-02: the switch name "A" is now said as the letter ("ay"), not "uh" (owner's feedback: 2:37, "the carry is simply A and B"; also fixed at 1:18, 1:27 and 1:59). New thumbnail on philosophy + circuits. Short added.
 
-## Title (63 characters, the limit is 100)
+## Title (72 characters, the limit is 100)
 
-How a Philosophy Class Gave Us Digital Circuits: Claude Shannon
+Shannon's Shortcut: How a Philosophy Class Taught Circuits to Do Algebra
 
 Shorter options:
 - The Most Important Master's Thesis (Claude Shannon, 1937)
-- A Switch Is a Sentence: Shannon's 1937 Idea
+- How a Philosophy Class Gave Us Digital Circuits: Claude Shannon
 
 ## Description (copy everything between the lines)
 
 ---
-In 1937, Claude Shannon was a twenty-one-year-old graduate student at MIT, looking after Vannevar Bush's differential analyzer, a room-sized machine of shafts, gears and spinning discs run by a complicated circuit full of relays. Wiring a few relays is easy to reason about; wiring a hundred is not. Shannon wanted a way to calculate with switches, and the answer came from a philosophy class he had taken at the University of Michigan, where he met George Boole's algebra of true and false.
+In 1937, Claude Shannon was a twenty-one-year-old graduate student at MIT, looking after Vannevar Bush's differential analyzer, a room-sized machine of shafts, gears and spinning discs, run by a complicated circuit full of relays. A few relays are easy to reason about; a hundred become a tangle. Shannon wanted a way to calculate with switches, and he found it in a philosophy class he had taken at the University of Michigan, where he met George Boole's algebra of true and false.
 
-This video follows that story to Shannon's insight: a switch is a statement. Two switches in a row make AND, two side by side make OR, and a relay that springs open makes NOT. Once a circuit is an equation, it can be simplified, and his thesis went the other way too, designing an electric combination lock and a circuit that adds in binary. It also covers why it matters now: the chips in your phone hold billions of tiny switches, still designed with the same algebra.
+This video follows that story through Shannon's insight that a switch is a statement: two switches in a row make AND, two side by side make OR, and a relay that springs open makes NOT. Once a circuit is an equation, algebra can shrink it, turning four switches into three, and his thesis also used it to design an electric combination lock and a circuit that adds in binary. It also covers why it matters now: the chips in your phone hold billions of tiny switches, still designed with the same algebra.
 
-Try it yourself: take a small battery pack, an LED with a resistor, and two switches. Wire them in a row and the LED lights only when both are on, an AND gate. Wire them side by side and either one will do, an OR gate. Then build a lock with three two-way switches, for the secret code 1-0-1. A two-way switch has a middle pin, a "1" side and a "0" side. Connect the battery's plus to A's middle pin, A's "1" side to B's middle pin, B's "0" side to C's middle pin, and C's "1" side through the resistor to the LED's long leg, with the short leg back to the battery's minus; leave the other three side pins unconnected. Write the equation first: lamp = A and (not B) and C. Predict which of the eight settings lights the LED (only 1-0-1 should), then test it. Then change the code to 0-1-1: which wires move?
+Try it yourself: wire two switches in a row with a small battery pack, a resistor and an LED, and the LED lights only when both are on, an AND gate. Wire them side by side and either one will do, an OR gate. Then build a lock that opens only for the code 1-0-1, using three two-way switches (each has a middle pin, a "1" side and a "0" side). Connect battery + to A's middle pin, A's "1" side to B's middle pin, B's "0" side to C's middle pin, and C's "1" side through the resistor to the LED's long leg, with its short leg back to battery −. Write the equation first, lamp = A and (not B) and C, and predict which of the eight settings lights it before you test. Then change the code to 0-1-1.
 
-Story after Jimmy Soni and Rob Goodman, A Mind at Play (2017). Sources: Claude E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, MIT thesis (1937); Bentley Historical Library, University of Michigan, "The Elegant Philosophy of Ones and Zeros" (2022); John Horgan, "Claude Shannon: Tinkerer, Prankster, and Father of Information Theory", IEEE Spectrum (1992); University College Cork, George Boole 200, "Boole and engineering"; Christian Science Monitor, "How Claude Shannon's master thesis changed our world" (2016).
+Story after Jimmy Soni and Rob Goodman, A Mind at Play (2017). Sources: Claude E. Shannon, "A Symbolic Analysis of Relay and Switching Circuits", MIT thesis (1937); Bentley Historical Library, University of Michigan, "The Elegant Philosophy of Ones and Zeros" (2022); John Horgan, "Claude Shannon: Tinkerer, Prankster, and Father of Information Theory", IEEE Spectrum (1992); University College Cork, George Boole 200, "Boole and engineering"; Christian Science Monitor, "How Claude Shannon's master thesis changed our world" (2016).
 
-The silhouettes are stylised, not likenesses; the differential analyzer is a schematic; the circuit simplification and the half-adder are textbook examples written in modern notation, not figures from the thesis, which counted the other way round (zero for a closed circuit).
+The silhouettes are stylised, not likenesses; the differential analyzer is a schematic; the four-to-three simplification and the half-adder are textbook examples in modern notation, not figures from the thesis, which counted the other way round (zero for a closed circuit).
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
@@ -107,12 +107,12 @@ Challenge: build the 1-0-1 lock from the end of the video with three two-way swi
 
 Upload the full video first, then the Short, so the Short can link to it.
 
-Title (44 characters): A Philosophy Class That Changed Engineering
+Title (43 characters): A Philosophy Class That Changed Engineering
 
 Description (copy everything between the lines)
 
 ---
-In 1937, a twenty-one-year-old Claude Shannon saw that a switch could be a sentence of logic, thanks to a philosophy class. Closed is true, open is false; in a row is AND, side by side is OR. So what did that algebra let him build? The full story is in "The Most Important Master's Thesis" on the channel.
+In 1937, a twenty-one-year-old Claude Shannon saw that a switch could be a sentence of logic, thanks to a philosophy class. Closed is true, open is false; in a row is AND, side by side is OR. So what did that algebra let him build? The full story is in "Shannon's Shortcut" on the channel.
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
@@ -120,7 +120,7 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 ---
 
 Settings
-- Related video: The Most Important Master's Thesis (the full video). This shows a link to it on the Short.
+- Related video: Shannon's Shortcut (the full video). This shows a link to it on the Short.
 - Category Education · not made for kids · same "altered or synthetic content" answer as the full video.
 - Thumbnail: pick the frame with the glowing lamp and "lamp = A and B" (about 0:19).
 
