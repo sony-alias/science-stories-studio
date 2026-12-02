@@ -814,3 +814,111 @@ class Thumbnail(Scene):
         block.scale_to_fit_width(5.55)
         block.move_to([0, 0.05, 0]).align_to([0.6, 0, 0], LEFT)
         self.add(block)
+
+
+def thumb_title(x_left=0.6):
+    t1 = serif("Brattain's", 92, INK, bold=True)
+    t2 = serif("Gold Wedge", 92, INK, bold=True)
+    hook = serif("×100", 128, RED_INK, bold=True)
+    s1 = serif("two gold points,", 34, INK, italic=True)
+    s2 = serif("a paper's width apart", 34, INK, italic=True)
+    s3 = serif("Bell Labs, 1947", 30, FADED, italic=True)
+    block = VGroup(t1, t2, hook, s1, s2, s3).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+    hook.shift(DOWN * 0.05)
+    VGroup(s1, s2, s3).shift(DOWN * 0.12)
+    s3.shift(DOWN * 0.1)
+    block.scale_to_fit_width(5.55)
+    return block.move_to([0, 0.05, 0]).align_to([x_left, 0, 0], LEFT)
+
+
+class ThumbnailWaves(Scene):
+    """Soft version: a whisper of a signal swelling into a bundle of waves. manim -s -qh ... ThumbnailWaves"""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        rng = np.random.default_rng(1947)
+        x0, x1, y0 = -5.9, 0.15, -0.3
+        k = np.log(55) / (x1 - x0 - 0.6)
+
+        def env(x):
+            return 0.035 * np.exp(k * max(x - x0 - 0.6, 0))
+
+        def curve(phase, a_scale, lam, color, width, opacity):
+            f = lambda x: y0 + a_scale * env(x) * np.sin(TAU * (x - x0) / lam + phase)
+            xf = x1 - 1.0                      # fade the last stretch out softly
+            g = VGroup(FunctionGraph(f, x_range=[x0, xf, 0.01], color=color, stroke_width=width,
+                                     stroke_opacity=opacity))
+            edges = np.linspace(xf, x1, 26)
+            for u, v in zip(edges[:-1], edges[1:]):
+                fade = (1 - (u - xf) / (x1 - xf)) ** 1.6
+                g.add(FunctionGraph(f, x_range=[u, v + 0.004, 0.005], color=color, stroke_width=width,
+                                    stroke_opacity=opacity * fade))
+            return g
+
+        bundle = VGroup(*[curve(rng.uniform(-0.5, 0.5), rng.uniform(0.75, 1.05), rng.uniform(0.86, 0.94), SEPIA,
+                                1.1, rng.uniform(0.25, 0.55)) for _ in range(70)])
+        dark = curve(0.0, 1.0, 0.9, INK, 2.6, 0.9)
+        red = curve(0.35, 0.92, 0.9, RED_INK, 4.5, 1.0)
+        # stipple of 'carriers' drifting along the swell
+        dots = VGroup()
+        for _ in range(900):
+            x = rng.uniform(x0 + 0.4, x1)
+            y = y0 + rng.normal(0, 0.55) * env(x) * 1.1
+            dots.add(Dot([x, y, 0], radius=rng.uniform(0.006, 0.016), color=INK,
+                         fill_opacity=rng.uniform(0.15, 0.5)))
+        # small soft gold wedge where the signal enters
+        tip = np.array([x0 + 0.45, y0 + 0.08, 0])
+        wl, wr = tip + np.array([-0.55, 1.35, 0]), tip + np.array([0.55, 1.35, 0])
+        wedge = Polygon(wl, wr, tip, color=FADED, stroke_width=1.5, fill_color="#ddd4c2", fill_opacity=0.9)
+        foil = VGroup(*[Line(p + (tip - p) * 0.15, tip + s * 0.03 * RIGHT, color=GOLD, stroke_width=6)
+                        for p, s in ((wl, -1), (wr, 1))])
+        glow = Circle(radius=0.32, stroke_width=0, fill_color=GLOW, fill_opacity=0.35).move_to(tip)
+        lab_in = serif("a whisper in", 22, FADED, italic=True).move_to([x0 + 0.6, y0 - 0.75, 0])
+        lab_out = serif("a hundred times louder", 24, RED_INK, italic=True).move_to([-1.9, -2.45, 0])
+        self.add(dots, bundle, dark, red, glow, wedge, foil, lab_in, lab_out, thumb_title())
+
+
+class ThumbnailArcs(Scene):
+    """Soft version: current paths arcing between the two gold points. manim -s -qh ... ThumbnailArcs"""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        rng = np.random.default_rng(1223)
+        cx, sy = -3.3, 1.2          # centre of the gap, surface height
+        d = 0.22                      # half-gap between the gold points (drawn large)
+        p1, p2 = np.array([cx - d, sy, 0]), np.array([cx + d, sy, 0])
+        # pencil of circles through both gold points, lower part only (current paths in the crystal)
+        arcs = VGroup()
+        for i in range(60):
+            h = 0.12 + 0.055 * i ** 1.35
+            c = np.array([cx, sy - h, 0])
+            r = np.hypot(d, h)
+            al = np.arctan2(h, d)
+            th = np.linspace(PI - al, TAU + al, 160)
+            pts = [c + r * np.array([np.cos(q), np.sin(q), 0]) for q in th]
+            m = VMobject(stroke_color=SEPIA, stroke_width=1.1, stroke_opacity=float(rng.uniform(0.22, 0.6)))
+            m.set_points_smoothly(pts)
+            arcs.add(m)
+        clip_ok = VGroup(*[a for a in arcs if a.get_bottom()[1] > -3.05 and a.width < 5.9])
+        hi = [clip_ok[len(clip_ok) // 2].copy().set_stroke(RED_INK, 4.5, 1.0),
+              clip_ok[len(clip_ok) // 4].copy().set_stroke(INK, 2.4, 0.9)]
+        dots = VGroup()
+        for _ in range(700):
+            a = clip_ok[rng.integers(len(clip_ok))]
+            p = a.point_from_proportion(rng.uniform(0.02, 0.98)) + rng.normal(0, 0.03, 3) * [1, 1, 0]
+            dots.add(Dot(p, radius=rng.uniform(0.006, 0.015), color=INK, fill_opacity=rng.uniform(0.2, 0.55)))
+        surface = Line([cx - 3.1, sy, 0], [cx + 3.1, sy, 0], color=FADED, stroke_width=1.5)
+        ge = serif("germanium", 22, FADED, italic=True).move_to([cx + 2.45, sy + 0.25, 0])
+        tip = np.array([cx, sy + 0.02, 0])
+        wl, wr = tip + np.array([-0.7, 1.6, 0]), tip + np.array([0.7, 1.6, 0])
+        wedge = Polygon(wl, wr, tip, color=FADED, stroke_width=1.5, fill_color="#ddd4c2", fill_opacity=0.95)
+        foil = VGroup(Line(wl + (tip - wl) * 0.1, p1, color=GOLD, stroke_width=7),
+                      Line(wr + (tip - wr) * 0.1, p2, color=GOLD, stroke_width=7))
+        glows = VGroup(*[Circle(radius=0.22, stroke_width=0, fill_color=GLOW, fill_opacity=0.45).move_to(p)
+                         for p in (p1, p2)])
+        pts = VGroup(*[Dot(p, radius=0.07, color=GOLD) for p in (p1, p2)])
+        self.add(dots, clip_ok, *hi, surface, ge, wedge, foil, glows, pts, thumb_title())
