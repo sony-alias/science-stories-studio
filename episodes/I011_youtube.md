@@ -7,7 +7,7 @@ Short: https://github.com/sony-alias/science-stories-studio/blob/video/I011-2026
 
 Revision of 2026-12-02: the switch name "A" is now said as the letter ("ay"), not "uh" (owner's feedback: 2:37, "the carry is simply A and B"; also fixed at 1:18, 1:27 and 1:59). New thumbnail on philosophy + circuits. Short added.
 
-## Title (62 characters, the limit is 100)
+## Title (63 characters, the limit is 100)
 
 How a Philosophy Class Gave Us Digital Circuits: Claude Shannon
 
