@@ -7,26 +7,26 @@ Short: https://github.com/sony-alias/science-stories-studio/blob/video/I026-2026
 
 The first draft (video/I026-20261121) lost its narration after 0:44; video/I026-20261202 and -v2 are earlier re-renders. Upload only the files on video/I026-20261202-v3.
 
-## Title (62 characters, the limit is 100)
+## Title (68 characters, the limit is 100)
 
-The Letter to Hardy: Ramanujan and a Series That Hunts Down Pi
+The Letter to Hardy: How a Madras Clerk's Formulas Reached Cambridge
 
-Shorter options:
-- Ramanujan's Letter: A Clerk, Hardy, and Pi
-- The Clerk Who Wrote to Hardy
+Other options:
+- The Letter to Hardy: How Ramanujan Got Seven Digits of Pi From One Term (72)
+- The Letter to Hardy: How a Clerk's Pages of Formulas Changed Two Lives (69)
 
 ## Description (copy everything between the lines)
 
 ---
-In January 1913, a clerk in the accounts department of the Madras Port Trust, earning twenty pounds a year, sent a letter to the Cambridge mathematician G. H. Hardy. Inside were pages of formulas, more than a hundred results and almost no proofs. The writer, Srinivasa Ramanujan, had no degree, and two other Cambridge mathematicians had not replied to him. Hardy read the letter with John Littlewood and decided the formulas must be true, because no one would have had the imagination to invent them.
+In January 1913, a clerk in the accounts department of the Madras Port Trust, earning twenty pounds a year, posted a letter to the Cambridge mathematician G. H. Hardy. Inside were pages of formulas: more than a hundred results and almost no proofs. The writer, Srinivasa Ramanujan, had no degree, and two other Cambridge mathematicians had not replied to him. Hardy went through the letter with John Littlewood, and decided the formulas must be true, because no one would have had the imagination to invent them.
 
-This video follows that story from the letter to Ramanujan's arrival in England in 1914, his election to the Royal Society in 1918 and his death in 1920, aged thirty-two. It also covers one of his most famous results: a series for pi, published in 1914, in which every term adds about eight more correct digits, against a classic series that still only gives 3.14 after a thousand terms. In 1985 Bill Gosper used Ramanujan's series to compute more than seventeen million digits of pi.
+This video follows that story from the letter to Ramanujan's arrival in England in 1914, his election to the Royal Society in 1918 and his death in India in 1920, aged only thirty-two. It also covers one of his most famous results: a series for pi, published in 1914, in which every new term adds about eight correct digits, while a classic series still only gives 3.14 after a thousand terms. In 1985 Bill Gosper used Ramanujan's series to compute more than seventeen million digits of pi.
 
-Try it yourself: open a spreadsheet. In one column, add up the classic series four, minus four thirds, plus four fifths, minus four sevenths, and so on, term by term. In another column, add up Ramanujan's series and turn the sum into pi with 9801 divided by two times the square root of two times the sum. You only need two rows: by then the spreadsheet, which keeps about fifteen digits, has run out of digits. Then count how many digits each one gets right.
+Try it yourself: in a spreadsheet, type =4*(-1)^(ROW()-1)/(2*ROW()-1) in cell A1 and fill it down to A1000. In C1 type =SUM(A1:A1000): a thousand terms of the classic series give 3.1406. Now type =FACT(4*(ROW()-1))*(1103+26390*(ROW()-1))/(FACT(ROW()-1)^4*396^(4*(ROW()-1))) in B1 and fill it down to B2. In D1 type =9801/(2*SQRT(2)*B1): one term of Ramanujan's series gives 3.14159273. In D2 type =9801/(2*SQRT(2)*SUM(B1:B2)) and the spreadsheet runs out of digits before the series does.
 
-Story after Robert Kanigel, The Man Who Knew Infinity (1991). Sources: Ramanujan's letter to Hardy, January 1913; MacTutor History of Mathematics, Srinivasa Aiyangar Ramanujan; Stephen Wolfram, Who Was Ramanujan? (2016); Adrian Rice, Srinivasa Ramanujan (1887–1920): The Centenary of a Remarkable Mathematician, Mathematics Today (2020); G. H. Hardy, Ramanujan: Twelve Lectures (1940); Jonathan M. Borwein, Ramanujan and Pi (2012); Vishaka Datta, Ramanujan and pi, Bhavana (2017); S. Ramanujan, Modular equations and approximations to π, Quarterly Journal of Mathematics (1914).
+Story after Robert Kanigel, The Man Who Knew Infinity (1991). Sources: S. Ramanujan, letter to G. H. Hardy (January 1913); MacTutor History of Mathematics, "Srinivasa Aiyangar Ramanujan"; Stephen Wolfram, "Who Was Ramanujan?" (2016); Adrian Rice, "Srinivasa Ramanujan (1887–1920): The Centenary of a Remarkable Mathematician", Mathematics Today (2020); G. H. Hardy, Ramanujan: Twelve Lectures (1940); Jonathan M. Borwein, "Ramanujan and Pi" (2012); Vishaka Datta, "Ramanujan and pi", Bhavana (2017); S. Ramanujan, "Modular Equations and Approximations to π", Quarterly Journal of Mathematics 45 (1914).
 
-The silhouettes are stylised, not likenesses; the envelopes and letter pages are drawn schematically; every digit shown on screen is computed.
+The silhouettes are stylised, not likenesses, the envelopes and letter pages are drawn schematically, and every digit on screen is computed.
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
@@ -73,7 +73,7 @@ Ramanujan, Srinivasa Ramanujan, G. H. Hardy, Ramanujan letter to Hardy, The Man 
 
 ## Pinned comment (optional)
 
-Race the two series in a spreadsheet. How many terms of the classic series does it take to match what Ramanujan's gets from just one?
+Race the two series in a spreadsheet (the formulas are in the description). The classic series needs a thousand terms to reach 3.14. How many digits did one term of Ramanujan's give you?
 
 ## Short
 
