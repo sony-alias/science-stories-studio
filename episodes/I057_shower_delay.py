@@ -629,38 +629,74 @@ class ShowerDelay(NarratedScene):
 
 
 class ShowerDelayThumb(Scene):
-    """Still: manim -qh -s episodes/I057_shower_delay.py ShowerDelayThumb"""
+    """Still: manim -qh -s episodes/I057_shower_delay.py ShowerDelayThumb
+    Left: the shower's long pipe feeding the real swing of the impatient bather (our model), coloured by temperature,
+    against the gentle bather's smooth curve. Right: title, the question as the red hook, three italic lines."""
 
     def construct(self):
         self.camera.background_color = PAPER
         paper, frame = paper_background()
         self.add(paper, frame)
-        # left: the dealer's lot, reacting faster (red, wild) -> arrow -> reacting slower (blue, calm)
-        a1 = Axes(x_range=[0, 100, 25], y_range=[0, 450, 100], x_length=4.0, y_length=2.2, tips=False,
-                  axis_config={"color": INK, "stroke_width": 1.6, "include_ticks": False}).move_to(P(-4.4, 1.45))
-        a2 = a1.copy().move_to(P(-2.5, -1.35))
-        c1 = VMobject().set_points_as_corners([a1.c2p(i, v) for i, v in enumerate(FAST)]).set_stroke(RED_INK, 5)
-        c2 = VMobject().set_points_as_corners([a2.c2p(i, v) for i, v in enumerate(SLOW)]).set_stroke(BLUE_INK, 6)
-        l1 = serif("react faster", 26, RED_INK, italic=True).next_to(a1, UP, buff=0.1)
-        l2 = serif("react slower", 26, BLUE_INK, italic=True).next_to(a2, DOWN, buff=0.12)
-        arrow = CurvedArrow(a1.get_right() + RIGHT * 0.15 + DOWN * 0.45, a2.get_top() + RIGHT * 1.2 + UP * 0.2,
-                            angle=-PI / 2.5, color=RED_INK, stroke_width=7, tip_length=0.3)
-        cap = note("cars on a dealer's lot · Meadows' model", 18, FADED).next_to(l2, DOWN, buff=0.1)
-        t1 = serif("Too Hot,", 74, INK, bold=True)
-        t2 = serif("Then Too Cold", 74, INK, bold=True)
-        hook = serif("faster → worse", 66, RED_INK, bold=True)
-        s1 = serif("why delays make things swing", 30, INK, italic=True)
-        s2 = serif("Donella Meadows' car dealer", 30, SEPIA, italic=True)
-        s3 = serif("Thinking in Systems, 1993", 28, FADED, italic=True)
-        title = VGroup(t1, t2).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
-        hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
-        subs = VGroup(s1, s2, s3).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.28,
+        # the temperature swing, drawn from IMPATIENT / PATIENT (the episode's model)
+        def tcol(T):
+            if T <= TARGET:
+                return interpolate_color(ManimColor(BLUE_INK), ManimColor(SEPIA), float(np.clip((T - 22) / 16, 0, 1)))
+            return interpolate_color(ManimColor(SEPIA), ManimColor(RED_INK), float(np.clip((T - 38) / 16, 0, 1)))
+
+        ax = Axes(x_range=[2, 36, 6], y_range=[12, 64, 10], x_length=5.9, y_length=4.6, tips=False,
+                  axis_config={"color": INK, "stroke_width": 0}).move_to(P(-3.3, -0.75))
+        ts = np.linspace(2, 36, 340)
+        hot = VGroup()
+        for a, b in zip(ts[:-1], ts[1:]):
+            seg = Line(ax.c2p(a, head_at(IMPATIENT, a)), ax.c2p(b, head_at(IMPATIENT, b)),
+                       color=tcol(head_at(IMPATIENT, (a + b) / 2)), stroke_width=12)
+            seg.set_cap_style(CapStyleType.ROUND)
+            hot.add(seg)
+        gentle = VMobject().set_points_as_corners([ax.c2p(t, head_at(PATIENT, t)) for t in ts]) \
+            .set_stroke(INK, 4, opacity=0.85)
+        goal = DashedLine(ax.c2p(2, TARGET), ax.c2p(36, TARGET), color=SEPIA, stroke_width=2, dash_length=0.12)
+        hot_l = serif("too hot", 38, RED_INK, italic=True, bold=True).next_to(ax.c2p(8.2, 57.7), RIGHT, buff=0.3) \
+            .shift(UP * 0.35)
+        cold_l = serif("too cold", 38, BLUE_INK, italic=True, bold=True).next_to(ax.c2p(14.5, 22.2), DOWN,
+                                                                               buff=0.25)
+        gen_l = serif("turned gently", 26, INK, italic=True).move_to(ax.c2p(29, 16)).align_to(ax.c2p(36, 0), RIGHT)
+        gen_l = VGroup(gen_l, Line(gen_l.get_top() + UP * 0.08 + RIGHT * 0.5, ax.c2p(34.5, TARGET) + DOWN * 0.08,
+                                   color=INK, stroke_width=1.5))
+        # the long pipe feeding the shower, top left
+        pipe_pts = [P(-4.6, 3.25), P(-6.3, 3.25), P(-6.3, 2.8), P(-5.0, 2.8), P(-5.0, 2.35), P(-6.05, 2.35)]
+        pipe = VGroup(VMobject().set_points_as_corners(pipe_pts).set_stroke(INK, 13),
+                      VMobject().set_points_as_corners(pipe_pts).set_stroke(PAPER, 7))
+        path = VMobject().set_points_as_corners(pipe_pts)
+        drops = VGroup(*[Dot(path.point_from_proportion((i + 0.5) / 16), radius=0.05,
+                             color=tcol(np.interp(i, [0, 15], [22, 58]))) for i in range(16)])
+        hd = pipe_pts[-1]
+        head = Polygon(hd + P(-0.05, 0.12), hd + P(0.45, 0.12), hd + P(0.62, -0.2), hd + P(-0.22, -0.2),
+                       fill_color=PAPER_DARK, fill_opacity=1, stroke_color=INK, stroke_width=2.5).shift(DOWN * 0.1)
+        spray = VGroup(*[Line(hd + P(dx, -0.36), hd + P(dx * 1.5 - 0.05, -0.85), color=RED_INK, stroke_width=3)
+                         for dx in (-0.1, 0.1, 0.3, 0.5)])
+        pipe_l = serif("the pipe: 3 seconds late", 24, SEPIA, italic=True).next_to(pipe, RIGHT, buff=0.35) \
+            .shift(DOWN * 0.05)
+        self.add(goal, gentle, hot, hot_l, cold_l, gen_l, pipe, drops, head, spray, pipe_l)
+
+        # right: title block
+        t1 = serif("Too Hot,", 80, RED_INK, bold=True)
+        t2 = VGroup(serif("Then Too", 80, INK, bold=True), serif("Cold", 80, BLUE_INK, bold=True)) \
+            .arrange(RIGHT, buff=0.32, aligned_edge=DOWN)
+        title = VGroup(t1, t2).arrange(DOWN, buff=0.14, aligned_edge=LEFT)
+        hook = VGroup(serif("react faster", 50, INK, bold=True),
+                      MathTex(r"\rightarrow", font_size=78, color=RED_INK),
+                      serif("worse?", 50, RED_INK, bold=True)).arrange(RIGHT, buff=0.2)
+        hook[1].align_to(hook[0], DOWN).shift(UP * 0.05)
+        s1 = serif("why delays make things swing", 28, INK, italic=True)
+        s2 = serif("Donella Meadows' shower and car dealer", 28, SEPIA, italic=True)
+        s3 = serif("Thinking in Systems, 1993", 26, FADED, italic=True)
+        hook.next_to(title, DOWN, buff=0.38, aligned_edge=LEFT)
+        subs = VGroup(s1, s2, s3).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.32,
                                                                                      aligned_edge=LEFT)
         block = VGroup(title, hook, subs)
-        block.scale_to_fit_width(min(block.width, 5.55))
-        block.move_to([4.0, 0.15, 0]).align_to(np.array([0.7, 0, 0]), LEFT)
-        self.add(a1, a2, c1, c2, l1, l2, arrow, cap, block)
-
+        block.scale_to_fit_width(min(block.width, 6.1))
+        block.move_to([3.5, 0.1, 0]).align_to(np.array([0.3, 0, 0]), LEFT)
+        self.add(block)
 
 class ShowerDelayShort(ShortScene):
     """Vertical Short. Render: manim -qh -r 1080,1920 --frame_rate 30 episodes/I057_shower_delay.py ShowerDelayShort"""

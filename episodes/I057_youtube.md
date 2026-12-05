@@ -1,7 +1,7 @@
 # I057 Too Hot, Then Too Cold: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261205/I057_shower_delay.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261205/I057_thumb.png
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261205-thumb2/I057_thumb.png (v2: the hot/cold swing as the illustration, hook as a question; the first version is on video/I057-20261205)
 Length 3:38 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (35 of 35 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261205/I057_short.mp4 (0:36 · 1080×1920 · narration check passed, 6 of 6 lines)
 
