@@ -92,24 +92,31 @@ Plot the squares in grid and you will see the highway leaving the tangle. Then c
 
 Upload the full video first, then the Short, so the Short can link to it.
 
-Title (39 characters): Two Rules, 9,977 Steps, and Then a Road
+Title (50 characters): This Ant Has Only Two Rules. Watch What It Builds.
+
+Other options:
+- Two Rules. 10,000 Steps of Chaos. Then This.
+- Nobody Can Prove Where This Ant Ends Up
+- Earlier draft: Two Rules, 9,977 Steps, and Then a Road
 
 Description (copy everything between the lines)
 
 ---
-In 1986 Chris Langton invented an ant with two rules: turn right on white, turn left on black. After nearly ten thousand steps of chaos, it starts building a road and never stops. Does every start end on a road? Nobody has proved it. The full story is in "Langton's Ant" on the channel.
+In 1986 Chris Langton invented an ant with two rules: turn right on white, turn left on black. After nearly ten thousand steps of chaos, it starts building a road and never stops. Does every start end on a road? Nobody has proved it. The full story is in "Langton's Ant: The Two-Rule Puzzle Mathematicians Still Can't Crack" on the channel.
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
-#langtonsant #cellularautomata #mathematics #shorts
+#langtonsant #emergence #mathematics #shorts
 ---
 
-Settings
-- Related video: Langton's Ant (the full video). This shows a link to it on the Short.
-- Category Education · not made for kids · same "altered or synthetic content" answer as the full video.
-- Thumbnail: pick a frame near the end, with the highway leaving the tangle.
+Tags (202 characters): Langton's ant,Langtons ant,cellular automata,emergence,chaos theory,order from chaos,unsolved math problems,math mystery,Game of Life,simple rules,coding,math shorts,science shorts
 
-Pinned comment: Two rules, and nobody can prove where they lead. Try it: code the ant in a few lines and change the start. The full story is in "Langton's Ant" on the channel.
+Settings
+- Related video: Langton's Ant: The Two-Rule Puzzle Mathematicians Still Can't Crack (the full video). This shows a link to it on the Short.
+- Category Education · not made for kids · same "altered or synthetic content" answer as the full video.
+- Thumbnail (cover frame): about 0:20-0:22, where the highway is leaving the tangle and the step counter reads over 10,000. Avoid 0:23-0:27, where the "no road" card covers the tip of the highway.
+
+Pinned comment: Two rules, and nobody has proved where they lead. Code the ant in a few lines (the code is pinned under the full video), change the start, and tell us how many steps your ant took to find its road.
 
 ## Instagram Reel (the same Short file works)
 
