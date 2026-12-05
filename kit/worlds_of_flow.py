@@ -155,6 +155,17 @@ PRONOUNCE = {
     "qubits": "kjˈuːbɪts",
     "NIST's": "nˈɪsts",
     "RSA": "ˌɑːɹˌɛsˈeɪ",
+    "Jevons's": "dʒˈɛvənzɪz",
+    "Jevons": "dʒˈɛvənz",
+    "Lehmer": "lˈeɪmɚ",
+    "Golomb": "ɡˈoʊləm",
+    "Pomerance's": "pˈɑːməɹənsɪz",
+    "Pomerance": "pˈɑːməɹəns",
+    "Eratosthenes": "ˌɛɹətˈɑːsθəniːz",
+    "Marin Mersenne": "maɹˈæn mɚsˈɛn",
+    "Mersenne": "mɚsˈɛn",
+    "Édouard Lucas": "eɪdwˈɑːɹ luːkˈɑː",
+    "took you a minute": "tˈʊk juː ɐ mˈɪnɪt",
 }
 _kokoro = None
 
@@ -337,10 +348,41 @@ def say_years(text):
     return re.sub(r"\b1[0-9]{3}\b", year, text)
 
 
+PAUSE_TOKEN, PAUSE_SECONDS = "[pause]", 0.4
+
+
+def strip_pauses(text):
+    """Narration text as it should appear in subtitles: pause marks removed."""
+    return re.sub(r"\s*\[pause\]\s*", " ", text).strip()
+
+
 def speak(text):
-    """Synthesise one narration line (cached). Returns (wav path, duration in seconds)."""
+    """Synthesise one narration line (cached). Returns (wav path, duration in seconds).
+    "[pause]" inside a line inserts PAUSE_SECONDS of silence there (e.g. "Here's the trick. [pause] Multiplying...")."""
+    import numpy as np
     import soundfile as sf
-    clean = say_years(text.replace("…", "...").replace("“", "").replace("”", "").replace("’", "'")
+    if PAUSE_TOKEN in text:
+        parts = [p.strip() for p in text.split(PAUSE_TOKEN) if p.strip()]
+        segs = [speak(p) for p in parts]
+        key = hashlib.sha1("|pause|".join(s[0] for s in segs).encode()).hexdigest()[:16]
+        path = os.path.join(VO_CACHE, f"p_{key}.wav")
+        if not os.path.exists(path):
+            chunks, sr = [], None
+            for i, (p, _) in enumerate(segs):
+                a, sr = sf.read(p)
+                if a.ndim > 1:
+                    a = a.mean(axis=1)
+                # trim the synthesiser's own trailing/leading quiet so the pause length is what we asked for
+                nz = np.nonzero(np.abs(a) > 1e-3)[0]
+                if len(nz):
+                    a = a[max(0, nz[0] - int(0.02 * sr)): nz[-1] + int(0.05 * sr)]
+                chunks.append(a)
+                if i < len(segs) - 1:
+                    chunks.append(np.zeros(int(PAUSE_SECONDS * sr)))
+            sf.write(path, np.concatenate(chunks), sr)
+        info = sf.info(path)
+        return path, info.frames / info.samplerate
+    clean =say_years(text.replace("…", "...").replace("“", "").replace("”", "").replace("’", "'")
                       .replace("Γ", "gamma"))
     ph = _phonemes(clean)
     # keyed on the pronunciation, so fixing a word in PRONOUNCE regenerates just the lines that use it
