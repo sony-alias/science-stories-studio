@@ -5,13 +5,17 @@ Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I055-
 Length 3:16 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (26 of 26 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I055-20261204/I055_short.mp4 (0:36 · 1080×1920 · narration check passed, 6 of 6 lines)
 
-## Title (66 characters, the limit is 100)
+## Title (67 characters, the limit is 100)
 
-Langton's Ant: Two Rules, Ten Thousand Steps of Chaos, Then a Road
+Langton's Ant: The Two-Rule Puzzle Mathematicians Still Can't Crack
 
-Shorter options:
-- The Ant That Builds a Highway After 9,977 Steps
-- Langton's Ant: Simple Rules, Surprising Order
+Revised 2026-12-05 for more intrigue, after the channel's first six videos: the best performers (Shannon's Shortcut, The Letter to Hardy, Feigenbaum's Number) pair a humble start with a big result, and the hook sits in the first 60 characters, which is about what the video grid shows. This title leads with the open question (no one has proved every start ends on a highway).
+
+Other options:
+- Langton's Ant: How Two Rules Build a Road No One Saw Coming (59)
+- Langton's Ant: Two Rules, 10,000 Steps of Chaos, Then Order (59)
+- An Ant With Two Rules Hides a Computer and an Unsolved Puzzle (61)
+- Earlier draft: Langton's Ant: Two Rules, Ten Thousand Steps of Chaos, Then a Road (66)
 
 ## Description (copy everything between the lines)
 
