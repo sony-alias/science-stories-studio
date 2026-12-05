@@ -688,15 +688,23 @@ class ShowerDelayThumb(Scene):
                       serif("worse?", 50, RED_INK, bold=True)).arrange(RIGHT, buff=0.2)
         hook[1].align_to(hook[0], DOWN).shift(UP * 0.05)
         s1 = serif("why delays make things swing", 28, INK, italic=True)
-        s2 = serif("Donella Meadows' shower and car dealer", 28, SEPIA, italic=True)
+        s2 = serif("her shower and her car dealer", 28, SEPIA, italic=True)
         s3 = serif("Thinking in Systems, 1993", 26, FADED, italic=True)
         hook.next_to(title, DOWN, buff=0.38, aligned_edge=LEFT)
         subs = VGroup(s1, s2, s3).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.32,
                                                                                      aligned_edge=LEFT)
         block = VGroup(title, hook, subs)
         block.scale_to_fit_width(min(block.width, 6.1))
-        block.move_to([3.5, 0.1, 0]).align_to(np.array([0.3, 0, 0]), LEFT)
-        self.add(block)
+        block.move_to([3.5, -0.55, 0]).align_to(np.array([0.3, 0, 0]), LEFT)
+        # Donella Meadows: the episode's stylised silhouette (not a likeness), with her name
+        dm = woman_cameo(0.62).move_to([1.15, 2.3, 0])
+        name = VGroup(serif("Donella", 50, INK, bold=True), serif("Meadows", 50, INK, bold=True),
+                      serif("environmental scientist · 1941–2001", 26, SEPIA, italic=True)).arrange(DOWN, buff=0.08,
+                                                                                         aligned_edge=LEFT)
+        name.next_to(dm, RIGHT, buff=0.3)
+        if name.get_right()[0] > 6.4:
+            name.scale_to_fit_width(6.4 - name.get_left()[0]).next_to(dm, RIGHT, buff=0.3)
+        self.add(block, dm, name)
 
 class ShowerDelayShort(ShortScene):
     """Vertical Short. Render: manim -qh -r 1080,1920 --frame_rate 30 episodes/I057_shower_delay.py ShowerDelayShort"""
