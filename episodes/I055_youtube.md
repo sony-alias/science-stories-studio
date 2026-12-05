@@ -60,9 +60,9 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 - https://en.wikipedia.org/wiki/Christopher_Langton
 - https://www.edge.org/memberbio/christopher_g_langton
 
-## Tags (about 300 characters, the limit is 500)
+## Tags (478 of 500 characters, counted the way YouTube does: tags with spaces count two extra)
 
-Langton's ant, Chris Langton, cellular automata, artificial life, emergence, edge of chaos, complexity, Santa Fe Institute, Game of Life, John Conway, Turing machine, universal computation, highway 104 steps, simple rules complex behaviour, Waldrop Complexity, science story, mathematics explained, Manim
+Langton's ant,Langtons ant,Chris Langton,cellular automata,cellular automaton,artificial life,emergence,emergent behavior,edge of chaos,complexity,complex systems,chaos theory,order from chaos,self-organization,simple rules complex behavior,Game of Life,Conway's Game of Life,Turing complete,universal computation,unsolved math problems,math mystery,Santa Fe Institute,science story,math explained,Python simulation,coding challenge
 
 ## Settings
 
