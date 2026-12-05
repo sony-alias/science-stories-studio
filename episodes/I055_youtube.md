@@ -9,7 +9,7 @@ Short: https://github.com/sony-alias/science-stories-studio/blob/video/I055-2026
 
 Langton's Ant: The Two-Rule Puzzle Mathematicians Still Can't Crack
 
-Revised 2026-12-05 for more intrigue, after the channel's first six videos: the best performers (Shannon's Shortcut, The Letter to Hardy, Feigenbaum's Number) pair a humble start with a big result, and the hook sits in the first 60 characters, which is about what the video grid shows. This title leads with the open question (no one has proved every start ends on a highway).
+Revised 2026-12-05 for more intrigue, after the channel's first six videos: the best performers (Shannon's Shortcut, The Letter to Hardy, Feigenbaum's Number) pair a humble start with a big result, and the whole title fits in about 70 characters, which is what the video grid shows before cutting it off (Feigenbaum's was cut). This title leads with the open question (no one has proved every start ends on a highway).
 
 Other options:
 - Langton's Ant: How Two Rules Build a Road No One Saw Coming (59)
