@@ -614,31 +614,78 @@ class HuygensClocks(NarratedScene):
         self.play(FadeOut(end), FadeOut(frame), run_time=1.0)
 
 
+def strobe_pair(sol, t_end, center, scale=1.0, n=8, span=np.pi, gain=1.6, L=2.2, sep=2.7):
+    """Two pendulums on one beam, drawn as a strobe: faint ghosts of the last `span` model time units, then the
+    pendulums now (from the model solution; swing angles multiplied by `gain` so they read at thumbnail size)."""
+    beam = Rectangle(width=sep + 1.9, height=0.2, stroke_color=INK, stroke_width=2.5, fill_color=SEPIA,
+                     fill_opacity=0.9)
+    g = VGroup(beam)
+    pivs = [P(-sep / 2, -0.1), P(sep / 2, -0.1)]
+    for piv in pivs:
+        g.add(Circle(radius=0.3, stroke_color=INK, stroke_width=2.5, fill_color=PAPER, fill_opacity=1)
+              .move_to(piv + DOWN * 0.32),
+              Line(piv + DOWN * 0.32, piv + DOWN * 0.12, color=INK, stroke_width=2.5),
+              Line(piv + DOWN * 0.32, piv + DOWN * 0.32 + RIGHT * 0.16, color=INK, stroke_width=2.5))
+    for k, t in enumerate(np.linspace(t_end - span, t_end, n)):
+        y = sol(t)
+        a = 0.12 + 0.88 * (k / (n - 1)) ** 2
+        for i, col in enumerate((INK, RED_INK)):
+            th = gain * y[i]
+            top = pivs[i] + DOWN * 0.62
+            bob = top + L * np.array([np.sin(th), -np.cos(th), 0])
+            g.add(Line(top, bob, color=INK, stroke_width=4 if k == n - 1 else 2.5, stroke_opacity=a),
+                  Circle(radius=0.2, color=col, fill_color=col, fill_opacity=a, stroke_width=0).move_to(bob))
+    return g.scale(scale).move_to(center)
+
+
+def widest(sol, t0, t1):
+    ts = np.linspace(t0, t1, 800)
+    return ts[int(np.argmin(sol(ts)[0]))]       # clock 1 at its left-most (outward) point
+
+
 class Thumbnail(Scene):
-    """Still for the thumbnail: manim -qh -s episodes/I051_huygens_clocks.py Thumbnail"""
+    """Still for the thumbnail, in the channel's style (picture of a change on the left, red hook, title block):
+    manim -qh -s episodes/I051_huygens_clocks.py Thumbnail"""
+    HOOK = "out of step → mirror"
 
     def construct(self):
         self.camera.background_color = PAPER
         paper, frame = paper_background()
         self.add(paper, frame)
-        rig = Rig(center=P(-3.2, 1.75), scale=1.2)
-        rig.attach(KNOCK, 1400.0)
-        y = KNOCK(1400.0)
-        # pick a moment near the widest opposite swing
-        ts = np.linspace(1400, 1407, 400)
-        k = int(np.argmax(np.abs(KNOCK(ts)[0])))
-        rig.t.set_value(ts[k])
-        self.add(rig.all, rig.pendulums())
-        t1 = serif("Huygens'", 72, INK, bold=True)
-        t2 = serif("Clocks", 72, INK, bold=True)
-        t3 = serif("always opposite. why?", 40, RED_INK, bold=True)
-        t4 = serif("two clocks, one beam, 1665", 26, FADED, italic=True)
-        txt = VGroup(t1, t2, t3, t4).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
-        if txt.width > 5.4:
-            txt.scale_to_fit_width(5.4)
-        txt.move_to(P(3.7, 0.2))
-        self.add(txt)
-        del y
+        # left: just after the knock (the model's gap is about 69 degrees) -> red arrow -> half an hour later (180)
+        t_b = widest(KNOCK, 6.0, 12.5)
+        t_a = widest(KNOCK, 1400.0, 1406.3)
+        gb = phase_gap(KNOCK, np.array([t_b]))[0]
+        ga = phase_gap(KNOCK, np.array([t_a]))[0]
+        assert 40 < gb < 100 and ga > 170, (gb, ga)
+        before = strobe_pair(KNOCK, t_b, P(-4.95, 1.95), scale=0.56)
+        after = strobe_pair(KNOCK, t_a, P(-1.95, -0.95), scale=0.86)
+        mirror = DashedLine(after.get_top() + DOWN * 0.15, after.get_bottom() + UP * 0.05, color=RED_INK,
+                            stroke_width=3, dash_length=0.14)
+        b_l = serif("knocked out of step", 24, INK, italic=True).next_to(before, UP, buff=0.12)
+        a_l = serif("half an hour later: a mirror", 24, BLUE_INK, italic=True).next_to(after, DOWN, buff=0.18)
+        arrow = CurvedArrow(before.get_right() + RIGHT * 0.15 + UP * 0.5, after.get_top() + UP * 0.15 + RIGHT * 0.6,
+                            angle=-PI / 3, color=RED_INK, stroke_width=7, tip_length=0.3)
+        # right: title block
+        t1 = serif("Huygens'", 74, INK, bold=True)
+        t2 = serif("Clocks", 74, INK, bold=True)
+        hook = serif(self.HOOK, 46, RED_INK, bold=True)
+        s1 = serif("two clocks, one beam, a hidden link", 24, INK, italic=True)
+        s2 = serif("what a sick man noticed", 24, SEPIA, italic=True)
+        s3 = serif("The Hague, 1665", 22, FADED, italic=True)
+        title = VGroup(t1, t2).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+        hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
+        subs = VGroup(s1, s2, s3).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.28,
+                                                                                     aligned_edge=LEFT)
+        block = VGroup(title, hook, subs)
+        block.scale_to_fit_width(min(block.width, 5.1))
+        block.move_to([4.0, 0.15, 0]).align_to(np.array([1.3, 0, 0]), LEFT)
+        self.add(before, b_l, arrow, mirror, after, a_l, block)
+
+
+class ThumbnailNumbers(Thumbnail):
+    """Alternative hook with the model's numbers: manim -qh -s episodes/I051_huygens_clocks.py ThumbnailNumbers"""
+    HOOK = "69° → 180°"
 
 
 class HuygensShort(ShortScene):

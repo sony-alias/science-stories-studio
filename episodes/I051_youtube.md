@@ -1,7 +1,9 @@
 # I051 Huygens' Clocks: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I051-20261202/I051_huygens_clocks.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I051-20261202/I051_thumb.png
+Thumbnail (v2, use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I051-20261205-thumb/I051_thumb_v2.png
+Alternative hook "69° → 180°" (the gap in the episode's model, not a measured number): https://github.com/sony-alias/science-stories-studio/blob/video/I051-20261205-thumb/I051_thumb_v2_numbers.png
+First thumbnail (replaced): https://github.com/sony-alias/science-stories-studio/blob/video/I051-20261202/I051_thumb.png
 Length 3:19 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (25 of 25 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I051-20261202/I051_short.mp4 (0:37 · 1080×1920 · narration check passed, 5 of 5 lines)
 
