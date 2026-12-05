@@ -15,14 +15,14 @@ Shorter options:
 
 ## Description (copy everything between the lines)
 
+Laid out like the posted I011 description (2 Dec 2026): story, "This video follows", sources, what is illustrative, channel line, hashtags. The Try it yourself step is in the pinned comment below instead.
+
 ---
-In 1986 Chris Langton, a graduate student at the University of Michigan, described one of the simplest creatures you could imagine: an ant on a grid of white squares. On a white square it turns right, on a black square it turns left, and either way it flips the colour of the square and steps forward. Langton wanted to know whether simple rules, run on a machine, could produce something that behaves like life, and his ant gives a strange answer: tidy patterns for a few hundred steps, then thousands of steps of irregular mess, and then, after 9,977 steps, a road that it builds forever.
+In 1986, Chris Langton was a graduate student at the University of Michigan with an unusual question: could simple rules, run on a machine, produce something that behaves like life? He described one of the simplest creatures you could imagine, an ant on a grid of white squares. On a white square it turns right, on a black square it turns left, and either way it flips the colour of the square and steps forward. For a few hundred steps it draws tidy, often symmetrical patterns; then it makes an irregular mess for thousands of steps; and after 9,977 steps it starts building a road that never ends.
 
-This video follows that story from Langton's years as a hospital orderly in Boston, where he watched John Conway's Game of Life on a computer, through the ant's three phases, every one computed from the two rules. It shows the highway's repeating cycle of 104 steps, three other starting patterns that also end on highways, and what is and is not proved about the ant. It also covers the 2002 result by Anahí Gajardo, Andrés Moreira and Eric Goles that the ant's path can compute any logic circuit, Langton's first workshop on artificial life at Los Alamos in 1987, his idea of the edge of chaos, and why it matters now: simple local rules do not promise simple behaviour.
+This video follows that story from Langton's years as a hospital orderly in Boston, where he watched John Conway's Game of Life run on a computer, through the ant's three phases, every one computed from the two rules. It shows the highway's repeating cycle of 104 steps, three other starting patterns that also end on highways, and why no one has yet proved that every start does. It also covers the 2002 result by Anahí Gajardo, Andrés Moreira and Eric Goles that the ant's path can compute any logic circuit, Langton's first workshop on artificial life at Los Alamos in 1987 and his idea of the edge of chaos, and why it matters now: simple local rules do not promise simple behaviour.
 
-Try it yourself: code Langton's ant. Keep a set of black squares, a position and a heading; at each step turn right on a white square or left on a black one, flip the square, and step forward. Run it for eleven thousand steps and watch the highway appear. Then change the start: scatter a few black squares and count how many steps the ant takes to find its highway, or give it a third colour and see what it builds.
-
-Story after M. Mitchell Waldrop, Complexity: The Emerging Science at the Edge of Order and Chaos (1992). Sources: C. G. Langton, "Studying artificial life with cellular automata", Physica D (1986); A. Gajardo, A. Moreira and E. Goles, "Complexity of Langton's ant", Discrete Applied Mathematics (2002); C. G. Langton, "Computation at the edge of chaos", Physica D (1990); K. Kelly, Out of Control (1994); E. W. Weisstein, "Langton's Ant", MathWorld; Wikipedia, "Langton's ant" and "Christopher Langton".
+Story after M. Mitchell Waldrop, Complexity: The Emerging Science at the Edge of Order and Chaos (1992). Sources: Christopher G. Langton, "Studying Artificial Life with Cellular Automata", Physica D (1986); Anahí Gajardo, Andrés Moreira and Eric Goles, "Complexity of Langton's Ant", Discrete Applied Mathematics (2002); Christopher G. Langton, "Computation at the Edge of Chaos", Physica D (1990); Kevin Kelly, Out of Control (1994); Eric W. Weisstein, "Langton's Ant", MathWorld; Wikipedia, "Langton's ant" and "Christopher Langton".
 
 The silhouettes are stylised, not likenesses; the logic circuit is a schematic; every ant pattern on screen is computed from the two rules, and the three extra starting patterns are random starts we ran ourselves.
 
@@ -71,9 +71,18 @@ Langton's ant, Chris Langton, cellular automata, artificial life, emergence, edg
 - Licence: Standard YouTube Licence
 - End screen: link I048 Lorenz's Coffee Break as the next video (simple deterministic rules, unpredictable behaviour)
 
-## Pinned comment (optional)
+## Pinned comment (Try it yourself)
 
-Challenge: scatter five black squares anywhere near the ant's start and run it. How many steps until your ant finds its highway? Post your starting squares and your number. Has anyone found a start that takes longer than 10,000 steps?
+Try it yourself: code Langton's ant in Python.
+
+grid = set()          # the black squares
+x, y, d = 0, 0, 0     # d: 0 up, 1 right, 2 down, 3 left
+for step in range(11000):
+    if (x, y) in grid: d = (d - 1) % 4; grid.remove((x, y))
+    else:              d = (d + 1) % 4; grid.add((x, y))
+    x += [0, 1, 0, -1][d]; y += [1, 0, -1, 0][d]
+
+Plot the squares in grid and you will see the highway leaving the tangle. Then change the start: put a few squares in grid before the loop and count how many steps your ant takes to find its highway. Post your starting squares and your number. Can you find a start that takes longer than 10,000 steps?
 
 ## Short
 
