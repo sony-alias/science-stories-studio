@@ -166,6 +166,7 @@ PRONOUNCE = {
     "Mersenne": "mɚsˈɛn",
     "Édouard Lucas": "eɪdwˈɑːɹ luːkˈɑː",
     "took you a minute": "tˈʊk juː ɐ mˈɪnɪt",
+    "E. T. Bell": "ˈiː tˈiː bˈɛl",
 }
 _kokoro = None
 

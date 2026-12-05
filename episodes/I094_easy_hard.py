@@ -201,10 +201,14 @@ class EasyHard(NarratedScene):
         # ================= Jevons =================
         jev = person("William Stanley Jevons", "economist and logician, 1835–1882", "beard", 0.8).move_to(P(-4.3, 0.6))
         sil = note("silhouette stylised, not a likeness", 12).next_to(jev, DOWN, buff=0.08)
-        book = VGroup(Rectangle(width=0.7, height=2.6, stroke_color=INK, stroke_width=2.5, fill_color=SEPIA,
-                                fill_opacity=0.5),
-                      serif("THE PRINCIPLES OF SCIENCE", 13, PAPER).rotate(PI / 2),
-                      serif("1874", 14, PAPER).move_to(P(0, -1.05))).move_to(P(-1.4, 0.6))
+        cover = RoundedRectangle(corner_radius=0.05, width=2.0, height=2.7, stroke_color=INK, stroke_width=2.5,
+                                 fill_color=SEPIA, fill_opacity=0.55)
+        spine = Rectangle(width=0.14, height=2.7, stroke_width=0, fill_color=INK, fill_opacity=0.6) \
+            .align_to(cover, LEFT)
+        ctext = VGroup(serif("THE", 15, PAPER), serif("PRINCIPLES", 15, PAPER), serif("OF SCIENCE", 15, PAPER),
+                       ornament(1.0, PAPER), serif("W. S. Jevons", 13, PAPER, italic=True),
+                       serif("1874", 14, PAPER)).arrange(DOWN, buff=0.12).move_to(cover).shift(RIGHT * 0.06)
+        book = VGroup(cover, spine, ctext).move_to(P(-1.3, 0.6))
         line("In 1874, an English economist and logician, William Stanley Jevons, published a book called The "
              "Principles of Science.", FadeIn(jev), FadeIn(sil), FadeIn(book, shift=UP * 0.2), run_time=1.0)
         self.vo_wait()
@@ -310,10 +314,11 @@ class EasyHard(NarratedScene):
         line("Let's do it with a small number first, one we'll meet again: 3233.", Indicate(target, color=SEPIA),
              run_time=1.0)
         self.vo_wait()
-        line("Two? No. Three? No. Five, seven, eleven, thirteen... no, no, no.", run_time=0.3)
+        line("Two doesn't go in. Nor does three, or five, or seven. So we keep going, one prime after another.",
+             run_time=0.3)
         for i in range(15):
             self.play(FadeIn(rems[i]), tiles[i][0].animate.set_fill(PAPER).set_stroke(opacity=0.4),
-                      tiles[i][1].animate.set_opacity(0.4), run_time=0.22 if i < 6 else 0.12)
+                      tiles[i][1].animate.set_opacity(0.4), run_time=0.45 if i < 4 else 0.3)
         self.vo_wait()
         win = VGroup(tiles[15][0].copy().set_fill(RED_INK, 0.25).set_stroke(RED_INK, 3), tiles[15][1].copy())
         eq = MathTex(r"3233 = 53 \times 61", color=RED_INK, font_size=52).move_to(P(0, -1.7))
@@ -576,13 +581,13 @@ class EasyHard(NarratedScene):
         bk = VGroup(DashedLine(P(4, -0.3), P(-4, -0.3), color=RED_INK, stroke_width=5, dash_length=0.15),
                     serif("split the product: extraordinarily hard", 24, RED_INK).move_to(P(0, -0.75)))
         afk = note("as far as anyone knows · no proof that a fast method can't exist", 16, RED_INK).move_to(P(0, -1.5))
-        line("Multiplying two large primes is easy. [pause] Splitting their product back apart is, as far as anyone "
-             "knows, extraordinarily hard.", GrowArrow(st[0]), FadeIn(st[1]), run_time=0.8)
+        line("Multiplying two large primes is easy. [pause] Splitting their product back apart is extraordinarily "
+             "hard.", GrowArrow(st[0]), FadeIn(st[1]), run_time=0.8)
         self.wait(0.6)
         self.play(Create(bk[0]), FadeIn(bk[1]), run_time=1.0)
         self.vo_wait()
-        line("As far as anyone knows. No one has proved that a fast method doesn't exist. People have just tried very "
-             "hard, for a very long time.", FadeIn(afk), run_time=0.8)
+        line("At least, as far as anyone knows. No one has proved that a fast method can't exist. People have just "
+             "tried very hard, for a very long time.", FadeIn(afk), run_time=0.8)
         self.vo_wait()
         self.play(FadeOut(VGroup(bk, afk)), st.animate.shift(UP * 0.8), run_time=0.6)
         sign = VGroup(RoundedRectangle(corner_radius=0.08, width=3.2, height=0.9, stroke_color=INK, stroke_width=3,
@@ -595,26 +600,15 @@ class EasyHard(NarratedScene):
              FadeIn(owner), run_time=0.8)
         self.vo_wait()
         self.play(FadeOut(VGroup(st, sign, owner)), run_time=0.5)
-        clk = VGroup(Circle(1.3, color=INK, stroke_width=4),
-                     *[Dot(P(1.15 * math.sin(i * TAU / 12), 1.15 * math.cos(i * TAU / 12)), radius=0.04, color=INK)
-                       for i in range(12)],
-                     Line(ORIGIN, P(0, 0.9), color=INK, stroke_width=5),
-                     Line(ORIGIN, P(0.6, 0), color=INK, stroke_width=5)).move_to(P(0, 0.6))
-        y77 = note("1977 · next: the way back", 20, SEPIA).next_to(clk, DOWN, buff=0.35)
-        line("In 1977, three researchers found the way back. And the secret road home goes through a clock.",
-             FadeIn(clk, scale=0.8), FadeIn(y77), run_time=1.0)
-        self.vo_wait()
-        line("That's the next part.", Rotate(clk[-1], -TAU / 3, about_point=clk[0].get_center()), run_time=1.0)
-        self.vo_wait()
-        wipe(clk, y77, hdr)
-
+        self.play(FadeOut(hdr), run_time=0.3)
         # ================= try it yourself =================
         tiy = spaced("Try it yourself", 22, RED_INK).move_to(P(0, 3.05))
         a = card(note("you", 15, SEPIA), serif("101 × 113 = 11,413", 30, INK), note("time yourself", 15)) \
             .move_to(P(-3.2, 0.9))
         b = card(note("a friend", 15, SEPIA), serif("11,413 = ? × ?", 30, RED_INK), note("time them", 15)) \
             .move_to(P(3.2, 0.9))
-        line("Try it yourself. Take two three-digit primes, say 101 and 113, and multiply them. Time yourself.",
+        line("Try it yourself, before we go on. Take two three-digit primes, say 101 and 113, and multiply them. "
+             "Time yourself.",
              FadeIn(tiy), FadeIn(a, shift=UP * 0.1), run_time=0.8)
         self.vo_wait()
         more = note("then try four-digit primes, then five: watch the two times pull apart", 17, INK).move_to(P(0, -1.2))
@@ -624,8 +618,26 @@ class EasyHard(NarratedScene):
         self.vo_wait()
         wipe(tiy, a, b, more)
 
+        # ================= the way back (teaser for Part 3) =================
+        hdr = spaced("next: the way back", 18, SEPIA).move_to(P(0, 3.05))
+        self.play(FadeIn(hdr), run_time=0.4)
+
+        clk = VGroup(Circle(1.3, color=INK, stroke_width=4),
+                     *[Dot(P(1.15 * math.sin(i * TAU / 12), 1.15 * math.cos(i * TAU / 12)), radius=0.04, color=INK)
+                       for i in range(12)],
+                     Line(ORIGIN, P(0, 0.9), color=INK, stroke_width=5),
+                     Line(ORIGIN, P(0.6, 0), color=INK, stroke_width=5)).move_to(P(0, 0.6))
+        y77 = note("1977", 22, SEPIA).next_to(clk, DOWN, buff=0.35)
+        line("In 1977, three researchers found the way back. And the secret road home goes through a clock.",
+             FadeIn(clk, scale=0.8), FadeIn(y77), run_time=1.0)
+        self.vo_wait()
+        line("That's the next part.", Rotate(clk[-1], -TAU / 3, about_point=clk[0].get_center()), run_time=1.0)
+        self.vo_wait()
+        wipe(clk, y77)
+
+        self.play(FadeOut(hdr), run_time=0.3)
         end = VGroup(serif("Science Stories", 40, INK), ornament(2.6),
-                     note("The Lock With a Public Key · Part 2 of 5 · next: the way back, through a clock", 17),
+                     note("The Lock With a Public Key · Part 2 of 5 · next, Part 3: the way back, through a clock", 17),
                      note("facts checked against MathWorld, MacTutor, the MAA, L. Corry (Rutherford Journal), and "
                           "C. Pomerance, A Tale of Two Sieves (1996)", 15),
                      note("silhouettes stylised · every number computed and checked · growth curves are standard rough "

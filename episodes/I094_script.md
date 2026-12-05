@@ -46,7 +46,7 @@ Status: built 2026-12-05 as a draft (7:27). About 1,050 words.
     goes in exactly.
 17. Let's do it with a small number first, one we'll meet again: 3233.
     *Picture: 3233 at the top; candidate primes 2, 3, 5, 7, 11 ... each tried and crossed out.*
-18. Two? No. Three? No. Five, seven, eleven, thirteen... no, no, no.
+18. Two doesn't go in. Nor does three, or five, or seven. So we keep going, one prime after another.
 19. On the sixteenth prime, fifty-three, it divides exactly. 3233 is 53 times 61.
 20. Now Jevons's number. To reach his smaller factor, you would have to try 8,687 primes.
 21. If each trial division took you a minute, that's about six days of work, without stopping to sleep.
@@ -113,20 +113,22 @@ Status: built 2026-12-05 as a draft (7:27). About 1,050 words.
 **So what do we have?**
 
 47. Here is what we have found.
-48. Multiplying two large primes is easy. [pause] Splitting their product back apart is, as far as anyone knows,
-    extraordinarily hard.
-49. As far as anyone knows. No one has proved that a fast method doesn't exist. People have just tried very hard,
+48. Multiplying two large primes is easy. [pause] Splitting their product back apart is extraordinarily hard.
+49. At least, as far as anyone knows. No one has proved that a fast method can't exist. People have just tried very hard,
     for a very long time.
 50. So we have a one-way street. Anyone can drive down it.
 51. But a lock that nobody can open is useless. The person the message is for has to be able to get back.
-52. In 1977, three researchers found the way back. And the secret road home goes through a clock.
-53. That's the next part.
 
 **Try it yourself**
 
-54. Try it yourself. Take two three-digit primes, say 101 and 113, and multiply them. Time yourself.
-55. Then give the answer to a friend, and time how long it takes them to find your two primes. Try again with bigger
+52. Try it yourself, before we go on. Take two three-digit primes, say 101 and 113, and multiply them. Time yourself.
+53. Then give the answer to a friend, and time how long it takes them to find your two primes. Try again with bigger
     ones, and watch the gap grow.
+
+**Next: the way back**
+
+54. In 1977, three researchers found the way back. And the secret road home goes through a clock.
+55. That's the next part.
 
 ## On-screen facts and where they come from
 
