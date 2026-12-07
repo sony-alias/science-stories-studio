@@ -1,9 +1,9 @@
-# I024 1202: The Alarm on the Way to the Moon (version 2)
+# I024 1202: The Alarm on the Way to the Moon (version 3)
 
 Story after David A. Mindell, *Digital Apollo: Human and Machine in Spaceflight* (MIT Press, 2008), credited for
 the story; the book was not consulted directly. Facts checked against the sources listed at the end.
 
-Version 2, rebuilt after the owner's review (2026-12-07): the 3:43 first draft explained too quickly. This version
+Version 3 (2026-12-07): narration fixes after the owner's review of version 2 ("loop SERVICER" given its own sentence, a bridge line into the sensors chapter, "the angle electronics saw" reworded). Version 2, rebuilt after the owner's review (2026-12-07): the 3:43 first draft explained too quickly. This version
 builds the idea from first principles: what the landing computer had to do every two seconds, why one processor
 must share its time, first-come-first-served versus Laning's priorities, core sets as a waiting room of eight
 chairs, the two-second budget and its margin, cycle-stealing counters, the radar's 800 Hz phase mismatch and the
@@ -34,7 +34,7 @@ Narration voice speed 0.9 (as in I043 v2).
 17. That is far too much arithmetic for a pilot to do in his head. So the computer runs a loop.
 18. Every two seconds, it measures how the spacecraft has been pushed, works out where they are and how fast they are going, decides where to point the engine and how hard to fire it, and updates the numbers on the crew's display.
 19. Then it starts again. Measure, work out, decide, command. Every two seconds, all the way down.
-20. The landing software was written at M.I.T., by a team under the direction of Margaret Hamilton. They called the big job in that loop SERVICER. Remember that name.
+20. The landing software was written at M.I.T., by a team under the direction of Margaret Hamilton. They gave the biggest job in that loop a name. SERVICER. Remember it.
 21. The computer doing this is the Apollo Guidance Computer. It has one processor. It can only ever do one thing at a time.
 22. Its basic step, one trip to memory, takes eleven point seven microseconds. Adding two numbers takes two of those steps. So it manages roughly forty thousand additions a second.
 23. And it has two thousand and forty-eight words of working memory, the kind it can write to. That is all the scratch paper it has.
@@ -50,13 +50,13 @@ Narration voice speed 0.9 (as in I043 v2).
 33. Let's draw one of those two seconds as a bar. Here is SERVICER, the biggest job. Here are the smaller jobs around it. And here is what is left over: the spare time.
 34. Don Eyles, one of the young programmers who wrote the landing software, puts the spare time at over fifteen percent early on, then about thirteen. With one extra display running, ten percent or less.
 35. Ten percent. That is the whole safety margin. Now something starts to steal it.
-36. How does a computer feel the world? Many sensors do not send numbers. They send pulses. Each pulse means: the thing you are watching has moved by one tiny step.
+36. To catch the thief, we first need to know how a computer feels the world. Many sensors do not send numbers. They send pulses. Each pulse means: the thing you are watching has moved by one tiny step.
 37. The hardware counts these pulses for the software. Each pulse makes the computer stop between two instructions, add one to a counter in memory, and carry on. The programs never see it happen. They just get a little less time.
 38. Each count costs one trip to memory: eleven point seven microseconds.
 39. Now, the rendezvous radar. It was meant for finding the command module later, on the way back up. During the landing it was left switched on, so it would be warm if they had to abort.
 40. Its two antenna angles were measured by devices that sent the computer exactly these pulses.
 41. Both the radar electronics and the computer ran from eight hundred hertz power. The design document said the two supplies must match in frequency. It did not say they must also be in step.
-42. On Apollo 11, they were out of step. The angle electronics saw that mismatch as an antenna that was always moving, and sent pulses nearly all the time, at their top rate: six thousand four hundred a second, for each angle.
+42. On Apollo 11, they were out of step. The devices measuring the antenna's angles mistook that mismatch for movement. To them, the antenna never stopped moving. So they sent pulses nearly all the time, at their top rate: six thousand four hundred a second, for each angle.
 43. Let's add it up. Two angles. Six thousand four hundred pulses each, every second. Eleven point seven microseconds for each pulse. That comes to about fifteen percent of every second, gone.
 44. Eyles's team, working it out at the time, used thirteen percent. Tests by Grumman afterwards found at most just over thirteen.
 45. Ten percent spare. About thirteen percent stolen. The loop no longer fits in its two seconds.

@@ -1,8 +1,8 @@
-# I024 1202: The Alarm on the Way to the Moon: YouTube details (version 2)
+# I024 1202: The Alarm on the Way to the Moon: YouTube details (version 3)
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I024-20261207-v2/I024_apollo_1202_v2.mp4
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I024-20261207-v3/I024_apollo_1202_v3.mp4
 Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I024-20261207-v2-extras/I024_thumb_v2.png
-Length 12:46 · 1920×1080, 30 fps · loudness −16 LUFS · narration check: passed, 80 of 80 lines
+Length 12:52 · 1920×1080, 30 fps · loudness −16 LUFS · narration check: passed, 80 of 80 lines
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I024-20261207-v2-extras/I024_short.mp4 (0:39 · 1080×1920 · narration check: passed, 6 of 6 lines)
 
 ## Title (76 characters, the limit is 100)
@@ -37,19 +37,19 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 0:55 Mission Control and the practice landing
 2:12 The job: a two-second loop
 3:07 The machine
-3:46 Sharing one processor: Laning's priorities
-4:26 Core sets: eight chairs in a waiting room
-5:07 The two-second budget
-5:43 The thief: cycle-stealing counters
-6:15 The rendezvous radar and its 800 Hz power
-7:33 The pile-up
-8:04 The restart, and why "go" was right
-9:05 Back to Eagle: 16/68 and the 1201
-9:37 Boulders, fuel and touchdown
-10:23 Finding the thief
-11:06 What saved the landing
-11:39 Try it yourself
-12:30 Ending
+3:47 Sharing one processor: Laning's priorities
+4:27 Core sets: eight chairs in a waiting room
+5:08 The two-second budget
+5:44 The thief: cycle-stealing counters
+6:18 The rendezvous radar and its 800 Hz power
+7:39 The pile-up
+8:11 The restart, and why "go" was right
+9:11 Back to Eagle: 16/68 and the 1201
+9:43 Boulders, fuel and touchdown
+10:29 Finding the thief
+11:12 What saved the landing
+11:45 Try it yourself
+12:36 Ending
 
 ## Source links (for your records or a pinned comment; not in the description)
 

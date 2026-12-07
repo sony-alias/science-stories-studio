@@ -508,7 +508,7 @@ class Alarm1202(NarratedScene):
                       ).arrange(DOWN, buff=0.06).move_to(P(4.9, -2.3))
         team = note("landing software: M.I.T. Instrumentation Laboratory", 14).move_to(P(-4.4, -2.45))
         line("The landing software was written at M.I.T., by a team under the direction of Margaret Hamilton. They "
-             "called the big job in that loop SERVICER. Remember that name.", FadeIn(team), run_time=0.8)
+             "gave the biggest job in that loop a name. SERVICER. Remember it.", FadeIn(team), run_time=0.8)
         self.play(FadeIn(serv, shift=UP * 0.2), *[nodes[k][0].animate.set_stroke(BLUE_INK, width=4) for k in (1, 2, 3)],
                   run_time=1.2)
         self.vo_wait()
@@ -730,8 +730,8 @@ class Alarm1202(NarratedScene):
         count_val = ValueTracker(0)
         count_txt = always_redraw(lambda: mono(str(int(count_val.get_value())), 26, INK).move_to(counter[0]))
         wire = Line(wheel.get_right() + P(0.2, 0), counter.get_left(), color=SEPIA, stroke_width=2)
-        line("How does a computer feel the world? Many sensors do not send numbers. They send pulses. Each pulse means: "
-             "the thing you are watching has moved by one tiny step.", FadeIn(ch), FadeIn(wheel), FadeIn(pointer),
+        line("To catch the thief, we first need to know how a computer feels the world. Many sensors do not send "
+             "numbers. They send pulses. Each pulse means: the thing you are watching has moved by one tiny step.", FadeIn(ch), FadeIn(wheel), FadeIn(pointer),
              FadeIn(sens_l), Create(wire), FadeIn(counter), FadeIn(count_txt), run_time=1.0)
         for k in range(6):
             dot = Dot(wire.get_start(), radius=0.06, color=RED_INK)
@@ -829,10 +829,10 @@ class Alarm1202(NarratedScene):
         w2b = wave(axw2, PI / 2, RED_INK)
         shift_l = note("on Apollo 11: out of step by a random amount", 14, RED_INK).next_to(w2b, DOWN, buff=0.08)
         pulses = VGroup(*[Dot(radius=0.05, color=RED_INK) for _ in range(14)])
-        line("On Apollo 11, they were out of step. The angle electronics saw that mismatch as an antenna that was always "
-             "moving, and sent pulses nearly all the time, at their top rate: six thousand four hundred a second, for "
-             "each angle.", Transform(w2, w2b), FadeIn(shift_l), run_time=1.2)
-        rate_l = serif("6,400 pulses a second, each", 18, RED_INK).next_to(enc, DOWN, buff=0.2)
+        line("On Apollo 11, they were out of step. The devices measuring the antenna's angles mistook that mismatch for "
+             "movement. To them, the antenna never stopped moving. So they sent pulses nearly all the time, at their top "
+             "rate: six thousand four hundred a second, for each angle.", Transform(w2, w2b), FadeIn(shift_l), run_time=1.2)
+        rate_l = serif("6,400 pulses a second, each", 18, RED_INK).next_to(enc, DOWN, buff=0.2).align_to(enc, RIGHT)
         for k, d in enumerate(pulses):
             d.move_to(enc[k % 2].get_left() + P(-0.1 - 0.35 * (k // 2), 0))
         self.play(FadeIn(pulses, lag_ratio=0.1), FadeIn(rate_l), run_time=1.0)
