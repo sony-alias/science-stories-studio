@@ -1,8 +1,8 @@
 # I043 Feynman's Ice Water Test: YouTube details (version 3)
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v3/I043_ice_water_oring_v3.mp4
-Thumbnail (v4, use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-thumb-v4/I043_thumb_v4.png
-(v4 is built for mobile feeds: same paper-and-ink style, thicker lines, higher contrast, three words: 36°F, ICE WATER. Render: manim -qh -s episodes/I043_ice_water_oring.py IceWaterThumbBold)
+Thumbnail (v5, use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-thumb-v5/I043_thumb_v5.png
+(v5 keeps the v3 style without the ice water: Challenger on smooth exhaust curves, the magnified joint with its O-rings, the 1985 recovery curves, Feynman, "The O-Ring That Failed", 53°F -> 36°F. Render: manim -qh -s episodes/I043_ice_water_oring.py ORingThumb)
 Length 8:15 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (67 of 67 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v3/I043_short_v3.mp4 (0:56 · 1080×1920 · −16 LUFS · narration check passed, 8 of 8 lines)
 
@@ -13,10 +13,10 @@ the ice-water test, to match the thumbnail.
 
 ## Title (66 characters, the limit is 100)
 
-Feynman's Ice Water Test: Why One Rubber Ring Failed on Challenger
+The O-Ring That Failed: How Feynman Showed Why Challenger Was Lost
 
-Shorter options:
-- Feynman's Ice Water: The 53°F Warning Before Challenger
+Other options:
+- Feynman's Ice Water Test: Why One Rubber Ring Failed on Challenger
 - Nature Cannot Be Fooled: Feynman and the Challenger Seal
 
 ## Description (copy everything between the lines)

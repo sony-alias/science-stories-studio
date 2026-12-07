@@ -1304,3 +1304,67 @@ class IceWaterThumbBold(Scene):
         bar = Rectangle(width=w1.width, height=0.16, fill_color=RED, fill_opacity=1, stroke_width=0) \
             .next_to(w1, DOWN, buff=0.2)
         self.add(fe, temp, w1, bar)
+
+
+class ORingThumb(Scene):
+    """Still, v5 (owner's choice: back to the v3 style, no ice water): manim -qh -s episodes/I043_ice_water_oring.py ORingThumb
+    Left: Challenger climbing on smooth exhaust curves; the lowest booster joint circled and magnified to show the
+    O-rings; below, the 1985 bench test as smooth recovery curves. Right: Feynman's cameo and name, title, red hook."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        st = shuttle_stack().scale(0.62)
+        st.rotate(-0.42).move_to(P(-1.55, 1.35))
+        base = st.get_bottom() + LEFT * 0.35 + UP * 0.15
+        trail = plume_curves(np.linspace(-6.9, -2.6, 34), -4.1, base, n_ctrl=(P(-5.0, -1.4), P(-3.0, -0.2)))
+        glow = VGroup(*[Circle(radius=r, stroke_width=0, fill_color=FLAME, fill_opacity=0.12).move_to(base)
+                        for r in (0.42, 0.28, 0.16)])
+        self.add(trail, glow, st)
+        aft = st.parts["joints"][0]
+        ring = Circle(radius=0.2, color=RED_INK, stroke_width=5).move_to(aft.get_center())
+        mag_c = P(-4.75, 1.2)
+        mag = Circle(radius=1.15, fill_color=PAPER, fill_opacity=1, stroke_color=RED_INK, stroke_width=5) \
+            .move_to(mag_c)
+        lnk = Line(ring.get_left(), mag.get_right() + DOWN * 0.25, color=RED_INK, stroke_width=3)
+        mj = mini_joint(mag_c, S=0.4, gap_open=0.6)
+        for r in mj[-2:]:
+            r.set_fill(RED_INK)
+        mj.scale_to_fit_height(1.75).move_to(mag_c)
+        o_lab = serif("O-rings", 22, RED_INK, bold=True).next_to(mag, DOWN, buff=0.1)
+        self.add(lnk, ring, mag, mj, o_lab)
+        tag = VGroup(spaced("NASA · STS 51-L", 16, SEPIA), serif("Challenger", 30, INK, bold=True),
+                     note("28 January 1986", 18, FADED)).arrange(DOWN, buff=0.06, aligned_edge=LEFT) \
+            .move_to(P(-6.35, 3.05), aligned_edge=LEFT)
+        self.add(tag)
+        # the 1985 bench test as two smooth recovery curves (shape illustrative, times from the report)
+        ax = Axes(x_range=[0, 10, 5], y_range=[0, 1.1, 1], x_length=3.0, y_length=1.4, tips=False,
+                  axis_config={"color": INK, "stroke_width": 2, "include_ticks": False}).move_to(P(-1.45, -2.45))
+        warm = ax.plot(lambda t: 1 - np.exp(-t / 0.8), x_range=[0, 10], color=SEPIA, stroke_width=4)
+        cold = ax.plot(lambda t: 0.45 * (1 - np.exp(-t / 9)), x_range=[0, 10], color=BLUE_INK, stroke_width=4)
+        wl = note("75°F · 2.4 s", 16, SEPIA).next_to(ax.c2p(10, 1.0), DOWN, buff=0.1).align_to(ax.c2p(10, 0), RIGHT)
+        cl = note("50°F · over 10 min", 16, BLUE_INK).next_to(ax.c2p(10, 0.32), UP, buff=0.12) \
+            .align_to(ax.c2p(10, 0), RIGHT)
+        al = note("O-ring recovery, 1985 test", 14, INK).next_to(ax, UP, buff=0.06).align_to(ax, LEFT)
+        self.add(ax, warm, cold, wl, cl, al)
+
+        fe = cameo("plain", 0.55).move_to([1.15, 2.45, 0])
+        name = VGroup(serif("Richard", 40, INK, bold=True), serif("Feynman", 40, INK, bold=True),
+                      serif("physicist · Challenger inquiry", 22, SEPIA, italic=True)) \
+            .arrange(DOWN, buff=0.04, aligned_edge=LEFT).next_to(fe, RIGHT, buff=0.25)
+        t1 = serif("The O-Ring", 74, INK, bold=True)
+        t2 = serif("That Failed", 74, RED_INK, bold=True)
+        title = VGroup(t1, t2).arrange(DOWN, buff=0.1, aligned_edge=LEFT)
+        hook = VGroup(serif("53°F", 50, INK, bold=True), MathTex(r"\rightarrow", font_size=74, color=RED_INK),
+                      serif("36°F", 50, RED_INK, bold=True)).arrange(RIGHT, buff=0.2)
+        subs = VGroup(serif("the coldest launch before → launch day", 27, INK, italic=True),
+                      serif("a seal too cold to spring back", 27, SEPIA, italic=True),
+                      serif("Space Shuttle Challenger, 1986", 25, FADED, italic=True)) \
+            .arrange(DOWN, buff=0.08, aligned_edge=LEFT)
+        hook.next_to(title, DOWN, buff=0.26, aligned_edge=LEFT)
+        subs.next_to(hook, DOWN, buff=0.24, aligned_edge=LEFT)
+        block = VGroup(title, hook, subs)
+        block.scale_to_fit_width(min(block.width, 5.9))
+        block.move_to([3.4, -0.85, 0]).align_to(np.array([0.55, 0, 0]), LEFT)
+        self.add(block, fe, name)
