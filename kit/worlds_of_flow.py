@@ -167,6 +167,11 @@ PRONOUNCE = {
     "Édouard Lucas": "eɪdwˈɑːɹ luːkˈɑː",
     "took you a minute": "tˈʊk juː ɐ mˈɪnɪt",
     "E. T. Bell": "ˈiː tˈiː bˈɛl",
+    "ossifrage": "ˈɑːsɪfɹɪdʒ",
+    "the letter A": "ðə lˈɛɾɚ ˈeɪ",
+    "let's send \"A\"": "lˈɛts sˈɛnd ˈeɪ",
+    "Leyland": "lˈeɪlənd",
+    "Lenstra": "lˈɛnstɹə",
 }
 _kokoro = None
 

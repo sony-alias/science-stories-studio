@@ -4,7 +4,7 @@ Real people: Whitfield Diffie; Martin Hellman; Ron Rivest; Adi Shamir; Leonard A
 Euler; Martin Gardner; Derek Atkins, Michael Graff, Arjen Lenstra and Paul Leyland (RSA-129, 1994); James Ellis;
 Clifford Cocks.
 Replaces I092 (same title, rebuilt from scratch for beginners).
-Status: script for review. About 1,270 words, roughly 9 to 10 minutes with the pictures.
+Status: built 2026-12-07 (see the Log). Revised before building with the owner's Part 2 feedback and Style Notes.
 
 ## Narration
 
@@ -58,11 +58,12 @@ Status: script for review. About 1,270 words, roughly 9 to 10 minutes with the p
     fourteen.
     *Picture: a 15-position clock.*
 21. Now, instead of adding, multiply. Start at two, and keep doubling.
-22. Two, four, eight, sixteen. But sixteen is past fifteen, so it wraps round to one.
+22. Double two, and you get four. Double again: eight. Again: sixteen. But sixteen is past fifteen, so it wraps
+    round to one.
     *Picture: a marker hopping 2 → 4 → 8 → 1 on the 15-clock, leaving a glowing trail.*
-23. And from one, the pattern starts again: two, four, eight, one. Round and round.
-24. Try seven. Seven, then seven times seven is forty-nine, which wraps to four. Then thirteen. Then one. And round
-    again.
+23. And from one, the same four steps begin again. Round and round, for ever.
+24. Try seven. Seven times seven is forty-nine, which wraps round to four. Four times seven is twenty-eight, which
+    wraps to thirteen. And thirteen times seven lands on one.
     *Picture: a second marker for 7: 7 → 4 → 13 → 1.*
 25. On this clock, the powers of every number run in a cycle and come back to where they started.
 26. And here is the remarkable part. Fifteen is three times five. Take one off each: two and four. Multiply them:
@@ -71,7 +72,7 @@ Status: script for review. About 1,270 words, roughly 9 to 10 minutes with the p
     power nine, eight plus one, you land right back on that number.
     *Picture: all fifteen positions, each sending an arrow round its cycle and back home; "x^9 = x".*
 28. Pierre de Fermat noticed the seed of this in 1640, in a letter to a friend. Leonhard Euler proved it in 1736,
-    and later extended it to clocks like this one.
+    and later carried the idea over to clocks whose size is not a prime, like this one.
 29. It had sat in number theory for two hundred years. [pause] Rivest found a job for it.
 
 **Rivest's lock**
@@ -103,7 +104,7 @@ Status: script for review. About 1,270 words, roughly 9 to 10 minutes with the p
     *Picture: the chain 2753 ← 3120 ← 61 × 53 ← 3233, with the last arrow drawn as the steep climb from Part 2.*
 45. With 3233, trial division gets there on the sixteenth try. With a number hundreds of digits long, nobody knows a
     fast way.
-46. Rivest, Shamir and Adleman wrote it up in April 1977. The method took their initials: R, S, A.
+46. Rivest, Shamir and Adleman wrote it up in April 1977. Their initials gave the method its name: RSA.
 
 **Forty quadrillion years**
 
@@ -136,32 +137,45 @@ Status: script for review. About 1,270 words, roughly 9 to 10 minutes with the p
     seventeen digits long.
     *Picture: the 617-digit number scrolling past.*
 60. Every few years, someone splits a bigger number than ever before.
-61. In 2020, a team split a 250-digit RSA number, using about 2700 years of computer time.
-62. In September 2026, Stephen Weis reported splitting a 270-digit one, using up to two thousand graphics processors.
-63. He was clear that this does not threaten 2048-bit keys. The gap between 270 digits and 617 is far bigger than it
+61. In 2020, a team split a 250-digit RSA number, using about 2700 years of computer core time.
+62. And in September 2026, a 270-digit one.
+63. That still leaves 2048-bit keys far out of reach. The gap between 270 digits and 617 is much bigger than it
     looks, because every extra digit costs more than the one before.
     *Picture: the bar chart of records: 129 (1994), 250 (2020), 270 (2026), with 617 far beyond.*
 
-**The question for next time**
-
-64. But notice something about how this lock works.
-65. The owner's way back is the rhythm of the clock. Everything repeats every 3120 steps.
-66. If someone could find that rhythm without knowing the two primes, they could open the lock too.
-67. For an ordinary computer, finding the rhythm of a 617-digit clock is, as far as anyone knows, just as hard as splitting
-    the number.
-68. In 1994, a mathematician at Bell Labs worked out that a very different kind of computer could hear that rhythm
-    almost at once.
-69. That's the next part.
-
 **Try it yourself**
 
-70. Try it yourself. In Python, type pow, then sixty-five, seventeen, 3233, in brackets. That means sixty-five to the
-    power seventeen, on the 3233-clock. You'll get 2790.
+64. Try it yourself, before we go on. Python has a command that does exactly this: it raises a number to a power on
+    a clock.
     *Picture: `>>> pow(65, 17, 3233)` → `2790`; `>>> pow(2790, 2753, 3233)` → `65`. A label: pow(number, power,
     clock size).*
-71. Then do the same with 2790, 2753 and 3233, and watch sixty-five come back.
-72. Then make your own keys from two primes of your own, and see how big the primes must be before your friends
-    can't split the clock.
+65. Ask it for sixty-five to the power seventeen, on a clock of 3233. You'll get 2790.
+66. Then ask for 2790 to the power 2753, on the same clock, and watch sixty-five come back.
+67. Then make keys from two primes of your own, and see how big the primes must be before your friends can't split
+    the clock.
+
+**Next: the machine that hears the rhythm**
+
+68. But notice something about how this lock works.
+69. The owner's way back is the rhythm of the clock. Everything repeats every 3120 steps.
+70. If someone could find that rhythm without knowing the two primes, they could open the lock too.
+71. For an ordinary computer, finding the rhythm of a 617-digit clock is, as far as anyone knows, just as hard as splitting
+    the number.
+72. In 1994, a mathematician at Bell Labs worked out that a very different kind of computer could hear that rhythm
+    almost at once.
+73. That's the next part.
+
+## Short (vertical, about 40 seconds)
+
+1. In 1976, two researchers described a lock that anyone can snap shut, but only one person can open.
+2. Nobody had published a way to build it.
+3. In April 1977, after a Passover dinner, Ron Rivest couldn't sleep. By morning he had the idea, and it worked like a clock.
+4. Lock the letter A, stored as sixty-five, and it hops round the clock seventeen times. It lands on 2790.
+5. Anyone can lock a letter this way. So how does the owner, and only the owner, get it back?
+6. The full story is on the channel.
+
+Picture: the padlock snapping shut and the key; then 65 ("A") hopping round the small 3233 example clock
+seventeen times to 2790 (labelled as an example); a red question mark; the channel card.
 
 ## On-screen facts and where they come from
 
@@ -175,24 +189,24 @@ Status: script for review. About 1,270 words, roughly 9 to 10 minutes with the p
 | Passover dinner at a student's house; Rivest could not sleep; the core of the idea by morning | SciLogs |
 | MIT memo, April 1977 | Gardner (Scientific American, Aug 1977) |
 | Fermat stated his theorem in a letter of 18 October 1640 to Frénicle; Euler published the first known proof in 1736 | Pengelley (arXiv 2502.11165); Britannica |
+| Euler later treated moduli that are not prime (Theoremata arithmetica nova methodo demonstrata, Novi Commentarii 8, 1763) | Euler, E271 (German translation, arXiv 1203.1993) |
 | Gardner's column, August 1977; headline; 129-digit n; $100 | Gardner PDF; Wikipedia, The Magic Words are Squeamish Ossifrage |
 | Rivest's 1977 estimate: 40 quadrillion years for a 125-digit semiprime | Wikipedia, The Magic Words are Squeamish Ossifrage |
 | Opened April 1994; more than 600 volunteers, about 1,600 machines; Atkins, Graff, Lenstra, Leyland; quadratic sieve; plaintext | Wikipedia (two pages); Pomerance |
 | Ellis: existence proof January 1970; Cocks, 1973, essentially RSA; GCHQ released it 1 December 1997 | livinginternet; Schneier; GCHQ |
 | Turing Awards: RSA 2002; Diffie and Hellman 2015 | SciLogs; ACM |
 | RSA-250, 829 bits, about 2,700 core-years, 2020 | UC San Diego |
-| RSA-896 (270 digits), reported 19 September 2026 by Stephen A. Weis, CADO-NFS ported to GPUs, up to 2,048 GPUs; "It does not impact the security of deployed RSA-2048 keys" | saweis.net; postquantum.com; Wikipedia, RSA numbers (not independently reproduced) |
+| A 270-digit RSA challenge number (RSA-896) reported factored in September 2026; its own announcement says it does not affect deployed 2048-bit keys | saweis.net; postquantum.com; Wikipedia, RSA numbers (not independently reproduced). By the owner's decision the video gives only the size and date, not the name |
 
 Computed and to be asserted at render time: 2,4,8,1 and 7,4,13,1 on the 15-clock; x^9 ≡ x (mod 15) for all x;
 x^46801 ≡ x (mod 3233) for all x; 17 × 2753 = 46,801 = 15 × 3120 + 1; 65^17 mod 3233 = 2790; 2790^2753 mod 3233 = 65;
 the cycle of 65 on the 3233-clock is 780 steps (a quarter of 3120); chr(65) = "A"; 2048-bit numbers have 617
 digits.
 
-Still to confirm before building: Euler's later extension to composite moduli (date not found; the narration gives
-no date); that the 1977 memo was "written up in April" (Gardner says the memo is from April 1977).
+Resolved before building: Euler's later work is cited as E271 (1763), which sets out to treat moduli that are
+not prime; the narration gives no date for it. The memo date is Gardner's (April 1977).
 
-Hedged: RSA-896 is described as "reported" and not independently reproduced; the series bible flags that it was
-done with Claude, which is also the model making this video. "Every cycle fits into 3120 steps" is the plain form of
+Hedged: the 2026 record is given by size and date only (owner's decision, 2026-12-07). "Every cycle fits into 3120 steps" is the plain form of
 Euler's theorem; the cycle can be shorter (65's is 780), which "fits into" covers.
 
 ## Sources
@@ -204,6 +218,7 @@ Euler's theorem; the cycle can be shorter (65's is 780), which "fits into" cover
 - https://www2.math.upenn.edu/~kazdan/210S19/Notes/crypto/Gardner-RSA-1977.pdf
 - https://arxiv.org/html/2502.11165v1 (Pengelley, How did Fermat discover his theorem?)
 - https://britannica.com/science/Fermats-theorem
+- https://ar5iv.arxiv.org/html/1203.1993 (Euler, E271, 1763, German translation)
 - https://en.wikipedia.org/wiki/The_Magic_Words_are_Squeamish_Ossifrage
 - https://en.wikipedia.org/wiki/RSA_numbers
 - https://math.dartmouth.edu/~carlp/PDF/paper109.pdf
