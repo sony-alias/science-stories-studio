@@ -1368,3 +1368,80 @@ class ORingThumb(Scene):
         block.scale_to_fit_width(min(block.width, 5.9))
         block.move_to([3.4, -0.85, 0]).align_to(np.array([0.55, 0, 0]), LEFT)
         self.add(block, fe, name)
+
+
+class ORingHook(ShortScene):
+    """Short hook (~25 s) for the full episode.
+    Render: manim -qh -r 1080,1920 --frame_rate 30 episodes/I043_ice_water_oring.py ORingHook"""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background_vertical()
+        self.add(paper, frame)
+        caption = [None]
+
+        def say(text):
+            self.vo(text)
+            t = sub(text)
+            new = VGroup(*[serif(l, 20, INK, italic=True) for l in wrap_lines(t, 24)]).arrange(DOWN, buff=0.07)
+            if new.width > 3.8:
+                new.scale_to_fit_width(3.8)
+            new.move_to([0, -1.75, 0])
+            if new.get_top()[1] > -1.2:
+                new.shift(DOWN * (new.get_top()[1] + 1.2))
+            anim = FadeIn(new, shift=UP * 0.08) if caption[0] is None else \
+                AnimationGroup(FadeOut(caption[0], run_time=0.25), FadeIn(new, shift=UP * 0.08), lag_ratio=0.5)
+            caption[0] = new
+            return anim
+
+        def line(text, *anims, run_time=0.8):
+            self.play(say(text), *anims, run_time=run_time)
+
+        def rest():
+            return max(0.3, getattr(self, "_vo_end", 0) - self.renderer.time)
+
+        top = VGroup(spaced("NASA · STS 51-L", 13, SEPIA), serif("Challenger, 1986", 22, INK, bold=True)) \
+            .arrange(DOWN, buff=0.06).move_to(P(0, 3.15))
+        # 1: the ring
+        ring = Annulus(inner_radius=1.05, outer_radius=1.3, fill_color=INK, fill_opacity=1, stroke_width=0) \
+            .stretch(0.42, 1).move_to(P(0, 1.4))
+        r_l = VGroup(serif("one rubber O-ring", 22, RED_INK, bold=True), note("about 7 mm thick", 16, INK)) \
+            .arrange(DOWN, buff=0.06).next_to(ring, DOWN, buff=0.3)
+        line("One ring of rubber, about seven millimetres thick.", FadeIn(top), GrowFromCenter(ring), run_time=1.0)
+        self.play(FadeIn(r_l, shift=UP * 0.08), run_time=0.6)
+        self.vo_wait()
+        st = shuttle_stack().scale(0.68).move_to(P(-1.0, 1.15))
+        hl = Circle(radius=0.2, color=RED_INK, stroke_width=4).move_to(st.parts["joints"][0].get_center())
+        s_l = VGroup(serif("rubber seals", 19, RED_INK, bold=True), note("in every joint", 16, INK), note("of the boosters", 16, INK)) \
+            .arrange(DOWN, buff=0.04).move_to(P(1.15, 1.15))
+        line("Rings like this sealed every joint of the rocket boosters.",
+             FadeOut(r_l), ring.animate.scale(0.18).move_to(hl.get_center()), FadeIn(st), run_time=1.0)
+        self.play(Create(hl), FadeIn(s_l), FadeOut(ring), run_time=0.7)
+        self.vo_wait()
+        # 2: the cold
+        t36 = serif("36°F", 96, RED_INK, bold=True).move_to(P(0, 1.65))
+        t53 = VGroup(note("the coldest launch before:", 16, INK), serif("53°F", 30, INK, bold=True)) \
+            .arrange(RIGHT, buff=0.12).next_to(t36, DOWN, buff=0.3)
+        line("On launch morning, it was thirty-six degrees. [pause] The coldest launch before had been fifty-three.",
+             FadeOut(VGroup(st, hl, s_l)), FadeIn(t36, scale=1.15), run_time=0.9)
+        self.wait(max(0.3, rest() - 2.4))
+        self.play(FadeIn(t53, shift=UP * 0.08), run_time=0.6)
+        self.vo_wait()
+        # 3: the question
+        fe = cameo("plain", 0.7).move_to(P(-0.7, 1.4))
+        q = serif("?", 110, RED_INK, bold=True).move_to(P(1.05, 1.4))
+        fe_l = serif("Richard Feynman", 20, INK, bold=True).next_to(fe, DOWN, buff=0.15).shift(RIGHT * 0.75)
+        line("Why did a few degrees matter? [pause] Richard Feynman found out.",
+             FadeOut(VGroup(t36, t53)), FadeIn(fe), FadeIn(fe_l), run_time=0.9)
+        self.play(FadeIn(q, scale=1.3), run_time=0.5)
+        self.vo_wait()
+        full = ink_card(VGroup(note("full video on the channel", 15, SEPIA),
+                               serif("The O-Ring That Failed", 22, INK, bold=True)).arrange(DOWN, buff=0.08),
+                        pad=0.2).move_to(P(0, 1.3))
+        line("The full story is on the channel.", FadeOut(VGroup(fe, fe_l, q)), FadeIn(full, shift=UP * 0.1),
+             run_time=0.7)
+        self.vo_wait()
+        chan = VGroup(serif("Ideas, Figured Out", 24, INK), note("the people behind the ideas", 14)) \
+            .arrange(DOWN, buff=0.06).move_to(P(0, -1.75))
+        self.play(FadeOut(caption[0]), FadeIn(chan), run_time=0.6)
+        self.wait(2.0)

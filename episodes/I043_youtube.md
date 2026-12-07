@@ -4,7 +4,7 @@ Video: https://github.com/sony-alias/science-stories-studio/blob/video/I043-2026
 Thumbnail (v5, use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-thumb-v5/I043_thumb_v5.png
 (v5 keeps the v3 style without the ice water: Challenger on smooth exhaust curves, the magnified joint with its O-rings, the 1985 recovery curves, Feynman, "The O-Ring That Failed", 53°F -> 36°F. Render: manim -qh -s episodes/I043_ice_water_oring.py ORingThumb)
 Length 8:15 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (67 of 67 lines)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v3/I043_short_v3.mp4 (0:56 · 1080×1920 · −16 LUFS · narration check passed, 8 of 8 lines)
+Short (hook, use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-hook/I043_short_hook.mp4 (0:22 · 1080×1920 · −16 LUFS · narration check passed, 6 of 6 lines; render: manim -qh -r 1080,1920 --frame_rate 30 episodes/I043_ice_water_oring.py ORingHook)
 
 Version 3 fixes the owner's second review (pronunciation of putty, O-ring, 1985; tone of several lines; the swelling diagram now shows the whole booster turning on its side, with pressure on every wall). Version 2 replaced the 3:51 draft after the first review: slower narration, a fixed pronunciation of
 "space shuttle Challenger", and the booster, the joint and the seal explained from first principles before the story.
@@ -95,22 +95,22 @@ Richard Feynman, Challenger, Challenger disaster, O-ring, ice water, Rogers Comm
 
 Try it: two rubber rings, two binder clips, one cup of ice water. After ten minutes, release both and measure them every few seconds. How much slower did the cold one recover? Post your numbers.
 
-## Short
+## Short (hook)
 
 Upload the full video first, then the Short, so the Short can link to it.
 
-- Title (49 characters): Feynman Dropped Rubber Into Ice Water. Here's Why
+- Title (44 characters): Why Did 17 Degrees Matter for Challenger?
 - Description:
 
   ---
-  In 1986, Richard Feynman showed what went wrong on the space shuttle Challenger with a cup of ice water. The boosters were steel tubes built in segments, and at each joint two rubber O-rings held in the burning gas. When the rockets fired, the joints opened by less than a millimetre, and the rubber had to spring back to seal the gap. In a 1985 test, a ring at 75°F lost contact for 2.4 seconds; at 50°F it was still out after ten minutes. Launch morning was 36°F. The full story is in "Feynman's Ice Water Test" on the channel.
+  One ring of rubber, about seven millimetres thick, sealed every joint of the space shuttle Challenger's rocket boosters. On launch morning in January 1986 it was 36°F; the coldest launch before had been 53°F. Why did a few degrees matter? Richard Feynman found out. Full video: "The O-Ring That Failed" on the channel.
 
-  Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
+  Ideas, Figured Out: the people behind the ideas.
 
-  #feynman #challenger #engineering #shorts
+  #challenger #feynman #engineering #shorts
   ---
 
-- Related video: Feynman's Ice Water Test: Why One Rubber Ring Failed on Challenger (the full episode)
-- Cover frame: about 0:20 (the joint cut open, with the O-rings) or 0:33 (the 1985 bench-test bars)
-- Pinned comment: Before you watch the full video: why would a few degrees matter to a ring of rubber?
-- Instagram Reel caption: In February 1986 Richard Feynman dropped a squeezed piece of rubber into a cup of ice water at the Challenger hearing. That rubber sealed the joints of the shuttle's boosters, and it had to spring back in a fraction of a second when the rockets fired. Launch morning was 36°F. The coldest launch before had been 53°F. What did the ice water show? Full story on our YouTube channel, Ideas, Figured Out. #feynman #challenger #engineering #physics #science
+- Related video: The O-Ring That Failed: How Feynman Showed Why Challenger Was Lost
+- Cover frame: about 0:08 (36°F)
+- Pinned comment: Guess before you watch: why would a few degrees matter to a ring of rubber?
+- Instagram Reel caption: One ring of rubber, seven millimetres thick, sealed every joint of Challenger's rocket boosters. Launch morning: 36°F. The coldest launch before: 53°F. Why did a few degrees matter? Richard Feynman found out. Full video on our YouTube channel, Ideas, Figured Out. #challenger #feynman #engineering #physics #science
