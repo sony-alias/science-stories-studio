@@ -1,12 +1,14 @@
-# I043 Feynman's Ice Water Test: YouTube details
+# I043 Feynman's Ice Water Test: YouTube details (version 2)
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261128/I043_ice_water_oring.mp4
-Thumbnail (v2, use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207/I043_thumb_v2.png
-Length 3:51 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (33 of 33 lines)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207/I043_short.mp4 (0:44 · 1080×1920 · narration check passed, 6 of 6 lines)
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v2/I043_ice_water_oring_v2.mp4
+Thumbnail (v3, use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v2-extras/I043_thumb_v3.png
+Length 8:15 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (67 of 67 lines)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v2-extras/I043_short_v2.mp4 (0:56 · 1080×1920 · −16 LUFS · narration check passed, 8 of 8 lines)
 
-The title card inside the video says "Nature Cannot Be Fooled" (Feynman's closing line). The YouTube title below leads
-with the ice-water test instead, to match the thumbnail; the two work together, so the video doesn't need re-rendering.
+Version 2 replaces the 3:51 draft after the owner's review: slower narration, a fixed pronunciation of
+"space shuttle Challenger", and the booster, the joint and the seal explained from first principles before the story.
+The title card inside the video says "Nature Cannot Be Fooled" (Feynman's closing line); the YouTube title leads with
+the ice-water test, to match the thumbnail.
 
 ## Title (66 characters, the limit is 100)
 
@@ -21,36 +23,42 @@ Shorter options:
 ---
 On 11 February 1986, at a public hearing in Washington, the physicist Richard Feynman sat with a cup of ice water in front of him. He was one of the commissioners asked to find out why the space shuttle Challenger had broken apart seventy-three seconds after launch two weeks earlier, killing all seven of its crew. He chilled a squeezed piece of the rubber from the booster seals in the water, let it go, and showed that the stuff "looked as if it was less resilient at lower temperatures".
 
-This video follows that story: how each solid rocket booster was built from steel segments sealed by two rubber O-rings, why the joint opens by less than a millimetre in a fraction of a second when the motor fires, and why what matters is not whether cold rubber survives but how fast it springs back. It covers the warning from engineers at Morton Thiokol the night before, when the coldest launch so far had been at 53°F and launch morning was 36°F; the commission's finding; Feynman's comparison of the engineers' estimate of failure, about one flight in a hundred, with management's one in a hundred thousand; and his closing line: "For a successful technology, reality must take precedence over public relations, for nature cannot be fooled."
+This video builds the machine up from first principles before the story: the shuttle stack, how a solid rocket booster works and why its steel case is a pressure vessel holding about 900 pounds per square inch, why it was built in segments, and what one field joint looks like inside, with its tang, clevis, steel pins, putty and two rubber O-rings. We watch how the seal is meant to work, with the gas pressure itself wedging the O-ring into the gap, and why it can fail: under pressure the case swells, the joint bends, and the gap at the O-rings opens by about three quarters of a millimetre in a fraction of a second. Whether the seal holds depends on how fast the rubber springs back. In a 1985 bench test, an O-ring at 75°F lost contact for 2.4 seconds; at 50°F it had not recovered after ten minutes. Then the warnings from earlier flights, the engineers at Morton Thiokol who argued against launching below 53°F the night before, a launch morning of 36°F with joints calculated at 28 ± 5°F, and what the cameras recorded on 28 January 1986. It ends with Feynman's comparison of the engineers' estimate of failure, about one flight in a hundred, with management's one in a hundred thousand, and his closing line: "For a successful technology, reality must take precedence over public relations, for nature cannot be fooled."
 
 Try it yourself: squeeze two small rubber O-rings or tap washers flat in binder clips. Put one in ice water and keep the other at room temperature for ten minutes, then release both and measure their thickness every few seconds. Plot thickness against time. Which recovers faster? Try other rubbers too.
 
-Story after James Gleick, Genius: The Life and Science of Richard Feynman (1992). Sources: Report of the Presidential Commission on the Space Shuttle Challenger Accident (1986), vol. 1 (chapter 5 and appendix D), vol. 2 (appendix F, R. P. Feynman, "Personal observations on the reliability of the Shuttle") and vol. 4 (hearings of 11 and 14 February 1986); APS News, "This Month in Physics History: January 28, 1986"; CBS News, STS-51L mission archive.
+Story after James Gleick, Genius: The Life and Science of Richard Feynman (1992). Sources: Report of the Presidential Commission on the Space Shuttle Challenger Accident (1986), vol. 1 (chapter 5 and appendix D), vol. 2 (appendix F, R. P. Feynman, "Personal observations on the reliability of the Shuttle") and vol. 4 (hearings of 11 and 14 February 1986), with chapters 3, 4 and 6 of vol. 1 for the timeline, the joint and the earlier flights; Wikipedia, "Space Shuttle Solid Rocket Booster"; APS News, "This Month in Physics History: January 28, 1986"; CBS News, STS-51L mission archive.
 
-The silhouettes are stylised, not likenesses; the shuttle, booster and joint are drawn schematically and not to scale; the warm and cold seal curves are illustrations, not measured data. In memory of the crew of Challenger, flight 51-L.
+The silhouettes are stylised, not likenesses; the shuttle, booster and joint are drawn schematically and not to scale, with the gaps and the swelling hugely exaggerated; the rubber molecules are schematic; the bench-test times are from the Commission report. In memory of the crew of Challenger, flight 51-L.
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
 #feynman #challenger #engineering #physics
 ---
 
-## Chapters (optional: paste at the end of the description if you want chapter markers)
+## Chapters (paste at the end of the description for chapter markers)
 
 0:00 Nature Cannot Be Fooled
 0:05 Washington, 1986: a cup of ice water
-0:21 Challenger, 28 January 1986
-0:32 A ring of rubber in a steel joint
-0:56 The obvious answer
-1:04 The gap opens
-1:22 Resilience: warm versus cold rubber
-1:40 The night before the launch
-1:59 36 degrees at the pad
-2:12 The ice-water test
-2:32 What the commission found
-2:41 One in a hundred, or one in a hundred thousand?
-2:57 "Nature cannot be fooled"
-3:09 Try it yourself
-3:38 In memory
+0:24 Challenger, 28 January 1986
+0:42 The shuttle: orbiter, tank and boosters
+1:02 How a solid rocket booster works
+1:42 Built in segments, joined at the launch site
+2:03 Inside a field joint: tang, clevis and two O-rings
+2:51 How the seal is meant to work
+3:19 The catch: the steel moves
+3:37 The gap opens
+3:59 Warm rubber follows, cold rubber lags
+4:14 Resilience: why cold rubber is slow
+4:41 The 1985 bench test
+5:01 Years of warnings, and the night before
+5:42 36 degrees at the pad
+5:58 What happened on 28 January
+6:28 The ice-water test
+6:58 One in a hundred, or one in a hundred thousand?
+7:15 "Nature cannot be fooled"
+7:28 Try it yourself
+8:00 In memory
 
 ## Source links (for your records or a pinned comment; not in the description)
 
@@ -61,10 +69,14 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 - https://www.nasa.gov/history/rogersrep/v2appf.htm (Feynman, Appendix F)
 - https://www.aps.org/apsnews/2001/01/1986-the-challenger-explosion
 - https://www.cbsnews.com/network/news/space/home/memorial/51l.html
+- https://www.nasa.gov/history/rogersrep/v1ch3.htm (accident timeline)
+- https://www.nasa.gov/history/rogersrep/v1ch4.htm (cause: the joint, pressure actuation, gap opening)
+- https://www.nasa.gov/history/rogersrep/v1ch6.htm (earlier flights, 1985 bench test)
+- https://en.wikipedia.org/wiki/Space_Shuttle_Solid_Rocket_Booster
 
-## Tags (about 350 characters, the limit is 500)
+## Tags (about 395 characters, the limit is 500)
 
-Richard Feynman, Challenger, Challenger disaster, O-ring, ice water, Rogers Commission, space shuttle, solid rocket booster, Morton Thiokol, Roger Boisjoly, engineering ethics, engineering failure, resilience, rubber, materials science, nature cannot be fooled, Appendix F, NASA history, physics, science story, Genius Gleick, try it yourself, Manim
+Richard Feynman, Challenger, Challenger disaster, O-ring, ice water, Rogers Commission, field joint, joint rotation, pressure vessel, space shuttle, solid rocket booster, Morton Thiokol, Roger Boisjoly, engineering ethics, engineering failure, resilience, rubber, materials science, nature cannot be fooled, Appendix F, NASA history, physics, science story, Genius Gleick, try it yourself, Manim
 
 ## Settings
 
@@ -90,7 +102,7 @@ Upload the full video first, then the Short, so the Short can link to it.
 - Description:
 
   ---
-  In February 1986, at the Challenger hearing, Richard Feynman put a squeezed piece of the booster seal's rubber into a cup of ice water. The shuttle's joints opened when the rockets fired, and the rubber had to spring back to follow them. Launch morning was 36°F; the coldest launch before had been 53°F. What did the ice water show? The full story is in "Feynman's Ice Water Test" on the channel.
+  In 1986, Richard Feynman showed what went wrong on the space shuttle Challenger with a cup of ice water. The boosters were steel tubes built in segments, and at each joint two rubber O-rings held in the burning gas. When the rockets fired, the joints opened by less than a millimetre, and the rubber had to spring back to seal the gap. In a 1985 test, a ring at 75°F lost contact for 2.4 seconds; at 50°F it was still out after ten minutes. Launch morning was 36°F. The full story is in "Feynman's Ice Water Test" on the channel.
 
   Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
@@ -98,6 +110,6 @@ Upload the full video first, then the Short, so the Short can link to it.
   ---
 
 - Related video: Feynman's Ice Water Test: Why One Rubber Ring Failed on Challenger (the full episode)
-- Cover frame: about 0:20 (the booster joint) or 0:27 (the thermometer, 53°F and 36°F)
+- Cover frame: about 0:20 (the joint cut open, with the O-rings) or 0:33 (the 1985 bench-test bars)
 - Pinned comment: Before you watch the full video: why would a few degrees matter to a ring of rubber?
 - Instagram Reel caption: In February 1986 Richard Feynman dropped a squeezed piece of rubber into a cup of ice water at the Challenger hearing. That rubber sealed the joints of the shuttle's boosters, and it had to spring back in a fraction of a second when the rockets fired. Launch morning was 36°F. The coldest launch before had been 53°F. What did the ice water show? Full story on our YouTube channel, Ideas, Figured Out. #feynman #challenger #engineering #physics #science
