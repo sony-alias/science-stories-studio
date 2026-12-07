@@ -706,6 +706,105 @@ class ShowerDelayThumb(Scene):
             name.scale_to_fit_width(6.4 - name.get_left()[0]).next_to(dm, RIGHT, buff=0.3)
         self.add(block, dm, name)
 
+def thumb_tcol(T):
+    if T <= TARGET:
+        return interpolate_color(ManimColor(BLUE_INK), ManimColor(SEPIA), float(np.clip((T - 22) / 16, 0, 1)))
+    return interpolate_color(ManimColor(SEPIA), ManimColor(RED_INK), float(np.clip((T - 38) / 16, 0, 1)))
+
+
+def thumb_title(lines, hook, subs, left=0.55, width=5.7, y=0.0):
+    """Right-hand block in the channel style: big bold title lines, a hook, short italic lines."""
+    title = VGroup(*lines).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+    hook.next_to(title, DOWN, buff=0.32, aligned_edge=LEFT)
+    sub = VGroup(*subs).arrange(DOWN, buff=0.09, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.3, aligned_edge=LEFT)
+    block = VGroup(title, hook, sub)
+    block.scale_to_fit_width(min(block.width, width))
+    block.move_to([3.5, y, 0]).align_to(np.array([left, 0, 0]), LEFT)
+    return block
+
+
+class ShowerDelayThumbA(Scene):
+    """Concept A, 'Meadows' Shower': an engraved shower with a long pipe and a tap swinging between C and H;
+    hot and cold bands travel down the water. Hook from the episode's shower model (58 C then 22 C).
+    Still: manim -qh -s episodes/I057_shower_delay.py ShowerDelayThumbA"""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        # temperature along the water: the impatient swing, as if frozen in the falling water
+        def band(u):          # u = 0 at the showerhead .. 1 at the floor; water lower down left earlier
+            return head_at(IMPATIENT, 21.0 - 13.0 * u)
+
+        # showerhead, upper left, angled down-left
+        hc = P(-4.2, 2.55)
+        head = VGroup(
+            Polygon(hc + P(-0.95, -0.05), hc + P(0.95, -0.05), hc + P(0.62, 0.42), hc + P(-0.62, 0.42),
+                    fill_color=PAPER_DARK, fill_opacity=1, stroke_color=INK, stroke_width=4),
+            Line(hc + P(-0.95, -0.05), hc + P(0.95, -0.05), color=INK, stroke_width=7))
+        for i in range(7):
+            head.add(Dot(hc + P(-0.72 + i * 0.24, -0.13), radius=0.035, color=INK))
+        arm = VGroup(Line(hc + P(0, 0.42), hc + P(0, 0.85), color=INK, stroke_width=14),
+                     Line(hc + P(0, 0.85), P(-2.3, 3.4), color=INK, stroke_width=14))
+        arm_in = VGroup(Line(hc + P(0, 0.42), hc + P(0, 0.85), color=PAPER, stroke_width=8),
+                        Line(hc + P(0, 0.85), P(-2.3, 3.4), color=PAPER, stroke_width=8))
+        # streams: short dashes coloured by the temperature they carry
+        streams = VGroup()
+        for i in range(7):
+            x0 = hc[0] - 0.72 + i * 0.24
+            top = P(x0, hc[1] - 0.2)
+            bot = P(x0 + (i - 3) * 0.42 - 0.2, -3.05)
+            n = 26
+            for k in range(n):
+                if k % 3 == 2:
+                    continue
+                u0, u1 = k / n, (k + 1) / n
+                streams.add(Line(top + (bot - top) * u0, top + (bot - top) * u1,
+                                 color=thumb_tcol(band((u0 + u1) / 2)), stroke_width=6))
+        hot_t = serif("58 °C", 34, RED_INK, bold=True, italic=True).move_to(P(-2.15, 1.75))
+        cold_t = serif("22 °C", 34, BLUE_INK, bold=True, italic=True).move_to(P(-2.2, -0.05))
+        # the long pipe from the arm down to the tap, winding
+        pts = [P(-2.3, 3.4), P(-1.2, 3.4), P(-1.2, 2.5), P(-0.55, 2.5), P(-0.55, 1.6), P(-1.2, 1.6), P(-1.2, 0.7),
+               P(-0.55, 0.7), P(-0.55, -0.4), P(-0.9, -0.4), P(-0.9, -1.15)]
+        pipe = VGroup(VMobject().set_points_as_corners(pts).set_stroke(INK, 14),
+                      VMobject().set_points_as_corners(pts).set_stroke(PAPER, 8))
+        path = VMobject().set_points_as_corners(pts)
+        water = VGroup(*[Dot(path.point_from_proportion((k + 0.5) / 30), radius=0.045,
+                             color=thumb_tcol(head_at(IMPATIENT, 21.0 + 3.0 * (1 - (k + 0.5) / 30))))
+                         for k in range(30)])
+        pipe_l = serif("3 seconds of water in the pipe", 20, SEPIA, italic=True).rotate(PI / 2) \
+            .move_to(P(0.05, 1.5))
+        # the tap: C and H beside the dial, faint earlier positions of the hand, a swing arrow on the face
+        kc, kr = P(-0.9, -2.05), 0.85
+        dial = VGroup(Circle(radius=kr + 0.1, fill_color=PAPER_DARK, fill_opacity=1, stroke_color=INK, stroke_width=4),
+                      Circle(radius=kr - 0.08, stroke_color=INK, stroke_width=1.2)).move_to(kc)
+        c_l = serif("C", 46, BLUE_INK, bold=True).next_to(dial, LEFT, buff=0.18)
+        h_l = serif("H", 46, RED_INK, bold=True).next_to(dial, RIGHT, buff=0.18)
+        ghosts = VGroup()
+        for a, op in ((-62, 0.22), (40, 0.28), (-35, 0.36)):
+            ghosts.add(Line(kc, kc + rotate_vector(UP * 0.6, -a * DEGREES), color=INK, stroke_width=6,
+                            stroke_opacity=op))
+        hand = Line(kc, kc + rotate_vector(UP * 0.66, -70 * DEGREES), color=RED_INK, stroke_width=10)
+        hub = Dot(kc, radius=0.1, color=INK)
+        arc = CurvedDoubleArrow(kc + 0.5 * np.array([np.cos(25 * DEGREES), np.sin(25 * DEGREES), 0]),
+                                kc + 0.5 * np.array([np.cos(155 * DEGREES), np.sin(155 * DEGREES), 0]),
+                                angle=130 * DEGREES, color=RED_INK, stroke_width=5, tip_length=0.16)
+        tips = VGroup()
+        tap_l = serif("turned hard", 24, INK, italic=True).next_to(h_l, DOWN, buff=0.12).align_to(h_l, LEFT)
+        self.add(streams, arm, arm_in, head, pipe, water, dial, ghosts, arc, tips, hand, hub, c_l, h_l,
+                 hot_t, cold_t, pipe_l, tap_l)
+
+        hook = VGroup(serif("58 °C", 60, RED_INK, bold=True), MathTex(r"\rightarrow", font_size=80, color=INK),
+                      serif("22 °C", 60, BLUE_INK, bold=True)).arrange(RIGHT, buff=0.22)
+        block = thumb_title(
+            [serif("Meadows'", 92, INK, bold=True), serif("Shower", 92, RED_INK, bold=True)], hook,
+            [serif("turn it faster, and it swings worse", 30, INK, italic=True),
+             serif("the water you feel is three seconds old", 30, SEPIA, italic=True),
+             serif("Donella Meadows, Thinking in Systems, 1993", 26, FADED, italic=True)],
+            left=1.0, width=5.4, y=0.1)
+        self.add(block)
+
+
 class ShowerDelayShort(ShortScene):
     """Vertical Short. Render: manim -qh -r 1080,1920 --frame_rate 30 episodes/I057_shower_delay.py ShowerDelayShort"""
 

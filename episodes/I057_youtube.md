@@ -1,7 +1,7 @@
 # I057 Too Hot, Then Too Cold: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261205/I057_shower_delay.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261205-thumb3/I057_thumb.png (v3: Donella Meadows cameo and name, the hot/cold swing, hook as a question; earlier versions on video/I057-20261205-thumb2 and video/I057-20261205)
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261207-thumb4/I057_thumb.png (v4 "Meadows' Shower", scene ShowerDelayThumbA; earlier versions on video/I057-20261205-thumb3, -thumb2 and video/I057-20261205)
 Length 3:38 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (35 of 35 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261205/I057_short.mp4 (0:36 · 1080×1920 · narration check passed, 6 of 6 lines)
 
