@@ -99,7 +99,7 @@ Try it: two rubber rings, two binder clips, one cup of ice water. After ten minu
 
 Upload the full video first, then the Short, so the Short can link to it.
 
-- Title (44 characters): Why Did 17 Degrees Matter for Challenger?
+- Title (41 characters): Why Did 17 Degrees Matter for Challenger?
 - Description:
 
   ---
