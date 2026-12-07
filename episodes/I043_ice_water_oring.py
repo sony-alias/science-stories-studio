@@ -579,3 +579,169 @@ class Thumbnail(Scene):
         th = VGroup(serif("36°F", 40, RED_INK, bold=True), note("at launch", 18)).arrange(DOWN, buff=0.05) \
             .move_to(P(-5.2, 2.7))
         self.add(g, ring, txt, th)
+
+
+def jaws(ring, w=None, h=0.12):
+    """Two steel jaws pressing a ring's cross-section."""
+    w = w or ring.width * 1.5
+    t = Rectangle(width=w, height=h, fill_color=STEEL, fill_opacity=1, stroke_color=INK, stroke_width=1.5) \
+        .next_to(ring, UP, buff=0)
+    b = t.copy().next_to(ring, DOWN, buff=0)
+    return VGroup(t, b)
+
+
+class IceWaterThumb(Scene):
+    """Still: manim -qh -s episodes/I043_ice_water_oring.py IceWaterThumb
+    Left: a round seal section (warm) -> red arrow -> the ice cup -> the same section, still flat (cold).
+    Right: Feynman's cameo and name, title, red hook 53 F -> 36 F, three italic lines."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        # left: warm round section, arrow into the ice, flat section coming out
+        warm = Circle(radius=0.55, fill_color=INK, fill_opacity=1, stroke_width=0).move_to(P(-5.3, 1.55))
+        warm_l = serif("warm", 30, SEPIA, bold=True).next_to(warm, UP, buff=0.18)
+        warm_s = note("springs back", 20, SEPIA).next_to(warm, DOWN, buff=0.15)
+        g = cup(1.75).move_to(P(-2.75, 0.75))
+        a1 = CurvedArrow(P(-4.55, 1.9), P(-3.45, 1.95), angle=-PI / 3, color=RED_INK, stroke_width=8,
+                         tip_length=0.3)
+        flat = Ellipse(width=1.45, height=0.42, fill_color=INK, fill_opacity=1, stroke_width=0).move_to(P(-4.2, -1.75))
+        a2 = CurvedArrow(P(-2.95, -0.75), P(-3.75, -1.45), angle=-PI / 4, color=RED_INK, stroke_width=8,
+                         tip_length=0.3)
+        cold_l = serif("in ice", 30, BLUE_INK, bold=True).next_to(flat, LEFT, buff=0.25)
+        cold_s = note("stays flat", 20, BLUE_INK).next_to(flat, DOWN, buff=0.15)
+        mark = serif("?", 72, RED_INK, bold=True).move_to(P(-2.3, -1.75))
+        rec = note("Washington, 11 February 1986", 20, FADED).move_to(P(-3.6, -2.9))
+        self.add(warm, warm_l, warm_s, a1, g, a2, flat, cold_l, cold_s, mark, rec)
+        # right: person, title, hook, lines
+        fe = cameo("plain", 0.55).move_to([1.0, 2.4, 0])
+        name = VGroup(serif("Richard", 44, INK, bold=True), serif("Feynman", 44, INK, bold=True),
+                      serif("physicist · Challenger inquiry", 24, SEPIA, italic=True)) \
+            .arrange(DOWN, buff=0.05, aligned_edge=LEFT).next_to(fe, RIGHT, buff=0.3)
+        t1 = serif("The Ice", 76, INK, bold=True)
+        t2 = serif("Water Test", 76, RED_INK, bold=True)
+        title = VGroup(t1, t2).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+        hook = VGroup(serif("53°F", 50, INK, bold=True), MathTex(r"\rightarrow", font_size=74, color=RED_INK),
+                      serif("36°F", 50, RED_INK, bold=True)).arrange(RIGHT, buff=0.2)
+        subs = VGroup(serif("the coldest launch before → launch day", 28, INK, italic=True),
+                      serif("one rubber ring, too cold to spring back", 28, SEPIA, italic=True),
+                      serif("the seal on Space Shuttle Challenger", 26, FADED, italic=True)) \
+            .arrange(DOWN, buff=0.1, aligned_edge=LEFT)
+        hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
+        subs.next_to(hook, DOWN, buff=0.28, aligned_edge=LEFT)
+        block = VGroup(title, hook, subs)
+        block.scale_to_fit_width(min(block.width, 6.0))
+        block.move_to([3.4, -0.8, 0]).align_to(np.array([0.35, 0, 0]), LEFT)
+        self.add(block, fe, name)
+
+
+class IceWaterShort(ShortScene):
+    """Vertical Short. Render: manim -qh -r 1080,1920 --frame_rate 30 episodes/I043_ice_water_oring.py IceWaterShort"""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background_vertical()
+        self.add(paper, frame)
+        caption = [None]
+
+        def say(text):
+            self.vo(text)
+            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text, 25)]).arrange(DOWN, buff=0.07)
+            if new.width > 3.8:
+                new.scale_to_fit_width(3.8)
+            new.move_to([0, -1.85, 0])
+            if new.get_top()[1] > -1.3:
+                new.shift(DOWN * (new.get_top()[1] + 1.3))
+            bg = BackgroundRectangle(new, color=PAPER, fill_opacity=0.85, buff=0.08)
+            new = VGroup(bg, new)
+            anim = FadeIn(new, shift=UP * 0.08) if caption[0] is None else \
+                AnimationGroup(FadeOut(caption[0], run_time=0.25), FadeIn(new, shift=UP * 0.08), lag_ratio=0.5)
+            caption[0] = new
+            return anim
+
+        def line(text, *anims, run_time=0.8, **kw):
+            self.play(say(text), *anims, run_time=run_time, **kw)
+
+        top = VGroup(serif("Feynman's Ice Water Test", 21, RED_INK, bold=True),
+                     note("Washington · February 1986", 15, INK)).arrange(DOWN, buff=0.06).move_to(P(0, 2.95))
+        g = cup(1.0).move_to(P(0.8, 1.0))
+        piece = Circle(radius=0.32, fill_color=INK, fill_opacity=1, stroke_width=0).move_to(P(-0.9, 1.3))
+        j = jaws(piece, w=0.9)
+        line("February 1986. At a public hearing, the physicist Richard Feynman drops a squeezed piece of rubber "
+             "into a cup of ice water.", FadeIn(top), FadeIn(g), FadeIn(piece), FadeIn(j), run_time=1.0)
+        self.play(piece.animate.stretch_to_fit_height(0.26), j[0].animate.shift(DOWN * 0.19),
+                  j[1].animate.shift(UP * 0.19), run_time=0.8)
+        grp = VGroup(piece, j)
+        self.play(grp.animate.move_to(g.get_center() + DOWN * 0.1).scale(0.6), run_time=1.2)
+        self.vo_wait()
+        sh = shuttle(0.62).move_to(P(-0.9, 0.95))
+        memo = VGroup(serif("Challenger", 20, INK, bold=True), note("28 January 1986", 14, INK),
+                      note("lost 73 s after launch", 14, INK), serif("seven crew", 17, RED_INK)) \
+            .arrange(DOWN, buff=0.08, aligned_edge=LEFT).move_to(P(0.95, 1.0))
+        line("Two weeks earlier, the space shuttle Challenger had broken apart seventy-three seconds after launch. "
+             "All seven of its crew were killed.", FadeOut(g), FadeOut(grp), FadeIn(sh), FadeIn(memo, lag_ratio=0.2),
+             run_time=1.2)
+        self.vo_wait()
+        # the joint: the gap opens, the ring must follow
+        Y0 = 1.0
+        top_arm = Rectangle(width=2.4, height=0.26, fill_color=STEEL, fill_opacity=0.9, stroke_color=INK,
+                            stroke_width=1.5).move_to(P(0.1, Y0 + 0.45))
+        bot_arm = top_arm.copy().move_to(P(0.1, Y0 - 0.45))
+        back = Rectangle(width=0.5, height=1.16, fill_color=STEEL, fill_opacity=0.9, stroke_color=INK,
+                         stroke_width=1.5).move_to(P(1.55, Y0))
+        tang = Rectangle(width=2.7, height=0.42, fill_color="#b4b8bb", fill_opacity=1, stroke_color=INK,
+                         stroke_width=1.5).move_to(P(-0.45, Y0))
+        o1 = Circle(radius=0.055, fill_color=INK, fill_opacity=1, stroke_width=0).move_to(P(0.0, Y0 + 0.265))
+        o2 = o1.copy().move_to(P(0.5, Y0 + 0.265))
+        lab = note("booster joint (stylised)", 12, INK).next_to(top_arm, UP, buff=0.12)
+        gap_l = VGroup(note("gap: under 1 mm,", 13, RED_INK), note("in a fraction of a second", 13, RED_INK)).arrange(DOWN, buff=0.03).move_to(P(0, Y0 - 0.95))
+        joint = VGroup(top_arm, bot_arm, back, tang, o1, o2)
+        line("That rubber sealed the joints of its boosters. When the rocket fired, each joint opened, and the "
+             "rubber had to spring back to follow it.", FadeOut(sh), FadeOut(memo), FadeIn(joint), FadeIn(lab),
+             run_time=1.0)
+        self.play(top_arm.animate.shift(UP * 0.18), back.animate.stretch_to_fit_height(1.34).shift(UP * 0.09),
+                  lab.animate.shift(UP * 0.18), o1.animate.shift(UP * 0.09).scale(2.2),
+                  o2.animate.shift(UP * 0.09).scale(2.2), FadeIn(gap_l), run_time=1.6)
+        self.vo_wait()
+        # thermometer
+        TX, TB, TT = -1.2, -0.75, 2.2
+
+        def fy(f):
+            return TB + (f - 20) / 60 * (TT - TB)
+
+        tube = RoundedRectangle(corner_radius=0.12, width=0.24, height=TT - TB + 0.2, stroke_color=INK,
+                                stroke_width=2, fill_color=PAPER, fill_opacity=1).move_to(P(TX, (TT + TB) / 2))
+        bulb = Circle(radius=0.2, fill_color=RED_INK, fill_opacity=1, stroke_color=INK, stroke_width=2) \
+            .move_to(P(TX, TB - 0.2))
+        merc = Rectangle(width=0.1, height=fy(53) - TB, fill_color=RED_INK, fill_opacity=1, stroke_width=0) \
+            .move_to(P(TX, TB), aligned_edge=DOWN)
+        m53 = VGroup(Line(P(TX + 0.14, fy(53)), P(TX + 0.45, fy(53)), color=INK, stroke_width=2.5),
+                     VGroup(serif("53°F", 22, INK, bold=True), note("coldest launch before", 12))
+                     .arrange(DOWN, buff=0.02, aligned_edge=LEFT)).arrange(RIGHT, buff=0.1)
+        m53.move_to(P(TX + 0.14, fy(53)), aligned_edge=LEFT)
+        m36 = VGroup(Line(P(TX + 0.14, fy(36)), P(TX + 0.45, fy(36)), color=RED_INK, stroke_width=2.5),
+                     VGroup(serif("36°F", 22, RED_INK, bold=True), note("launch morning", 12, RED_INK))
+                     .arrange(DOWN, buff=0.02, aligned_edge=LEFT)).arrange(RIGHT, buff=0.1)
+        m36.move_to(P(TX + 0.14, fy(36)), aligned_edge=LEFT)
+        line("On launch morning it was thirty-six degrees Fahrenheit. The coldest launch before had been "
+             "fifty-three.", FadeOut(joint), FadeOut(lab), FadeOut(gap_l), FadeIn(tube), FadeIn(bulb), FadeIn(merc),
+             FadeIn(m53), run_time=1.0)
+        self.play(merc.animate.stretch_to_fit_height(fy(36) - TB, about_edge=DOWN), FadeIn(m36), run_time=1.4)
+        self.vo_wait()
+        g2 = cup(1.1).move_to(P(0, 1.1))
+        q = serif("?", 60, RED_INK, bold=True).next_to(g2, RIGHT, buff=0.25)
+        line("So what did Feynman's ice water show? And why had engineers argued against launching the night "
+             "before?", FadeOut(VGroup(tube, bulb, merc, m53, m36)), FadeIn(g2), FadeIn(q), run_time=0.8)
+        self.vo_wait()
+        full = ink_card(VGroup(note("full story on the channel", 14, SEPIA),
+                               serif("Feynman's Ice Water Test", 18, INK)).arrange(DOWN, buff=0.06), pad=0.16) \
+            .move_to(P(0, 0.6)).set_z_index(6)
+        line("The full story is on the channel.", FadeOut(g2), FadeOut(q), FadeIn(full, shift=UP * 0.1),
+             run_time=0.7)
+        self.vo_wait()
+        chan = VGroup(serif("Ideas, Figured Out", 26, INK), note("the people behind the ideas", 14)) \
+            .arrange(DOWN, buff=0.06).move_to(P(0, -1.85))
+        self.play(FadeOut(caption[0]), run_time=0.4)
+        self.play(FadeIn(chan), run_time=0.6)
+        self.wait(3.0)
