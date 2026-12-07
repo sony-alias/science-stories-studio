@@ -303,7 +303,7 @@ class NatureCannotBeFooled(NarratedScene):
         self.play(FadeIn(memo[3]), run_time=0.8)
         hold(1.0)
         q = serif("What did a cup of ice water have to do with it?", 28, INK, italic=True).move_to(P(2.4, -1.6))
-        line("To see what Feynman showed with that cup of water, we first need to understand the machine, [pause] "
+        line("To see what Feynman showed with that cup of water, we first need to understand the machine, "
              "and one small part of it.", FadeOut(memo), FadeIn(q), run_time=0.8)
         hold(0.3)
         self.play(clear(), FadeOut(q), st0.animate.move_to(P(-1.2, 0.2)).scale(1.12), run_time=0.9)
@@ -557,10 +557,10 @@ class NatureCannotBeFooled(NarratedScene):
                   J.follow[0].animate.set_value(0), J.putty.animate.shift(LEFT * 0.05), run_time=0.6)
         sec = VGroup(J.all, gas_core, pr_l, side_l, scale_n)
         self.play(FadeOut(sec), run_time=0.6)
-        line("But there is a catch. [pause] The steel moves.", run_time=0.6)
-        hold(0.2)
-        xs = np.linspace(-6.2, 0.6, 300)
-        joints_x = [-6.2, -3.93, -1.67, 0.6]
+        # the whole booster, stood up as before, then turned on its side so the wall can be drawn large
+        X0, X1, YC, RB = -5.3, 0.9, 0.0, 0.85
+        joints_x = [X0 + (X1 - X0) * k / 4 for k in range(5)]
+        xs = np.linspace(X0, X1, 320)
         amp = ValueTracker(0.0)
 
         def bulge(x):
@@ -569,46 +569,76 @@ class NatureCannotBeFooled(NarratedScene):
                     return np.sin(PI * (x - a) / (b - a)) ** 1.2
             return 0.0
 
-        def walls():
-            A = amp.get_value()
+        def nose_pts(A=0.0):
+            return [P(X0 - 1.0 * (1 - s * s) ** 0.7, YC + RB * s) for s in np.linspace(1, -1, 31)]
+
+        def booster_side(A=0.0, redraw=False):
             top = VMobject(stroke_color=INK, stroke_width=4).set_points_smoothly(
-                [P(x, 1.1 + 0.55 * A * bulge(x)) for x in xs])
+                [P(x, YC + RB + 0.5 * A * bulge(x)) for x in xs])
             bot = VMobject(stroke_color=INK, stroke_width=4).set_points_smoothly(
-                [P(x, -0.9 - 0.55 * A * bulge(x)) for x in xs])
-            ghost = VGroup(Line(P(-6.2, 1.1), P(0.6, 1.1), color=FADED, stroke_width=1.5),
-                           Line(P(-6.2, -0.9), P(0.6, -0.9), color=FADED, stroke_width=1.5)) \
-                .set_stroke(opacity=0.7 * min(1, A * 3))
-            js = VGroup(*[VGroup(Line(P(x, 1.0), P(x, 1.25), color=RED_INK, stroke_width=6),
-                                 Line(P(x, -0.8), P(x, -1.05), color=RED_INK, stroke_width=6))
+                [P(x, YC - RB - 0.5 * A * bulge(x)) for x in xs])
+            nose = VMobject(stroke_color=INK, stroke_width=4).set_points_smoothly(nose_pts())
+            noz = Polygon(P(X1, YC + 0.35), P(X1 + 0.7, YC + 0.75), P(X1 + 0.7, YC - 0.75), P(X1, YC - 0.35),
+                          fill_color=STEEL, fill_opacity=1, stroke_color=INK, stroke_width=2)
+            aft = Line(P(X1, YC + RB), P(X1, YC - RB), color=INK, stroke_width=3)
+            js = VGroup(*[Line(P(x, YC + RB + 0.14), P(x, YC - RB - 0.14), color=RED_INK, stroke_width=5)
                           for x in joints_x[1:-1]])
-            return VGroup(ghost, top, bot, js)
-        wv = always_redraw(walls)
-        wv_l = VGroup(note("a stretch of booster wall, drawn on its side", 14, INK).move_to(P(-2.8, 2.55)),
-                      note("joint", 14, RED_INK).move_to(P(-3.93, 1.55)),
-                      note("joint", 14, RED_INK).move_to(P(-1.67, 1.55)))
-        press2 = VGroup(*[Arrow(P(x, 0.1), P(x, 0.75), color=RED_INK, stroke_width=3, buff=0,
-                                max_tip_length_to_length_ratio=0.25) for x in np.linspace(-5.6, 0.0, 8)])
+            ghost = VGroup(Line(P(X0, YC + RB), P(X1, YC + RB), color=FADED, stroke_width=1.5),
+                           Line(P(X0, YC - RB), P(X1, YC - RB), color=FADED, stroke_width=1.5)) \
+                .set_stroke(opacity=0.8 * min(1, A * 3))
+            return VGroup(ghost, top, bot, nose, aft, noz, js)
+
+        upright = booster_side().scale(0.62).rotate(-PI / 2).move_to(P(-4.6, 0.2))
+        up_l = VGroup(serif("one booster", 20, INK), note("as it stands on the pad", 14)).arrange(DOWN, buff=0.04) \
+            .next_to(upright, RIGHT, buff=0.35)
+        line("But there is a catch. [pause] The steel moves.", FadeIn(upright), FadeIn(up_l), run_time=0.8)
+        flat = booster_side()
+        self.play(FadeOut(up_l), run_time=0.4)
+        self.play(Rotate(upright, angle=PI / 2), run_time=1.2)
+        self.play(Transform(upright, flat), run_time=0.9)
+        self.remove(upright)
+        wv = always_redraw(lambda: booster_side(amp.get_value()))
+        self.add(wv)
+        side_l = VGroup(note("the same booster, turned on its side", 15, INK).move_to(P(-2.2, 2.55)),
+                        note("nose", 14, INK).next_to(P(X0 - 1.0, YC), LEFT, buff=0.12),
+                        note("nozzle", 14, INK).next_to(P(X1 + 0.7, YC), RIGHT, buff=0.12),
+                        VGroup(*[note("joint", 13, RED_INK).move_to(P(x, YC + RB + 0.45)) for x in joints_x[1:-1]]))
+        self.play(FadeIn(side_l), run_time=0.8)
+        hold(0.1)
+        arrows = VGroup()
+        for x in np.linspace(X0 + 0.3, X1 - 0.3, 8):
+            arrows.add(Arrow(P(x, YC + 0.12), P(x, YC + RB - 0.12), color=RED_INK, stroke_width=3, buff=0,
+                             max_tip_length_to_length_ratio=0.25))
+            arrows.add(Arrow(P(x, YC - 0.12), P(x, YC - RB + 0.12), color=RED_INK, stroke_width=3, buff=0,
+                             max_tip_length_to_length_ratio=0.25))
+        for dy in (-0.4, 0.0, 0.4):
+            arrows.add(Arrow(P(X0 + 0.2, YC + dy), P(X0 - 0.55 * (1 - abs(dy) / RB) ** 0.6, YC + dy * 1.2),
+                             color=RED_INK, stroke_width=3, buff=0, max_tip_length_to_length_ratio=0.25))
+        p_l = note("gas pressure pushes outward on every part of the wall", 15, RED_INK).move_to(P(-2.2, -2.3))
         side_card = ink_card(VGroup(serif("the swelling", 22, INK),
                                     note("drawn hugely exaggerated", 14),
                                     note("in reality, fractions of a millimetre", 14)).arrange(DOWN, buff=0.05),
-                             pad=0.16).move_to(P(4.0, 0.2))
-        line("Under all that pressure, the tube swells outward, a little, like a balloon.", FadeIn(wv),
-             FadeIn(wv_l[0]), FadeIn(press2), run_time=0.8)
-        self.play(amp.animate.set_value(1.0), FadeIn(wv_l[1:]), FadeIn(side_card), run_time=2.0)
+                             pad=0.16).move_to(P(4.6, 0.0))
+        line("Under all that pressure, the tube swells outward, a little, like a balloon.",
+             LaggedStart(*[GrowArrow(a) for a in arrows], lag_ratio=0.03), FadeIn(p_l), run_time=1.2)
+        self.play(amp.animate.set_value(1.0), FadeIn(side_card), side_l[3].animate.shift(UP * 0.35), run_time=2.0)
         hold(0.1)
-        bend = VGroup(*[CurvedArrow(P(x - 0.45, 1.85), P(x + 0.45, 1.85), angle=-PI / 2.5, color=RED_INK,
-                                    stroke_width=3, tip_length=0.15) for x in joints_x[1:-1]])
+        bend = VGroup()
+        for x in joints_x[1:-1]:
+            for sgn in (1, -1):
+                bend.add(CurvedArrow(P(x - 0.4, YC + sgn * (RB + 0.3)), P(x + 0.4, YC + sgn * (RB + 0.3)),
+                                     angle=-sgn * PI / 2.2, color=RED_INK, stroke_width=3, tip_length=0.14))
         line("The walls bulge between the joints, but each joint is thick and stiff, so instead it bends. "
-             "[pause] This is called joint rotation.", FadeOut(wv_l[1:]), run_time=0.8)
+             "[pause] This is called joint rotation.", FadeOut(side_l[3]), run_time=0.8)
         self.play(Create(bend), run_time=1.0)
         hold(0.4)
-        self.play(FadeOut(VGroup(wv, wv_l[0], bend, press2, side_card)), run_time=0.6)
+        self.play(FadeOut(VGroup(wv, side_l[:3], bend, arrows, p_l, side_card)), run_time=0.6)
         amp.set_value(0)
         self.play(FadeIn(sec), run_time=0.8)
         J.attach_inner()
         gap_l = note("the gap opens", 15, RED_INK).move_to(P(3.0, 0.0))
         gap_ln = Line(gap_l.get_left() + LEFT * 0.05, J.M(-0.5, 0.0), color=RED_INK, stroke_width=1.2)
-        line("And that bending pulls the inner leg of the clevis away from the tang, [pause] right where the "
+        line("And that bending pulls the inner leg of the clevis away from the tang, right where the "
              "O-rings sit.", run_time=0.8)
         self.wait(max(0.3, rest() - 2.6))
         self.play(J.open.animate.set_value(1.0), FadeIn(gap_l), Create(gap_ln), run_time=1.8)
@@ -763,21 +793,21 @@ class NatureCannotBeFooled(NarratedScene):
              "a primary O-ring came back partly burned away.", FadeIn(hist[0], shift=UP * 0.1), run_time=1.0)
         hold(0.2)
         m53 = mark(53, "53°F (12°C)", "coldest launch before", INK)
-        line("In January 1985 came the coldest launch so far, with the O-rings at fifty-three degrees. [pause] Rings "
+        line("The coldest launch so far came in January 1985, with the O-rings at fifty-three degrees. [pause] Rings "
              "in both boosters were eroded, and in one joint, black soot showed hot gas had got past the primary "
              "seal.", FadeIn(thermo), FadeIn(m53), FadeIn(hist[1], shift=UP * 0.1), run_time=1.2)
         hold(0.4)
         tk = ink_card(VGroup(serif("Morton Thiokol engineers, 27 January 1986", 18, INK),
                              note("recommended no launch below 53°F", 15)).arrange(DOWN, buff=0.05),
                       pad=0.16).move_to(P(2.6, -0.4))
-        line("The night before Challenger's launch, engineers at Thiokol argued against flying below fifty-three "
+        line("On the night before the launch, engineers at Thiokol argued against flying below fifty-three "
              "degrees.", hist.animate.set_opacity(0.35), FadeIn(tk, shift=UP * 0.1), run_time=1.0)
         hold(0.2)
         boi = cameo("plain", 0.42).move_to(P(0.3, -1.85))
         quote = ink_card(VGroup(note("Roger Boisjoly, Thiokol engineer", 13),
                                 serif("“we should not fly outside of our data base”", 19, INK))
                          .arrange(DOWN, buff=0.04), pad=0.14).next_to(boi, RIGHT, buff=0.2)
-        line("One of them, Roger Boisjoly, put it simply: [pause] we should not fly outside of our data base.",
+        line("One of them, Roger Boisjoly, put it simply: we should not fly outside of our data base.",
              FadeIn(boi), FadeIn(quote, shift=LEFT * 0.1), run_time=1.0)
         hold(0.5)
         line("The launch went ahead.", FadeOut(VGroup(hist, tk, boi, quote)), run_time=1.0)
@@ -795,8 +825,8 @@ class NatureCannotBeFooled(NarratedScene):
              FadeIn(frz), FadeIn(frz_l), merc.animate.stretch_to_fit_height(fy(36) - TB, about_edge=DOWN),
              FadeIn(m36), run_time=1.4)
         hold(0.2)
-        line("The commission later calculated that the joints may have been as cold as twenty-eight degrees, give "
-             "or take five. [pause] Below freezing.",
+        line("The commission later calculated that the joints may have been even colder, around twenty-eight "
+             "degrees. [pause] Below freezing.",
              merc.animate.stretch_to_fit_height(fy(28) - TB, about_edge=DOWN), FadeIn(m28), run_time=1.4)
         hold(0.6)
         self.play(clear(), FadeOut(VGroup(thermo, frz, frz_l, m53, m36, m28)), run_time=0.7)
@@ -910,7 +940,8 @@ class NatureCannotBeFooled(NarratedScene):
         g100[0].set_color(RED_INK).scale(1.4)
         l100 = VGroup(serif("about 1 in 100", 24, RED_INK), note("working engineers", 15)) \
             .arrange(DOWN, buff=0.06).next_to(g100, DOWN, buff=0.25)
-        l1e5 = VGroup(serif("1 in 100,000", 24, BLUE_INK), note("management", 15)).arrange(DOWN, buff=0.06)
+        l1e5 = VGroup(serif("1 in 100,000", 24, BLUE_INK), note("management", 15),
+                      note("a thousand times lower", 15, BLUE_INK)).arrange(DOWN, buff=0.06)
         days = note("= a launch every day for 300 years, losing only one", 15, INK)
         right_side = VGroup(l1e5, days).arrange(DOWN, buff=0.2).move_to(P(3.0, 0.5))
         src3 = note("Feynman, Appendix F of the Commission report", 13).move_to(P(0, -2.45))
@@ -918,8 +949,8 @@ class NatureCannotBeFooled(NarratedScene):
              "engineers said roughly one flight in a hundred.", FadeIn(head3), FadeIn(g100, lag_ratio=0.01),
              FadeIn(l100), FadeIn(src3), run_time=1.6)
         hold(0.2)
-        line("Management said one in a hundred thousand. [pause] That's a launch every day for three hundred years, "
-             "losing only one.", FadeIn(right_side, shift=LEFT * 0.1), run_time=1.0)
+        line("But management put the risk a thousand times lower. [pause] One in a hundred thousand. [pause] That's "
+             "a launch every day for three hundred years, losing only one.", FadeIn(right_side, shift=LEFT * 0.1), run_time=1.0)
         hold(0.5)
         self.play(clear(), FadeOut(VGroup(head3, g100, l100, right_side, src3)), run_time=0.7)
 
@@ -928,7 +959,7 @@ class NatureCannotBeFooled(NarratedScene):
                      serif("for nature cannot be fooled.”", 32, RED_INK),
                      note("Richard Feynman, Appendix F, 1986", 16)).arrange(DOWN, buff=0.22).move_to(P(0, 0.4))
         line("He ended with a sentence engineers still quote. [pause] For a successful technology, reality must take "
-             "precedence over public relations, [pause] for nature cannot be fooled.", run_time=0.4)
+             "precedence over public relations, for nature cannot be fooled.", run_time=0.4)
         self.wait(max(0.3, rest() - 7.5))
         self.play(FadeIn(fin[0]), run_time=1.0)
         self.play(FadeIn(fin[1]), run_time=1.0)

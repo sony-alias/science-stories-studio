@@ -1,5 +1,11 @@
 # I043 Nature Cannot Be Fooled (YouTube: Feynman's Ice Water Test)
 
+Version 3 (second review, 7 December 2026): "putty", "O-ring" and "space shuttle Challenger" given clean IPA in the
+kit; "1985" moved to the end of its clause to avoid a pause inside the year; no [pause] marks inside sentences (they
+made fragments with odd intonation); "give or take five" replaced; the one-in-a-hundred-thousand line rewritten as a
+contrast; Feynman's closing sentence spoken as one sentence; the swelling diagram now starts from the whole booster,
+upright, turns it on its side, and shows pressure on every wall.
+
 Version 2, rebuilt after the owner's review of 7 December 2026: slower narration (voice speed 0.9 with pauses),
 a fixed pronunciation for "space shuttle Challenger", and the machine explained from first principles before the
 story of the joint: what the shuttle stack is, what a solid rocket booster is and why it is a pressure vessel, why it
@@ -60,12 +66,12 @@ Challenger, flight 51-L".
 43. Engineers had measured this. In a 1985 bench test of the seal, at seventy-five degrees Fahrenheit, the O-ring lost contact with the steel for two point four seconds.
 44. At fifty degrees, it had not regained contact after ten minutes, when the test was stopped.
 45. The joints had been giving warnings for years. After only the second shuttle flight, in 1981, a primary O-ring came back partly burned away.
-46. In January 1985 came the coldest launch so far, with the O-rings at fifty-three degrees. Rings in both boosters were eroded, and in one joint, black soot showed hot gas had got past the primary seal.
-47. The night before Challenger's launch, engineers at Thiokol argued against flying below fifty-three degrees.
+46. The coldest launch so far came in January 1985, with the O-rings at fifty-three degrees. Rings in both boosters were eroded, and in one joint, black soot showed hot gas had got past the primary seal.
+47. On the night before the launch, engineers at Thiokol argued against flying below fifty-three degrees.
 48. One of them, Roger Boisjoly, put it simply: we should not fly outside of our data base.
 49. The launch went ahead.
 50. That morning, the air at the pad was thirty-six degrees Fahrenheit, about two Celsius.
-51. The commission later calculated that the joints may have been as cold as twenty-eight degrees, give or take five. Below freezing.
+51. The commission later calculated that the joints may have been even colder, around twenty-eight degrees. Below freezing.
 52. Just over half a second after liftoff, cameras recorded puffs of grey smoke from the lowest joint of the right booster. The seal had not fully closed.
 53. The smoke stopped within about three seconds. Burnt material from the propellant seems to have plugged the gap, for a while.
 54. At fifty-nine seconds, a small flame appeared at the same joint.
@@ -75,7 +81,7 @@ Challenger, flight 51-L".
 58. In his words, the stuff looked as if it was less resilient at lower temperatures.
 59. He admitted that this was not the way to do such experiments. But in a few seconds, with a cup of ice water, anyone watching could see what the engineers had been trying to say.
 60. In his own part of the report, Feynman asked how likely a shuttle was to fail. Working engineers said roughly one flight in a hundred.
-61. Management said one in a hundred thousand. That's a launch every day for three hundred years, losing only one.
+61. But management put the risk a thousand times lower. One in a hundred thousand. That's a launch every day for three hundred years, losing only one.
 62. He ended with a sentence engineers still quote. For a successful technology, reality must take precedence over public relations, for nature cannot be fooled.
 63. Try it yourself. Get two small rubber O-rings or tap washers from a hardware shop, and two binder clips.
 64. Squeeze each ring flat in a clip. Put one in ice water, and leave the other at room temperature, for ten minutes.

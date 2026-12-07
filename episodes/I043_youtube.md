@@ -1,11 +1,11 @@
-# I043 Feynman's Ice Water Test: YouTube details (version 2)
+# I043 Feynman's Ice Water Test: YouTube details (version 3)
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v2/I043_ice_water_oring_v2.mp4
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v3/I043_ice_water_oring_v3.mp4
 Thumbnail (v3, use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v2-extras/I043_thumb_v3.png
 Length 8:15 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (67 of 67 lines)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v2-extras/I043_short_v2.mp4 (0:56 · 1080×1920 · −16 LUFS · narration check passed, 8 of 8 lines)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v3/I043_short_v3.mp4 (0:56 · 1080×1920 · −16 LUFS · narration check passed, 8 of 8 lines)
 
-Version 2 replaces the 3:51 draft after the owner's review: slower narration, a fixed pronunciation of
+Version 3 fixes the owner's second review (pronunciation of putty, O-ring, 1985; tone of several lines; the swelling diagram now shows the whole booster turning on its side, with pressure on every wall). Version 2 replaced the 3:51 draft after the first review: slower narration, a fixed pronunciation of
 "space shuttle Challenger", and the booster, the joint and the seal explained from first principles before the story.
 The title card inside the video says "Nature Cannot Be Fooled" (Feynman's closing line); the YouTube title leads with
 the ice-water test, to match the thumbnail.
@@ -43,20 +43,20 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 0:24 Challenger, 28 January 1986
 0:42 The shuttle: orbiter, tank and boosters
 1:02 How a solid rocket booster works
-1:42 Built in segments, joined at the launch site
-2:03 Inside a field joint: tang, clevis and two O-rings
+1:43 Built in segments, joined at the launch site
+2:04 Inside a field joint: tang, clevis and two O-rings
 2:51 How the seal is meant to work
-3:19 The catch: the steel moves
-3:37 The gap opens
+3:19 The catch: the booster swells
+3:38 The gap opens
 3:59 Warm rubber follows, cold rubber lags
 4:14 Resilience: why cold rubber is slow
 4:41 The 1985 bench test
 5:01 Years of warnings, and the night before
 5:42 36 degrees at the pad
-5:58 What happened on 28 January
-6:28 The ice-water test
-6:58 One in a hundred, or one in a hundred thousand?
-7:15 "Nature cannot be fooled"
+5:56 What happened on 28 January
+6:27 The ice-water test
+6:56 One in a hundred, or one in a hundred thousand?
+7:16 "Nature cannot be fooled"
 7:28 Try it yourself
 8:00 In memory
 
