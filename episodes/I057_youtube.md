@@ -1,15 +1,16 @@
-# I057 Too Hot, Then Too Cold: YouTube details
+# I057 Meadows' Shower: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261205/I057_shower_delay.mp4
 Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261207-thumb4/I057_thumb.png (v4 "Meadows' Shower", scene ShowerDelayThumbA; earlier versions on video/I057-20261205-thumb3, -thumb2 and video/I057-20261205)
 Length 3:38 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (35 of 35 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I057-20261205/I057_short.mp4 (0:36 · 1080×1920 · narration check passed, 6 of 6 lines)
 
-## Title (63 characters, the limit is 100)
+## Title (56 characters, the limit is 100)
 
-Too Hot, Then Too Cold: Why Acting Faster Can Make Things Swing
+Meadows' Shower: Why Acting Faster Can Make Things Worse
 
 Shorter options:
+- Too Hot, Then Too Cold: Why Acting Faster Can Make Things Swing
 - Donella Meadows' Car Dealer: Acting Faster Made It Worse
 - The Shower Problem: Delays, Feedback and Overshoot
 
@@ -82,13 +83,13 @@ Upload the full video first, then the Short, so the Short can link to it.
 - Description:
 
   ---
-  In 1993 Donella Meadows described a car dealer who keeps ten days of cars on her lot, does everything sensibly, and still watches her stock swing from too few to too many. When she reacts faster, it gets much worse. Why would acting faster make it worse? The full story is in "Too Hot, Then Too Cold" on the channel.
+  In 1993 Donella Meadows described a car dealer who keeps ten days of cars on her lot, does everything sensibly, and still watches her stock swing from too few to too many. When she reacts faster, it gets much worse. Why would acting faster make it worse? The full story is in "Meadows' Shower" on the channel.
 
   Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
   #systemsthinking #feedback #complexity #shorts
   ---
 
-- Related video: Too Hot, Then Too Cold (the full episode)
+- Related video: Meadows' Shower (the full episode)
 - Pinned comment: Guess before you watch the full video: if reacting faster made it worse, what happens when she reacts more slowly?
 - Instagram Reel caption: A car dealer does everything right, and her stock of cars still swings. So she reacts faster, and it gets worse. Donella Meadows used this puzzle in Thinking in Systems. Why would acting faster make it worse? Full story on our YouTube channel, Ideas, Figured Out. #systemsthinking #feedback #complexity #science
