@@ -1,7 +1,8 @@
 # I043 Feynman's Ice Water Test: YouTube details (version 3)
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v3/I043_ice_water_oring_v3.mp4
-Thumbnail (v3, use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v2-extras/I043_thumb_v3.png
+Thumbnail (v4, use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-thumb-v4/I043_thumb_v4.png
+(v4 is built for mobile feeds: same paper-and-ink style, thicker lines, higher contrast, three words: 36°F, ICE WATER. Render: manim -qh -s episodes/I043_ice_water_oring.py IceWaterThumbBold)
 Length 8:15 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (67 of 67 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I043-20261207-v3/I043_short_v3.mp4 (0:56 · 1080×1920 · −16 LUFS · narration check passed, 8 of 8 lines)
 

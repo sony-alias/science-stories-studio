@@ -1249,3 +1249,58 @@ class IceWaterShort(ShortScene):
         self.play(FadeOut(caption[0]), run_time=0.4)
         self.play(FadeIn(chan), run_time=0.6)
         self.wait(3.0)
+
+
+class IceWaterThumbBold(Scene):
+    """Still, v4 for mobile feeds: manim -qh -s episodes/I043_ice_water_oring.py IceWaterThumbBold
+    Same paper-and-ink style, but heavier lines, higher contrast and only three words: 36°F, ICE WATER."""
+
+    def construct(self):
+        DARK = "#24180e"
+        RED = "#a3200f"
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        frame.set_stroke(DARK, width=5)
+        self.add(paper, frame)
+        # thick, smooth exhaust trail
+        st = shuttle_stack().scale(0.92)
+        st.set_stroke(DARK, width=5)
+        st.parts["joints"].set_stroke(DARK, width=4)
+        st.rotate(-0.42).move_to(P(-1.75, 1.05))
+        base = st.get_bottom() + LEFT * 0.5 + UP * 0.22
+        trail = plume_curves(np.linspace(-7.2, -2.4, 16), -4.3, base, n_ctrl=(P(-5.2, -1.8), P(-3.0, -0.5)),
+                             cols=(DARK, SEPIA, FADED))
+        for c in trail:
+            c.set_stroke(width=c.get_stroke_width() * 2.6, opacity=min(1, c.get_stroke_opacity() * 1.25))
+        glow = VGroup(*[Circle(radius=r, stroke_width=0, fill_color=FLAME, fill_opacity=0.25).move_to(base)
+                        for r in (0.6, 0.4, 0.22)])
+        self.add(trail, glow, st)
+        # the failed joint, circled, and a magnifier: the O-ring sitting in ice water
+        aft = st.parts["joints"][0]
+        ring = Circle(radius=0.3, color=RED, stroke_width=10).move_to(aft.get_center())
+        mag_c = P(-4.75, 1.55)
+        mag = Circle(radius=1.55, fill_color=PAPER, fill_opacity=1, stroke_color=RED, stroke_width=14).move_to(mag_c)
+        lnk = Line(ring.get_left(), mag.get_right() + DOWN * 0.35, color=RED, stroke_width=9)
+        water = Intersection(Circle(radius=1.45).move_to(mag_c),
+                             Rectangle(width=3.2, height=1.6).move_to(mag_c + DOWN * 0.8),
+                             fill_color=ICE, fill_opacity=0.9, stroke_width=0)
+        surf = Line(mag_c + P(-1.45, 0), mag_c + P(1.45, 0), color=BLUE_INK, stroke_width=5)
+        oring = Annulus(inner_radius=0.55, outer_radius=0.92, fill_color=DARK, fill_opacity=1, stroke_width=0) \
+            .stretch(0.62, 1).move_to(mag_c + DOWN * 0.15)
+        cubes = VGroup(*[Square(0.42, fill_color=WHITE, fill_opacity=0.95, stroke_color=BLUE_INK, stroke_width=4)
+                         .rotate(a).move_to(mag_c + P(x, y)) for x, y, a in [(-0.95, 0.15, 0.4), (0.95, 0.2, -0.3)]])
+        self.add(lnk, ring, mag, water, surf, oring, cubes)
+        # right: Feynman, then three words
+        fe = cameo("plain", 0.7).move_to(P(1.6, 1.95))
+        fe[0].set_stroke(DARK, width=7)
+        temp = serif("36°F", 150, RED, bold=True)
+        temp.scale_to_fit_width(3.55).next_to(fe, RIGHT, buff=0.3)
+        w1 = VGroup(serif("ICE", 150, BLUE_INK, bold=True), serif("WATER", 150, DARK, bold=True)) \
+            .arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+        w1.scale_to_fit_height(2.55).move_to(P(3.5, -1.15))
+        if w1.width > 5.95:
+            w1.scale_to_fit_width(5.95)
+        w1.align_to(P(0.55, 0), LEFT)
+        bar = Rectangle(width=w1.width, height=0.16, fill_color=RED, fill_opacity=1, stroke_width=0) \
+            .next_to(w1, DOWN, buff=0.2)
+        self.add(fe, temp, w1, bar)
