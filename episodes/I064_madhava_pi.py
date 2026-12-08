@@ -786,3 +786,164 @@ class MadhavaPiShort(ShortScene):
         self.play(FadeOut(caption[0]), run_time=0.4)
         self.play(FadeIn(chan), run_time=0.6)
         self.wait(3.2)
+
+
+# ---------------- thumbnail v2: the map of India (owner's request, 2026-12-08) ----------------
+import json  # noqa: E402
+
+_MAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "I064_india_map.json")))
+# Natural Earth 1:10m, India's official boundaries (ne_10m_admin_0_countries_ind) and Kerala (admin-1); public domain
+
+
+def _proj(lon, lat, k, c):
+    return P(c[0] + (lon - 82.7) * np.cos(np.radians(22)) * k, c[1] + (lat - 22.0) * k)
+
+
+def _hatch(poly, spacing, angle=40 * DEGREES):
+    """Engraving: parallel line segments clipped to a polygon (even-odd scanlines)."""
+    pts = np.array(poly)[:, :2]
+    d = np.array([np.cos(angle), np.sin(angle)])
+    nrm = np.array([-d[1], d[0]])
+    proj = pts @ nrm
+    segs = []
+    for t in np.arange(proj.min() + spacing / 2, proj.max(), spacing):
+        xs = []
+        for a, b in zip(pts, np.roll(pts, -1, axis=0)):
+            pa, pb = a @ nrm - t, b @ nrm - t
+            if (pa < 0) != (pb < 0):
+                q = a + (b - a) * pa / (pa - pb)
+                xs.append(q @ d)
+        xs.sort()
+        for u0, u1 in zip(xs[0::2], xs[1::2]):
+            p0, p1 = d * u0 + nrm * t, d * u1 + nrm * t
+            segs.append((np.array([*p0, 0.0]), np.array([*p1, 0.0])))
+    return segs
+
+
+def india_map(height=7.0, centre=(0.0, 0.0), hatch=0.11, kerala_color=RED_INK):
+    """India (official boundaries) as an engraved plate: parchment fill, diagonal hatching, double coastline;
+    Kerala filled in red. Returns (group, kerala_centre)."""
+    lat0, lat1 = 6.7, 37.1
+    k = height / (lat1 - lat0)
+    c = (centre[0], centre[1] - ((lat0 + lat1) / 2 - 22.0) * k)
+    land = VGroup()
+    for ring in _MAP["india"]:
+        pts = [_proj(x, y, k, c) for x, y in ring]
+        shp = Polygon(*pts, fill_color=PAPER_DARK, fill_opacity=1, stroke_color=INK, stroke_width=3.2)
+        land.add(shp)
+        if len(ring) > 50:
+            land.add(VGroup(*[Line(a, b, color=SEPIA, stroke_width=1.1, stroke_opacity=0.55)
+                              for a, b in _hatch(pts, hatch)]))
+    kp = [_proj(x, y, k, c) for x, y in _MAP["kerala"]]
+    ker = Polygon(*kp, fill_color=kerala_color, fill_opacity=0.95, stroke_color=INK, stroke_width=1.6)
+    return VGroup(land, ker), ker.get_center()
+
+
+def thumb_text(title_lines, hook, subs, x_left=0.45, width=6.2, y=-0.4, sizes=(80, 46, 28)):
+    t = VGroup(*[serif(s, sizes[0], col, bold=True) for s, col in title_lines]).arrange(DOWN, buff=0.1,
+                                                                                         aligned_edge=LEFT)
+    h = hook if isinstance(hook, Mobject) else serif(hook, sizes[1], RED_INK, bold=True)
+    s = VGroup(*[serif(a, sizes[2], col, italic=True) for a, col in subs]).arrange(DOWN, buff=0.1, aligned_edge=LEFT)
+    h.next_to(t, DOWN, buff=0.32, aligned_edge=LEFT)
+    s.next_to(h, DOWN, buff=0.3, aligned_edge=LEFT)
+    block = VGroup(t, h, s)
+    block.scale_to_fit_width(min(block.width, width))
+    block.move_to([x_left + block.width / 2, y, 0])
+    return block
+
+
+class MadhavaPiThumbMap(Scene):
+    """Option A. Left: India, engraved, Kerala in red, a big red pi over the land, the series in the Bay of Bengal.
+    Right: title, the '200+ years before Europe' hook (MacTutor: 'over two hundred years before'), three lines."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        m, kc = india_map(6.6, (-3.0, 0.05))
+        self.add(m)
+        pi = MathTex(r"\pi", font_size=260, color=RED_INK).move_to(P(-3.3, 0.6))
+        halo = pi.copy().set_color(PAPER).set_stroke(PAPER, width=22)
+        self.add(halo, pi)
+        tag = serif("Kerala", 36, RED_INK, bold=True)
+        tag.move_to(P(kc[0] - 0.42 - tag.width / 2, kc[1] - 0.05))
+        lead = Line(tag.get_right() + RIGHT * 0.08, kc + LEFT * 0.12, color=RED_INK, stroke_width=3)
+        self.add(lead, tag)
+        block = thumb_text([("Madhava's", INK), ("Shortcut", RED_INK)], "200+ years before Europe",
+                           [("an endless series for π, cut short", INK),
+                            ("10 terms → 6 correct decimals", SEPIA),
+                            ("Kerala, India · around 1400", FADED)])
+        self.add(block)
+
+
+class MadhavaPiThumbFirst(Scene):
+    """Option B. Left: India with Kerala in red, and beneath it a two-date race: Kerala c.1400 vs Europe 1673.
+    Right: 'Kerala Found It First' and the series."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        m, kc = india_map(5.9, (-3.7, 0.65))
+        self.add(m)
+        # the race: two bars on one time axis
+        y0 = -2.95
+
+        def tx(year):
+            return -6.2 + (year - 1350) / (1700 - 1350) * 5.7
+
+        axis = Line(P(tx(1350), y0), P(tx(1700), y0), color=INK, stroke_width=2)
+        k1 = VGroup(Dot(P(tx(1400), y0), radius=0.14, color=RED_INK),
+                    serif("~1400", 30, RED_INK, bold=True).move_to(P(tx(1400), y0 + 0.45)))
+        e1 = VGroup(Dot(P(tx(1673), y0), radius=0.12, color=FADED),
+                    serif("1673", 30, FADED, bold=True).move_to(P(tx(1673), y0 + 0.45)))
+        lab = VGroup(serif("Kerala", 24, RED_INK, bold=True).next_to(k1[0], DOWN, buff=0.08),
+                     serif("Leibniz", 24, FADED, bold=True).next_to(e1[0], DOWN, buff=0.08))
+        kline = DashedLine(kc + DOWN * 0.15, k1[0].get_top() + UP * 0.55, color=RED_INK, stroke_width=2.5,
+                           dash_length=0.08)
+        self.add(axis, k1, e1, lab, kline)
+        ser = MathTex(r"\frac{\pi}{4}=1-\frac{1}{3}+\frac{1}{5}-\cdots", font_size=60, color=RED_INK)
+        block = thumb_text([("Kerala", INK), ("Found It First", RED_INK)], ser,
+                           [("the same series for π, 200+ years earlier", INK),
+                            ("Madhava's trick: stop early, then correct", SEPIA),
+                            ("Kerala, India · around 1400", FADED)], y=-0.2)
+        self.add(block)
+
+
+class MadhavaPiThumbMech(Scene):
+    """Option C. The v1 mechanism (zigzag -> correction -> 3.1415927), with the engraved map of India and Kerala
+    in red replacing the cameo, top right."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        nl = NumLine(2.8, 3.5, -6.2, -0.6, 1.7, ticks=[], size=22)
+        nl.axis.set_stroke(width=4)
+        dots, hops, prev = VGroup(), VGroup(), None
+        for v in SUMS[2:10]:
+            dots.add(Dot(nl.p(v), radius=0.09, color=INK))
+            if prev is not None:
+                hops.add(ArcBetweenPoints(nl.p(prev, 0.1), nl.p(v, 0.1), angle=-PI / 2 if v < prev else PI / 2,
+                                          color=SEPIA, stroke_width=3.5))
+            prev = v
+        pim = pi_marker(nl, 1.1, size=44)
+        slow = serif("10 terms: 3.04", 30, INK, bold=True).move_to(P(-3.4, 0.65))
+        arrow = Arrow(P(-3.4, 0.35), P(-3.4, -0.55), color=RED_INK, stroke_width=9, buff=0,
+                      max_tip_length_to_length_ratio=0.35)
+        fast = VGroup(serif("+ his correction:", 30, INK, bold=True), digits_mob(E10[3], 7, 44, bold=True)) \
+            .arrange(DOWN, buff=0.08).move_to(P(-3.4, -1.2))
+        eq = MathTex(r"\frac{\pi}{4}\approx 1-\frac{1}{3}+\cdots\mp\frac{n^2+1}{4n^3+5n}", font_size=46,
+                     color=RED_INK).move_to(P(-3.4, -2.75))
+        self.add(nl, hops, dots, pim, slow, arrow, fast, eq)
+        m, kc = india_map(3.4, (1.7, 1.95))
+        tag = VGroup(serif("Kerala", 30, RED_INK, bold=True), serif("around 1400", 22, INK, italic=True)) \
+            .arrange(DOWN, buff=0.02, aligned_edge=LEFT).move_to(P(3.85, 1.0))
+        tag.align_to(P(3.35, 0), LEFT)
+        self.add(m, tag, Line(tag.get_left() + LEFT * 0.06, kc + RIGHT * 0.08, color=RED_INK, stroke_width=2.5))
+        block = thumb_text([("Madhava's", INK), ("Shortcut", RED_INK)],
+                           VGroup(serif("10 terms", 46, INK, bold=True), MathTex(r"\rightarrow", font_size=70,
+                                                                                  color=RED_INK),
+                                  serif("π to 6 places", 46, RED_INK, bold=True)).arrange(RIGHT, buff=0.18),
+                           [("an endless series, cut short", INK)], y=-1.45, sizes=(72, 46, 28))
+        self.add(block)

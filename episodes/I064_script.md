@@ -120,6 +120,16 @@ Jyeshthadeva (dʒˌeɪʃtədˈeɪvə), Malayalam (mˌæləjˈɑːləm). Please c
 "three point one four one five nine" is given the phonemes the voice uses for "3.14159" ("point" unstressed):
 spelled as words, the voice paused after "point" (owner's review, 2026-12-08, at about 4:14; fixed in v2).
 
+## Thumbnail v2 (owner's request, 2026-12-08)
+
+Scenes `MadhavaPiThumbMap` (chosen: India engraved, Kerala in red, a red pi; 'Madhava's Shortcut', '200+ years before
+Europe'), `MadhavaPiThumbFirst` ('Kerala Found It First', ~1400 vs Leibniz 1673) and `MadhavaPiThumbMech` (v1's
+mechanism with the map in place of the cameo). The outline is Natural Earth 1:10m in India's point of view
+(`ne_10m_admin_0_countries_ind`: all of Jammu and Kashmir, Ladakh including Aksai Chin, and Arunachal Pradesh inside
+India; checked), with Kerala from Natural Earth admin-1, simplified and saved in `episodes/I064_india_map.json`
+(public domain). '200+ years before Europe' follows MacTutor ('over two hundred years before they were rediscovered in
+Europe'); Gregory 1671, Leibniz 1673; Madhava died around 1425 on the uncertain dates, so at least about 245 years.
+
 ## Sources
 
 - MacTutor History of Mathematics, Madhava of Sangamagrama:
