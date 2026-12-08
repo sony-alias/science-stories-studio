@@ -117,6 +117,8 @@ correction formulas are shown in modern notation (pi/4 form, n = number of terms
 
 Madhava (mˈɑːdəvə), Madhava's, Madhava-Leibniz, Sangamagrama (sˌʌŋɡəməɡɹˈɑːmə), Nilakantha (nˌiːləkˈʌntə),
 Jyeshthadeva (dʒˌeɪʃtədˈeɪvə), Malayalam (mˌæləjˈɑːləm). Please check them by ear.
+"three point one four one five nine" is given the phonemes the voice uses for "3.14159" ("point" unstressed):
+spelled as words, the voice paused after "point" (owner's review, 2026-12-08, at about 4:14; fixed in v2).
 
 ## Sources
 

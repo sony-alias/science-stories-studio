@@ -29,6 +29,9 @@ PRONOUNCE.update({
     "Nilakantha": "nˌiːləkˈʌntə",
     "Jyeshthadeva": "dʒˌeɪʃtədˈeɪvə",
     "Malayalam": "mˌæləjˈɑːləm",
+    # owner's review (2026-12-08): "three point | one four..." paused after "point"; the number's own phonemes
+    # (as the voice reads "3.14159", with "point" unstressed) run on without the gap
+    "three point one four one five nine": "θɹˈiː pɔɪnt wˈʌn fˈɔːɹ wˈʌn fˈaɪv nˈaɪn",
 })
 
 # ---------------- the numbers, computed and checked ----------------

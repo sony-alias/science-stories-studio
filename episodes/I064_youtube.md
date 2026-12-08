@@ -1,8 +1,8 @@
 # I064 Madhava's Pi: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I064-20261208/I064_madhava_pi.mp4
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I064-20261208-v2/I064_madhava_pi.mp4 (v2: the pause after "three point" at about 4:14 removed)
 Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I064-20261208/I064_thumb.png
-Length 4:28 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (42 of 42 lines)
+Length 4:27 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (42 of 42 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I064-20261208/I064_short.mp4 (0:38 · 1080×1920 · narration check passed, 7 of 7 lines)
 
 ## Title (53 characters, the limit is 100)
