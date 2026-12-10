@@ -1,7 +1,7 @@
 # I058 The Seven Bridges of Königsberg: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-v2/I058_konigsberg_bridges.mp4 (v2: "Euler's" pronounced correctly; first version on video/I058-20261206)
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-thumb4/I058_thumb.png (v4, in the channel style of I011/I048/I049: the tangle of all 372 stuck walks with one in red, an arrow to the graph and 3+2+2+2 = 9 > 8; title "Euler's Impossible Walk", hook "7 bridges → 0 walks". Earlier versions: v3 "7 Bridges. 1 Walk?" on video/I058-20261210-thumb3, v2 on video/I058-20261210-v2)
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-thumb4/I058_thumb.png (v4, in the channel style of I011/I048/I049: a tangle of the real stuck walks (every other walk of four or more bridges) with one in red, an arrow to the graph and 3+2+2+2 = 9 > 8; title "Euler's Impossible Walk", hook "7 bridges → 0 walks". Earlier versions: v3 "7 Bridges. 1 Walk?" on video/I058-20261210-thumb3, v2 on video/I058-20261210-v2)
 Length 4:10 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (35 of 35 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-v2/I058_short.mp4 (0:36 · 1080×1920 · narration check passed, 7 of 7 lines)
 
