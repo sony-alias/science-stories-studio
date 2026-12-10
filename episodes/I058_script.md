@@ -71,6 +71,12 @@ trying every walk, and checked with `assert`s, as is the letter count 3 + 2 + 2 
   stuck walk, the leftover bridge ringed with a red question mark, an IMPOSSIBLE stamp and Euler's cameo ("proved it,
   1735"). Alternative challenge version: "Cross every bridge exactly once. Go." with "(Euler, 1735: you can't.)".
 
+- Thumbnail v4 (owner shared the I011, I048 and I049 thumbnails as the model): the channel style. Left, the engraved
+  map under a tangle of the real stuck walks (every other walk of four or more bridges, drawn faintly) with the
+  video's walk in red and the leftover bridge ringed, an arrow down to the dots-and-lines graph with its counts and
+  3 + 2 + 2 + 2 = 9 > 8 in red. Right, "Euler's Impossible Walk" (Walk in red), "7 bridges → 0 walks", "the puzzle
+  that started graph theory", "Königsberg, 1735". The YouTube title now opens with the same words.
+
 ## Fact checks
 
 - Euler presented his paper to the St Petersburg Academy on 26 August 1735 (Hopkins & Wilson; Wikipedia). It was

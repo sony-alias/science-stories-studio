@@ -1,18 +1,20 @@
 # I058 The Seven Bridges of Königsberg: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-v2/I058_konigsberg_bridges.mp4 (v2: "Euler's" pronounced correctly; first version on video/I058-20261206)
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-thumb3/I058_thumb.png (v3: "7 Bridges. 1 Walk?", the stuck walk, IMPOSSIBLE stamp; alternative "Cross every bridge exactly once. Go." in I058_thumb_challenge.png on the same branch, good for a thumbnail A/B test; v2 on video/I058-20261210-v2)
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-thumb4/I058_thumb.png (v4, in the channel style of I011/I048/I049: the tangle of all 372 stuck walks with one in red, an arrow to the graph and 3+2+2+2 = 9 > 8; title "Euler's Impossible Walk", hook "7 bridges → 0 walks". Earlier versions: v3 "7 Bridges. 1 Walk?" on video/I058-20261210-thumb3, v2 on video/I058-20261210-v2)
 Length 4:10 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (35 of 35 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-v2/I058_short.mp4 (0:36 · 1080×1920 · narration check passed, 7 of 7 lines)
 
-## Title (66 characters, the limit is 100)
+## Title (63 characters, the limit is 100; it opens with the thumbnail's title, as I011, I048 and I049 do)
 
-Seven Bridges, No Way Across: How Euler Proved It Just by Counting
+Euler's Impossible Walk: How Seven Bridges Started Graph Theory
 
 Shorter options:
+- Euler's Impossible Walk: Seven Bridges, No Way Across
 - Can You Cross Every Bridge Just Once? Euler Proved You Can't
 - The Seven Bridges of Königsberg: Euler's Proof by Counting
 - 372 Walks, All Fail: Euler and the Königsberg Bridges
+- Seven Bridges, No Way Across: How Euler Proved It Just by Counting (the first suggestion)
 
 ## Description (copy everything between the lines)
 
@@ -85,13 +87,13 @@ Upload the full video first, then the Short, so the Short can link to it.
 - Description:
 
   ---
-  In 1735 Leonhard Euler took on a puzzle from Königsberg: seven bridges joined four pieces of land, so could you take a walk that crosses every bridge exactly once? A computer can try all 372 ways to set off, and not one gets past six bridges. Euler had no computer and proved it by counting. But counting what? The full story is in "Seven Bridges, No Way Across" on the channel.
+  In 1735 Leonhard Euler took on a puzzle from Königsberg: seven bridges joined four pieces of land, so could you take a walk that crosses every bridge exactly once? A computer can try all 372 ways to set off, and not one gets past six bridges. Euler had no computer and proved it by counting. But counting what? The full story is in "Euler's Impossible Walk" on the channel.
 
   Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
   #graphtheory #euler #mathematics #shorts
   ---
 
-- Related video: Seven Bridges, No Way Across (the full episode)
+- Related video: Euler's Impossible Walk (the full episode)
 - Pinned comment: Before you watch the full video: what do you think Euler counted?
 - Instagram Reel caption: Seven bridges, four pieces of land, one question: can you cross every bridge exactly once? A computer can try all 372 walks, and none gets past six bridges. In 1735 Leonhard Euler proved it impossible just by counting. Counting what? Full story on our YouTube channel, Ideas, Figured Out. #graphtheory #euler #mathematics #science

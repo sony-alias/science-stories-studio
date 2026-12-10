@@ -626,8 +626,80 @@ class SevenBridges(NarratedScene):
         self.play(FadeOut(end), FadeOut(frame), run_time=1.0)
 
 
+def walk_points(cm, walk, rng, jit=0.0):
+    """Polyline for any walk (list of bridge names), lands reconstructed from the bridges."""
+    k0 = walk[0]
+    u, v = BRIDGES[k0]
+    # start on the land that lets the walk continue
+    def lands(start):
+        seq, land = [start], start
+        for k in walk:
+            a, b = BRIDGES[k]
+            if land not in (a, b):
+                return None
+            land = b if land == a else a
+            seq.append(land)
+        return seq
+    seq = lands(u) or lands(v)
+    pts = []
+    off = np.array([rng.uniform(-jit, jit), rng.uniform(-jit, jit), 0]) if jit else np.zeros(3)
+    for k, (l0, l1) in zip(walk, zip(seq[:-1], seq[1:])):
+        pts.append(cm.m(end_on(k, l0)) + off)
+        pts.append(cm.m(end_on(k, l1)) + off)
+    return pts
+
+
 class SevenBridgesThumb(Scene):
     """Still: manim -qh -s episodes/I058_konigsberg_bridges.py SevenBridgesThumb
+    v4 (owner, 2026-12-10, with the I011/I048/I049 thumbnails as the model), in the channel style: left, the tangle of all 372 real walks on the engraved map -> red arrow ->
+    the neat graph with its bridge counts and Euler's count in red; right, big serif title, red hook, two italic lines."""
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        cm = CityMap(scale=0.44, shift=P(-3.55, 1.35))
+        cm.water.set_fill(opacity=0.35)
+        cm.waves.set_opacity(0)
+        self.add(cm.base, cm.bridge_group)
+        rng = np.random.default_rng(1736)
+        tangle = VGroup()
+        longw = [w for w in WALKS if len(w) >= 4]
+        for i, w in enumerate(longw[::2]):            # every other long walk: a tangle you can still see through
+            pts = [p + np.array([rng.normal(0, 0.09), rng.normal(0, 0.07), 0]) for p in walk_points(cm, w, rng, 0)]
+            tangle.add(VMobject(stroke_color=INK if i % 3 else SEPIA, stroke_width=0.8, stroke_opacity=0.24)
+                       .set_points_smoothly(pts))
+        self.add(tangle)
+        one = cm.walk_path()[1:]                     # one of them, the walk from the video, in red
+        red = VMobject(stroke_color=RED_INK, stroke_width=3.2).set_points_as_corners(one)
+        self.add(red, Dot(one[0], radius=0.06, color=RED_INK), Dot(one[-1], radius=0.08, color=RED_INK),
+                 Circle(radius=0.26, color=RED_INK, stroke_width=2.4).move_to(cm.bridges["d"]))
+        cap1 = serif(f"{N_WALKS} walks · every one gets stuck", 18, FADED, italic=True) \
+            .next_to(cm.water, DOWN, buff=0.62)
+        arrow = Arrow(P(-3.4, -0.4), P(-3.4, -1.0), color=RED_INK, stroke_width=6, buff=0,
+                      max_tip_length_to_length_ratio=0.35)
+        cx, cy = -4.4, -2.05
+        g = {"A": P(cx - 1.0, cy), "B": P(cx, cy + 0.62), "C": P(cx, cy - 0.62), "D": P(cx + 1.0, cy)}
+        bend = {"a": 0.55, "b": -0.55, "c": -0.55, "d": 0.55, "e": 0, "f": -0.3, "g": 0.3}
+        edges = VGroup(*[(ArcBetweenPoints(g[u], g[v], angle=bend[k]) if bend[k] else Line(g[u], g[v]))
+                         .set_stroke(INK, 2.2) for k, (u, v) in BRIDGES.items()])
+        dots = VGroup(*[Dot(p, radius=0.075, color=INK) for p in g.values()])
+        degs = VGroup(*[serif(str(DEG[L]), 24, RED_INK).next_to(g[L], {"A": LEFT, "B": UP, "C": DOWN, "D": RIGHT}[L],
+                                                                 buff=0.08) for L in "ABCD"])
+        eq = MathTex(r"3+2+2+2 = 9 > 8", font_size=40, color=RED_INK).next_to(g["D"], RIGHT, buff=0.8)
+        self.add(cap1, arrow, edges, dots, degs, eq)
+        title = VGroup(serif("Euler’s", 84, INK, bold=True), serif("Impossible", 84, INK, bold=True),
+                       serif("Walk", 84, RED_INK, bold=True)).arrange(DOWN, buff=0.04, aligned_edge=LEFT)
+        hook = MathTex(r"7 \text{ bridges} \rightarrow 0 \text{ walks}", font_size=54, color=RED_INK)
+        s1 = serif("the puzzle that started graph theory", 24, INK, italic=True)
+        s2 = serif("Königsberg, 1735", 24, FADED, italic=True)
+        subs = VGroup(s1, s2).arrange(DOWN, buff=0.08, aligned_edge=LEFT)
+        blk = VGroup(title, hook, subs).arrange(DOWN, buff=0.26, aligned_edge=LEFT)
+        blk.scale_to_fit_width(min(blk.width, 5.2)).move_to([3.7, 0.1, 0]).align_to(P(1.2, 0), LEFT)
+        self.add(blk)
+
+
+class SevenBridgesThumbStamp(Scene):
+    """Alternative (manim -qh -s ... SevenBridgesThumbStamp).
     v3 (owner, 2026-12-10: 'a better interesting thumbnail'): a big map with the real stuck walk in red, the one
     leftover bridge ringed with a red '?', an IMPOSSIBLE stamp, '7 Bridges. 1 Walk?' and Euler's cameo."""
     def construct(self):
