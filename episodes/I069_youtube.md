@@ -2,6 +2,7 @@
 
 Video (v2, after the owner's review): https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210-v2/I069_poiseuille_flow_v2.mp4
 Thumbnail options: https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210-v2/I069_thumb_A.png (A, narrowing artery), https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210-v2/I069_thumb_B.png (B, heart then water), https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210-v2/I069_thumb_C.png (C, vessel tree)
+Thumbnail v2 (owner's request: name the law, hook the untold origin, curvier veins): https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210-thumb2/I069_thumb_D.png (D, with magnifier), https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210-thumb2/I069_thumb_E.png (E, veins only)
 Length 9:05 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (74 of 74 lines)
 v1 (7:33): https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210/I069_poiseuille_flow.mp4
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210/I069_short.mp4 (0:41 · 1080×1920 · narration check passed, 8 of 8 lines)

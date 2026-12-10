@@ -1153,3 +1153,104 @@ class PoiseuilleThumbC(Scene):
                             ("Paris, 1828–1841", FADED)])
         block.move_to([3.5, 0, 0]).align_to(np.array([0.55, 0, 0]), LEFT)
         self.add(block)
+
+
+# ---------------- thumbnail v2 (owner's review: name the law, hook the untold origin, curvier veins) ----------------
+def organic_tree(origin=P(-6.4, 0.2), length=2.0, width=0.34, depth=6, seed=11, ang=0.0):
+    """Curving, tapering vessel tree in the engraved style: each branch a bent, tapered body with a dark outline (drawn
+    underneath every fill, so the joins merge) and a fine highlight line, splitting in two."""
+    rng = np.random.default_rng(seed)
+    under, over, lights = VGroup(), VGroup(), VGroup()
+
+    def bez(p0, p1, p2, t):
+        return (1 - t) ** 2 * p0 + 2 * (1 - t) * t * p1 + t * t * p2
+
+    def branch(p, a, ln, w, k):
+        d = np.array([np.cos(a), np.sin(a), 0.0])
+        nrm = np.array([-d[1], d[0], 0.0])
+        q = p + ln * d + nrm * rng.uniform(-0.12, 0.12) * ln
+        c = (p + q) / 2 + nrm * rng.uniform(-0.3, 0.3) * ln
+        ts = np.linspace(0, 1, 24)
+        pts = np.array([bez(p, c, q, t) for t in ts])
+        tang = np.gradient(pts, axis=0)
+        tang /= np.linalg.norm(tang, axis=1)[:, None]
+        nn = np.stack([-tang[:, 1], tang[:, 0], np.zeros(len(ts))], axis=1)
+        w_end = w * 0.82
+        ws = w + (w_end - w) * ts
+        left = pts + nn * (ws[:, None] / 2)
+        right = pts - nn * (ws[:, None] / 2)
+        # extend the start a little back along the branch so it tucks into its parent
+        back = pts[0] - tang[0] * w * 0.5
+        poly = [back + nn[0] * w / 2, *left, *right[::-1], back - nn[0] * w / 2]
+        under.add(Polygon(*poly, fill_color=INK, fill_opacity=1, stroke_color=INK, stroke_width=max(1.2, 10 * w)))
+        over.add(Polygon(*poly, fill_color=BLOOD_LIGHT, fill_opacity=1, stroke_width=0))
+        if w > 0.05:
+            lights.add(VMobject(color=PAPER, stroke_width=max(0.6, 5 * w), stroke_opacity=0.75)
+                       .set_points_smoothly(list(pts[2:] + nn[2:] * (ws[2:, None] * 0.2))))
+        if k < depth:
+            spread = rng.uniform(0.28, 0.42) * (1 + 0.08 * k)
+            for sg in (-1, 1):
+                branch(q, a + sg * spread + rng.uniform(-0.08, 0.08), ln * rng.uniform(0.66, 0.76), w_end * 0.74,
+                       k + 1)
+    branch(origin, ang, length, width, 1)
+    return VGroup(under, over, lights)
+
+
+def untold_text(width=6.2):
+    title = VGroup(serif("Hagen–Poiseuille:", 64, INK, bold=True), serif("The Untold", 64, RED_INK, bold=True),
+                   serif("Origin", 64, RED_INK, bold=True)).arrange(DOWN, buff=0.08, aligned_edge=LEFT)
+    hook = serif("½ width → 1/16 flow", 40, INK, bold=True)
+    subs = VGroup(serif("everyone knows the equation; few know its story", 27, INK, italic=True),
+                  serif("a heart, a mercury gauge, glass thin as a hair", 27, SEPIA, italic=True),
+                  serif("Paris, 1828–1841", 25, FADED, italic=True)).arrange(DOWN, buff=0.09, aligned_edge=LEFT)
+    hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
+    subs.next_to(hook, DOWN, buff=0.26, aligned_edge=LEFT)
+    block = VGroup(title, hook, subs)
+    block.scale_to_fit_width(min(block.width, width))
+    return block
+
+
+class PoiseuilleThumbD(Scene):
+    """Curvy engraved vessel tree with a magnifier showing the flow profile in one small vessel."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        tree = organic_tree(P(0, 0), length=1.9, width=0.46, depth=6, seed=11)
+        tree.scale_to_fit_width(5.4)
+        if tree.height > 5.2:
+            tree.scale_to_fit_height(5.2)
+        tree.move_to(P(-3.6, 0.75))
+        self.add(tree)
+        mc = P(-2.0, -1.75)
+        lens = Circle(radius=1.15, fill_color=PAPER, fill_opacity=1, stroke_color=INK, stroke_width=7).move_to(mc)
+        ring = Circle(radius=1.24, stroke_color=SEPIA, stroke_width=3).move_to(mc)
+        handle = Line(mc + np.array([0.85, -0.85, 0]), mc + np.array([1.45, -1.45, 0]), color=INK, stroke_width=14)
+        vt = FlowTube(mc, L=1.9, R=0.42, n=0, fill=BLOOD_LIGHT, wall=4)
+        pr = vt.profile(mc[0] - 0.75, scale=1.25, n=7, color=INK)
+        eq = MathTex(r"Q = k\,\frac{P\,D^{4}}{L}", font_size=46, color=RED_INK).move_to(P(-5.0, -2.6))
+        self.add(lens, ring, vt, pr, handle, eq)
+        block = untold_text()
+        block.move_to([3.5, 0, 0]).align_to(np.array([0.45, 0, 0]), LEFT)
+        self.add(block)
+
+
+class PoiseuilleThumbE(Scene):
+    """Curvy engraved vessel tree alone, larger, with the equation beneath."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        tree = organic_tree(P(0, 0), length=2.0, width=0.5, depth=7, seed=5)
+        tree.scale_to_fit_width(5.6)
+        if tree.height > 4.6:
+            tree.scale_to_fit_height(4.6)
+        tree.move_to(P(-3.5, 0.85))
+        self.add(tree)
+        eq = MathTex(r"Q = k\,\frac{P\,D^{4}}{L}", font_size=52, color=RED_INK).move_to(P(-3.5, -2.65))
+        self.add(eq)
+        block = untold_text()
+        block.move_to([3.5, 0, 0]).align_to(np.array([0.45, 0, 0]), LEFT)
+        self.add(block)
