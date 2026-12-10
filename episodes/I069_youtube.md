@@ -7,17 +7,21 @@ Length 9:05 · 1920×1080, 30 fps · loudness −16 LUFS · narration check pass
 v1 (7:33): https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210/I069_poiseuille_flow.mp4
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210/I069_short.mp4 (0:41 · 1080×1920 · narration check passed, 8 of 8 lines)
 
-## Title (58 characters, the limit is 100)
+## Title (78 characters, the limit is 100)
 
-Half as Wide, a Sixteenth of the Flow: Poiseuille's Puzzle
+Hagen–Poiseuille's Untold Origin: From Measuring the Heart to the Fourth Power
+
+Thumbnail to use: D (curving veins with a magnifier), https://github.com/sony-alias/science-stories-studio/blob/video/I069-20261210-thumb2/I069_thumb_D.png
 
 Shorter options:
-- Poiseuille's Fourth Power
-- Why Thin Tubes Choke a Flow
+- The Untold Origin of Hagen–Poiseuille
+- Half as Wide, a Sixteenth of the Flow: Poiseuille's Puzzle
 
 ## Description (copy everything between the lines)
 
 ---
+Everyone who studies fluids learns the Hagen–Poiseuille equation. Few know where it came from.
+
 In 1828 Jean Poiseuille, a young Parisian trained in physics and mathematics, connected an animal's artery to a U-shaped glass tube of mercury to measure the force of the heart. It became his doctoral thesis, and it left him with a harder question: what does it take to push blood through vessels finer than a hair? Blood clots, so he timed pure water flowing through glass tubes as thin as three hundredths of a millimetre.
 
 This video follows that story to the law he reported to the Paris Academy of Sciences in 1840 and 1841: double the pressure and the flow doubles, double the length and it halves, but double the width and sixteen times as much water comes through. It then works out why from first principles, from water clinging to the wall, through the parabola of speeds inside the tube, to four times the speed through four times the area. It also covers Gotthilf Hagen, who found the same law in 1839, Hagenbach and Neumann's derivation of 1860, and why the tiny muscles around your arterioles can steer your blood so strongly, along with the reasons real blood only roughly follows the law. It ends with where the same rule turns up today: IV drips, rocket-injector holes, the tiny channels that cool computer chips, and the test cases for fluid-simulation software.
@@ -35,7 +39,7 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 
 ## Chapters (optional: paste at the end of the description if you want chapter markers)
 
-0:00 Poiseuille's Fourth Power
+0:00 Hagen–Poiseuille's untold origin
 0:05 Measuring the force of the heart
 1:02 Vessels finer than a hair
 1:23 The puzzle: half as wide
@@ -65,7 +69,7 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 
 ## Tags (about 360 characters, the limit is 500)
 
-Poiseuille, Poiseuille's law, Hagen-Poiseuille, fourth power, viscosity, laminar flow, parabolic flow profile, blood flow, arterioles, vascular resistance, capillary tubes, Gotthilf Hagen, Hagenbach, poise, fluid dynamics, physiology, history of physics, history of science, Worlds of Flow, Darrigol, try it yourself, science experiment, science story, Manim
+Hagen-Poiseuille equation, Hagen-Poiseuille law, Poiseuille, Poiseuille's law, history of the Hagen-Poiseuille equation, fourth power, viscosity, laminar flow, parabolic flow profile, blood flow, arterioles, vascular resistance, capillary tubes, Gotthilf Hagen, Hagenbach, poise, fluid dynamics, physiology, history of physics, history of science, Worlds of Flow, Darrigol, try it yourself, science experiment, science story, Manim
 
 ## Settings
 
@@ -90,13 +94,13 @@ Upload the full video first, then the Short, so the Short can link to it.
 - Description:
 
   ---
-  In 1828, Jean Poiseuille measured the force of the heart with a tube of mercury. Then he timed water through glass tubes as thin as a hair. Make a tube half as wide and push just as hard: how much less water comes through? The full story is in "Half as Wide, a Sixteenth of the Flow: Poiseuille's Puzzle" on the channel.
+  In 1828, Jean Poiseuille measured the force of the heart with a tube of mercury. Then he timed water through glass tubes as thin as a hair. Make a tube half as wide and push just as hard: how much less water comes through? The full story is in "Hagen–Poiseuille's Untold Origin: From Measuring the Heart to the Fourth Power" on the channel.
 
   Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
   #poiseuille #fluiddynamics #physics #shorts
   ---
 
-- Related video: Half as Wide, a Sixteenth of the Flow: Poiseuille's Puzzle (the full episode)
+- Related video: Hagen–Poiseuille's Untold Origin: From Measuring the Heart to the Fourth Power (the full episode)
 - Pinned comment: Before you watch the full video: guess. Half the width, same push. Half the water? A quarter? Something else?
 - Instagram Reel caption: In 1828, Jean Poiseuille measured the force of the heart with a tube of mercury. Then he timed water through glass tubes as thin as a hair. Make a tube half as wide: how much less water gets through? Full story on our YouTube channel, Ideas, Figured Out. #poiseuille #physics #fluiddynamics #science
