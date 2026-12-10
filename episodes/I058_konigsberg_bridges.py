@@ -26,6 +26,7 @@ PRONOUNCE.update({
     "Hierholzer": "hˈiːɹhoʊltsɚ",
     "W. W. Rouse Ball": "dˈʌbəljuː dˈʌbəljuː ɹˈaʊs bˈɔːl",
     "banal": "bənˈɑːl",
+    "Euler's": "ˈɔɪlɚz",          # owner, 2026-12-10: the kit's "Euler" entry left "'s" to be read as "ess"
     # single letters used as names (Style Notes: the voice reads a lone 'A' as 'uh')
     "A, B, C and D": "ˈeɪ, bˈiː, sˈiː ænd dˈiː",
     "B, C and D": "bˈiː, sˈiː ænd dˈiː",
@@ -225,7 +226,7 @@ class SevenBridges(NarratedScene):
 
         def say(text):
             self.vo(text)
-            shown = strip_pauses(text)
+            shown = strip_pauses(text).replace("'", "’")
             lines = wrap_two(shown) if NARRATE else [shown]
             new = VGroup(*[serif(l, 22, FADED, italic=True) for l in lines]).arrange(DOWN, buff=0.06)
             if new.width > 12.6:
@@ -448,7 +449,7 @@ class SevenBridges(NarratedScene):
                   run_time=max(0.6, rest() - 0.4))
         self.vo_wait()
         st = stamp(r"9 > 8", size=44).move_to(P(3.1, -0.95)).set_z_index(5)
-        line("So the walk is impossible. Not hard to find. Impossible.", FadeOut(sum_t), FadeIn(st, scale=1.6),
+        line("So the walk isn't just hard to find. [pause] It's impossible.", FadeOut(sum_t), FadeIn(st, scale=1.6),
              run_time=0.8)
         self.vo_wait()
         self.play(clear(), FadeOut(VGroup(cm3.base, cm3.bridge_group, cm3.letters, need, st, boxes, boxes_l,
@@ -627,53 +628,51 @@ class SevenBridges(NarratedScene):
 
 class SevenBridgesThumb(Scene):
     """Still: manim -qh -s episodes/I058_konigsberg_bridges.py SevenBridgesThumb
-    Left: the engraved map with the stuck walk in red, a red arrow to the dots-and-lines graph with its bridge counts,
-    and '3 + 2 + 2 + 2 = 9 > 8' in red beneath. Right: Euler's cameo and name, title, hook, three italic lines."""
+    v2 (owner: 'a very interesting clicky thumbnail'). Left: the engraved map, large, with the real stuck walk in red,
+    a red bridge count on every land (5, 3, 3, 3), the one bridge left over ringed with a big red '?', and Euler's count
+    3 + 2 + 2 + 2 = 9 > 8 beneath. Right: the puzzle as a question the viewer wants to try, Euler's cameo, the hook."""
 
     def construct(self):
         self.camera.background_color = PAPER
         paper, frame = paper_background()
         self.add(paper, frame)
-        cm = CityMap(scale=0.36, shift=P(-3.85, 1.75))
+        cm = CityMap(scale=0.5, shift=P(-3.3, 0.6))
         pts = cm.walk_path()
-        trail = VMobject(stroke_color=RED_INK, stroke_width=5).set_points_as_corners(pts)
         for k in "acgebf":
-            cm.bridges[k][0].set_fill(RED_INK, opacity=0.35)
-        qm = serif("?", 40, RED_INK, bold=True).next_to(cm.bridges["d"], DOWN, buff=0.02)
-        self.add(cm.base, cm.bridge_group, trail, Dot(pts[-1], radius=0.09, color=RED_INK), qm)
-        arrow = Arrow(P(-3.8, 0.7), P(-3.8, 0.12), color=RED_INK, stroke_width=7, buff=0,
-                      max_tip_length_to_length_ratio=0.45)
-        gpos = {"A": P(-5.15, -1.2), "B": P(-3.8, -0.6), "C": P(-3.8, -1.8), "D": P(-2.45, -1.2)}
-        bend = {"a": 0.5, "b": -0.5, "c": -0.5, "d": 0.5, "e": 0, "f": -0.35, "g": 0.35}
-        edges = VGroup(*[(ArcBetweenPoints(gpos[u], gpos[v], angle=bend[k]) if bend[k] else Line(gpos[u], gpos[v]))
-                         .set_stroke(SEPIA, 5) for k, (u, v) in BRIDGES.items()])
-        dots = VGroup(*[Dot(p, radius=0.13, color=INK) for p in gpos.values()])
-        degs = VGroup(*[serif(str(DEG[L]), 30, RED_INK, bold=True).next_to(
-            gpos[L], {"A": LEFT, "B": UP, "C": DOWN, "D": RIGHT}[L], buff=0.12) for L in "ABCD"])
+            cm.bridges[k][0].set_fill(RED_INK, opacity=0.45)
+        pts = pts[1:]                        # start on the bank at the first bridge
+        trail = VMobject(stroke_color=RED_INK, stroke_width=9).set_points_as_corners(pts)
+        trail.set_cap_style(CapStyleType.ROUND)
+        start = Dot(pts[0], radius=0.13, color=RED_INK)
+        end = Dot(pts[-1], radius=0.16, color=RED_INK)
+        ring = Circle(radius=0.5, color=RED_INK, stroke_width=7).move_to(cm.bridges["d"])
+        qm = serif("?", 120, RED_INK, bold=True).next_to(ring, DOWN, buff=0.0).shift(DOWN * 0.05)
+        badges = VGroup()
+        for L, pos in (("A", (-1.6, 0.05)), ("B", (1.4, 2.75)), ("C", (2.3, -2.75)), ("D", (4.9, 0.05))):
+            c = Circle(radius=0.3, fill_color=RED_INK, fill_opacity=1, stroke_color=PAPER, stroke_width=3)
+            badges.add(VGroup(c, serif(str(DEG[L]), 34, PAPER, bold=True)).move_to(cm.m(P(*pos))))
         eq = MathTex(r"3+2+2+2=9>8", font_size=60, color=RED_INK)
-        eq.scale_to_fit_width(4.2).move_to(P(-3.8, -3.0))
-        self.add(arrow, edges, dots, degs)
-        self.add(eq)
+        eq.scale_to_fit_width(4.6).move_to(P(-3.4, -2.75))
+        self.add(cm.base, cm.bridge_group, trail, start, end, ring, qm, badges, eq)
 
-        eu = euler_cameo(0.6).move_to([0.95, 2.35, 0])
-        name = VGroup(serif("Leonhard", 46, INK, bold=True), serif("Euler", 46, INK, bold=True),
-                      serif("mathematician · aged 28", 26, SEPIA, italic=True)).arrange(DOWN, buff=0.06,
+        # right: the question, Euler, the hook
+        eu = euler_cameo(0.5).move_to([1.15, 2.6, 0])
+        name = VGroup(serif("Leonhard Euler", 38, INK, bold=True),
+                      serif("Königsberg puzzle · 1735", 24, SEPIA, italic=True)).arrange(DOWN, buff=0.06,
                                                                                     aligned_edge=LEFT)
-        name.next_to(eu, RIGHT, buff=0.3)
-        t1 = serif("Seven Bridges,", 76, INK, bold=True)
-        t2 = serif("No Way Across", 76, RED_INK, bold=True)
-        title = VGroup(t1, t2).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
-        hook = VGroup(serif("372 walks", 48, INK, bold=True), MathTex(r"\rightarrow", font_size=74, color=RED_INK),
-                      serif("all fail", 48, RED_INK, bold=True)).arrange(RIGHT, buff=0.2)
-        subs = VGroup(serif("the proof that needed only counting", 28, INK, italic=True),
-                      serif("the first result of graph theory", 28, SEPIA, italic=True),
-                      serif("Königsberg · Saint Petersburg, 1735", 26, FADED, italic=True)) \
-            .arrange(DOWN, buff=0.1, aligned_edge=LEFT)
-        hook.next_to(title, DOWN, buff=0.34, aligned_edge=LEFT)
-        subs.next_to(hook, DOWN, buff=0.3, aligned_edge=LEFT)
-        block = VGroup(title, hook, subs)
+        name.next_to(eu, RIGHT, buff=0.25)
+        t1 = serif("Can You Cross", 70, INK, bold=True)
+        t2 = serif("Every Bridge", 70, INK, bold=True)
+        t3 = serif("Just Once?", 84, RED_INK, bold=True)
+        title = VGroup(t1, t2, t3).arrange(DOWN, buff=0.1, aligned_edge=LEFT)
+        hook = MarkupText(f'Euler proved: <span foreground="{RED_INK}">never.</span>', font=SERIF, font_size=40,
+                          color=INK, weight=BOLD)       # one line of type, so the two words share a baseline
+        sub = serif("the puzzle that started graph theory", 27, FADED, italic=True)
+        block = VGroup(title, hook, sub)
+        hook.next_to(title, DOWN, buff=0.32, aligned_edge=LEFT)
+        sub.next_to(hook, DOWN, buff=0.18, aligned_edge=LEFT)
         block.scale_to_fit_width(min(block.width, 6.0))
-        block.move_to([3.4, -0.75, 0]).align_to(np.array([0.35, 0, 0]), LEFT)
+        block.move_to([3.55, -0.75, 0]).align_to(np.array([0.55, 0, 0]), LEFT)
         self.add(block, eu, name)
 
 
@@ -688,7 +687,7 @@ class SevenBridgesShort(ShortScene):
 
         def say(text):
             self.vo(text)
-            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text, 25)]).arrange(DOWN, buff=0.07)
+            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text.replace("'", "’"), 25)]).arrange(DOWN, buff=0.07)
             if new.width > 3.8:
                 new.scale_to_fit_width(3.8)
             new.move_to([0, -1.85, 0])

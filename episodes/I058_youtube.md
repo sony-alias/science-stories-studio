@@ -1,15 +1,16 @@
 # I058 The Seven Bridges of Königsberg: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261206/I058_konigsberg_bridges.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261206/I058_thumb.png
-Length 4:11 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (35 of 35 lines)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261206/I058_short.mp4 (0:36 · 1080×1920 · narration check passed, 7 of 7 lines)
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-v2/I058_konigsberg_bridges.mp4 (v2: "Euler's" pronounced correctly; first version on video/I058-20261206)
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-v2/I058_thumb.png (v2: "Can you cross every bridge just once?")
+Length 4:10 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (35 of 35 lines)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-v2/I058_short.mp4 (0:36 · 1080×1920 · narration check passed, 7 of 7 lines)
 
 ## Title (66 characters, the limit is 100)
 
 Seven Bridges, No Way Across: How Euler Proved It Just by Counting
 
 Shorter options:
+- Can You Cross Every Bridge Just Once? Euler Proved You Can't
 - The Seven Bridges of Königsberg: Euler's Proof by Counting
 - 372 Walks, All Fail: Euler and the Königsberg Bridges
 
@@ -40,11 +41,11 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 1:14 The letters of 1736
 1:30 Euler's reasoning: a walk as letters
 1:51 Counting the island
-2:28 The rule for any city
-2:58 Dots and lines: the graph
-3:23 Why it matters now
-3:40 Try it yourself
-4:00 Ending
+2:27 The rule for any city
+2:57 Dots and lines: the graph
+3:21 Why it matters now
+3:39 Try it yourself
+3:58 Ending
 
 ## Source links (for your records or a pinned comment; not in the description)
 

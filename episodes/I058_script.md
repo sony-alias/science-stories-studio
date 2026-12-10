@@ -32,7 +32,7 @@ trying every walk, and checked with `assert`s, as is the letter count 3 + 2 + 2 
 21. In Königsberg, the island, land A, has five bridges. So A must appear three times.
 22. B, C and D each touch three bridges, so each must appear twice.
 23. Three, plus two, plus two, plus two. That's nine letters. [pause] But the walk has only eight.
-24. So the walk is impossible. Not hard to find. Impossible.
+24. So the walk isn't just hard to find. [pause] It's impossible.
 25. Nothing here is special to Königsberg. Count the bridges at each piece of land, and look at the odd counts.
 26. If more than two lands have an odd count, no such walk exists. If exactly two do, it must start at one and end at the other. If none do, start anywhere.
 27. Euler proved the first part, and stated the rest. The proof that the walk then always exists came from Carl Hierholzer, and was published after his death, in 1873.
@@ -54,6 +54,18 @@ trying every walk, and checked with `assert`s, as is the letter count 3 + 2 + 2 
 5. A computer can try all three hundred and seventy-two walks. Not one gets past six bridges.
 6. Euler had no computer. He proved it could never work just by counting. But counting what?
 7. The full story is on the channel.
+
+## Revision, 2026-12-10 (owner's review in chat)
+
+- "Euler's" was read as "Euler ess" in three lines (1:21-1:30 caption was fine; the audio at about 2:58, 3:12 and
+  3:18). Cause: the kit's PRONOUNCE has "Euler" but not the possessive, so the "'s" was phonemised on its own as the
+  letter S. Added "Euler's" to this episode's PRONOUNCE and checked the phonemes of every line.
+- Line 24 rewritten as one flowing sentence with a pause ("So the walk isn't just hard to find. It's impossible."),
+  per the Style Notes lesson on runs of short sentences.
+- Subtitles now use the typographic apostrophe.
+- Thumbnail v2: the puzzle as a question ("Can you cross every bridge just once?"), the map larger with the stuck
+  walk, the bridge counts 5, 3, 3, 3 on the lands, the leftover bridge ringed with a red question mark, and Euler's
+  count 3 + 2 + 2 + 2 = 9 > 8.
 
 ## Fact checks
 
