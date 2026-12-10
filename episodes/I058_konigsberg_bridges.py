@@ -628,52 +628,62 @@ class SevenBridges(NarratedScene):
 
 class SevenBridgesThumb(Scene):
     """Still: manim -qh -s episodes/I058_konigsberg_bridges.py SevenBridgesThumb
-    v2 (owner: 'a very interesting clicky thumbnail'). Left: the engraved map, large, with the real stuck walk in red,
-    a red bridge count on every land (5, 3, 3, 3), the one bridge left over ringed with a big red '?', and Euler's count
-    3 + 2 + 2 + 2 = 9 > 8 beneath. Right: the puzzle as a question the viewer wants to try, Euler's cameo, the hook."""
-
+    v3 (owner, 2026-12-10: 'a better interesting thumbnail'): a big map with the real stuck walk in red, the one
+    leftover bridge ringed with a red '?', an IMPOSSIBLE stamp, '7 Bridges. 1 Walk?' and Euler's cameo."""
     def construct(self):
         self.camera.background_color = PAPER
         paper, frame = paper_background()
         self.add(paper, frame)
-        cm = CityMap(scale=0.5, shift=P(-3.3, 0.6))
-        pts = cm.walk_path()
+        cm = CityMap(scale=0.66, shift=P(-1.75, -0.25))
+        pts = cm.walk_path()[1:]
         for k in "acgebf":
             cm.bridges[k][0].set_fill(RED_INK, opacity=0.45)
-        pts = pts[1:]                        # start on the bank at the first bridge
-        trail = VMobject(stroke_color=RED_INK, stroke_width=9).set_points_as_corners(pts)
-        trail.set_cap_style(CapStyleType.ROUND)
-        start = Dot(pts[0], radius=0.13, color=RED_INK)
-        end = Dot(pts[-1], radius=0.16, color=RED_INK)
-        ring = Circle(radius=0.5, color=RED_INK, stroke_width=7).move_to(cm.bridges["d"])
-        qm = serif("?", 120, RED_INK, bold=True).next_to(ring, DOWN, buff=0.0).shift(DOWN * 0.05)
-        badges = VGroup()
-        for L, pos in (("A", (-1.6, 0.05)), ("B", (1.4, 2.75)), ("C", (2.3, -2.75)), ("D", (4.9, 0.05))):
-            c = Circle(radius=0.3, fill_color=RED_INK, fill_opacity=1, stroke_color=PAPER, stroke_width=3)
-            badges.add(VGroup(c, serif(str(DEG[L]), 34, PAPER, bold=True)).move_to(cm.m(P(*pos))))
-        eq = MathTex(r"3+2+2+2=9>8", font_size=60, color=RED_INK)
-        eq.scale_to_fit_width(4.6).move_to(P(-3.4, -2.75))
-        self.add(cm.base, cm.bridge_group, trail, start, end, ring, qm, badges, eq)
+        tr = VMobject(stroke_color=RED_INK, stroke_width=12).set_points_as_corners(pts)
+        tr.set_cap_style(CapStyleType.ROUND)
+        ring = Circle(radius=0.62, color=RED_INK, stroke_width=9).move_to(cm.bridges["d"])
+        qm = serif("?", 110, RED_INK, bold=True).next_to(ring, DOWN, buff=0.02)
+        self.add(cm.base, cm.bridge_group, tr, Dot(pts[0], radius=0.16, color=RED_INK),
+                 Dot(pts[-1], radius=0.22, color=RED_INK), ring, qm)
+        word = serif("IMPOSSIBLE", 84, RED_INK, bold=True)
+        st = VGroup(RoundedRectangle(corner_radius=0.1, width=word.width + 0.6, height=word.height + 0.45,
+                                     color=RED_INK, stroke_width=9, fill_color=PAPER, fill_opacity=0.82),
+                    RoundedRectangle(corner_radius=0.08, width=word.width + 0.38, height=word.height + 0.25,
+                                     color=RED_INK, stroke_width=3), word).rotate(-8 * DEGREES)
+        st.scale_to_fit_width(6.4).move_to(P(2.85, -2.55))
+        t = VGroup(serif("7 Bridges.", 90, INK, bold=True), serif("1 Walk?", 90, RED_INK, bold=True)) \
+            .arrange(RIGHT, buff=0.4)
+        t.scale_to_fit_width(min(t.width, 9.6)).move_to(P(-1.55, 2.85))
+        eu = euler_cameo(0.62).move_to(P(5.35, 2.25))
+        nm = VGroup(serif("Euler", 42, INK, bold=True), serif("proved it, 1735", 26, SEPIA, italic=True)) \
+            .arrange(DOWN, buff=0.04).next_to(eu, DOWN, buff=0.12)
+        self.add(t, eu, nm, st)
 
-        # right: the question, Euler, the hook
-        eu = euler_cameo(0.5).move_to([1.15, 2.6, 0])
-        name = VGroup(serif("Leonhard Euler", 38, INK, bold=True),
-                      serif("Königsberg puzzle · 1735", 24, SEPIA, italic=True)).arrange(DOWN, buff=0.06,
-                                                                                    aligned_edge=LEFT)
-        name.next_to(eu, RIGHT, buff=0.25)
-        t1 = serif("Can You Cross", 70, INK, bold=True)
-        t2 = serif("Every Bridge", 70, INK, bold=True)
-        t3 = serif("Just Once?", 84, RED_INK, bold=True)
-        title = VGroup(t1, t2, t3).arrange(DOWN, buff=0.1, aligned_edge=LEFT)
-        hook = MarkupText(f'Euler proved: <span foreground="{RED_INK}">never.</span>', font=SERIF, font_size=40,
-                          color=INK, weight=BOLD)       # one line of type, so the two words share a baseline
-        sub = serif("the puzzle that started graph theory", 27, FADED, italic=True)
-        block = VGroup(title, hook, sub)
-        hook.next_to(title, DOWN, buff=0.32, aligned_edge=LEFT)
-        sub.next_to(hook, DOWN, buff=0.18, aligned_edge=LEFT)
-        block.scale_to_fit_width(min(block.width, 6.0))
-        block.move_to([3.55, -0.75, 0]).align_to(np.array([0.55, 0, 0]), LEFT)
-        self.add(block, eu, name)
+
+class SevenBridgesThumbChallenge(Scene):
+    """Alternative thumbnail (manim -qh -s ... SevenBridgesThumbChallenge): a challenge. Big clean map, a pencil walk started, 'Try it.' and the honest catch."""
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        cm = CityMap(scale=0.78, shift=P(0.05, -0.55))
+        self.add(cm.base, cm.bridge_group)
+        rng = np.random.default_rng(1)
+        pts = cm.walk_path()[1:6]
+        tr = VMobject(stroke_color=RED_INK, stroke_width=10).set_points_as_corners(pts)
+        tr.set_cap_style(CapStyleType.ROUND)
+        pencil = VGroup(Polygon(P(0, 0), P(0.22, 0.75), P(-0.22, 0.75), fill_color=PAPER_DARK, fill_opacity=1,
+                                stroke_color=INK, stroke_width=3),
+                        Polygon(P(0, 0), P(0.07, 0.23), P(-0.07, 0.23), fill_color=INK, fill_opacity=1, stroke_width=0),
+                        Rectangle(width=0.44, height=1.7, fill_color=RED_INK, fill_opacity=1, stroke_color=INK,
+                                  stroke_width=3).move_to(P(0, 1.6))).rotate(-28 * DEGREES, about_point=ORIGIN) \
+            .shift(pts[-1])
+        self.add(tr, Dot(pts[0], radius=0.14, color=RED_INK), pencil)
+        top = VGroup(serif("Cross every bridge", 74, INK, bold=True), serif("exactly once.", 74, RED_INK, bold=True)) \
+            .arrange(RIGHT, buff=0.35).move_to(P(0, 3.0))
+        top.scale_to_fit_width(min(top.width, 12.6))
+        go = serif("Go.", 110, RED_INK, bold=True).move_to(P(5.3, -2.75))
+        catch = serif("(Euler, 1735: you can't.)", 34, INK, italic=True).move_to(P(-3.6, -3.05))
+        self.add(top, go, catch)
 
 
 class SevenBridgesShort(ShortScene):

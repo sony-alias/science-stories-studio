@@ -1,7 +1,7 @@
 # I058 The Seven Bridges of Königsberg: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-v2/I058_konigsberg_bridges.mp4 (v2: "Euler's" pronounced correctly; first version on video/I058-20261206)
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-v2/I058_thumb.png (v2: "Can you cross every bridge just once?")
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-thumb3/I058_thumb.png (v3: "7 Bridges. 1 Walk?", the stuck walk, IMPOSSIBLE stamp; alternative "Cross every bridge exactly once. Go." in I058_thumb_challenge.png on the same branch, good for a thumbnail A/B test; v2 on video/I058-20261210-v2)
 Length 4:10 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (35 of 35 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I058-20261210-v2/I058_short.mp4 (0:36 · 1080×1920 · narration check passed, 7 of 7 lines)
 

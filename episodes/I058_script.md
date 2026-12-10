@@ -67,6 +67,10 @@ trying every walk, and checked with `assert`s, as is the letter count 3 + 2 + 2 
   walk, the bridge counts 5, 3, 3, 3 on the lands, the leftover bridge ringed with a red question mark, and Euler's
   count 3 + 2 + 2 + 2 = 9 > 8.
 
+- Thumbnail v3 (owner asked for a better, more interesting one): "7 Bridges. 1 Walk?" over a big map with the real
+  stuck walk, the leftover bridge ringed with a red question mark, an IMPOSSIBLE stamp and Euler's cameo ("proved it,
+  1735"). Alternative challenge version: "Cross every bridge exactly once. Go." with "(Euler, 1735: you can't.)".
+
 ## Fact checks
 
 - Euler presented his paper to the St Petersburg Academy on 26 August 1735 (Hopkins & Wilson; Wikipedia). It was
