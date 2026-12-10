@@ -31,6 +31,7 @@ PRONOUNCE.update({
     "Neumann": "nˈɔɪmɑːn",
     "arterioles": "ɑːɹtˈɪɹioʊlz",
     "poise": "pwˈɑːz",
+    "IV line": "ˌaɪvˈiː lˈaɪn",
 })
 
 # ---------------- the law, checked ----------------
@@ -490,41 +491,131 @@ class PoiseuilleFlow(NarratedScene):
         tube.on.set_value(0.0)
         self.play(FadeOut(tube.dots), run_time=0.4)
         tube.stop()
-        # third: a rod of water
-        rod_r = 0.6
-        rod = Rectangle(width=4.0, height=2 * rod_r, fill_color=BLUE_INK, fill_opacity=0.25, stroke_color=BLUE_INK,
-                        stroke_width=3).move_to(P(1.0, 0.4))
-        push = Arrow(P(-2.3, 0.4), P(-1.05, 0.4), buff=0, color=INK, stroke_width=6)
-        push_l = note("push on the end ∝ r²", 19, INK).move_to(P(-3.2, -0.3))
-        drag = VGroup(*[Arrow(P(x + 0.5, 0.4 + s * rod_r), P(x - 0.2, 0.4 + s * rod_r), buff=0, color=RED_INK,
-                              stroke_width=3, max_tip_length_to_length_ratio=0.3) for x in (0, 1, 2) for s in (-1, 1)])
-        drag_l = note("drag on the side ∝ r × (drag per bit)", 19, RED_INK).move_to(P(3.7, -1.35))
-        line("Third, why that shape? Picture a rod of water running down the middle. The pressure pushes on its end. "
-             "The water around it drags on its side.", FadeOut(prof), FadeOut(para), FadeIn(rod), run_time=0.8)
+        # third: nested sleeves of water. A core of radius r is pushed on its end (area pi r^2) and held back on its
+        # side (length 2 pi r L), so the rub per unit side grows in step with r; in a viscous liquid the slip rate
+        # between sleeves is proportional to the rub, and adding the slips from the wall inwards gives
+        # u = umax (1 - r^2/R^2).
+        self.play(FadeOut(prof), FadeOut(para), FadeOut(VGroup(tube.water, tube.walls)), run_time=0.6)
+        TX, TL, TR, TY = -2.4, 6.6, 1.25, 0.4
+        st = FlowTube(P(TX, TY), L=TL, R=TR, n=0)
+        sleeves = VGroup(*[DashedLine(P(TX - TL / 2, TY + s * f * TR), P(TX + TL / 2, TY + s * f * TR), color=FADED,
+                                      stroke_width=1.6, dash_length=0.1)
+                           for f in (0.2, 0.4, 0.6, 0.8) for s in (-1, 1)])
+        tt = ValueTracker(0.0)
+        dye_y = np.linspace(-1, 1, 41)
+        x_dye = TX - TL / 2 + 0.5
+
+        def dye():
+            pts = [P(x_dye + 3.6 * (1 - y * y) * tt.get_value(), TY + y * TR) for y in dye_y]
+            return VMobject(color=RED_INK, stroke_width=5).set_points_as_corners(pts)
+        dye_m = always_redraw(dye)
+        line("Now the third step. Why do the speeds follow that particular curve, and not some other one?",
+             FadeIn(st), run_time=0.8)
+        self.vo_wait()
+        line("Think of the water as thin sleeves, one inside the other, like the tubes of a telescope. Each sleeve "
+             "slides along inside the one around it.", FadeIn(sleeves), run_time=0.9)
         part_wait(0.3)
-        self.play(GrowArrow(push), FadeIn(push_l), run_time=0.7)
+        self.play(FadeIn(dye_m), run_time=0.4)
+        self.play(tt.animate.set_value(0.5), run_time=2.0, rate_func=linear)
+        self.vo_wait()
+        self.play(tt.animate.set_value(0.0), FadeOut(dye_m), run_time=0.6)
+        dye_m.clear_updaters()
+        self.remove(dye_m)
+        # one core, and its end seen as a circle
+        rc = ValueTracker(0.4)
+
+        def core():
+            r = rc.get_value() * TR
+            return Rectangle(width=TL - 1.6, height=2 * r, fill_color=BLUE_INK, fill_opacity=0.28,
+                             stroke_color=BLUE_INK, stroke_width=3).move_to(P(TX + 0.4, TY))
+        core_m = always_redraw(core)
+        line("Pick out the core of water inside one of these sleeves, and ask what keeps it moving at a steady speed.",
+             FadeIn(core_m), run_time=0.8)
+        self.vo_wait()
+        dx, dy = 3.4, 0.9
+        disk_a = Circle(radius=0.45, fill_color=BLUE_INK, fill_opacity=0.35, stroke_color=BLUE_INK,
+                        stroke_width=3).move_to(P(dx, dy))
+        lab_a = note("its end, cut across", 18, INK).next_to(disk_a, UP, buff=0.15)
+
+        def push_arrow():
+            r = rc.get_value() * TR
+            x0 = TX - TL / 2 + 0.8
+            return Arrow(P(x0 - 1.0, TY), P(x0, TY), buff=0, color=INK,
+                         stroke_width=4 + 6 * rc.get_value(), max_tip_length_to_length_ratio=0.3)
+        push_m = always_redraw(push_arrow)
+        line("The pressure pushes on its flat end, the circle you would see if you cut straight across it. The bigger "
+             "that circle, the bigger the push.", FadeIn(disk_a), FadeIn(lab_a), run_time=0.8)
+        part_wait(0.35)
+        self.play(FadeIn(push_m), run_time=0.6)
+        self.vo_wait()
+
+        def rubs():
+            r = rc.get_value() * TR
+            g = VGroup()
+            for x in np.linspace(TX - 1.6, TX + 2.4, 4):
+                for sgn in (-1, 1):
+                    g.add(Arrow(P(x + 0.45, TY + sgn * r), P(x - 0.25, TY + sgn * r), buff=0, color=RED_INK,
+                                stroke_width=3, max_tip_length_to_length_ratio=0.3))
+            return g
+        rub_m = always_redraw(rubs)
+        line("Holding it back is the rubbing of the sleeve around it, all along its side.", FadeIn(rub_m),
+             run_time=0.8)
+        self.vo_wait()
+        disk_b = Circle(radius=0.9, fill_color=BLUE_INK, fill_opacity=0.35, stroke_color=BLUE_INK,
+                        stroke_width=3).move_to(P(dx + 2.0, dy - 0.1))
+        quarters = VGroup(*[Circle(radius=0.45, stroke_color=BLUE_INK, stroke_width=1.2).move_to(
+            disk_b.get_center() + 0.45 * np.array([sx, sy, 0])) for sx in (-1, 1) for sy in (-1, 1)])
+        lab_b = note("core twice as wide", 18, INK).next_to(disk_b, UP, buff=0.15)
+        area4 = serif("end area × 4 → push × 4", 24, INK, bold=True).move_to(P(4.4, -0.75))
+        line("Now take a core twice as wide. Its end circle has four times the area, so the push is four times as "
+             "big.", rc.animate.set_value(0.8), FadeIn(disk_b), FadeIn(lab_b), run_time=1.6)
         part_wait(0.3)
-        self.play(LaggedStart(*[GrowArrow(a) for a in drag], lag_ratio=0.1), FadeIn(drag_l), run_time=0.9)
+        self.play(FadeIn(quarters), FadeIn(area4), run_time=0.8)
         self.vo_wait()
-        rod2 = Rectangle(width=4.0, height=2 * 1.1, fill_color=BLUE_INK, fill_opacity=0.18, stroke_color=BLUE_INK,
-                         stroke_width=3).move_to(P(1.0, 0.4))
-        concl = note("so the drag per bit of side must grow ∝ r", 20, RED_INK).move_to(P(0, -2.35))
-        line("For the rod to move steadily, the drag must balance the push. The end's area grows with the radius "
-             "squared, but the side grows only with the radius.", Transform(rod, rod2), run_time=1.4)
-        part_wait(0.4)
-        self.play(Transform(rod, Rectangle(width=4.0, height=2 * rod_r, fill_color=BLUE_INK, fill_opacity=0.25,
-                                           stroke_color=BLUE_INK, stroke_width=3).move_to(P(1.0, 0.4))), run_time=1.0)
+        rim_a = Circle(radius=0.45, stroke_color=RED_INK, stroke_width=5).move_to(disk_a)
+        rim_b = Circle(radius=0.9, stroke_color=RED_INK, stroke_width=5).move_to(disk_b)
+        side2 = serif("side around × 2", 24, RED_INK, bold=True).move_to(P(4.4, -1.3))
+        rub2 = serif("so each bit must rub × 2", 24, RED_INK, bold=True).move_to(P(4.4, -1.85))
+        line("But the distance around its side is only twice as long. So to hold back four times the push with only "
+             "twice the side, each bit of the side must rub twice as hard.", FadeOut(quarters), Create(rim_a),
+             Create(rim_b), run_time=1.2)
+        part_wait(0.25)
+        self.play(FadeIn(side2), run_time=0.6)
+        part_wait(0.45)
+        self.play(FadeIn(rub2), run_time=0.6)
         self.vo_wait()
-        line("So the drag on each bit of side must grow in step with the radius. The further out you go, the more "
-             "steeply the speed must change.", FadeIn(concl), run_time=0.8)
+        line("So the further a sleeve is from the centre, the harder it is rubbed. And in a sticky liquid, rubbing "
+             "harder means sliding faster. Each sleeve slips past its neighbour faster the further out it is.",
+             FadeOut(VGroup(push_m, rub_m, core_m)), run_time=0.8)
+        push_m.clear_updaters()
+        rub_m.clear_updaters()
+        core_m.clear_updaters()
+        self.remove(push_m, rub_m, core_m)
+        # slip between neighbouring sleeves: proportional to radius; drawn as small offsets at the sleeve lines
+        slip_x = TX + 0.5
+        slips = VGroup()
+        for f in (0.2, 0.4, 0.6, 0.8, 1.0):
+            for sgn in (-1, 1):
+                ln = 0.15 + 0.9 * f
+                slips.add(Arrow(P(slip_x - ln / 2, TY + sgn * (f - 0.1) * TR),
+                                P(slip_x + ln / 2, TY + sgn * (f - 0.1) * TR), buff=0, color=SEPIA,
+                                stroke_width=3, max_tip_length_to_length_ratio=0.25))
+        slip_l = note("slip between neighbours", 17, SEPIA).next_to(st, DOWN, buff=0.15).set_x(slip_x)
+        part_wait(0.45)
+        self.play(LaggedStart(*[GrowArrow(a) for a in slips], lag_ratio=0.06), FadeIn(slip_l), run_time=1.2)
         self.vo_wait()
-        prof2 = tube.profile(-2.0, scale=2.4, n=11)
-        line("Speed zero at the wall, changing more and more steeply as you go out from the middle. That is exactly a "
-             "parabola.", FadeOut(VGroup(rod, push, push_l, drag, drag_l, concl)), run_time=0.8)
+        dye_m2 = always_redraw(dye)
+        prof2 = st.profile(x_dye, scale=1.8, n=11)
+        line("Now add up the slips, starting from zero at the wall. Big slips near the wall, tiny ones near the "
+             "middle. Together they make exactly this curve. A parabola.",
+             FadeOut(VGroup(disk_a, disk_b, lab_a, lab_b, rim_a, rim_b, area4, side2, rub2)), run_time=0.8)
+        self.add(dye_m2)
+        self.play(tt.animate.set_value(0.5), run_time=2.2, rate_func=linear)
         part_wait(0.3)
-        self.play(Create(prof2[1]), LaggedStart(*[GrowArrow(a) for a in prof2[0]], lag_ratio=0.06), run_time=1.4)
+        self.play(LaggedStart(*[GrowArrow(a) for a in prof2[0]], lag_ratio=0.06), run_time=1.2)
         self.vo_wait()
-        self.play(clear(), FadeOut(VGroup(tube.water, tube.walls, prof2, why)), run_time=0.8)
+        dye_m2.clear_updaters()
+        self.play(clear(), FadeOut(VGroup(st, sleeves, dye_m2, prof2, slips, slip_l, why)), run_time=0.8)
 
         # ================= twice as wide =================
         ta = FlowTube(P(-3.0, 1.6), L=5.2, R=0.45, n=10, vmax=0.5)
@@ -533,8 +624,8 @@ class PoiseuilleFlow(NarratedScene):
         pb = tb.profile(-4.6, scale=2.4, n=11)
         la = note("width 1", 20, INK).next_to(ta, LEFT, buff=0.2)
         lb = note("width 2", 20, INK).next_to(tb, LEFT, buff=0.2)
-        line("Now make the tube twice as wide. The wall is twice as far from the centre, and the speed keeps building "
-             "over that whole distance, twice as steeply by the end.", FadeIn(ta.water), FadeIn(ta.walls),
+        line("Now make the whole tube twice as wide. There are twice as many sleeves between the wall and the "
+             "centre, and at matching places each one slips twice as fast.", FadeIn(ta.water), FadeIn(ta.walls),
              FadeIn(la), FadeIn(pa), run_time=1.0)
         part_wait(0.3)
         self.play(FadeIn(tb.water), FadeIn(tb.walls), FadeIn(lb), run_time=0.7)
@@ -629,15 +720,23 @@ class PoiseuilleFlow(NarratedScene):
         self.play(rad.animate.set_value(1.0), run_time=1.6)
         self.play(rad.animate.set_value(0.9), run_time=1.2)
         self.vo_wait()
-        cav = VGroup(note("real vessels stretch", 20, INK), note("the flow pulses with each beat", 20, INK),
-                     note("blood is full of cells", 20, INK), serif("a guide, not an exact rule", 24, RED_INK,
-                                                                     bold=True)) \
-            .arrange(DOWN, buff=0.1, aligned_edge=LEFT).move_to(P(3.3, -1.9))
-        line("Real blood is not water, though. Vessels stretch, the flow pulses with each heartbeat, and blood is full "
-             "of cells. So here, Poiseuille's law is a guide, not an exact rule.",
-             FadeOut(rdec), FadeOut(fb), run_time=0.8)
-        part_wait(0.2)
-        self.play(FadeIn(cav, lag_ratio=0.3), run_time=1.4)
+        cav = VGroup(note("real vessels stretch", 22, INK), note("the flow pulses with each beat", 22, INK),
+                     note("blood is crowded with cells", 22, INK), serif("a guide, not an exact rule", 26, RED_INK,
+                                                                        bold=True)) \
+            .arrange(DOWN, buff=0.16, aligned_edge=LEFT).move_to(P(3.3, -1.0))
+        line("Real blood is not water, though.", FadeOut(rdec), FadeOut(fb), run_time=0.8)
+        self.vo_wait()
+        self.wait(0.3)
+        line("Real vessels stretch a little with every heartbeat.", FadeIn(cav[0]), run_time=0.8)
+        self.vo_wait()
+        self.wait(0.3)
+        line("The flow does not run steadily. It pulses.", FadeIn(cav[1]), run_time=0.8)
+        self.vo_wait()
+        self.wait(0.3)
+        line("And blood is not a simple liquid. It is crowded with cells.", FadeIn(cav[2]), run_time=0.8)
+        self.vo_wait()
+        self.wait(0.3)
+        line("So for blood, Poiseuille's law is a guide, not an exact rule.", FadeIn(cav[3]), run_time=0.8)
         self.vo_wait()
         ves.clear_updaters()
         self.play(clear(), FadeOut(VGroup(ves, ml, vl, cav)), run_time=0.8)
@@ -723,17 +822,85 @@ class PoiseuilleFlow(NarratedScene):
         part_wait(0.5)
         self.play(FadeIn(last[2]), run_time=0.8)
         self.vo_wait()
+        self.wait(0.5)
+        self.play(clear(), FadeOut(VGroup(jp, last)), run_time=0.8)
+
+        # ================= far beyond the body =================
+        head2 = serif("From biology to rockets to computers", 34, RED_INK, bold=True).move_to(P(0, 2.85))
+        cx = [-4.65, -1.55, 1.55, 4.65]
+        iy = 0.75
+        # IV drip (schematic)
+        iv = VGroup(RoundedRectangle(corner_radius=0.15, width=0.9, height=1.2, fill_color=WATER, fill_opacity=0.7,
+                                     stroke_color=INK, stroke_width=2.5).move_to(P(cx[0], iy + 0.6)),
+                    Line(P(cx[0], iy), P(cx[0], iy - 0.35), color=INK, stroke_width=2.5),
+                    Rectangle(width=0.22, height=0.4, stroke_color=INK, stroke_width=2).move_to(P(cx[0], iy - 0.55)),
+                    Dot(P(cx[0], iy - 0.55), radius=0.05, color=BLUE_INK),
+                    VMobject(color=INK, stroke_width=2.5).set_points_smoothly(
+                        [P(cx[0], iy - 0.75), P(cx[0] + 0.1, iy - 1.2), P(cx[0] + 0.6, iy - 1.4),
+                         P(cx[0] + 1.0, iy - 1.3)]))
+        # rocket injector and chamber (schematic)
+        r0 = cx[1]
+        rocket = VGroup(
+            Polygon(P(r0 - 0.5, iy + 0.9), P(r0 + 0.5, iy + 0.9), P(r0 + 0.5, iy - 0.2), P(r0 + 0.2, iy - 0.5),
+                    P(r0 + 0.55, iy - 1.3), P(r0 - 0.55, iy - 1.3), P(r0 - 0.2, iy - 0.5), P(r0 - 0.5, iy - 0.2),
+                    fill_color=PAPER_DARK, fill_opacity=1, stroke_color=INK, stroke_width=2.5),
+            Line(P(r0 - 0.5, iy + 0.6), P(r0 + 0.5, iy + 0.6), color=INK, stroke_width=3),
+            *[Arrow(P(r0 + x, iy + 0.62), P(r0 + x, iy + 0.2), buff=0, color=RED_INK, stroke_width=2.5,
+                    max_tip_length_to_length_ratio=0.35) for x in (-0.3, -0.1, 0.1, 0.3)])
+        # chip with cooling channels (schematic)
+        c0 = cx[2]
+        chip = VGroup(Square(1.6, fill_color=PAPER_DARK, fill_opacity=1, stroke_color=INK, stroke_width=2.5)
+                      .move_to(P(c0, iy)),
+                      *[Rectangle(width=1.4, height=0.07, fill_color=WATER_DEEP, fill_opacity=1, stroke_width=0)
+                        .move_to(P(c0, iy - 0.55 + 0.22 * k)) for k in range(6)],
+                      Arrow(P(c0 - 1.2, iy), P(c0 - 0.85, iy), buff=0, color=BLUE_INK, stroke_width=3),
+                      Arrow(P(c0 + 0.85, iy), P(c0 + 1.2, iy), buff=0, color=BLUE_INK, stroke_width=3))
+        # simulation code (schematic)
+        k0 = cx[3]
+        code = VGroup(RoundedRectangle(corner_radius=0.08, width=2.3, height=1.6, fill_color=PAPER_DARK,
+                                       fill_opacity=1, stroke_color=INK, stroke_width=2.5).move_to(P(k0, iy)),
+                      Text("run test:", font="DejaVu Sans Mono", font_size=15, color=INK).move_to(P(k0 - 0.3, iy + 0.4)),
+                      Text("Poiseuille flow", font="DejaVu Sans Mono", font_size=15, color=INK)
+                      .move_to(P(k0, iy + 0.05)),
+                      Text("matches ✓", font="DejaVu Sans Mono", font_size=15, color=RED_INK)
+                      .move_to(P(k0 - 0.15, iy - 0.35)))
+        labs = VGroup(*[note(t, 19, INK).move_to(P(x, -0.95)) for t, x in
+                        zip(["medicine: IV drips", "rockets: injector holes", "computers: chip cooling",
+                             "fluid simulation code"], cx)])
+        icons = [iv, rocket, chip, code]
+        line("And the rule he found reaches far beyond our bodies.", FadeIn(head2), run_time=0.8)
+        self.vo_wait()
+        line("In hospitals, it tells doctors how fast fluid will drip through an IV line, and how much a wider tube "
+             "helps.", FadeIn(icons[0]), FadeIn(labs[0]), run_time=0.8)
+        self.vo_wait()
+        line("Rocket engineers, sizing the tiny holes that spray propellant into an engine, had to learn when the flow "
+             "through them stays smooth, like Poiseuille's, and when it breaks up.", FadeIn(icons[1]),
+             FadeIn(labs[1]), run_time=0.8)
+        self.vo_wait()
+        line("Computer chips can be cooled by water pumped through tiny channels, where the flow stays smooth, just "
+             "as in his tubes.", FadeIn(icons[2]), FadeIn(labs[2]), run_time=0.8)
+        self.vo_wait()
+        line("And people who write software to simulate flowing fluids still test it on Poiseuille's flow, because "
+             "its exact answer is known.", FadeIn(icons[3]), FadeIn(labs[3]), run_time=0.8)
+        self.vo_wait()
+        sch2 = note("schematics", 15).move_to(P(0, -1.55))
+        law2 = MathTex(r"Q \propto D^{4}", font_size=48, color=RED_INK).move_to(P(0, -2.2))
+        line("Wherever a liquid creeps smoothly through a narrow tube, the fourth power is in charge.",
+             FadeIn(law2), FadeIn(sch2), run_time=0.8)
+        self.vo_wait()
         line("And that law is at work in every one of us.", run_time=0.7)
         self.vo_wait()
         self.wait(0.8)
-        self.play(clear(), FadeOut(VGroup(jp, last)), run_time=0.8)
+        self.play(clear(), FadeOut(VGroup(head2, *icons, labs, law2, sch2)), run_time=0.8)
 
         end = VGroup(serif("Science Stories", 40, INK),
                      ornament(2.6),
                      note("story after Olivier Darrigol, Worlds of Flow (2005) · sources in the episode notes", 17),
                      note("facts checked against the Dictionary of Scientific Biography (Encyclopedia.com); Wikipedia;", 16),
                      note("University of Arizona, Mathematics and Biology; StatPearls; University of Minnesota, "
-                          "Atlas of Human Cardiac Anatomy", 16),
+                          "Atlas of Human Cardiac Anatomy;", 16),
+                     note("Riebling and Powell, JPL technical report (1969); Phillips, Lincoln Laboratory Journal (1988); Bacza et al., arXiv",
+                          16),
                      note("silhouettes stylised · gauge, capillary rig, vessels and straws are schematics · profiles "
                           "and ratios computed from the law · Manim · synthetic narration", 15)
                      ).arrange(DOWN, buff=0.22).move_to([0, 0.3, 0])
@@ -853,3 +1020,136 @@ class PoiseuilleShort(ShortScene):
         self.play(FadeOut(caption[0]), run_time=0.4)
         self.play(FadeIn(chan), run_time=0.6)
         self.wait(3.2)
+
+
+# ---------------- thumbnail options (owner's review, 2026-12-10) ----------------
+BLOOD_LIGHT = "#c98a7c"
+
+
+def thumb_text(lines1, hook, subs, width=6.1):
+    """Right-hand block in the channel's thumbnail style."""
+    title = VGroup(*[serif(t, 70, c, bold=True) for t, c in lines1]).arrange(DOWN, buff=0.1, aligned_edge=LEFT)
+    hk = serif(hook, 42, RED_INK, bold=True)
+    sb = VGroup(*[serif(t, 28, c, italic=True) for t, c in subs]).arrange(DOWN, buff=0.1, aligned_edge=LEFT)
+    hk.next_to(title, DOWN, buff=0.32, aligned_edge=LEFT)
+    sb.next_to(hk, DOWN, buff=0.28, aligned_edge=LEFT)
+    block = VGroup(title, hk, sb)
+    block.scale_to_fit_width(min(block.width, width))
+    return block
+
+
+def artery(x0=-6.0, x1=-0.4, y=0.0, R1=1.0, R2=0.5, xm=-3.2):
+    """A vessel that narrows from radius R1 to R2 around xm, drawn with a wall and parabolic profiles inside."""
+    def rad(x):
+        return R2 + (R1 - R2) / (1 + np.exp((x - xm) / 0.35))
+    xs = np.linspace(x0, x1, 80)
+    top = [P(x, y + rad(x)) for x in xs]
+    bot = [P(x, y - rad(x)) for x in xs]
+    fill = Polygon(*top, *bot[::-1], fill_color=BLOOD_LIGHT, fill_opacity=0.9, stroke_width=0)
+    wall_t = VMobject(color=INK, stroke_width=5).set_points_smoothly(top)
+    wall_b = VMobject(color=INK, stroke_width=5).set_points_smoothly(bot)
+    outer_t = VMobject(color=BLOOD, stroke_width=10, stroke_opacity=0.6).set_points_smoothly(
+        [p + UP * 0.1 for p in top])
+    outer_b = VMobject(color=BLOOD, stroke_width=10, stroke_opacity=0.6).set_points_smoothly(
+        [p + DOWN * 0.1 for p in bot])
+
+    def prof(x, scale, n):
+        R = rad(x)
+        g = VGroup()
+        for t in np.linspace(-0.9, 0.9, n):
+            u = scale * (1 - t * t)
+            g.add(Arrow(P(x, y + t * R), P(x + u, y + t * R), buff=0, color=PAPER, stroke_width=4,
+                        max_tip_length_to_length_ratio=0.25, max_stroke_width_to_length_ratio=10))
+        g.add(ParametricFunction(lambda t: P(x + scale * (1 - t * t), y + t * R), t_range=[-1, 1], color=PAPER,
+                                 stroke_width=4))
+        return g
+    return VGroup(fill, outer_t, outer_b, wall_t, wall_b), prof(x0 + 0.4, 2.2, 9), prof(x1 - 1.4, 0.55, 5)
+
+
+class PoiseuilleThumbA(Scene):
+    """Option A: a narrowing artery, its flow profile shrinking; 'Why your blood obeys the fourth power'."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        body, pw, pn = artery(x0=-6.2, x1=-0.5, y=0.5, R1=1.15, R2=0.55, xm=-3.0)
+        self.add(body, pw, pn)
+        self.add(serif("width 2", 26, INK, bold=True).move_to(P(-5.2, 2.05)),
+                 serif("width 1", 26, INK, bold=True).move_to(P(-1.6, 1.6)))
+        self.add(serif("blood flow ÷ 16", 40, RED_INK, bold=True).move_to(P(-3.3, -1.35)))
+        self.add(MathTex(r"Q = k\,\frac{P\,D^{4}}{L}", font_size=48, color=RED_INK).move_to(P(-3.3, -2.55)))
+        block = thumb_text([("Why Your Blood", INK), ("Obeys the", INK), ("Fourth Power", RED_INK)],
+                           "half the width → 1/16 the flow",
+                           [("the forgotten origin of a famous law", INK),
+                            ("he measured the heart, then timed water", SEPIA),
+                            ("Paris, 1828–1841", FADED)])
+        block.move_to([3.5, 0, 0]).align_to(np.array([0.55, 0, 0]), LEFT)
+        self.add(block)
+
+
+class PoiseuilleThumbB(Scene):
+    """Option B: the origin story. A mercury U-tube on an artery -> red arrow -> a hair-thin glass tube timed."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        g, dd = u_gauge(P(-2.2, 1.3), h=2.2, w=0.8)
+        dd.set_value(0.45)
+        g.update()
+        art = Rectangle(width=3.2, height=0.42, fill_color=BLOOD, fill_opacity=0.8, stroke_color=INK,
+                        stroke_width=3).move_to(P(-4.7, 0.45))
+        link = VGroup(Line(P(-3.3, 0.66), P(-3.3, 2.5), color=INK, stroke_width=3),
+                      Line(P(-3.15, 0.66), P(-3.15, 2.35), color=INK, stroke_width=3),
+                      Line(P(-3.3, 2.5), P(-2.5, 2.5), color=INK, stroke_width=3),
+                      Line(P(-3.15, 2.35), P(-2.7, 2.35), color=INK, stroke_width=3),
+                      Rectangle(width=0.13, height=1.8, fill_color=BLOOD, fill_opacity=0.7, stroke_width=0)
+                      .move_to(P(-3.225, 1.55)))
+        heart = serif("the heart: 1828", 26, INK, bold=True).move_to(P(-4.7, 2.75))
+        arrow = Arrow(P(-6.1, 0.1), P(-6.1, -0.9), color=RED_INK, stroke_width=9, buff=0,
+                      max_tip_length_to_length_ratio=0.35)
+        # hair-thin capillary with drops
+        cap = VGroup(Rectangle(width=4.6, height=0.12, fill_color=WATER, fill_opacity=1, stroke_color=INK,
+                               stroke_width=2.5).move_to(P(-3.6, -1.3)),
+                     Circle(radius=0.32, fill_color=WATER, fill_opacity=0.9, stroke_color=INK, stroke_width=2.5)
+                     .move_to(P(-6.1, -1.3)),
+                     *[Dot(P(-1.15, -1.55 - 0.3 * k), radius=0.07, color=BLUE_INK) for k in range(3)])
+        water = serif("then water, in hair-thin glass", 26, INK, italic=True).move_to(P(-3.0, -0.75))
+        eq = MathTex(r"Q = k\,\frac{P\,D^{4}}{L}", font_size=52, color=RED_INK).move_to(P(-3.5, -2.6))
+        self.add(art, link, g, heart, arrow, cap, water, eq)
+        block = thumb_text([("He Measured", INK), ("the Heart,", INK), ("Then Timed Water", RED_INK)],
+                           "and found the fourth power",
+                           [("the little-known origin of", INK), ("the Hagen–Poiseuille law", SEPIA),
+                            ("Paris, 1828–1841", FADED)])
+        block.move_to([3.5, 0, 0]).align_to(np.array([0.55, 0, 0]), LEFT)
+        self.add(block)
+
+
+class PoiseuilleThumbC(Scene):
+    """Option C: a branching vessel tree with a magnifier on one small branch showing the flow profile; big 1/16."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        tree = vessel_tree(P(-6.3, 0.3), depth=5).scale(1.0).move_to(P(-3.6, 0.6))
+        self.add(tree)
+        mc = P(-1.75, -1.3)
+        lens = Circle(radius=1.15, fill_color=PAPER, fill_opacity=1, stroke_color=INK, stroke_width=7).move_to(mc)
+        handle = Line(mc + np.array([0.8, -0.8, 0]), mc + np.array([1.5, -1.5, 0]), color=INK, stroke_width=14)
+        vt = FlowTube(mc, L=1.9, R=0.42, n=0, fill=BLOOD_LIGHT, wall=4)
+        pr = vt.profile(mc[0] - 0.75, scale=1.25, n=7, color=INK)
+        target = Circle(radius=0.3, stroke_color=RED_INK, stroke_width=4).move_to(P(-1.6, 1.55))
+        link = DashedLine(target.get_bottom(), lens.get_top(), color=RED_INK, stroke_width=3)
+        self.add(link, target, lens, vt, pr, handle)
+        big = serif("1/16", 96, RED_INK, bold=True).move_to(P(-5.0, -1.8))
+        small = serif("half as wide", 26, INK, italic=True).next_to(big, UP, buff=0.05)
+        self.add(big, small)
+        block = thumb_text([("Half as Wide,", INK), ("1/16 the Blood", RED_INK)],
+                           "the fourth-power law",
+                           [("why your smallest vessels rule the flow", INK),
+                            ("the forgotten story of Jean Poiseuille", SEPIA),
+                            ("Paris, 1828–1841", FADED)])
+        block.move_to([3.5, 0, 0]).align_to(np.array([0.55, 0, 0]), LEFT)
+        self.add(block)

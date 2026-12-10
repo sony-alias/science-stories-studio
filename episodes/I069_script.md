@@ -44,31 +44,46 @@ straw) is computed from Q = pi P D^4 / (128 mu L) and checked with `assert`s in 
 32. First, water touching the glass does not slide along it. It clings. At the wall, its speed is zero.
 33. Second, water is slightly sticky inside too. Each thin layer drags on its neighbour, so the layers near the wall hold back the ones further in.
 34. So the water moves fastest along the centre line, and slower and slower towards the wall. Drawn out, the speeds make a curve called a parabola.
-35. Third, why that shape? Picture a rod of water running down the middle. The pressure pushes on its end. The water around it drags on its side.
-36. For the rod to move steadily, the drag must balance the push. The end's area grows with the radius squared, but the side grows only with the radius.
-37. So the drag on each bit of side must grow in step with the radius. The further out you go, the more steeply the speed must change.
-38. Speed zero at the wall, changing more and more steeply as you go out from the middle. That is exactly a parabola.
-39. Now make the tube twice as wide. The wall is twice as far from the centre, and the speed keeps building over that whole distance, twice as steeply by the end.
-40. So the water in the middle runs four times as fast.
-41. And the opening has four times the area.
-42. Four times as fast, through four times the area. Sixteen times the flow.
-43. Halve the width, and it is a quarter of the speed through a quarter of the area. One sixteenth.
-44. The full calculation came in 1860, when Eduard Hagenbach and Franz Neumann each derived the law from the equations of fluid flow. It was Hagenbach who named it after Poiseuille.
-45. In their calculation, the constant comes from how sticky the liquid is. Its viscosity. And the old unit of viscosity, the poise, is named after him.
-46. Now back to blood. Your body leans on this law every second.
-47. The smallest arteries, the arterioles, are wrapped in muscle. They are where the circulation meets the greatest share of its resistance.
-48. By the fourth power, a small squeeze goes a long way. By this law, narrow a vessel by about a sixth, and the flow falls by half.
-49. So by tightening and relaxing those tiny muscles, the body sends more blood to where it is needed, and less to where it is not.
-50. Real blood is not water, though. Vessels stretch, the flow pulses with each heartbeat, and blood is full of cells. So here, Poiseuille's law is a guide, not an exact rule.
-51. Try it yourself. Water rushes through a drinking straw far too fast for Poiseuille's law to hold. So use something thick and slow, like clear liquid hand soap.
-52. Take a wide drinking straw and a thin coffee stirrer, about half as wide, and cut them to the same length.
-53. Dip each one in the soap, put a finger over the top, and lift it out full. Hold it upright over a cup, and lift your finger.
-54. Time how long each one takes to empty.
-55. In each tube, the soap pushes itself through by its own weight. By our reasoning, half the width means a quarter of the speed. So the thin one should take about four times as long.
-56. And a quarter of the area, at a quarter of the speed, is one sixteenth of the flow.
-57. Expect rough numbers. Soap clings to the ends, and straws are not perfect tubes. But the difference should be easy to see.
-58. Poiseuille set out to measure the force of the heart. He found his law by stepping away from blood altogether, and timing water through tubes as thin as a hair.
-59. And that law is at work in every one of us.
+35. Now the third step. Why do the speeds follow that particular curve, and not some other one?
+36. Think of the water as thin sleeves, one inside the other, like the tubes of a telescope. Each sleeve slides along inside the one around it.
+37. Pick out the core of water inside one of these sleeves, and ask what keeps it moving at a steady speed.
+38. The pressure pushes on its flat end, the circle you would see if you cut straight across it. The bigger that circle, the bigger the push.
+39. Holding it back is the rubbing of the sleeve around it, all along its side.
+40. Now take a core twice as wide. Its end circle has four times the area, so the push is four times as big.
+41. But the distance around its side is only twice as long. So to hold back four times the push with only twice the side, each bit of the side must rub twice as hard.
+42. So the further a sleeve is from the centre, the harder it is rubbed. And in a sticky liquid, rubbing harder means sliding faster. Each sleeve slips past its neighbour faster the further out it is.
+43. Now add up the slips, starting from zero at the wall. Big slips near the wall, tiny ones near the middle. Together they make exactly this curve. A parabola.
+44. Now make the whole tube twice as wide. There are twice as many sleeves between the wall and the centre, and at matching places each one slips twice as fast.
+45. So the water in the middle runs four times as fast.
+46. And the opening has four times the area.
+47. Four times as fast, through four times the area. Sixteen times the flow.
+48. Halve the width, and it is a quarter of the speed through a quarter of the area. One sixteenth.
+49. The full calculation came in 1860, when Eduard Hagenbach and Franz Neumann each derived the law from the equations of fluid flow. It was Hagenbach who named it after Poiseuille.
+50. In their calculation, the constant comes from how sticky the liquid is. Its viscosity. And the old unit of viscosity, the poise, is named after him.
+51. Now back to blood. Your body leans on this law every second.
+52. The smallest arteries, the arterioles, are wrapped in muscle. They are where the circulation meets the greatest share of its resistance.
+53. By the fourth power, a small squeeze goes a long way. By this law, narrow a vessel by about a sixth, and the flow falls by half.
+54. So by tightening and relaxing those tiny muscles, the body sends more blood to where it is needed, and less to where it is not.
+55. Real blood is not water, though.
+56. Real vessels stretch a little with every heartbeat.
+57. The flow does not run steadily. It pulses.
+58. And blood is not a simple liquid. It is crowded with cells.
+59. So for blood, Poiseuille's law is a guide, not an exact rule.
+60. Try it yourself. Water rushes through a drinking straw far too fast for Poiseuille's law to hold. So use something thick and slow, like clear liquid hand soap.
+61. Take a wide drinking straw and a thin coffee stirrer, about half as wide, and cut them to the same length.
+62. Dip each one in the soap, put a finger over the top, and lift it out full. Hold it upright over a cup, and lift your finger.
+63. Time how long each one takes to empty.
+64. In each tube, the soap pushes itself through by its own weight. By our reasoning, half the width means a quarter of the speed. So the thin one should take about four times as long.
+65. And a quarter of the area, at a quarter of the speed, is one sixteenth of the flow.
+66. Expect rough numbers. Soap clings to the ends, and straws are not perfect tubes. But the difference should be easy to see.
+67. Poiseuille set out to measure the force of the heart. He found his law by stepping away from blood altogether, and timing water through tubes as thin as a hair.
+68. And the rule he found reaches far beyond our bodies.
+69. In hospitals, it tells doctors how fast fluid will drip through an IV line, and how much a wider tube helps.
+70. Rocket engineers, sizing the tiny holes that spray propellant into an engine, had to learn when the flow through them stays smooth, like Poiseuille's, and when it breaks up.
+71. Computer chips can be cooled by water pumped through tiny channels, where the flow stays smooth, just as in his tubes.
+72. And people who write software to simulate flowing fluids still test it on Poiseuille's flow, because its exact answer is known.
+73. Wherever a liquid creeps smoothly through a narrow tube, the fourth power is in charge.
+74. And that law is at work in every one of us.
 
 ## Short
 
@@ -82,6 +97,20 @@ straw) is computed from Q = pi P D^4 / (128 mu L) and checked with `assert`s in 
 8. The full story is on the channel.
 
 ## Decisions
+
+- **v2, owner's review on 2026-12-10 (in the run's session):** "Third, why that shape?" (about 4:09) sounded odd, so it
+  became "Now the third step. Why do the speeds follow that particular curve...". The rod-of-water explanation was
+  unclear, so it was rebuilt: the water as nested sleeves (a telescope); a dye line that bends into the curve; one core
+  pushed on its end and rubbed on its side; a core twice as wide has 4x the end area but only 2x the side, so each bit
+  of side must rub twice as hard; in a sticky liquid rubbing harder means slipping faster, so slips grow with distance
+  from the centre; adding them from the wall gives the parabola; twice the tube = twice as many sleeves, each slipping
+  twice as fast at matching places = 4x the centre speed. The hurried caveat line is now four short lines with pauses.
+  A new ending, at the owner's request, says where the rule reaches beyond biology, using only links found in sources:
+  IV drip rates (Wikipedia, Hagen-Poiseuille equation); rocket-injector holes, where engineers measured when the flow
+  stays laminar (Riebling and Powell, JPL, 1969: "laminar-like flow ... feasible only at Reynolds numbers of 400 or
+  below"); chip cooling in laminar microchannels (Phillips, Lincoln Laboratory Journal, 1988); Poiseuille flow as a
+  standard benchmark for fluid-simulation code (Bacza, Tomczak and Matyka, arXiv 2312.14742). The video does not claim
+  that rocket engines as a whole run on Poiseuille's law. Three thumbnail options added (PoiseuilleThumbA/B/C).
 
 - **The "why" is built from first principles,** in three steps (no slip at the wall; each layer drags its neighbour;
   a force balance on a central rod of water, push on its end ~ r^2 against drag on its side ~ r, so the drag per unit
@@ -142,6 +171,10 @@ straw) is computed from Q = pi P D^4 / (128 mu L) and checked with `assert`s in 
 - University of Arizona, Mathematics and Biology, "Poiseuille: history": https://math.arizona.edu/~system/archives/maw1999/blood/poiseuille/history.htm
 - University of Minnesota, Atlas of Human Cardiac Anatomy, "Blood flow": https://www.vhlab.umn.edu/atlas/physiology-tutorial/blood-flow.shtml
 - StatPearls, vascular resistance and blood flow (article 31012): https://www.statpearls.com/point-of-care/31012
+- Wikipedia, "Hagen-Poiseuille equation" (applications; history): https://en.wikipedia.org/wiki/Hagen%E2%80%93Poiseuille_equation
+- R. W. Riebling and W. B. Powell, "The Hydraulic Characteristics of Flow Through Miniature Slot Orifices", JPL (1969): https://ntrs.nasa.gov/api/citations/19690028312/downloads/19690028312.pdf
+- R. J. Phillips, "Microchannel Heat Sinks", Lincoln Laboratory Journal 1 (1988): https://archive.ll.mit.edu/publications/journal/pdf/vol01_no1/1.1.3.microchannelheatsinks.pdf
+- M. Bacza, T. Tomczak, M. Matyka, "The lattice Boltzmann method for fluid flows at relaxation time equal one: performance study", arXiv: https://arxiv.org/pdf/2312.14742
 - Olivier Darrigol, Worlds of Flow (2005): credited for the story; not consulted directly.
-- Not reached tonight: Sutera and Skalak, "The history of Poiseuille's law", Annual Review of Fluid Mechanics 25 (1993)
-  (fetch refused); Wikipedia, "Hagen-Poiseuille equation" (fetch refused).
+- Not reached: Sutera and Skalak, "The history of Poiseuille's law", Annual Review of Fluid Mechanics 25 (1993)
+  (fetch refused).
