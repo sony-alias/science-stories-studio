@@ -769,3 +769,138 @@ class GriffithThumb(Scene):
         block.move_to([4.0, 0.15, 0]).align_to(np.array([1.3, 0, 0]), LEFT)
         VGroup(left, block).shift(DOWN * 0.1)
         self.add(left, block)
+
+
+def P(x, y):
+    return np.array([x, y, 0.0])
+
+
+class GriffithShort(ShortScene):
+    """Vertical Short (about 45 s).
+    Render:  manim -qh -r 1080,1920 --frame_rate 30 --disable_caching episodes/I021_griffith_cracks.py GriffithShort
+    """
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background_vertical()
+        self.add(paper, frame)
+        caption = [None]
+
+        def say(text):
+            self.vo(text)
+            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text, 27)]).arrange(DOWN, buff=0.07)
+            if new.width > 3.8:
+                new.scale_to_fit_width(3.8)
+            new.move_to([0, -1.85, 0])
+            if new.get_top()[1] > -1.2:
+                new.shift(DOWN * (new.get_top()[1] + 1.2))
+            bg = BackgroundRectangle(new, color=PAPER, fill_opacity=0.85, buff=0.08)
+            new = VGroup(bg, new)
+            anim = FadeIn(new, shift=UP * 0.08) if caption[0] is None else \
+                AnimationGroup(FadeOut(caption[0], run_time=0.25), FadeIn(new, shift=UP * 0.08), lag_ratio=0.5)
+            caption[0] = new
+            return anim
+
+        def line(text, *anims, run_time=0.8):
+            self.play(say(text), *anims, run_time=run_time)
+
+        # ---- hook: the person and the puzzle ----
+        big = serif("100×", 76, RED_INK, bold=True).move_to(P(0, 2.45))
+        sub = serif("weaker than theory", 24, INK, italic=True).next_to(big, DOWN, buff=0.08)
+        cam = cameo("collar", 0.42).move_to(P(-1.0, 0.35))
+        rod = glass_rod(1.6, 0.22).move_to(P(1.0, 0.35))
+        tag = note("Farnborough, around 1920 · silhouette stylised", 11).move_to(P(0, -0.75))
+        line("Around 1920, an engineer named Alan Arnold Griffith was breaking glass on purpose.",
+             FadeIn(big, scale=1.3), FadeIn(sub), FadeIn(cam), FadeIn(rod), FadeIn(tag), run_time=0.9)
+        self.vo_wait()
+        line("Theory said glass should be about a hundred times stronger than it really is.",
+             sub.animate.set_color(RED_INK), Indicate(big, color=RED_INK, scale_factor=1.08), run_time=0.9)
+        self.vo_wait()
+
+        # ---- fibres ----
+        fib = VGroup(*[RoundedRectangle(corner_radius=t / 2, width=3.2, height=t, stroke_width=0.6, stroke_color=GLASS,
+                                        fill_color=GLASS, fill_opacity=0.85) for t in (0.26, 0.15, 0.08, 0.035, 0.015)]
+                     ).arrange(DOWN, buff=0.28).move_to(P(0, 0.55))
+        fib.stretch_to_fit_width(2.7)
+        stronger = VGroup(*[note(s, 13, RED_INK if i == 4 else FADED) for i, s in
+                            enumerate(["weak", "", "", "", "strongest"])])
+        for s_, f in zip(stronger, fib):
+            s_.next_to(f, RIGHT, buff=0.1)
+        fib.shift(LEFT * 0.45)
+        for s_, f in zip(stronger, fib):
+            s_.next_to(f, RIGHT, buff=0.1)
+        line("So he drew it into fibres. The thinner the fibre, the stronger it was.",
+             FadeOut(VGroup(cam, rod, tag, big, sub)), run_time=0.6)
+        self.play(LaggedStart(*[FadeIn(f, shift=RIGHT * 0.2) for f in fib], lag_ratio=0.25), run_time=1.4)
+        self.play(FadeIn(stronger[0]), FadeIn(stronger[4]), run_time=0.5)
+        self.vo_wait()
+
+        # ---- tiny cracks ----
+        slab = RoundedRectangle(corner_radius=0.2, width=3.5, height=2.2, stroke_color=GLASS, stroke_width=2.5,
+                                fill_color=GLASS_FILL, fill_opacity=0.9).move_to(P(0, 0.75))
+        rng = np.random.default_rng(1921)
+        flaws = VGroup(*[crack_mark([rng.uniform(-1.5, 1.5), rng.uniform(-0.2, 1.7)], rng.uniform(0.06, 0.16),
+                                    rng.uniform(0, PI), INK, 1.3) for _ in range(30)])
+        slab_l = note("ordinary glass, magnified (sketch)", 12).next_to(slab, UP, buff=0.12)
+        line("His answer was that real glass is full of tiny cracks.", FadeOut(VGroup(fib, stronger)), FadeIn(slab),
+             FadeIn(slab_l), run_time=0.7)
+        self.play(LaggedStart(*[Create(f) for f in flaws], lag_ratio=0.05), run_time=1.4)
+        self.vo_wait()
+
+        # ---- the best visual: force crowding at a crack tip ----
+        PC = P(0, 0.62)
+        A_SEMI = 0.62
+        bsemi = ValueTracker(0.62)
+        CS = [s * v for s in (-1, 1) for v in (0.05, 0.14, 0.26, 0.4, 0.58, 0.8, 1.06)]
+
+        def build_lines():
+            g = VGroup()
+            for pts in force_lines(A_SEMI, bsemi.get_value(), CS, y_span=1.15, x_clip=1.72):
+                m = VMobject(stroke_color=SEPIA, stroke_width=1.6, stroke_opacity=0.9)
+                m.set_points_smoothly(pts + PC)
+                g.add(m)
+            return g
+
+        plate = Rectangle(width=3.5, height=2.35, stroke_color=INK, stroke_width=1.8, fill_color=PAPER_DARK,
+                          fill_opacity=0.5).move_to(PC)
+        lines_ = always_redraw(build_lines)
+        hole = always_redraw(lambda: Ellipse(width=2 * A_SEMI, height=2 * bsemi.get_value(), stroke_color=INK,
+                                             stroke_width=2, fill_color=PAPER, fill_opacity=1).move_to(PC))
+        pulls = VGroup(*[Arrow(PC + [x, s * 1.2, 0], PC + [x, s * 1.5, 0], buff=0, color=RED_INK, stroke_width=3,
+                               max_tip_length_to_length_ratio=0.35) for x in (-1.1, 0, 1.1) for s in (-1, 1)])
+        factor = always_redraw(lambda: VGroup(
+            serif("stress at the tip", 17, INK),
+            serif(f"× {1 + 2 * A_SEMI / bsemi.get_value():.0f}", 40, RED_INK, bold=True)).arrange(DOWN, buff=0.04)
+            .move_to(P(0, 2.85)))
+        ill = note("lines of force: an illustration", 11).move_to(P(0.55, -1.06))
+        line("Picture the force in a stretched plate as lines.",
+             FadeOut(VGroup(slab, flaws, slab_l)), FadeIn(plate), FadeIn(pulls), run_time=0.7)
+        self.play(Create(lines_), FadeIn(ill), run_time=1.2)
+        self.vo_wait()
+        line("A hole makes them crowd around its edges.", FadeIn(hole), run_time=0.6)
+        self.play(FadeIn(factor), run_time=0.5)
+        self.vo_wait()
+        line("Now make the hole a crack, long and razor thin.", run_time=0.5)
+        self.play(bsemi.animate.set_value(0.0062), run_time=2.6, rate_func=smooth)
+        self.vo_wait()
+        line("At its tip, the stress is multiplied hundreds of times.", Indicate(factor, color=RED_INK), run_time=1.0)
+        self.vo_wait()
+        for m in (lines_, hole, factor):
+            m.clear_updaters()
+
+        # ---- the open question ----
+        q = VGroup(serif("So why doesn't", 30, INK), serif("every crack run?", 30, RED_INK, bold=True)).arrange(
+            DOWN, buff=0.08).move_to(P(0, 2.55))
+        self.play(FadeOut(factor), run_time=0.3)
+        line("So why doesn't every crack simply run?", FadeIn(q, shift=DOWN * 0.1), run_time=0.8)
+        self.vo_wait()
+        full = ink_card(VGroup(note("full story on the channel", 14, SEPIA), serif("Why Cracks Grow", 24, INK))
+                        .arrange(DOWN, buff=0.06), pad=0.16).move_to(P(0, 0.3))
+        line("Griffith's answer started a new science. The full story is on the channel.",
+             FadeOut(VGroup(plate, lines_, hole, pulls, ill)), FadeIn(full, shift=UP * 0.1), run_time=0.9)
+        self.vo_wait()
+        chan = VGroup(serif("Ideas, Figured Out", 26, INK), note("the people behind the ideas", 14)) \
+            .arrange(DOWN, buff=0.06).move_to(P(0, -1.85))
+        self.play(FadeOut(caption[0]), run_time=0.4)
+        self.play(FadeIn(chan), run_time=0.6)
+        self.wait(1.6)

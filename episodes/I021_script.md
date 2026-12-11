@@ -40,6 +40,23 @@ Scene file: `episodes/I021_griffith_cracks.py` (scene `GriffithCracks`).
    On screen during line 28: "safety glasses on · clamp the plastic · an adult runs the drill".
 29. A crack is a lever on a material's atoms. Griffith taught engineers to count the energy, and respect the flaw.
 
+## Short (0:41, vertical, `GriffithShort`)
+
+1. Around 1920, an engineer named Alan Arnold Griffith was breaking glass on purpose.
+2. Theory said glass should be about a hundred times stronger than it really is.
+3. So he drew it into fibres. The thinner the fibre, the stronger it was.
+4. His answer was that real glass is full of tiny cracks.
+5. Picture the force in a stretched plate as lines.
+6. A hole makes them crowd around its edges.
+7. Now make the hole a crack, long and razor thin.
+8. At its tip, the stress is multiplied hundreds of times.
+9. So why doesn't every crack simply run?
+10. Griffith's answer started a new science. The full story is on the channel.
+
+Every line is drawn from the checked narration above; the Short adds no new facts. On screen: "100× weaker than
+theory" (modern round figures, as in the episode), the stress-at-the-tip factor from Inglis's formula (×3 for a round
+hole, ×201 for the thinnest ellipse drawn), and "lines of force: an illustration".
+
 ## Notes on accuracy
 
 - Griffith born 13 June 1893, died 13 October 1963 (Wikipedia; Grace's Guide). Joined the Royal Aircraft Factory as a
