@@ -721,8 +721,8 @@ class GriffithThumb(Scene):
         self.add(paper, frame)
 
         # ---- left: lines of force flowing round a razor-thin crack, inside a soft round field ----
-        kc = np.array([-3.25, 0.55, 0])
-        A, B, RAD = 1.15, 0.012, 2.4
+        kc = np.array([-3.45, 1.05, 0])
+        A, B, RAD = 1.0, 0.012, 2.05
         cs = [s_ * v for s_ in (-1, 1) for v in (0.035, 0.09, 0.16, 0.25, 0.36, 0.5, 0.66, 0.85, 1.07, 1.32, 1.6, 1.92)]
         field = VGroup()
         for pts in force_lines(A, B, cs, y_span=RAD + 0.2, x_clip=RAD + 0.2, n=220):
@@ -745,21 +745,35 @@ class GriffithThumb(Scene):
                           for r_, w, o in ((0.13, 2.5, 0.95), (0.27, 2, 0.6), (0.43, 1.5, 0.3))],
                         Dot(tip, radius=0.05, color=RED_INK))
         tip_lab = serif("the tip", 22, RED_INK, italic=True).next_to(target, UR, buff=0.0).shift(LEFT * 0.1 + DOWN * 0.05)
-        crack_lab = serif("one scratch in the glass", 20, FADED, italic=True).move_to(kc + DOWN * (RAD + 0.12))
-        form = MathTex(r"\sigma_{\text{tip}} = \sigma\left(1 + \frac{2a}{b}\right)", font_size=30,
-                       color=INK).move_to(kc + DOWN * (RAD + 0.68))
-        left = VGroup(field, crack, target, tip_lab, crack_lab, form)
+        crack_lab = serif("one scratch in the glass", 19, FADED, italic=True).move_to(kc + DOWN * (RAD + 0.08))
+
+        # ---- the birth of fracture mechanics: Griffith's energy balance and his rule ----
+        ex0, ey0, EW, EH = -6.05, -2.75, 2.3, 1.05      # small energy-vs-crack-length sketch
+        def epos(a, u):
+            return np.array([ex0 + EW * a, ey0 + EH * u, 0])
+        e_axes = VGroup(Line(epos(0, 0.25), epos(1.05, 0.25), color=INK, stroke_width=1.6),
+                        Line(epos(0, -0.05), epos(0, 1.05), color=INK, stroke_width=1.6))
+        hump = ParametricFunction(lambda a: epos(a, 0.25 + 2.6 * a - 2.6 * a * a / 0.84), t_range=[0, 0.42],
+                                  color=SEPIA, stroke_width=3)
+        fall = ParametricFunction(lambda a: epos(a, 0.25 + 2.6 * a - 2.6 * a * a / 0.84), t_range=[0.42, 0.88],
+                                  color=RED_INK, stroke_width=3)
+        peak = Dot(epos(0.42, 0.25 + 2.6 * 0.42 - 2.6 * 0.42 ** 2 / 0.84), radius=0.06, color=RED_INK)
+        stays = serif("stays", 15, FADED, italic=True).move_to(epos(0.14, 0.98))
+        runs = serif("runs", 15, RED_INK, italic=True).move_to(epos(0.88, 0.62))
+        e_lab = serif("energy vs crack length", 14, FADED, italic=True).next_to(e_axes, DOWN, buff=0.08)
+        energy = VGroup(e_axes, hump, fall, peak, stays, runs, e_lab)
+        form = MathTex(r"\sigma_{\text{f}} = \sqrt{\frac{2E\gamma}{\pi a}}", font_size=40, color=INK)
+        form_lab = serif("Griffith's rule, 1921", 17, SEPIA, italic=True)
+        rule = VGroup(form, form_lab).arrange(DOWN, buff=0.08).move_to([-1.85, -2.25, 0])
+        left = VGroup(field, crack, target, tip_lab, crack_lab, energy, rule)
 
         # ---- right: title block ----
         t1 = serif("Griffith's", 74, INK, bold=True)
         t2 = serif("Glass", 74, INK, bold=True)
-        hook = VGroup(serif("10,000", 60, RED_INK, bold=True), MathTex(r"\rightarrow", font_size=64, color=RED_INK),
-                      serif("100", 60, RED_INK, bold=True)).arrange(RIGHT, buff=0.18)
-        hook[2].align_to(hook[0], UP)
-        hook[1].move_to([hook[1].get_x(), hook[0][0].get_center()[1], 0])
-        sub1 = serif("glass should be a hundred times stronger", 24, INK, italic=True)
-        sub2 = serif("a future jet-engine pioneer found out why", 24, SEPIA, italic=True)
-        sub3 = serif("Royal Aircraft Establishment, 1921", 22, FADED, italic=True)
+        hook = serif("100× too weak", 60, RED_INK, bold=True)
+        sub1 = serif("why real glass breaks far below theory", 24, INK, italic=True)
+        sub2 = serif("one tiny crack, and fracture mechanics is born", 24, SEPIA, italic=True)
+        sub3 = serif("A. A. Griffith · Royal Aircraft Establishment, 1921", 22, FADED, italic=True)
         title = VGroup(t1, t2).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
         hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
         subs = VGroup(sub1, sub2, sub3).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.28,
