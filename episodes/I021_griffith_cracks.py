@@ -721,8 +721,8 @@ class GriffithThumb(Scene):
         self.add(paper, frame)
 
         # ---- left: lines of force flowing round a razor-thin crack, inside a soft round field ----
-        kc = np.array([-3.45, 1.05, 0])
-        A, B, RAD = 1.0, 0.012, 2.05
+        kc = np.array([-3.35, 0.55, 0])
+        A, B, RAD = 1.1, 0.012, 2.35
         cs = [s_ * v for s_ in (-1, 1) for v in (0.035, 0.09, 0.16, 0.25, 0.36, 0.5, 0.66, 0.85, 1.07, 1.32, 1.6, 1.92)]
         field = VGroup()
         for pts in force_lines(A, B, cs, y_span=RAD + 0.2, x_clip=RAD + 0.2, n=220):
@@ -764,19 +764,19 @@ class GriffithThumb(Scene):
         energy = VGroup(e_axes, hump, fall, peak, stays, runs, e_lab)
         form = MathTex(r"\sigma_{\text{f}} = \sqrt{\frac{2E\gamma}{\pi a}}", font_size=40, color=INK)
         form_lab = serif("Griffith's rule, 1921", 17, SEPIA, italic=True)
-        rule = VGroup(form, form_lab).arrange(DOWN, buff=0.08).move_to([-1.85, -2.25, 0])
-        left = VGroup(field, crack, target, tip_lab, crack_lab, energy, rule)
+        rule = VGroup(form).scale(0.85).move_to(kc + DOWN * (RAD + 0.42))
+        left = VGroup(field, crack, target, tip_lab, rule)
 
         # ---- right: title block ----
         t1 = serif("Griffith's", 74, INK, bold=True)
         t2 = serif("Glass", 74, INK, bold=True)
         hook = serif("100× too weak", 60, RED_INK, bold=True)
-        sub1 = serif("why real glass breaks far below theory", 24, INK, italic=True)
-        sub2 = serif("one tiny crack, and fracture mechanics is born", 24, SEPIA, italic=True)
+        sub1 = serif("the tiny crack that started fracture mechanics", 24, INK, italic=True)
+        sub2 = serif("A. A. Griffith, 1921", 22, FADED, italic=True)
         sub3 = serif("A. A. Griffith · Royal Aircraft Establishment, 1921", 22, FADED, italic=True)
         title = VGroup(t1, t2).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
         hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
-        subs = VGroup(sub1, sub2, sub3).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.28,
+        subs = VGroup(sub1, sub2).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.28,
                                                                                              aligned_edge=LEFT)
         block = VGroup(title, hook, subs)
         block.scale_to_fit_width(min(block.width, 5.2))
