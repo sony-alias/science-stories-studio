@@ -417,9 +417,7 @@ class GriffithCracks(NarratedScene):
         relax.clear_updaters()
         crk.clear_updaters()
         self.play(FadeOut(VGroup(relax, crk, plate2, pulls, stores, relax_l, rel_curve, rel_l, cost_curve, cost_l, dot,
-                                 crit, crit_l, stays, runs)), tot.animate.set_stroke(opacity=0.25),
-                  tot_l.animate.set_opacity(0.25), run_time=0.5)
-        self.play(FadeOut(VGroup(gx, gxl, gyl, tot, tot_l)), run_time=0.5)
+                                 crit, crit_l, stays, runs, gx, gxl, gyl, tot, tot_l)), run_time=0.5)
 
         # ================= Griffith's rule =================
         rule = MathTex(r"\sigma_{\text{break}} = \sqrt{\frac{2E\gamma}{\pi a}}", font_size=64, color=INK).move_to(
