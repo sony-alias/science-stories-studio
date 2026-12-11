@@ -621,8 +621,9 @@ class GriffithCracks(NarratedScene):
         self.play(FadeOut(end), FadeOut(frame), run_time=0.8)
 
 
-class GriffithThumb(Scene):
-    """Thumbnail still: render with  manim -qk -s episodes/I021_griffith_cracks.py GriffithThumb  (then scale to 1920x1080)."""
+class GriffithThumbBold(Scene):
+    """Earlier poster-style thumbnail (broken glass -> jet engine), kept for reference.
+    Render:  manim -qk -s episodes/I021_griffith_cracks.py GriffithThumbBold  (then scale to 1920x1080)."""
 
     def construct(self):
         self.camera.background_color = PAPER
@@ -710,3 +711,63 @@ class GriffithThumb(Scene):
         sub = serif("one man, one crack, and the birth of fracture mechanics", 28, SEPIA, italic=True).next_to(
             title, DOWN, buff=0.12)
         self.add(glass, engine, link, link_tip, stamp_q, title, sub)
+
+
+class GriffithThumb(Scene):
+    """Series-style thumbnail: lines of force bending round a sharp crack, title block on the right.
+    Render:  manim -qh -s --frame_rate 30 episodes/I021_griffith_cracks.py GriffithThumb"""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+
+        # ---- left: lines of force flowing round a razor-thin crack, inside a soft round field ----
+        kc = np.array([-3.25, 0.55, 0])
+        A, B, RAD = 1.15, 0.012, 2.4
+        cs = [s_ * v for s_ in (-1, 1) for v in (0.035, 0.09, 0.16, 0.25, 0.36, 0.5, 0.66, 0.85, 1.07, 1.32, 1.6, 1.92)]
+        field = VGroup()
+        for pts in force_lines(A, B, cs, y_span=RAD + 0.2, x_clip=RAD + 0.2, n=220):
+            r = np.linalg.norm(pts[:, :2], axis=1)
+            for j in range(len(pts) - 1):
+                rm = 0.5 * (r[j] + r[j + 1])
+                if rm > RAD:
+                    continue
+                op = 0.9 * (1 - (rm / RAD) ** 3)
+                near = np.exp(-((abs(pts[j, 0]) - A) ** 2 + pts[j, 1] ** 2) / 0.5)
+                seg = Line(pts[j] + kc, pts[j + 1] + kc, stroke_width=1.5 + 1.3 * near,
+                           color=interpolate_color(ManimColor(SEPIA), ManimColor(RED_INK), 0.55 * near))
+                seg.set_stroke(opacity=op)
+                field.add(seg)
+        crack = Polygon(kc + [-A, 0, 0], kc + [-0.4, 0.035, 0], kc + [0.5, 0.03, 0], kc + [A, 0, 0],
+                        kc + [0.5, -0.03, 0], kc + [-0.4, -0.035, 0], stroke_width=1.2, stroke_color=INK,
+                        fill_color=INK, fill_opacity=1)
+        tip = kc + [A, 0, 0]
+        target = VGroup(*[Circle(radius=r_, color=RED_INK, stroke_width=w).set_stroke(opacity=o).move_to(tip)
+                          for r_, w, o in ((0.13, 2.5, 0.95), (0.27, 2, 0.6), (0.43, 1.5, 0.3))],
+                        Dot(tip, radius=0.05, color=RED_INK))
+        tip_lab = serif("the tip", 22, RED_INK, italic=True).next_to(target, UR, buff=0.0).shift(LEFT * 0.1 + DOWN * 0.05)
+        crack_lab = serif("one scratch in the glass", 20, FADED, italic=True).move_to(kc + DOWN * (RAD + 0.12))
+        form = MathTex(r"\sigma_{\text{tip}} = \sigma\left(1 + \frac{2a}{b}\right)", font_size=30,
+                       color=INK).move_to(kc + DOWN * (RAD + 0.68))
+        left = VGroup(field, crack, target, tip_lab, crack_lab, form)
+
+        # ---- right: title block ----
+        t1 = serif("Griffith's", 74, INK, bold=True)
+        t2 = serif("Glass", 74, INK, bold=True)
+        hook = VGroup(serif("10,000", 60, RED_INK, bold=True), MathTex(r"\rightarrow", font_size=64, color=RED_INK),
+                      serif("100", 60, RED_INK, bold=True)).arrange(RIGHT, buff=0.18)
+        hook[2].align_to(hook[0], UP)
+        hook[1].move_to([hook[1].get_x(), hook[0][0].get_center()[1], 0])
+        sub1 = serif("glass should be a hundred times stronger", 24, INK, italic=True)
+        sub2 = serif("a future jet-engine pioneer found out why", 24, SEPIA, italic=True)
+        sub3 = serif("Royal Aircraft Establishment, 1921", 22, FADED, italic=True)
+        title = VGroup(t1, t2).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+        hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
+        subs = VGroup(sub1, sub2, sub3).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.28,
+                                                                                             aligned_edge=LEFT)
+        block = VGroup(title, hook, subs)
+        block.scale_to_fit_width(min(block.width, 5.2))
+        block.move_to([4.0, 0.15, 0]).align_to(np.array([1.3, 0, 0]), LEFT)
+        VGroup(left, block).shift(DOWN * 0.1)
+        self.add(left, block)
