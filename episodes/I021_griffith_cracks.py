@@ -120,7 +120,7 @@ class GriffithCracks(NarratedScene):
         self.play(Write(title), run_time=1.3)
         self.play(FadeIn(sub, shift=UP * 0.1), GrowFromCenter(orn2), FadeIn(credit), run_time=1.0)
         self.vo_wait()
-        self.play(FadeOut(VGroup(series, orn1, title, sub, orn2, credit)), run_time=0.8)
+        self.play(FadeOut(VGroup(series, orn1, title, sub, orn2, credit)), run_time=0.5)
 
         # ================= Griffith and the glass =================
         cam = cameo("collar", 0.95).move_to([-4.3, 0.55, 0])
@@ -162,7 +162,7 @@ class GriffithCracks(NarratedScene):
         self.vo_wait()
         arrL.clear_updaters()
         arrR.clear_updaters()
-        self.play(FadeOut(VGroup(left_half, right_half, arrL, arrR, snap, place)), run_time=0.6)
+        self.play(FadeOut(VGroup(left_half, right_half, arrL, arrR, snap, place)), run_time=0.5)
 
         # ================= the puzzle: theory vs reality =================
         base_y = -2.35
@@ -196,7 +196,7 @@ class GriffithCracks(NarratedScene):
         self.play(FadeIn(q1[1], shift=UP * 0.1), run_time=0.6)
         self.vo_wait()
         self.play(FadeOut(VGroup(ax_line, th_bar, real_bar, th_l, real_l, atoms, atoms_l, fig_note, ratio, q1)),
-                  FadeOut(cam), FadeOut(cam_l), run_time=0.8)
+                  FadeOut(cam), FadeOut(cam_l), run_time=0.5)
 
         # ================= fibres =================
         fibres = VGroup()
@@ -232,14 +232,19 @@ class GriffithCracks(NarratedScene):
         thin_flaw = crack_mark([-3.6, -0.9], 0.05, PI / 2, INK, 1.2)
         thin_l = note("a thin fibre has room only for tiny ones", 15).next_to(thin, DOWN, buff=0.22)
         thick_l = note("ordinary glass (magnified sketch)", 15).next_to(thick, DOWN, buff=0.15)
-        line("Why should size matter? Griffith's answer: real glass is full of tiny cracks. A thin fibre has less room "
-             "for a bad one.", FadeOut(fibres), FadeOut(fib_l), FadeIn(thick), FadeIn(thick_l), run_time=0.9)
+        # spoken as three short lines: one long line with a question and a colon came out with a broken intonation
+        line("Why should size matter?", FadeOut(fibres), FadeOut(fib_l), run_time=0.7)
+        self.vo_wait()
+        line("Griffith's answer was simple. Real glass is full of tiny cracks.", FadeIn(thick), FadeIn(thick_l),
+             run_time=0.7)
         self.play(LaggedStart(*[Create(f) for f in flaws], lag_ratio=0.05), run_time=1.6)
         self.play(Create(bad), FadeIn(bad_l), run_time=0.6)
-        self.play(FadeIn(thin), FadeIn(thin_flaw), FadeIn(thin_l), run_time=0.8)
+        self.vo_wait()
+        line("And a thin fibre has less room for a bad one.", FadeIn(thin), FadeIn(thin_flaw), FadeIn(thin_l),
+             run_time=0.8)
         self.vo_wait()
         self.play(FadeOut(VGroup(thick, flaws, bad, bad_l, thin, thin_flaw, thin_l, thick_l, ax, xl, yl, theory,
-                                 theory_l, curve, schem)), run_time=0.7)
+                                 theory_l, curve, schem)), run_time=0.5)
 
         # ================= Inglis: lines of force crowding round a hole =================
         PC = np.array([-2.9, 0.35, 0])
@@ -297,9 +302,13 @@ class GriffithCracks(NarratedScene):
             serif("stress at the tip:", 20, INK),
             serif(f"× {1 + 2 * A_SEMI / bsemi.get_value():.0f}", 40, RED_INK)).arrange(RIGHT, buff=0.2).move_to(
             [3.4, -0.1, 0]))
-        line("For an elliptical hole, the stress at its tip is multiplied by one, plus twice its length over its width.",
+        # the formula is spoken as plain steps; reading "one, plus twice its length over its width" sounded wrong
+        line("Inglis showed that the longer and thinner a hole is, the higher the stress at its tips.",
              Write(form), FadeOut(tips), run_time=1.2)
-        self.play(FadeIn(a_brace), FadeIn(b_brace), FadeIn(factor), run_time=0.8)
+        self.play(FadeIn(a_brace), FadeIn(b_brace), run_time=0.6)
+        self.vo_wait()
+        line("Take the hole's length, divide by its width, double it, and add one. That is how many times the stress "
+             "goes up.", FadeIn(factor), Indicate(form, color=RED_INK, scale_factor=1.06), run_time=1.0)
         self.vo_wait()
         circ_note = note("a round hole: × 3", 16).move_to([3.4, -0.85, 0])
         self.play(FadeIn(circ_note), run_time=0.5)
@@ -317,7 +326,7 @@ class GriffithCracks(NarratedScene):
         for m in (lines, hole, a_brace, b_brace, factor):
             m.clear_updaters()
         self.play(FadeOut(VGroup(lines, hole, a_brace, b_brace, factor, form, crack_note, q2, inglis, illus, plate,
-                                 pull_up, pull_dn)), run_time=0.8)
+                                 pull_up, pull_dn)), run_time=0.5)
 
         # ================= energy =================
         big = VGroup(serif("force", 40, FADED), serif("→", 40, INK), serif("energy", 40, RED_INK)).arrange(RIGHT, buff=0.4)
@@ -409,7 +418,7 @@ class GriffithCracks(NarratedScene):
         crk.clear_updaters()
         self.play(FadeOut(VGroup(relax, crk, plate2, pulls, stores, relax_l, rel_curve, rel_l, cost_curve, cost_l, dot,
                                  crit, crit_l, stays, runs)), tot.animate.set_stroke(opacity=0.25),
-                  tot_l.animate.set_opacity(0.25), run_time=0.8)
+                  tot_l.animate.set_opacity(0.25), run_time=0.5)
         self.play(FadeOut(VGroup(gx, gxl, gyl, tot, tot_l)), run_time=0.5)
 
         # ================= Griffith's rule =================
@@ -454,7 +463,7 @@ class GriffithCracks(NarratedScene):
         self.play(LaggedStart(*[FadeIn(d, scale=1.5) for d in pdots], lag_ratio=0.25), FadeIn(ill), run_time=2.0)
         self.play(Write(const), run_time=1.0)
         self.vo_wait()
-        self.play(FadeOut(VGroup(vessels, ves_l, pdots, const, ill, rax, rxl, ryl, rcurve, rlab)), run_time=0.7)
+        self.play(FadeOut(VGroup(vessels, ves_l, pdots, const, ill, rax, rxl, ryl, rcurve, rlab)), run_time=0.5)
 
         # ================= legacy: timeline =================
         tl = Line([-5.6, 1.2, 0], [5.6, 1.2, 0], color=INK, stroke_width=2.5)
@@ -476,7 +485,7 @@ class GriffithCracks(NarratedScene):
         self.wait(1.6)
         self.play(FadeIn(m3), run_time=0.7)
         self.vo_wait()
-        self.play(FadeOut(VGroup(tl, m1, m2, m3)), run_time=0.6)
+        self.play(FadeOut(VGroup(tl, m1, m2, m3)), run_time=0.5)
 
         # aircraft crack growth
         wing = Polygon([-6.0, 1.6, 0], [-1.2, 2.2, 0], [-1.2, 1.3, 0], [-6.0, 0.6, 0], stroke_color=INK, stroke_width=2.2,
@@ -505,7 +514,7 @@ class GriffithCracks(NarratedScene):
         self.play(LaggedStart(*[FadeIn(i) for i in insp], lag_ratio=0.3), run_time=1.2)
         self.vo_wait()
         self.play(FadeOut(VGroup(wing, rivets, wcrack, wing_l, cax, cxl, cyl, crit_c, crit_cl, grow, insp, sch2)),
-                  run_time=0.6)
+                  run_time=0.5)
 
         # Griffith later
         cam2 = cameo("collar", 0.8).move_to([-4.2, 0.6, 0])
@@ -522,7 +531,7 @@ class GriffithCracks(NarratedScene):
         self.wait(1.0)
         self.play(FadeIn(lesson[2], scale=1.2), run_time=0.7)
         self.vo_wait()
-        self.play(FadeOut(VGroup(cam2, later, lesson)), run_time=0.6)
+        self.play(FadeOut(VGroup(cam2, later, lesson)), run_time=0.5)
 
         # ================= try it yourself =================
         tiy = spaced("Try it yourself", 22, RED_INK).move_to([0, 3.2, 0])
@@ -589,7 +598,7 @@ class GriffithCracks(NarratedScene):
         self.play(FadeIn(safe), run_time=0.6)
         self.vo_wait()
         self.play(clear(), FadeOut(VGroup(tiy, s1, hands1, s1_l, left2, right2, hands2, notch_l, tear_l, lid, rim,
-                                          lcrack, hole2, drill, lid_l, stop_l, ring, safe)), run_time=0.8)
+                                          lcrack, hole2, drill, lid_l, stop_l, ring, safe)), run_time=0.5)
 
         # ================= close =================
         last = VGroup(serif("A crack is a lever on a material's atoms.", 36, INK),
@@ -597,7 +606,7 @@ class GriffithCracks(NarratedScene):
         line("A crack is a lever on a material's atoms. Griffith taught engineers to count the energy, and respect the "
              "flaw.", FadeIn(last, lag_ratio=0.2), run_time=1.2)
         self.vo_wait()
-        self.play(clear(), FadeOut(last), run_time=0.8)
+        self.play(clear(), FadeOut(last), run_time=0.5)
 
         end = VGroup(serif("Science Stories", 40, INK),
                      ornament(2.6),
@@ -607,6 +616,97 @@ class GriffithCracks(NarratedScene):
                           "among others", 17),
                      note("silhouette is stylised, not a likeness · graphs and force lines are schematic · "
                           "animated with Manim · synthetic narration", 15)).arrange(DOWN, buff=0.22).move_to([0, 0.3, 0])
-        self.play(FadeIn(end, lag_ratio=0.15), run_time=1.4)
-        self.wait(1.6)
-        self.play(FadeOut(end), FadeOut(frame), run_time=1.0)
+        self.play(FadeIn(end, lag_ratio=0.15), run_time=1.2)
+        self.wait(1.2)
+        self.play(FadeOut(end), FadeOut(frame), run_time=0.8)
+
+
+class GriffithThumb(Scene):
+    """Thumbnail still: render with  manim -qk -s episodes/I021_griffith_cracks.py GriffithThumb  (then scale to 1920x1080)."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+
+        # ---- left: a pane of glass with one crack running from a tiny notch ----
+        GC = np.array([-3.55, -0.55, 0])
+        pane = Polygon(GC + [-2.6, 1.9, 0], GC + [2.4, 2.2, 0], GC + [2.6, -2.0, 0], GC + [-2.4, -2.2, 0],
+                       stroke_color=GLASS, stroke_width=5, fill_color=GLASS_FILL, fill_opacity=0.95)
+        shine = VGroup(Line(GC + [-1.9, 1.5, 0], GC + [-1.1, 0.6, 0], color=WHITE, stroke_width=7, stroke_opacity=0.8),
+                       Line(GC + [-1.6, 1.62, 0], GC + [-1.25, 1.22, 0], color=WHITE, stroke_width=4, stroke_opacity=0.7))
+        main = [(-2.5, 0.05), (-1.7, 0.2), (-1.2, -0.1), (-0.5, 0.15), (0.2, -0.05), (0.9, 0.25), (1.6, 0.05),
+                (2.0, 0.3), (2.52, 0.2)]
+        branches = [[(-1.2, -0.1), (-0.9, -0.7), (-0.6, -1.1)], [(0.2, -0.05), (0.5, 0.6), (0.4, 1.2)],
+                    [(0.9, 0.25), (1.3, -0.4), (1.25, -1.0)], [(1.6, 0.05), (1.9, 0.8)]]
+
+        def jag(pts, w, color=RED_INK, op=1.0):
+            return poly([GC + [x, y, 0] for x, y in pts], color, w).set_stroke(opacity=op)
+
+        glow = VGroup(jag(main, 26, RED_INK, 0.12), jag(main, 14, RED_INK, 0.2))
+        crack = VGroup(jag(main, 7), *[jag(b, 3.5) for b in branches])
+        # lines of force crowding at the notch (illustration)
+        crowd = VGroup(*[ArcBetweenPoints(GC + [-2.35 + 0.18 * k, -1.9, 0], GC + [-2.35 + 0.18 * k, 1.9, 0],
+                                          angle=-(0.9 - 0.15 * k), color=SEPIA, stroke_width=2, stroke_opacity=0.55)
+                         for k in range(4)])
+        glass = VGroup(pane, shine, glow, crack)
+        q = VGroup(serif("100×", 64, RED_INK, bold=True), serif("WEAKER?", 40, RED_INK, bold=True)).arrange(
+            DOWN, buff=0.18)
+        qbox = RoundedRectangle(corner_radius=0.1, width=q.width + 0.5, height=q.height + 0.35, stroke_color=RED_INK,
+                                stroke_width=5, fill_color=PAPER, fill_opacity=0.9)
+        stamp_q = VGroup(qbox, q).rotate(-8 * DEGREES).move_to(GC + [0.6, -1.25, 0])
+
+        # ---- right: a jet engine seen from the front, one blade carrying a crack ----
+        EC = np.array([3.75, -0.55, 0])
+        R = 2.35
+        nac = VGroup(Circle(radius=R + 0.22, stroke_color=INK, stroke_width=7, fill_color=PAPER_DARK, fill_opacity=1),
+                     Circle(radius=R, stroke_color=INK, stroke_width=2.5, fill_color="#2f2419", fill_opacity=0.92)
+                     ).move_to(EC)
+        blades = VGroup()
+        hot_k = 3
+        nb = 20
+        for k in range(nb):
+            a0 = k * TAU / nb
+            pts = []
+            for t in np.linspace(0, 1, 12):
+                r = 0.55 + t * (R - 0.62)
+                a = a0 + 0.55 * t
+                pts.append(EC + r * np.array([np.cos(a), np.sin(a), 0]))
+            for t in np.linspace(1, 0, 12):
+                r = 0.55 + t * (R - 0.62)
+                a = a0 + 0.55 * t + 0.16 + 0.05 * t
+                pts.append(EC + r * np.array([np.cos(a), np.sin(a), 0]))
+            hot = k == hot_k
+            b = Polygon(*pts, stroke_color=INK, stroke_width=1.5,
+                        fill_color="#f3e2c4" if hot else "#b9a487", fill_opacity=1)
+            blades.add(b)
+        hub = VGroup(Circle(radius=0.58, stroke_color=INK, stroke_width=3, fill_color=PAPER_DARK, fill_opacity=1),
+                     Circle(radius=0.12, stroke_width=0, fill_color=INK, fill_opacity=1)).move_to(EC)
+        spiral = ParametricFunction(lambda t: EC + 0.045 * t * np.array([np.cos(t), np.sin(t), 0]), t_range=[0.6, 11],
+                                    color=PAPER, stroke_width=3)
+        # the crack on the highlighted blade
+        a_mid = hot_k * TAU / nb + 0.3
+        p0 = EC + 1.05 * np.array([np.cos(a_mid), np.sin(a_mid), 0])
+        p1 = EC + 1.75 * np.array([np.cos(a_mid + 0.28), np.sin(a_mid + 0.28), 0])
+        bcrack = VGroup(Line(p0, p1, color=RED_INK, stroke_width=26, stroke_opacity=0.25),
+                        poly([p0, (p0 * 0.6 + p1 * 0.4) + np.array([0.07, -0.06, 0]),
+                              (p0 * 0.3 + p1 * 0.7) + np.array([-0.05, 0.06, 0]), p1], RED_INK, 7))
+        ring = Circle(radius=0.55, color=RED_INK, stroke_width=5).move_to((p0 + p1) / 2)
+        engine = VGroup(nac, blades, hub, spiral, bcrack, ring)
+
+        # the crack in the glass carries on, dashed, to the blade
+        start = GC + [2.52, 0.2, 0]
+        end = ring.point_at_angle(PI * 0.95)
+        link = DashedVMobject(ArcBetweenPoints(start, end, angle=-0.5, color=RED_INK, stroke_width=5),
+                              num_dashes=14)
+        link_tip = Triangle(stroke_width=0, fill_color=RED_INK, fill_opacity=1).scale(0.13).rotate(-PI / 2 - 0.35).move_to(
+            end + LEFT * 0.08)
+
+        # ---- title ----
+        title = VGroup(serif("Broken Glass", 74, INK, bold=True), serif("→", 74, RED_INK, bold=True),
+                       serif("Jet Engines", 74, INK, bold=True)).arrange(RIGHT, buff=0.35).move_to([0, 3.05, 0])
+        if title.width > 12.8:
+            title.scale_to_fit_width(12.8)
+        sub = serif("one man, one crack, and the birth of fracture mechanics", 28, SEPIA, italic=True).next_to(
+            title, DOWN, buff=0.12)
+        self.add(glass, engine, link, link_tip, stamp_q, title, sub)

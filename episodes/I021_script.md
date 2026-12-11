@@ -15,10 +15,12 @@ Scene file: `episodes/I021_griffith_cracks.py` (scene `GriffithCracks`).
 6. Pull on an ordinary piece of glass, and it breaks at around a hundred. A hundred times weaker than theory, or worse.
 7. The obvious answer is that the theory is wrong. Griffith suspected the glass.
 8. He drew glass into fibres, thinner and thinner. The thinner the fibre, the stronger it was, creeping up towards the theoretical strength.
-9. Why should size matter? Griffith's answer: real glass is full of tiny cracks. A thin fibre has less room for a bad one.
+9. Why should size matter? / Griffith's answer was simple. Real glass is full of tiny cracks. / And a thin fibre has less room for a bad one.
+   (Spoken as three separate lines since the 2026-12-11 revision; the single line had a broken intonation.)
 10. A few years earlier, the engineer Charles Inglis had worked out what a hole does to the stress in a plate.
 11. Picture the force passing through a stretched plate as lines. A hole makes them crowd around its edges.
-12. For an elliptical hole, the stress at its tip is multiplied by one, plus twice its length over its width.
+12. Inglis showed that the longer and thinner a hole is, the higher the stress at its tips. / Take the hole's length, divide by its width, double it, and add one. That is how many times the stress goes up.
+   (Reworded in the 2026-12-11 revision; "multiplied by one, plus twice its length over its width" sounded wrong.)
 13. Now make the hole a crack, long and razor thin, and that factor becomes enormous. At the tip, the stress can reach the theoretical strength, even under a modest load.
 14. But that raises a new puzzle. By this rule, every sharp crack should run at almost any load. They don't. So what decides?
 15. Griffith's leap was to stop thinking about force, and start thinking about energy.
