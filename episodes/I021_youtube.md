@@ -1,7 +1,7 @@
 # I021 Why Cracks Grow: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I021-v3-20261211/I021_griffith_cracks_v3.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I021-thumb4-20261211/I021_thumb_v4.png
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I021-thumb5-20261211/I021_thumb_v5.png
 Length 3:58 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (33 of 33 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I021-short-20261211/I021_short.mp4 (0:41 · 1080×1920 · narration check passed, 10 of 10 lines)
 
