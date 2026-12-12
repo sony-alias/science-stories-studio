@@ -2,146 +2,131 @@
 
 Real people: Richard Feynman; Daniel Simon; Peter Shor; Umesh Vazirani; Lieven Vandersypen, Isaac Chuang and the
 IBM Almaden team; Craig Gidney.
-Status: script for review. About 1,290 words, roughly 9 to 10 minutes with the pictures.
+Status: built 2026-12-12 (see the Log). Revised before building with the Style Notes lessons to date
+(one plain sentence per line, number lists as sentences, no pause inside a sentence, possessives in PRONOUNCE,
+try-it before the teaser, slower voice 0.9) and the owner's choice to break Part 3's own lock (65 on 3233).
 
 ## Narration
 
 **So far**
 
-1. Science Stories. The lock with a public key. Part four: the machine that hears the rhythm.
-2. So far: RSA locks a message on a clock built from two secret primes, 61 and 53, giving a clock of size 3233.
-3. Raise a number to a power on that clock, and it hops around in a cycle. The owner knows how long the cycles are,
-   so the owner can get home.
-   *Picture: the 3233-clock from Part 3, with 65's cycle drawn as a loop.*
+1. Science Stories. The lock with a public key. Part four.
+2. So far, we have built RSA's lock on a clock. Two secret primes, sixty-one and fifty-three, make a clock of 3233.
+3. Raise a number to a power on that clock, and it hops around in a cycle. The owner knows how long the cycles are, so the owner can get home.
 4. Anyone else would have to split the clock into its primes. And that's the hard direction.
 
 **The rhythm opens the lock**
 
-5. But there is a second way in. Watch.
-6. Go back to the small clock of fifteen. Take seven, and keep multiplying by seven. Seven, four, thirteen, one.
-   Four steps, then it repeats.
-   *Picture: 7 → 4 → 13 → 1 on the 15-clock.*
-7. The cycle is four steps long. Go halfway round, two steps, and you land on four.
-8. Now take one off four, and add one to four. [pause] Three and five.
-9. Three times five is fifteen. Those are the secret primes.
-   *Picture: "4 − 1 = 3", "4 + 1 = 5", then 3 × 5 = 15 lighting up.*
-10. That's not luck. It works on the big clock too.
-11. On the 3233-clock, sixty-five takes 780 steps to come back to one. Go halfway, 390 steps, and you land on 794.
-12. Take one off: 793. Add one: 795. 793 is thirteen times sixty-one. 795 is fifteen times fifty-three.
-    *Picture: 794 on the clock; 793 = 13 × 61 and 795 = 15 × 53, with 61 and 53 highlighted.*
-13. Out fall the two secret primes, sixty-one and fifty-three.
-14. Each of those numbers shares one of the primes with the clock, and that is quick to pull out. Sometimes the
-    trick misses, and you simply try another starting number.
-15. So, if you can find how long a cycle is, [pause] you can split the clock.
-16. The catch: for an ordinary computer, finding the cycle means stepping around the clock, one hop at a time.
-17. On a clock six hundred digits long, a cycle can be hundreds of digits long too. No computer could ever count
-    that many hops.
-18. Unless there was a machine that didn't have to count. One that could, in a sense, hear the rhythm.
+5. But there is a second way in, and it goes through the rhythm.
+6. Go back to the small clock of fifteen. Take seven, and keep multiplying by seven.
+7. You land on four. Then thirteen. Then one. Four steps, and then it repeats.
+8. So the cycle is four steps long. Go halfway round, two steps, and you land on four.
+9. Now take one off four, and add one to four. [pause] You get three and five.
+10. Three times five is fifteen. Those are the secret primes.
+11. That's not luck. It works on Rivest's clock too.
+12. On the 3233-clock, sixty-five takes 780 steps to come back to one. Go halfway, 390 steps, and you land on 794.
+13. Take one off, and you get 793. Add one, and you get 795.
+14. 793 is thirteen times sixty-one. And 795 is fifteen times fifty-three.
+15. Out fall the two secret primes from the last episode. Sixty-one and fifty-three.
+16. Pulling a shared prime out of two numbers is quick. Sometimes the trick misses, and you simply try another starting number.
+17. So if you can find how long a cycle is, you can split the clock, and open the lock.
+18. Here's the catch. For an ordinary computer, finding the cycle means stepping around the clock, one hop at a time.
+19. On a clock six hundred digits long, a cycle can be hundreds of digits long too. No computer could ever count that many hops.
+20. Unless there was a machine that didn't have to count. One that could, in a sense, hear the rhythm.
 
 **Feynman's challenge**
 
-19. In May 1981, at a conference at M.I.T.'s Endicott House, Richard Feynman gave a talk about simulating physics
-    with computers.
-    *Picture: a stylised cameo; a country house.*
-20. Ordinary computers, he argued, struggle to imitate the quantum world of atoms and light.
-21. His conclusion, in his own words: "Nature isn't classical, dammit, and if you want to make a simulation of
-    nature, you'd better make it quantum mechanical."
-22. In other words, build computers out of quantum physics itself.
+21. To find that machine, we have to go back to 1981.
+22. That May, at a conference at the Endicott House of M.I.T., Richard Feynman gave a talk about simulating physics with computers.
+23. Ordinary computers, he argued, struggle to imitate the quantum world of atoms and light.
+24. His conclusion became famous.
+25. "Nature isn't classical, dammit, and if you want to make a simulation of nature, you'd better make it quantum mechanical."
+26. In other words, build computers out of quantum physics itself.
 
 **What a qubit is**
 
-23. So what is a quantum computer?
-24. An ordinary bit is either nought or one. A light switch: off or on.
-25. A qubit, a quantum bit, can be in a blend of nought and one at the same time.
-    *Picture: a switch; then a dial with two arrows, one for nought and one for one, each with a length.*
-26. The blend is described by two numbers called amplitudes. Think of each one as an arrow, with a length and a
-    direction.
-27. When you look at the qubit, you see nought or one, never both. The longer the arrow, the likelier that answer.
-28. Add more qubits, and the number of arrows doubles each time. Three qubits carry eight arrows. Three hundred
-    qubits carry a number of arrows ninety-one digits long.
-    *Picture: arrows multiplying: 2, 4, 8, ... then a number with 91 digits.*
-29. Here's the part that is often told wrongly. [pause] A quantum computer does not simply try every answer at once
-    and hand you the right one.
-30. When you look, you get one answer, at random. All the other arrows are gone.
-31. The real trick is that arrows can add up or cancel out, like ripples on a pond.
-    *Picture: two sets of ripples overlapping, crests adding, crest-and-trough cancelling.*
-32. A clever program arranges things so that the arrows for wrong answers cancel, and the arrows for useful answers
-    pile up. Then, when you look, you'll very probably see something useful.
-33. That only works for problems with a special kind of structure. And a rhythm is exactly that kind of structure.
+27. So what is a quantum computer?
+28. An ordinary bit is either nought or one. Like a light switch, it is off or on.
+29. A qubit, a quantum bit, can be in a blend of nought and one at the same time.
+30. The blend is described by two numbers called amplitudes. Think of each one as an arrow, with a length and a direction.
+31. When you look at the qubit, you see nought or one, never both. The longer the arrow, the likelier that answer.
+32. Add more qubits, and the number of arrows doubles each time. Three qubits carry eight arrows.
+33. Three hundred qubits carry a number of arrows ninety-one digits long.
+34. Here's the part that is often told wrongly. [pause] A quantum computer does not simply try every answer at once and hand you the right one.
+35. When you look, you get one answer, at random. All the other arrows are gone.
+36. The real trick is that arrows can add up or cancel out, like ripples on a pond.
+37. A clever program arranges things so that the arrows for wrong answers cancel, and the arrows for useful answers pile up.
+38. Then, when you look, you will very probably see something useful.
+39. That only works for problems with a special kind of structure. And a rhythm is exactly that kind of structure.
 
 **Shor's week**
 
-34. In the early 1990s, Peter Shor was a mathematician at Bell Labs in New Jersey.
-    *Picture: a stylised cameo; a modernist lab building.*
-35. He came across a paper by Daniel Simon showing that a quantum computer could find a hidden repeating pattern in a
-    certain puzzle. The paper had been rejected by a major conference.
-36. Shor saw that the same idea might find the rhythm of a clock.
-37. In April 1994, on a Tuesday, he gave a talk at Bell Labs on a related problem, called the discrete logarithm.
-38. Word spread. Rumours of the talk passed from person to person, like a game of telephone, all the way to the
-    computer scientist Umesh Vazirani.
-39. Later that same week, Shor solved factoring too.
-40. He presented the paper that autumn at a conference in Santa Fe. Suddenly RSA had a theoretical enemy.
+40. In the early 1990s, Peter Shor was a mathematician at Bell Labs in New Jersey.
+41. He came across a paper by Daniel Simon, showing that a quantum computer could find a hidden repeating pattern in a certain puzzle.
+42. That paper had been rejected by a major conference. Shor saw that the same idea might find the rhythm of a clock.
+43. In April 1994, on a Tuesday, he gave a talk at Bell Labs on a related problem, called the discrete logarithm.
+44. Word spread. Rumours of the talk passed from person to person, like a game of telephone, all the way to the computer scientist Umesh Vazirani.
+45. Later that same week, Shor solved factoring too.
+46. He presented the paper that autumn, at a conference in Santa Fe. Suddenly RSA had a theoretical enemy.
 
 **How the machine hears the rhythm**
 
-41. Here is the idea, on the clock of fifteen.
-42. First, put a set of qubits into an equal blend of every starting number: nought, one, two, three, all the way to
-    fifteen. Sixteen arrows, all the same.
-    *Picture: sixteen equal arrows in a row, labelled 0 to 15.*
-43. Then, in one sweep, compute seven to the power of each of those numbers, on the fifteen-clock.
-44. Every arrow is now tied to a clock position: one, seven, four, thirteen, one, seven, four, thirteen... The
-    rhythm is in there.
-    *Picture: under each arrow, its clock position, colour-coded so the repeating pattern of four colours shows.*
-45. But you can't just look. Looking would give you one random number, and the rhythm would be lost.
-46. So Shor's program does one more step, called the quantum Fourier transform.
-47. It's like holding a prism up to the pattern. A prism splits light into its colours. This splits a pattern into
-    its rhythms.
-    *Picture: the colour-coded row passing through a prism, fanning out into sixteen slots.*
-48. The arrows for rhythms that don't fit the pattern cancel out. The arrows for the true rhythm pile up.
-49. On the fifteen-clock, all the weight lands on just four answers: nought, four, eight and twelve. Evenly spaced,
-    four apart.
-    *Picture: sixteen slots, twelve empty, four tall bars at 0, 4, 8, 12.*
-50. Sixteen slots, four apart: the rhythm is four. [pause] And four is the cycle we needed.
-51. From there it's the same as before. Halfway round lands on four. Three and five.
-52. For a 617-digit clock, a large enough quantum computer would do the same thing, in days instead of longer than
-    the age of the universe.
+47. Here is how his method works, on the clock of fifteen.
+48. First, put a set of qubits into an equal blend of every starting number, from nought to fifteen. That makes sixteen arrows, all the same.
+49. Then, in one sweep, compute seven to the power of each of those numbers, on the fifteen-clock.
+50. Every arrow is now tied to a clock position. And those positions repeat in a rhythm of four. The rhythm is in there.
+51. But you can't just look. Looking would give you one random number, and the rhythm would be lost.
+52. So Shor's method does one more step, called the quantum Fourier transform.
+53. Here's one way to picture it. Clap along to a drumbeat.
+54. If you clap at the beat's own pace, every clap lands on a beat, and they all add up.
+55. Clap at the wrong pace, and your claps drift in and out of step. Over a long song, they cancel out.
+56. The quantum Fourier transform makes the arrows behave like those claps. Arrows for paces that don't fit the rhythm cancel out. Arrows for the true pace pile up.
+57. On the fifteen-clock, all the weight lands on just four answers. Nought. Four. Eight. Twelve.
+58. They are evenly spaced, four apart, so the rhythm is four. [pause] And four is the cycle we needed.
+59. From there, it's the same as before. Halfway round lands on four, and four gives three and five.
+60. For a 617-digit clock, a large enough quantum computer would do the same thing in days, instead of longer than the age of the universe.
 
 **The machines we actually have**
 
-53. So has anyone done it?
-54. In December 2001, a team at IBM's Almaden Research Center and Stanford, led by Lieven Vandersypen and Isaac
-    Chuang, ran Shor's algorithm on a quantum computer made of molecules, each with seven atomic nuclei acting
-    as qubits.
-    *Picture: a stylised molecule with seven glowing nuclei.*
-55. It found that fifteen is three times five.
-56. A milestone. But it used simplifications, and as the researchers themselves said, the method could not easily
-    be scaled up.
-57. Qubits are fragile. Heat, vibration and stray light knock the arrows off course, and errors creep in.
-58. To keep a big calculation on track, you have to keep correcting those errors as you go, using many noisy
-    qubits to protect each reliable one.
-59. In 2019, an estimate for breaking a 2048-bit RSA key was eight hours, with twenty million noisy qubits.
-60. In May 2025, Craig Gidney of Google estimated it could be done in under a week, with under a million noisy
-    qubits, if each operation went wrong only about one time in a thousand.
-    *Picture: two bars, 20 million and under 1 million, shrinking.*
-61. No machine anywhere near that size has been publicly reported. But the estimate keeps falling.
-
-**Why that matters today**
-
-62. And here's the uncomfortable part. A message doesn't have to be broken today to be in danger today.
-63. Europol describes it as harvest now, decrypt later: encrypted data collected today, with the intent to decrypt
-    it once quantum computers can.
-    *Picture: locked envelopes being copied into a vault, with a clock ticking above it.*
-64. A secret that must stay secret for twenty years is already at risk, if it travels under RSA.
-65. So the question for the last part is this.
-66. If a quantum computer can hear the rhythm of the clock, what do we lock things with instead?
-67. There are two answers. One uses new mathematics. The other uses physics itself.
+61. So has anyone done it?
+62. In December 2001, a team at the IBM Almaden Research Center and Stanford, led by Lieven Vandersypen and Isaac Chuang, tried it on a quantum computer made of molecules.
+63. Each molecule had seven atomic nuclei acting as qubits. And it found that fifteen is three times five.
+64. It was a milestone. But it used simplifications, and as the researchers said, the method could not easily be scaled up.
+65. Qubits are fragile. Heat, vibration and stray light knock the arrows off course, and errors creep in.
+66. To keep a big calculation on track, many noisy qubits have to work together as one reliable qubit, correcting errors as they go.
+67. In December 2024, Google showed that making such a group bigger can make it more reliable, not less. That was a key step.
+68. In 2019, one estimate for breaking a 2048-bit RSA key was eight hours, with twenty million noisy qubits.
+69. In May 2025, Craig Gidney of Google estimated it could be done in under a week, with under a million noisy qubits.
+70. That assumes each operation goes wrong only about one time in a thousand.
+71. Today's best machines, in Google's words, have on the order of only a hundred to a thousand qubits.
+72. As of 2026, no quantum computer has broken a key of the size used in real life. But the estimates keep falling.
 
 **Try it yourself**
 
-68. Try it yourself. On paper, take the clock of twenty-one, and start with eleven. Keep multiplying by eleven, and
-    keep the remainders, until you get back to one.
-69. Count the steps. Go halfway round. Take one off and add one, and see which of those numbers share a factor with
-    twenty-one.
+73. Try it yourself, before we go on. Take the clock of twenty-one, and start with eleven.
+74. Keep multiplying by eleven, and keep the remainders, until you get back to one. Count the steps.
+75. Go halfway round. Take one off and add one, and see which of those numbers share a factor with twenty-one.
+
+**Next: two ways forward**
+
+76. Now, here's the uncomfortable part. A message doesn't have to be broken today to be in danger today.
+77. Europol calls it harvest now, decrypt later. Encrypted data is collected today, to be decrypted once quantum computers can.
+78. A secret that must stay secret for twenty years is already at risk, if it travels under RSA.
+79. So if a quantum computer can hear the rhythm of the clock, what do we lock things with instead?
+80. There are two answers. One uses new mathematics. The other uses physics itself.
+81. That's the last part.
+
+
+## Short (vertical, about 45 seconds)
+
+1. In April 1994, Peter Shor worked out how a computer that did not yet exist could break the lock that guards so many secrets.
+2. The trick is a rhythm. On a clock of fifteen, powers of seven come back every four steps.
+3. Halfway round lands on four. And four, one less and one more, gives three and five, the secret primes.
+4. But on a real key's clock, the cycle is far too long to count. So how could a machine hear the rhythm without counting?
+5. The full story is on the channel.
+
+Picture: Shor's stylised cameo; the 15-clock with 7 hopping 4 -> 13 -> 1 -> 7; 4 - 1 = 3, 4 + 1 = 5, 3 x 5 = 15;
+a red question mark; the channel card.
 
 ## On-screen facts and where they come from
 
@@ -156,6 +141,9 @@ Status: script for review. About 1,290 words, roughly 9 to 10 minutes with the p
 | IBM Almaden and Stanford, Vandersypen et al., Nature 414, 883 (Dec 2001): seven spin-1/2 nuclei, factored 15 = 3 × 5 | Nature; IBM blog; Physics Today (2002) |
 | Simplified version of Shor's algorithm (Chuang); "cannot easily be scaled up" | IBM blog (2022); Physics Today (2002) |
 | 2019 estimate: eight hours with 20 million noisy qubits; 2025: under a week with under a million noisy qubits, assuming a 0.1% gate error rate | Gidney, arXiv 2505.15917 |
+| Error correction: physical qubits working together as one high-quality logical qubit; Willow (Dec 2024): "One step up in code distance cut the logical qubit's error rate in half" | Quanta Magazine (9 Dec 2024) |
+| "quantum computers with relevant error rates currently have on the order of only 100 to 1000 qubits" | Google Security blog, Tracking the Cost of Quantum Factoring (23 May 2025) |
+| "As of October 2026, no quantum computer has broken an RSA or elliptic-curve key of a size in real use"; "No cryptographically-relevant quantum computer (CRQC) exists today" | Q-Day Countdown quantum records tracker (reviewed 21 Oct 2026); Gershteyn and Alber, arXiv 2606.14484 (June 2026) |
 | Harvest now, decrypt later: "encrypted data is collected today with the intent to decrypt it later when quantum capabilities become available" | Europol report |
 
 Computed and to be asserted at render time: 7 → 4 → 13 → 1 on the 15-clock (order 4), 7² ≡ 4, 4 ± 1 = 3 and 5;
@@ -163,9 +151,8 @@ order of 65 modulo 3233 is 780, 65^390 ≡ 794, 793 = 13 × 61, 795 = 15 × 53; 
 gives the Fourier peaks at 0, 4, 8, 12 with all other slots exactly zero; 2^300 has 91 digits; order of 11
 modulo 21 is 6 and 11^3 ≡ 8, 7 and 9 share factors 7 and 3 with 21 (try-it answer).
 
-Still to confirm before building: that "no machine anywhere near that size has been publicly reported" (true to
-general knowledge in 2026; needs a dated source); the plain description of error correction ("many noisy qubits to
-protect each reliable one"; consistent with Gidney's paper, check wording).
+Resolved before building: the hardware status and error-correction wording now rest on dated sources (Google,
+May 2025; Quanta, Dec 2024; the 2026 tracker and preprint).
 
 Hedged or left out: "IBM factored 21 in 2012" (not confirmed; left out); the November 2026 rumours about RSA-2048
 (see series bible; left out); Europol notes there are no widely publicised specific harvest-now cases, so the
@@ -183,3 +170,7 @@ script describes the risk, not a known incident. The prism is an analogy and is 
 - https://physicstoday.aip.org/news/a-quantum-computer-has-now-factored
 - https://arxiv.org/abs/2505.15917 (C. Gidney, 2025)
 - https://www.europol.europa.eu/cms/sites/default/files/documents/Harvest-now-decrypt-later.pdf
+- https://www.quantamagazine.org/quantum-computers-cross-critical-error-threshold-20241209
+- https://blog.google/security/tracking-cost-of-quantum-factori/
+- https://qdaycountdown.com/trackers/quantum-records/
+- https://arxiv.org/html/2606.14484v1
