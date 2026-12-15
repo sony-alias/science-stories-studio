@@ -5,7 +5,7 @@ book itself was not consulted tonight; the story follows Shetterly's own biograp
 checked against the MacTutor biography (St Andrews), the NTRS record of the 1960 report (NASA TN D-233) and NASA's
 Mercury-Atlas 6 mission page. The orbit figures come from the NSSDC Earth and Moon fact sheets, GPS.gov, NASA's ISS
 facts and NASA's Catalog of Earth Satellite Orbits; Kepler's third law from NASA's "Orbits and Kepler's Laws".
-Voice: Kokoro af_heart at speed 0.9. Scenes `JohnsonOrbits` (8:19), `JohnsonShort` (0:40) and `JohnsonThumb` in
+Voice: Kokoro af_heart at speed 0.9. Scenes `JohnsonOrbits` (8:17, v2), `JohnsonShort` (0:40) and `JohnsonThumb` in
 `episodes/I082_johnson_orbits.py`.
 
 ## Narration
@@ -40,7 +40,9 @@ Voice: Kokoro af_heart at speed 0.9. Scenes `JohnsonOrbits` (8:19), `JohnsonShor
 - To answer that, you first need to know why it stays up at all.
 - You might think a spacecraft stays up because it is beyond the pull of gravity.
 - It isn't. At Glenn's height, gravity was still more than nine tenths as strong as on the ground.
-- So why doesn't it fall? It does fall. It just never lands.
+- So why doesn't it fall?
+- It does fall.
+- It just never lands.
 
 **The cannonball picture (computed)**
 - Imagine throwing a ball sideways from the top of a very tall tower.
@@ -102,7 +104,7 @@ Voice: Kokoro af_heart at speed 0.9. Scenes `JohnsonOrbits` (8:19), `JohnsonShor
 - She wrote or co-wrote more than twenty research reports, and retired from NASA in 1986.
 - In 2015, at the age of ninety-seven, she was awarded the Presidential Medal of Freedom.
 - Katherine Johnson died in February 2020.
-- She was one hundred and one years old.
+- She was a hundred and one.
 
 **Today**
 - The same rule is at work all around us today.
@@ -150,6 +152,9 @@ Voice: Kokoro af_heart at speed 0.9. Scenes `JohnsonOrbits` (8:19), `JohnsonShor
   (28.5 N, 80.6 W), Earth turning beneath; labelled simplified, no coastlines.
 - Spreadsheet rows: 705 km -> 98.7 min; 20,200 km -> 718.4 min (about 12 h); 35,786 km -> 1,435.7 min (the
   challenge answer, close to 1,436 min).
+- Ground-track scene (v2): a capsule dot traces the three laps continuously; the southbound equator crossings of
+  laps 1 to 3 are computed at 33.7 E, 11.5 E and 10.7 W in the simplified model, and marked 22 degrees apart;
+  one dot every 4 minutes along lap 3 for "one step at a time".
 - Cannonball paths: integrated numerically under inverse-square gravity; tower and speeds not to scale (labelled).
 
 ## Decisions and doubts

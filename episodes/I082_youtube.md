@@ -1,9 +1,9 @@
 # I082 Katherine Johnson's Orbit Check: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I082-20261215/I082_johnson_orbits.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I082-20261215/I082_thumb.png
-Length 8:19 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (81 of 81 lines; the only silences over 3 s are the deliberate pauses around her death)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I082-20261215/I082_short.mp4 (0:40 · 1080×1920 · narration check passed, 7 of 7 lines)
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I082-20261215-v2/I082_johnson_orbits.mp4
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I082-20261215-v2/I082_thumb.png
+Length 8:17 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (83 of 83 lines; the only silences over 3 s are the deliberate pauses around her death)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I082-20261215-v2/I082_short.mp4 (0:40 · 1080×1920 · narration check passed, 7 of 7 lines)
 
 ## Title (68 characters, the limit is 100)
 
@@ -36,18 +36,18 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 0:00 John Glenn asks for one more check
 0:40 From West Virginia to Langley
 1:46 Why doesn't a spacecraft fall?
-2:14 Falling all the way around
-2:37 How fast is fast enough?
-3:09 The time for one lap
-3:38 Kepler, Newton and ellipses
-4:10 Testing the rule on Glenn's flight
-4:44 One straight line, from GPS to the Moon
-5:16 The turning Earth
+2:16 Falling all the way around
+2:38 How fast is fast enough?
+3:10 The time for one lap
+3:40 Kepler, Newton and ellipses
+4:11 Testing the rule on Glenn's flight
+4:45 One straight line, from GPS to the Moon
+5:17 The turning Earth
 5:49 Glenn flies
-6:14 Apollo and a long life
-6:47 The same rule today
-7:13 Try it yourself: a spreadsheet orbit
-8:01 The check
+6:13 Apollo and a long life
+6:46 The same rule today
+7:12 Try it yourself: a spreadsheet orbit
+7:59 The check
 
 ## Source links (for your records or a pinned comment; not in the description)
 

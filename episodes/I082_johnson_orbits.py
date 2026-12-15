@@ -37,6 +37,7 @@ PRONOUNCE.update({
     "Earth's": "ˈɜːθs",
     "Canaveral": "kənˈævɚɹəl",
     "Sulphur": "sˈʌlfɚ",
+    "She was a hundred and one.": "ʃiː wˈʌz ɐ hˈʌndɹɪd ænd wˈʌn.",
     "Kepler's": "kˈɛplɚz",
     "orbit's": "ˈɔːɹbɪts",
     "capsule's": "kˈæpsəlz",
@@ -317,15 +318,14 @@ class JohnsonOrbits(NarratedScene):
              FadeIn(frd), desks[2].animate.shift(RIGHT * 2.2).set_color(RED_INK), run_time=1.2)
         done()
         self.play(clear(), FadeOut(VGroup(lab, desks, wac, frd)), run_time=0.8)
-        rep = VGroup(Rectangle(width=4.6, height=2.9, stroke_color=INK, stroke_width=2.2, fill_color="#f7efdc",
-                               fill_opacity=1),
-                     VGroup(spaced("NASA TN D-233 · 1960", 13, SEPIA),
-                            serif("Determination of Azimuth Angle", 20, INK, bold=True),
-                            serif("at Burnout for Placing a Satellite", 20, INK, bold=True),
-                            serif("Over a Selected Earth Position", 20, INK, bold=True),
-                            note("T. H. Skopinski and Katherine G. Johnson", 16, RED_INK))
-                     .arrange(DOWN, buff=0.1)).move_to(P(1.9, 0.75))
-        rep[1].move_to(rep[0])
+        rep_txt = VGroup(spaced("NASA TN D-233 · 1960", 13, SEPIA),
+                         serif("Determination of Azimuth Angle", 20, INK, bold=True),
+                         serif("at Burnout for Placing a Satellite", 20, INK, bold=True),
+                         serif("Over a Selected Earth Position", 20, INK, bold=True),
+                         note("T. H. Skopinski and Katherine G. Johnson", 16, RED_INK)).arrange(DOWN, buff=0.12)
+        rep = VGroup(Rectangle(width=rep_txt.width + 0.9, height=rep_txt.height + 0.8, stroke_color=INK,
+                               stroke_width=2.2, fill_color="#f7efdc", fill_opacity=1), rep_txt).move_to(P(1.9, 0.75))
+        rep[1].move_to(rep[0])                 # the text sits inside the page with a margin all round
         line("In 1960, she and the engineer Ted Skopinski wrote a report on how to launch a satellite so that it "
              "passes over a chosen place on Earth.", FadeIn(rep, shift=UP * 0.1), FadeIn(ticks[1960]), run_time=1.0)
         done()
@@ -370,7 +370,12 @@ class JohnsonOrbits(NarratedScene):
              FadeIn(bar_axis), GrowFromEdge(b1, DOWN), FadeIn(l1), FadeIn(g_l), run_time=1.0)
         self.play(GrowFromEdge(b2, DOWN), FadeIn(l2), FadeIn(pct), run_time=1.0)
         done()
-        line("So why doesn't it fall? It does fall. It just never lands.", Indicate(cap, color=RED_INK), run_time=0.9)
+        line("So why doesn't it fall?", run_time=0.7)
+        done()
+        self.wait(0.4)
+        line("It does fall.", Indicate(cap, color=RED_INK), run_time=0.7)
+        done()
+        line("It just never lands.", run_time=0.7)
         done()
         self.play(clear(), FadeOut(VGroup(E, orb, cap, bar_axis, b1, b2, l1, l2, pct, g_l)), run_time=0.8)
 
@@ -673,48 +678,84 @@ class JohnsonOrbits(NarratedScene):
         u0 = np.arcsin(np.sin(np.radians(28.5)) / np.sin(inc))
         we = 360 / SIDEREAL_DAY_MIN               # degrees per minute
 
-        def track(lap):
-            pts, segs = [], []
-            prev = None
-            for tm in np.linspace(lap * F7_T_NASA, (lap + 1) * F7_T_NASA, 240):
-                u = u0 + TAU * tm / F7_T_NASA
-                lat = np.degrees(np.arcsin(np.sin(inc) * np.sin(u)))
-                lon = np.degrees(np.arctan2(np.cos(inc) * np.sin(u), np.cos(u))) - np.degrees(u0) * 0 \
-                    - 80.6 - np.degrees(np.arctan2(np.cos(inc) * np.sin(u0), np.cos(u0))) - we * tm
-                lon = (lon + 180) % 360 - 180
-                if prev is not None and abs(lon - prev) > 180:
-                    segs.append(pts)
-                    pts = []
-                pts.append(mp(lon, lat))
-                prev = lon
-            segs.append(pts)
-            g = VGroup(*[VMobject(stroke_color=[SEPIA, INK, RED_INK][lap], stroke_width=3).set_points_smoothly(s)
-                         for s in segs if len(s) > 2])
+        lam0 = np.degrees(np.arctan2(np.cos(inc) * np.sin(u0), np.cos(u0)))
+        T7 = F7_T_NASA
+        LAP_COL = [SEPIA, INK, RED_INK]
+
+        def ground(tm):
+            """Longitude and latitude (degrees) under the capsule tm minutes after it leaves the Cape (simplified)."""
+            u = u0 + TAU * tm / T7
+            lat = np.degrees(np.arcsin(np.sin(inc) * np.sin(u)))
+            lon = np.degrees(np.arctan2(np.cos(inc) * np.sin(u), np.cos(u))) - lam0 - 80.6 - we * tm
+            return (lon + 180) % 360 - 180, lat
+
+        def track_upto(t_end):
+            """The path flown so far, one colour per lap, split where it runs off the map's edge."""
+            g = VGroup()
+            for lap in range(3):
+                a_, b_ = lap * T7, min((lap + 1) * T7, t_end)
+                if b_ <= a_ + 0.05:
+                    break
+                pts, prev = [], None
+                for tm in np.linspace(a_, b_, max(3, int(240 * (b_ - a_) / T7))):
+                    lon, lat = ground(tm)
+                    if prev is not None and abs(lon - prev) > 180:
+                        if len(pts) > 1:
+                            g.add(VMobject(stroke_color=LAP_COL[lap], stroke_width=3).set_points_as_corners(pts))
+                        pts = []
+                    pts.append(mp(lon, lat))
+                    prev = lon
+                if len(pts) > 1:
+                    g.add(VMobject(stroke_color=LAP_COL[lap], stroke_width=3).set_points_as_corners(pts))
             return g
 
-        tracks = [track(k) for k in range(3)]
+        tt = ValueTracker(0.0)
+        path = always_redraw(lambda: track_upto(tt.get_value()))
+        craft = always_redraw(lambda: Dot(mp(*ground(tt.get_value())), radius=0.08, color=RED_INK))
+        lap_n = always_redraw(lambda: note(f"lap {min(3, int(tt.get_value() / T7) + 1)} of 3 · "
+                                           f"{tt.get_value():.0f} minutes after launch (simplified)", 15, INK)
+                              .move_to(P(-3.2, 2.95)))
         trk_l = note("simplified: circular orbit at 32.5° to the equator, Earth turning beneath; coastlines omitted",
                      14).move_to(P(0, -2.25))
         line("Now the part that made this work so hard. While the capsule goes around once, the Earth turns "
              "underneath it.", FadeIn(mapbox), FadeIn(grid), FadeIn(eqt), FadeIn(cape), FadeIn(cape_l),
              FadeIn(trk_l), run_time=1.0)
-        self.play(Create(tracks[0]), run_time=2.2, rate_func=linear)
+        self.add(path, craft, lap_n)
+        self.play(tt.animate.set_value(T7), run_time=max(3.0, rest() - 0.1), rate_func=linear)
         done()
-        self.play(Create(tracks[1]), run_time=2.0, rate_func=linear)
         shift_l = VGroup(serif(f"about {F7_SHIFT:.0f}° further west", 24, RED_INK, bold=True),
                          note("each lap: the Earth turns while the capsule circles", 15, INK)) \
             .arrange(DOWN, buff=0.05).move_to(P(3.2, 2.95))
         line("In each of Glenn's laps, the Earth turned by about twenty-two degrees. So every lap crossed the ground "
              "further west.", FadeIn(shift_l), run_time=0.8)
-        self.play(Create(tracks[2]), run_time=2.0, rate_func=linear)
+        self.play(tt.animate.set_value(3 * T7), run_time=max(4.0, rest() - 0.1), rate_func=linear)
         done()
+        # where each lap crosses the equator heading south (mid-map): computed, about 22 degrees apart
+        nodes = [(PI + TAU * k - u0) / TAU * T7 for k in (0, 1, 2)]
+        node_lons = [ground(tm)[0] for tm in nodes]
+        assert all(abs((node_lons[k] - node_lons[k + 1]) - F7_SHIFT) < 0.5 for k in range(2))    # no wrap
+        ticks = VGroup(*[Dot(mp(lo_, 0), radius=0.07, color=LAP_COL[k]) for k, lo_ in enumerate(node_lons)])
+        gaps = VGroup(*[DoubleArrow(mp(node_lons[k + 1], 0) + DOWN * 0.3, mp(node_lons[k], 0) + DOWN * 0.3, buff=0,
+                                    color=RED_INK, stroke_width=2.5, tip_length=0.12,
+                                    max_tip_length_to_length_ratio=0.3) for k in range(2)])
+        gap_l = VGroup(*[note("22°", 15, RED_INK).next_to(g_, DOWN, buff=0.05) for g_ in gaps])
+        gap_l = VGroup(*[VGroup(BackgroundRectangle(l_, color="#e6dcc3", fill_opacity=1, buff=0.04), l_)
+                         for l_ in gap_l]).set_z_index(4)
         line("Her 1960 report dealt with exactly this. It turned a position in orbit into latitude and longitude on "
-             "a rotating Earth.", Indicate(cape, color=RED_INK, scale_factor=1.6), run_time=1.0)
+             "a rotating Earth.", LaggedStart(*[FadeIn(t_, scale=1.6) for t_ in ticks], lag_ratio=0.3),
+             run_time=1.2)
+        self.play(*[GrowFromCenter(g_) for g_ in gaps], FadeIn(gap_l), run_time=1.0)
         done()
+        steps = VGroup(*[Dot(mp(*ground(tm)), radius=0.045, color=INK) for tm in np.arange(2 * T7, 3 * T7, 4.0)])
+        step_l = note("one dot every 4 minutes of flight", 15, INK).move_to(P(3.2, -1.65))
         line("To say where a capsule would be, and where it would come down, you had to follow it around a turning "
-             "planet, one step at a time.", run_time=0.8)
+             "planet, one step at a time.", FadeIn(step_l), run_time=0.8)
+        self.play(LaggedStart(*[FadeIn(d_, scale=2) for d_ in steps], lag_ratio=0.25),
+                  run_time=max(2.0, rest() - 0.1))
         done()
-        self.play(clear(), FadeOut(VGroup(mapbox, grid, eqt, cape, cape_l, trk_l, shift_l, *tracks)), run_time=0.8)
+        self.play(clear(), FadeOut(VGroup(mapbox, grid, eqt, cape, cape_l, trk_l, shift_l, path, craft, lap_n, ticks,
+                                          gaps, gap_l, steps, step_l)), run_time=0.8)
+        self.remove(path, craft, lap_n)
 
         # ================= Glenn flies =================
         calc2 = calculator().scale(0.9).move_to(P(-3.6, -0.6))
@@ -778,7 +819,7 @@ class JohnsonOrbits(NarratedScene):
         self.play(FadeIn(kj3), FadeIn(yrs), run_time=1.0)
         line("Katherine Johnson died in February 2020.", run_time=0.8)
         done()
-        line("She was one hundred and one years old.", run_time=0.8)
+        line("She was a hundred and one.", run_time=0.8)
         done()
         self.wait(1.6)
         self.play(clear(), FadeOut(VGroup(kj3, yrs)), run_time=1.0)
