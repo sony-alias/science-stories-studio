@@ -848,3 +848,93 @@ class BernoulliFeudShort(ShortScene):
         self.play(FadeOut(caption[0]), run_time=0.4)
         self.play(FadeIn(chan), run_time=0.6)
         self.wait(3.2)
+
+
+# ---------------- thumbnail v2: engraved streamlines (owner's request, 2026-12-16: more artsy and curvy) ----------------
+def _w(x):
+    """Pipe half-width: wide on the left, narrowing smoothly to the opening at x = -1.2."""
+    t = np.clip((x + 5.2) / 4.0, 0, 1)
+    t = t * t * (3 - 2 * t)
+    return 1.15 - (1.15 - 0.2) * t
+
+
+class BernoulliFeudThumbFlow(Scene):
+    """Still: manim -qh -s episodes/I068_bernoulli_feud.py BernoulliFeudThumbFlow
+    Left: engraved streamlines bunching into the pipe's opening and arcing out as a jet; a glass tube on the pipe whose
+    water sits below the still level (dashed), with p + 1/2 rho v^2 = constant beneath. Right: father and son facing
+    each other, title, red hook, three italic lines. Schematic: the drop in the tube is drawn larger than to scale."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        yc, x0, xn = 0.15, -6.5, -1.2
+        xs = np.linspace(x0, xn, 90)
+        lines = VGroup()
+        n = 17
+        for i in range(n):
+            s = -0.88 + 1.76 * i / (n - 1)
+            pts = [P(x, yc + s * _w(x)) for x in xs]
+            u_end = 1.05 + 0.22 * np.cos(2.3 * i) ** 2          # ragged spray: lines end at different points
+            us = np.linspace(0, u_end, 40)[1:]
+            pts += [P(xn + 1.45 * u, yc + s * 0.2 * (1 + 2.2 * u * u) - 0.95 * u * u) for u in us]
+            mid = abs(s) < 0.06
+            col = RED_INK if mid else (SEPIA if i % 2 else INK)
+            ln = VMobject(stroke_color=col, stroke_width=3.2 if mid else 1.6, stroke_opacity=0.95 if mid else 0.75)
+            ln.set_points_smoothly(pts)
+            lines.add(ln)
+        # the jet fades as it falls: overlay paper-coloured gradient strokes
+        walls = VGroup()
+        for sg in (1, -1):
+            wall = VMobject(stroke_color=INK, stroke_width=4.5).set_points_smoothly(
+                [P(x, yc + sg * (_w(x) + 0.06)) for x in xs])
+            hatch = VGroup(*[Line(P(x, yc + sg * (_w(x) + 0.06)), P(x - 0.12, yc + sg * (_w(x) + 0.2)),
+                                  color=INK, stroke_width=1.1, stroke_opacity=0.6)
+                             for x in np.linspace(x0 + 0.1, xn - 0.05, 34)])
+            walls.add(wall, hatch)
+        lip = VGroup(Line(P(xn, yc + 0.26), P(xn, yc + 0.52), color=INK, stroke_width=4.5),
+                     Line(P(xn, yc - 0.26), P(xn, yc - 0.52), color=INK, stroke_width=4.5))
+        # glass tube standing on the pipe over the narrowing part
+        gx = -3.6
+        top_y = yc + _w(gx) + 0.06
+        still_y, run_y = 3.15, 2.05
+        gw = 0.13
+        glass = VGroup(Line(P(gx - gw, top_y), P(gx - gw, 3.4), color=INK, stroke_width=2.4),
+                       Line(P(gx + gw, top_y), P(gx + gw, 3.4), color=INK, stroke_width=2.4))
+        col = Rectangle(width=2 * gw - 0.03, height=run_y - top_y, fill_color=BLUE_INK, fill_opacity=0.55,
+                        stroke_width=0).move_to(P(gx, (run_y + top_y) / 2))
+        men = Line(P(gx - gw - 0.1, run_y), P(gx + gw + 0.1, run_y), color=RED_INK, stroke_width=4)
+        still = DashedLine(P(gx - 1.9, still_y), P(gx + 0.6, still_y), color=FADED, stroke_width=2,
+                           dash_length=0.1)
+        drop = Arrow(P(gx + 0.42, still_y - 0.02), P(gx + 0.42, run_y + 0.02), buff=0, color=RED_INK, stroke_width=6,
+                     max_tip_length_to_length_ratio=0.3)
+        l_still = serif("still water", 22, FADED, italic=True).next_to(still, UP, buff=0.08).align_to(still, LEFT)
+        l_run = serif("running: it falls", 26, RED_INK, italic=True, bold=True).next_to(drop, RIGHT, buff=0.15) \
+            .shift(DOWN * 0.15)
+        slow = serif("slow", 24, INK, italic=True).move_to(P(-5.6, yc + 1.55))
+        fast = serif("fast", 26, RED_INK, italic=True, bold=True).move_to(P(-0.2, yc + 0.55))
+        eq = MathTex(r"p + \tfrac{1}{2}\rho v^{2} = \text{const}", font_size=50, color=RED_INK).move_to(P(-4.4, -2.65))
+        self.add(lines, walls, lip, col, glass, men, still, drop, l_still, l_run, slow, fast, eq)
+
+        # right: father and son, facing each other
+        son = wig_cameo(0.42).move_to(P(1.55, 2.45))
+        dad = wig_cameo(0.42, older=True).move_to(P(2.85, 2.45))
+        dad[2].stretch(-1, 0)
+        names = VGroup(serif("Daniel", 20, INK, bold=True).next_to(son, DOWN, buff=0.06),
+                       serif("Johann", 20, INK, bold=True).next_to(dad, DOWN, buff=0.06))
+        t1 = serif("Bernoulli", 76, INK, bold=True)
+        t2 = serif("vs Bernoulli", 76, RED_INK, bold=True)
+        title = VGroup(t1, t2).arrange(DOWN, buff=0.1, aligned_edge=LEFT)
+        hook = VGroup(serif("son 1738", 40, INK, bold=True), serif("·", 40, FADED, bold=True),
+                      serif("father “1732”", 40, RED_INK, bold=True)).arrange(RIGHT, buff=0.2)
+        subs = VGroup(serif("why running water pushes less", 28, INK, italic=True),
+                      serif("a backdated book, a banned son", 28, SEPIA, italic=True),
+                      serif("St Petersburg and Basel, 1729–1738", 26, FADED, italic=True)) \
+            .arrange(DOWN, buff=0.1, aligned_edge=LEFT)
+        hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
+        subs.next_to(hook, DOWN, buff=0.28, aligned_edge=LEFT)
+        block = VGroup(title, hook, subs)
+        block.scale_to_fit_width(min(block.width, 5.7))
+        block.move_to([3.6, -0.75, 0]).align_to(P(0.85, 0), LEFT)
+        VGroup(son, dad, names).align_to(block, LEFT)
+        self.add(son, dad, names, block)
