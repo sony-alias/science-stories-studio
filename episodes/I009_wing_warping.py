@@ -12,7 +12,7 @@ with lift squared) and are schematic in size; the box, gliders, cradle and kite 
 
 Render:  manim -qh --frame_rate 30 --disable_caching episodes/I009_wing_warping.py WingWarping
 Then:    scripts/finish_video.sh media/videos/I009_wing_warping/1080p30/WingWarping.mp4 out/I009_wing_warping.mp4
-Thumb:   manim -qh -s episodes/I009_wing_warping.py WingWarpingThumb
+Thumb:   manim -qh -s episodes/I009_wing_warping.py WingWarpingThumbV2   (the first version: WingWarpingThumb)
 Short:   manim -qh -r 1080,1920 --frame_rate 30 --disable_caching episodes/I009_wing_warping.py WingWarpingShort
 """
 import os
@@ -1168,6 +1168,82 @@ class WingWarpingThumb(Scene):
         subs = VGroup(s1, s2, s3).arrange(DOWN, buff=0.08, aligned_edge=LEFT)
         blk = VGroup(title, hook, subs).arrange(DOWN, buff=0.3, aligned_edge=LEFT)
         blk.scale_to_fit_width(min(blk.width, 5.9)).move_to([3.4, 0.1, 0]).align_to(P(0.7, 0), LEFT)
+        self.add(blk)
+
+
+class WingWarpingThumbV2(Scene):
+    """Still: manim -qh -s episodes/I009_wing_warping.py WingWarpingThumbV2
+    Channel style, after the owner's request for something more artsy and curved: a ribbon of fine engraved strands
+    rises from the twisted box, twists once on the way (the warp) and opens out into a banking biplane, its two edges
+    in red and blue for the tip that lifts and the tip that drops. Right: short bold title, red hook, italic lines."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+
+        P0, P1, P2, P3 = P(-4.55, -1.75), P(-0.9, -2.05), P(-3.3, 0.45), P(-2.45, 2.2)
+
+        def c(t):
+            return (1 - t) ** 3 * P0 + 3 * (1 - t) ** 2 * t * P1 + 3 * (1 - t) * t ** 2 * P2 + t ** 3 * P3
+
+        def dc(t):
+            return 3 * (1 - t) ** 2 * (P1 - P0) + 6 * (1 - t) * t * (P2 - P1) + 3 * t ** 2 * (P3 - P2)
+
+        def nrm(t):
+            d = dc(t)
+            d = d / np.linalg.norm(d)
+            return np.array([-d[1], d[0], 0])
+
+        def w(t):
+            return 0.32 + (1.6 - 0.32) * t ** 1.6
+
+        def phi(t):
+            return PI * 0.95 * (1 - t) ** 1.2
+
+        ts = np.linspace(0.0, 1.0, 140)
+        K = 34
+        strands = VGroup()
+        for k in range(K):
+            sk = -1 + 2 * k / (K - 1)
+            pts = [c(t) + nrm(t) * w(t) * sk * np.cos(phi(t)) for t in ts]
+            edge = k in (0, K - 1)
+            col = (BLUE_INK if k == 0 else RED_INK) if edge else SEPIA
+            op = 0.95 if edge else 0.25 + 0.4 * (1 - abs(sk))
+            strands.add(VMobject(stroke_color=col, stroke_width=4 if edge else 1.3, stroke_opacity=op)
+                        .set_points_smoothly(pts))
+        self.add(strands)
+
+        # the banking biplane at the top end of the ribbon: its span is the ribbon's width there
+        n1 = nrm(1.0)
+        ang = np.arctan2(n1[1], n1[0])
+        span = 2 * w(1.0)
+        gap = 0.42
+        top = ArcBetweenPoints(P(-span / 2, gap / 2), P(span / 2, gap / 2), angle=-0.12, color=INK, stroke_width=6)
+        bot = ArcBetweenPoints(P(-span / 2, -gap / 2), P(span / 2, -gap / 2), angle=-0.12, color=INK,
+                               stroke_width=6)
+        struts = VGroup(*[Line(top.point_from_proportion(f), bot.point_from_proportion(f), color=INK,
+                               stroke_width=1.6) for f in np.linspace(0.03, 0.97, 9)])
+        pilot = Circle(radius=0.09, fill_color=INK, fill_opacity=1, stroke_width=0).move_to(P(0, -gap / 2 + 0.11))
+        plane = VGroup(top, bot, struts, pilot).rotate(ang).move_to(c(1.0))
+        self.add(plane)
+
+        # the twisted box at the foot of the ribbon
+        box = twisted_box(0.45, L=2.4, W=0.7, H=0.38, center=P(-4.95, -2.35))
+        self.add(box)
+        self.add(note("an empty box", 20, SEPIA).move_to(P(-4.9, -3.15)))
+        self.add(note("a banked turn", 20, RED_INK).move_to(P(-5.0, 2.9)))
+        self.add(note("the twist", 20, INK).move_to(P(-1.2, -0.2)))
+
+        title = VGroup(serif("Wilbur’s", 92, INK, bold=True), serif("Twisted Box", 92, RED_INK, bold=True)) \
+            .arrange(DOWN, buff=0.22, aligned_edge=LEFT)
+        hook = serif("a twist → a turn", 46, RED_INK, bold=True)
+        s1 = serif("an empty inner-tube box", 26, INK, italic=True)
+        s2 = serif("taught the Wrights to steer", 26, INK, italic=True)
+        s3 = serif("Dayton, Ohio, 1899", 26, FADED, italic=True)
+        subs = VGroup(s1, s2, s3).arrange(DOWN, buff=0.08, aligned_edge=LEFT)
+        blk = VGroup(title, hook, subs).arrange(DOWN, buff=0.3, aligned_edge=LEFT)
+        blk.scale_to_fit_width(min(blk.width, 5.6)).move_to([3.6, 0.0, 0]).align_to(P(0.85, 0), LEFT)
         self.add(blk)
 
 
