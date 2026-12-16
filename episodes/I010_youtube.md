@@ -93,7 +93,7 @@ Build the kitchen-scale test from the video: flat blades against twisted blades,
 
 Upload the full video first, then the Short, so the Short can link to it.
 
-Title (43 characters): Why Can't a Propeller Have Flat Blades?
+Title (39 characters): Why Can't a Propeller Have Flat Blades?
 
 Description (copy everything between the lines)
 
