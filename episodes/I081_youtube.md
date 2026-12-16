@@ -1,7 +1,8 @@
 # I081 Hickam's Wild Rockets: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214-v2/I081_hickam_rockets.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214/I081_thumb.png
+Thumbnail (use this one): https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214-thumb2/I081_thumb2.png (v2, owner's request for a more artsy, curvy look: a fountain of engraved flight paths from the episode's model, the big-fin rocket rising straight in red)
+Earlier thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214/I081_thumb.png
 Length 5:36 (v2) · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (61 of 61 lines, no silence over 3 s)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214/I081_short.mp4 (0:41 · 1080×1920 · narration check passed, 8 of 8 lines)
 

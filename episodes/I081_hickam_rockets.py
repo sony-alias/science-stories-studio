@@ -966,3 +966,86 @@ class HickamShort(ShortScene):
         self.play(FadeOut(caption[0]), run_time=0.4)
         self.play(FadeIn(chan), run_time=0.6)
         self.wait(2.4)
+
+
+def curl_run(margin, a0, T=3.4, v=0.62):
+    """The episode's simplified pitch model, run on past the turn-over (for the artwork only)."""
+    a, w, x, y = a0, 0.0, 0.0, 0.0
+    pts = [(0.0, 0.0)]
+    for _ in range(int(T / DT)):
+        w += (-K_PITCH * margin * np.sin(a) - C_DAMP * w) * DT
+        a += w * DT
+        x += v * DT * np.sin(a)
+        y += v * DT * np.cos(a)
+        if y < 0:                      # back on the ground: the flight ends
+            break
+        pts.append((x, y))
+    return np.array(pts), a
+
+
+class HickamThumbArt(Scene):
+    """Still: manim -qh -s episodes/I081_hickam_rockets.py HickamThumbArt
+    Owner's request (2026-12-16): a more artsy, curvy thumbnail. Left: a fan of engraved flight paths from one
+    launch point, all from the episode's pitch model: rockets with fins too small curl over like a fountain,
+    the one with big fins rises straight (red). Right: title, red hook, short italic lines."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        O = P(-3.3, -2.0)
+        S = 2.2
+        art = VGroup()
+        rng = np.random.default_rng(81)
+        margins = np.linspace(-0.55, -0.06, 11)
+        for side in (1, -1):
+            for k, m in enumerate(margins):
+                for j, da in enumerate((3, 5, 8)):
+                    pts, _ = curl_run(m, side * da * DEGREES)
+                    pts = pts[::4]
+                    curve = VMobject(stroke_color=SEPIA if (k + j) % 3 else INK,
+                                     stroke_width=1.1 + 0.5 * ((k + j) % 2),
+                                     stroke_opacity=0.45 + 0.4 * rng.random())
+                    curve.set_points_smoothly([O + S * P(px, py) for px, py in pts])
+                    art.add(curve)
+        # stable rockets: a tight bundle going straight up, one bold red
+        for m in (0.3, 0.45):
+            for da in (-5, 5):
+                pts, _ = curl_run(m, da * DEGREES)
+                art.add(VMobject(stroke_color=SEPIA, stroke_width=1.2, stroke_opacity=0.6)
+                        .set_points_smoothly([O + S * P(px, py) for px, py in pts[::4]]))
+        pts, ang = curl_run(MARGIN["big"], 5 * DEGREES, T=2.45)
+        hero = VMobject(stroke_color=RED_INK, stroke_width=6).set_points_smoothly([O + S * P(px, py)
+                                                                                  for px, py in pts[::4]])
+        top = O + S * P(*pts[-1])
+        r = Rocket("big", s=0.27, angle=PI / 2 - ang, markers=False)
+        r.shift(top - r.world(0.0) + UP * 0.05)
+        tumblers = VGroup()
+        for side, m, T_ in ((1, -0.16, 1.9), (-1, -0.22, 1.75)):
+            tp, ta = curl_run(m, side * 5 * DEGREES, T=T_)
+            t_ = Rocket("small", s=0.085, angle=PI / 2 - ta, markers=False)
+            tumblers.add(t_.shift(O + S * P(*tp[-1]) - t_.world(3.0)))
+        # engraved launch puff
+        puff = VGroup(*[Arc(radius=0.18 + 0.09 * i, start_angle=PI * 0.05, angle=PI * 0.9, color=SEPIA,
+                            stroke_width=1.4, stroke_opacity=0.7 - 0.06 * i).move_arc_center_to(O + DOWN * 0.12)
+                        for i in range(7)])
+        ground = VMobject(stroke_color=INK, stroke_width=2.2).set_points_smoothly(
+            [P(-6.4, -2.35), P(-4.8, -2.08), O + DOWN * 0.02, P(-1.7, -2.1), P(-0.2, -2.4)])
+        hatch = VGroup()
+        for k in range(46):
+            x = -6.2 + 0.13 * k
+            yt = ground.point_from_proportion(min(0.999, max(0.0, (x + 6.4) / 6.2)))[1] - 0.06
+            hatch.add(Line(P(x, yt), P(x - 0.22, yt - 0.3), color=SEPIA, stroke_width=1, stroke_opacity=0.55))
+        cap = VGroup(note("fins too small: they curl over", 19, SEPIA), note("big fins: straight up", 19, RED_INK)) \
+            .arrange(DOWN, buff=0.06).move_to(P(-3.3, -2.95))
+        self.add(art, hatch, hero, puff, ground, r, tumblers, cap)
+        title = VGroup(serif("Hickam’s", 84, INK, bold=True), serif("Wild Rockets", 84, RED_INK, bold=True)) \
+            .arrange(DOWN, buff=0.04, aligned_edge=LEFT)
+        hook = serif("11 failures → nearly 4 miles", 38, RED_INK, bold=True)
+        s1 = serif("why a rocket flies straight", 25, INK, italic=True)
+        s2 = serif("the real Rocket Boys", 25, INK, italic=True)
+        s3 = serif("Coalwood, West Virginia, 1957", 25, FADED, italic=True)
+        subs = VGroup(s1, s2, s3).arrange(DOWN, buff=0.06, aligned_edge=LEFT)
+        blk = VGroup(title, hook, subs).arrange(DOWN, buff=0.28, aligned_edge=LEFT)
+        blk.scale_to_fit_width(min(blk.width, 5.9)).move_to([3.6, 0.0, 0]).align_to(P(0.55, 0), LEFT)
+        self.add(blk)
