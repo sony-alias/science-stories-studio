@@ -34,6 +34,7 @@ PRONOUNCE.update({
     "Chanute": "ʃənˈuːt",
     "Kill Devil Hills": "kˈɪl dˈɛvəl hˈɪlz",
     "a Gulfstream": "ɐ ɡˈʌlfstɹiːm",
+    "U.S. Air Force": "jˌuːˈɛs ˈɛɹ fˈɔːɹs",
     "Gulfstream": "ɡˈʌlfstɹiːm",
 })
 
@@ -1013,7 +1014,7 @@ class WingWarping(NarratedScene):
              FadeIn(gap), FadeIn(flx), FadeIn(flx_l), run_time=1.0)
         self.play(bend.animate.set_value(1.0), run_time=rest(1.0))
         done()
-        line("NASA and the Air Force flew a Gulfstream business jet with flexible flaps that change shape in one "
+        line("NASA and the U.S. Air Force flew a Gulfstream business jet with flexible flaps that change shape in one "
              "smooth piece, with no gaps.", FadeIn(acte, shift=DOWN * 0.1), bend.animate.set_value(0.2),
              run_time=1.6)
         self.play(bend.animate.set_value(1.0), run_time=rest(1.0))
@@ -1067,14 +1068,61 @@ class WingWarping(NarratedScene):
         self.play(clear(), FadeOut(VGroup(ty, pp, step1, step2, step3, step4, key)), run_time=0.8)
 
         # ================= close =================
+        bank = ValueTracker(0.0)
+        PLC = P(0, 0.3)
+
+        def airliner():
+            b = bank.get_value()
+            body = Circle(radius=0.42, fill_color="#e8dcc0", fill_opacity=1, stroke_color=INK, stroke_width=2.5)
+            wing = VMobject(stroke_color=INK, stroke_width=6).set_points_as_corners(
+                [P(-4.2, 0.25), P(-0.4, -0.2), P(0.4, -0.2), P(4.2, 0.25)])
+            fin = Polygon(P(-0.06, 0.38), P(0.06, 0.38), P(0.1, 1.45), P(-0.02, 1.45), stroke_color=INK,
+                          stroke_width=2, fill_color="#e8dcc0", fill_opacity=1)
+            eng = VGroup(*[Ellipse(width=0.42, height=0.34, fill_color="#d8cbaa", fill_opacity=1, stroke_color=INK,
+                                   stroke_width=1.6).move_to(P(s_ * 1.5, -0.32)) for s_ in (-1, 1)])
+            g = VGroup(wing, eng, body, fin)
+            # aileron markers at the tips: rising wing's aileron down (blue), the other up (red); always present
+            # (faded in with the bank) so the drawing keeps the same parts while it animates
+            up_side = -1 if b <= 0 else 1             # b < 0: clockwise roll, the left wing rises
+            for s_ in (-1, 1):
+                rising = (s_ == up_side)
+                tip = P(s_ * 3.6, 0.19)
+                g.add(Line(tip, tip + P(s_ * 0.5, (-0.22 if rising else 0.22)), color=BLUE_INK if rising
+                           else RED_INK, stroke_width=7).set_stroke(opacity=min(1.0, abs(b) * 8)))
+            return g.rotate(b, about_point=ORIGIN).shift(PLC)
+
+        plane = always_redraw(airliner)
+        sky = note("an airliner from the front, schematic", 14).move_to(P(0, -1.9))
+        line("Next time you watch a plane bank into a turn, look at its wing tips.", FadeIn(plane), FadeIn(sky),
+             bank.animate.set_value(-0.18), run_time=rest(2.5), rate_func=smooth)
+        done()
+        line("At one tip a hinged edge tilts down, at the other it tilts up, and the rudder works with them.",
+             bank.animate.set_value(-0.3), run_time=rest(3.0), rate_func=linear)
+        done()
         theta.set_value(0.0)
-        BOXC = P(0, 0.5)
+        BOXC = P(0.6, 0.6)
         box = always_redraw(lambda: twisted_box(theta.get_value(), center=BOXC))
-        line("A bicycle maker twisted an empty box, and saw how to steer through the air.", FadeIn(box),
-             theta.animate.set_value(0.55), run_time=rest(2.5))
+        wheel = VGroup(Circle(radius=0.6, stroke_color=SEPIA, stroke_width=3),
+                       *[Line(ORIGIN, 0.6 * np.array([np.cos(a), np.sin(a), 0]), color=SEPIA, stroke_width=0.8)
+                         for a in np.linspace(0, TAU, 16, endpoint=False)]).move_to(P(-4.9, 2.2))
+        dayton = note("Dayton, Ohio · summer 1899", 16, SEPIA).next_to(wheel, DOWN, buff=0.12)
+        line("It is the same twist Wilbur Wright saw in his hands, one summer day in a bicycle shop in Dayton.",
+             FadeOut(plane), FadeOut(sky), FadeIn(box), FadeIn(wheel), FadeIn(dayton), run_time=1.2)
+        self.remove(plane)
+        self.play(theta.animate.set_value(0.55), Rotate(wheel, -PI), run_time=rest(2.0), rate_func=smooth)
+        done()
+        self.play(clear(), theta.animate.set_value(0.3), Rotate(wheel, -PI / 2), run_time=0.9)
+        self.wait(0.6)
+        empty = serif("The box was empty.", 38, INK).move_to(P(0, -1.3))
+        line("The box was empty.", FadeIn(empty, shift=UP * 0.1), theta.animate.set_value(0.0), run_time=1.2)
         done()
         self.wait(0.6)
-        self.play(clear(), FadeOut(box), run_time=0.8)
+        flying = serif("But the idea inside it is still flying.", 38, RED_INK).next_to(empty, DOWN, buff=0.3)
+        line("But the idea inside it is still flying.", FadeIn(flying, shift=UP * 0.1),
+             theta.animate.set_value(0.55), run_time=rest(2.0))
+        done()
+        self.wait(1.4)
+        self.play(clear(), FadeOut(VGroup(empty, flying, wheel, dayton)), FadeOut(box), run_time=1.0)
         self.remove(box)
 
         end = VGroup(serif("Science Stories", 40, INK),

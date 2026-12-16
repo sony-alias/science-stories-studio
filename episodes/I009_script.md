@@ -89,7 +89,7 @@ Field: Engineering. Scene file: `episodes/I009_wing_warping.py`, scenes `WingWar
 80. Some light aircraft even have springs that move the rudder whenever the ailerons move.
 81. It is the same idea as Wilbur's link between the warping and the rudder.
 82. And engineers have tested wings that bend instead of hinge.
-83. NASA and the Air Force flew a Gulfstream business jet with flexible flaps that change shape in one smooth piece, with no gaps.
+83. NASA and the U.S. Air Force flew a Gulfstream business jet with flexible flaps that change shape in one smooth piece, with no gaps.
 84. Lift gets a machine into the air.
 85. Control is what lets it stay there.
 86. Try it yourself.
@@ -98,7 +98,11 @@ Field: Engineering. Scene file: `episodes/I009_wing_warping.py`, scenes `WingWar
 89. Watch which way it rolls. Swap the bends, and it rolls the other way.
 90. Then fold up a small fin at the tail, bend it a little, and look for the mix that gives the smoothest turn.
 91. That is the Wrights' problem, on your desk.
-92. A bicycle maker twisted an empty box, and saw how to steer through the air.
+92. Next time you watch a plane bank into a turn, look at its wing tips.
+93. At one tip a hinged edge tilts down, at the other it tilts up, and the rudder works with them.
+94. It is the same twist Wilbur Wright saw in his hands, one summer day in a bicycle shop in Dayton.
+95. The box was empty.
+96. But the idea inside it is still flying.
 
 ## Short
 
@@ -161,7 +165,11 @@ Field: Engineering. Scene file: `episodes/I009_wing_warping.py`, scenes `WingWar
   degrees), drag as a constant part plus lift squared over (pi times aspect ratio 6). Sizes are schematic and labelled.
 - Silhouettes, gliders, the kite, the box, the bird and the cradle are stylised; the cradle's wires are "not the real
   rigging" (labelled).
-- Pronunciation: Lilienthal as LEE-lee-en-tahl; "a Gulfstream" fixed (the voice read "a" as the letter A).
+- v2 (owner's review, 2026-12-16): "NASA and the U.S. Air Force" in full (the ACTE page: NASA and the U.S. Air Force
+  Research Laboratory); new ending: a plane banking (ailerons and rudder together, FAA), back to the twisted box in
+  Dayton, then "The box was empty. But the idea inside it is still flying." The box being empty is in all three box
+  sources; "still flying" is a figure of speech for ailerons and coordinated turns, not a factual claim.
+- Pronunciation: "U.S. Air Force" set in PRONOUNCE (no pause between the letters); Lilienthal as LEE-lee-en-tahl; "a Gulfstream" fixed (the voice read "a" as the letter A).
 
 ## Sources
 
