@@ -1,8 +1,8 @@
 # I081 Hickam's Wild Rockets: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214/I081_hickam_rockets.mp4
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214-v2/I081_hickam_rockets.mp4
 Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214/I081_thumb.png
-Length 5:35 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (60 of 60 lines, no silence over 3 s)
+Length 5:36 (v2) · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (61 of 61 lines, no silence over 3 s)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214/I081_short.mp4 (0:41 · 1080×1920 · narration check passed, 8 of 8 lines)
 
 ## Title (64 characters, the limit is 100)
@@ -38,12 +38,12 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 1:15 Why do some rockets tumble?
 1:42 Two special points
 2:18 A gust, and two rockets
-2:48 The rule on a card
-3:11 Two computed flights
-3:29 Auk XXXI, May 1960
-4:01 The medal, NASA and the memoir
-4:18 Rockets today
-4:33 Try it yourself: straw rockets
+2:49 The rule on a card
+3:12 Two computed flights
+3:30 Auk XXXI, May 1960
+4:02 The medal, NASA and the memoir
+4:19 Rockets today
+4:34 Try it yourself: straw rockets
 5:20 From a fence to four miles
 
 ## Source links (for your records or a pinned comment; not in the description)

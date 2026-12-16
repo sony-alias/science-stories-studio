@@ -31,6 +31,7 @@ PRONOUNCE.update({
     "Auk Thirty-One": "ˈɔːk θˈɜːɾi wˈʌn",
     "great auk": "ɡɹˈeɪt ˈɔːk",
     "theodolites": "θiˈɑːdəlaɪts",
+    "a weather vane": "ɐ wˈɛðɚ vˈeɪn",          # owner's review: "weathervane" was said wrongly
 })
 
 
@@ -425,12 +426,20 @@ class HickamRockets(NarratedScene):
         # ================= the puzzle =================
         up1 = small_rocket(1.7).move_to(P(-3.0, -1.2))
         up2 = small_rocket(1.7).move_to(P(3.0, -1.2))
-        p1 = Line(P(-3.0, -2.2), P(-3.0, 2.8), color=SEPIA, stroke_width=2).set_opacity(0.6)
+        p1 = Line(P(-3.0, -1.2), P(-3.0, 2.2), color=SEPIA, stroke_width=2).set_opacity(0.6)
         p2 = VMobject(stroke_color=SEPIA, stroke_width=2).set_points_smoothly(
-            [P(3.0, -2.2), P(3.2, -0.6), P(4.4, 0.6), P(4.6, 1.8), P(3.4, 2.0), P(3.1, 1.0), P(2.2, 1.6)])
+            [P(3.0, -1.2), P(3.3, -0.3), P(4.4, 0.6), P(4.6, 1.8), P(3.4, 2.0), P(3.1, 1.0), P(2.2, 1.6)])
         line("A rocket that goes up is one thing. A rocket that goes up straight is a harder puzzle.",
              FadeIn(up1), FadeIn(up2), run_time=0.8)
-        self.play(Create(p1), Create(p2), MoveAlongPath(up2, p2), up1.animate.move_to(P(-3.0, 2.2)),
+        up2_base = up2.copy()
+
+        def follow(m, a):
+            pt = p2.point_from_proportion(a)
+            d = p2.point_from_proportion(min(1.0, a + 0.01)) - p2.point_from_proportion(max(0.0, min(a, 0.99)))
+            ang = np.arctan2(d[1], d[0]) - PI / 2 if np.linalg.norm(d) > 1e-6 else 0.0
+            m.become(up2_base.copy().rotate(ang).move_to(pt))
+
+        self.play(Create(p1), Create(p2), UpdateFromAlphaFunc(up2, follow), up1.animate.move_to(P(-3.0, 2.2)),
                   run_time=max(1.5, rest() - 0.2))
         done()
         q = serif("Why does one fly like an arrow, and another tumble?", 30, RED_INK, bold=True).move_to(P(0, -2.5))
@@ -539,12 +548,15 @@ class HickamRockets(NarratedScene):
              run_time=1.0)
         done()
         good_l = note("centre of pressure behind: the nose swings back", 17, INK).move_to(P(1.6, 2.95))
-        line("If the centre of pressure is behind the centre of gravity, that push swings the tail back, and the nose "
-             "back into line.", FadeIn(good_l), run_time=0.8)
-        self.play(Rotate(VGroup(rs, fs), -12 * DEGREES, about_point=rs.cg.get_center()), run_time=1.6)
+        line("If the centre of pressure is behind the centre of gravity, that push swings the tail back.",
+             FadeIn(good_l), run_time=0.8)
+        self.play(Rotate(VGroup(rs, fs), -8 * DEGREES, about_point=rs.cg.get_center()), run_time=max(1.0, rest()))
+        done()
+        line("That brings the nose back into line.", Rotate(VGroup(rs, fs), -4 * DEGREES, about_point=rs.cg.get_center()),
+             run_time=1.2)
         self.play(FadeOut(fs), run_time=0.4)
         done()
-        line("It is the same trick that turns a weathervane to face the wind.", Indicate(rs.fins, color=RED_INK),
+        line("It is the same trick that turns a weather vane to face the wind.", Indicate(rs.fins, color=RED_INK),
              run_time=1.0)
         done()
         bad_l = note("centre of pressure ahead: the nose turns further", 17, RED_INK).move_to(P(1.6, -2.6))

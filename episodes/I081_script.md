@@ -5,7 +5,7 @@ Idea I081, "Coalwood Boys Build a Rocket". Story after Homer Hickam, *Rocket Boy
 "The Big Creek Missile Agency" (*Air & Space*, March 1995), from which the book grew, checked against two
 encyclopedias and ASME. The physics follows NASA Glenn's Beginner's Guide to Aeronautics and the Estes stability
 handout.
-Voice: Kokoro af_heart at speed 0.9. Scenes `HickamRockets` (5:35), `HickamShort` (0:41) and `HickamThumb` in
+Voice: Kokoro af_heart at speed 0.9. Scenes `HickamRockets` (5:36, v2), `HickamShort` (0:41) and `HickamThumb` in
 `episodes/I081_hickam_rockets.py`.
 
 ## Narration
@@ -54,8 +54,9 @@ Voice: Kokoro af_heart at speed 0.9. Scenes `HickamRockets` (5:35), `HickamShort
 **The gust: stable and unstable**
 - Now imagine a gust tips the nose a little.
 - The air now pushes on the rocket's side, at the centre of pressure.
-- If the centre of pressure is behind the centre of gravity, that push swings the tail back, and the nose back into line.
-- It is the same trick that turns a weathervane to face the wind.
+- If the centre of pressure is behind the centre of gravity, that push swings the tail back.
+- That brings the nose back into line.
+- It is the same trick that turns a weather vane to face the wind.
 - But if the centre of pressure is ahead of the centre of gravity, the same push turns the nose further away.
 - Each tilt makes a bigger tilt, and the rocket goes head over heels.
 
