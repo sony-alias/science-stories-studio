@@ -100,7 +100,7 @@ Field: Engineering. Scene file: `episodes/I009_wing_warping.py`, scenes `WingWar
 91. That is the Wrights' problem, on your desk.
 92. Next time you watch a plane bank into a turn, look at its wing tips.
 93. At one tip a hinged edge tilts down, at the other it tilts up, and the rudder works with them.
-94. It is the same twist Wilbur Wright saw in his hands, one summer day in a bicycle shop in Dayton.
+94. It is the same twist that Wilbur Wright saw in his hands, one summer day, in a bicycle shop in Dayton.
 95. The box was empty.
 96. But the idea inside it is still flying.
 
@@ -169,6 +169,9 @@ Field: Engineering. Scene file: `episodes/I009_wing_warping.py`, scenes `WingWar
   Research Laboratory); new ending: a plane banking (ailerons and rudder together, FAA), back to the twisted box in
   Dayton, then "The box was empty. But the idea inside it is still flying." The box being empty is in all three box
   sources; "still flying" is a figure of speech for ailerons and coordinated turns, not a factual claim.
+- v3 (owner's review, 2026-12-16): the airliner's ailerons are drawn as hinged strips on the wing just inboard of
+  each tip (down below the rising wing, up above the dropping wing), labelled; "the same twist that Wilbur Wright saw"
+  (added "that", and "Wilbur" set to wˈɪlbɚ in that phrase) to fix the cadence.
 - Pronunciation: "U.S. Air Force" set in PRONOUNCE (no pause between the letters); Lilienthal as LEE-lee-en-tahl; "a Gulfstream" fixed (the voice read "a" as the letter A).
 
 ## Sources

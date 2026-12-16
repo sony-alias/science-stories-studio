@@ -35,6 +35,7 @@ PRONOUNCE.update({
     "Kill Devil Hills": "kˈɪl dˈɛvəl hˈɪlz",
     "a Gulfstream": "ɐ ɡˈʌlfstɹiːm",
     "U.S. Air Force": "jˌuːˈɛs ˈɛɹ fˈɔːɹs",
+    "twist that Wilbur Wright saw": "twˈɪst ðæt wˈɪlbɚ ɹˈaɪt sˈɔː",
     "Gulfstream": "ɡˈʌlfstɹiːm",
 })
 
@@ -1081,14 +1082,20 @@ class WingWarping(NarratedScene):
             eng = VGroup(*[Ellipse(width=0.42, height=0.34, fill_color="#d8cbaa", fill_opacity=1, stroke_color=INK,
                                    stroke_width=1.6).move_to(P(s_ * 1.5, -0.32)) for s_ in (-1, 1)])
             g = VGroup(wing, eng, body, fin)
-            # aileron markers at the tips: rising wing's aileron down (blue), the other up (red); always present
-            # (faded in with the bank) so the drawing keeps the same parts while it animates
+            # ailerons, seen from the front: a short hinged strip on the wing just inboard of each tip, hanging below
+            # the rising wing (aileron down) and standing above the dropping wing (aileron up). Always drawn (faded
+            # in with the bank) so the drawing keeps the same parts while it animates.
             up_side = -1 if b <= 0 else 1             # b < 0: clockwise roll, the left wing rises
+            k = min(1.0, abs(b) * 8)
             for s_ in (-1, 1):
                 rising = (s_ == up_side)
-                tip = P(s_ * 3.6, 0.19)
-                g.add(Line(tip, tip + P(s_ * 0.5, (-0.22 if rising else 0.22)), color=BLUE_INK if rising
-                           else RED_INK, stroke_width=7).set_stroke(opacity=min(1.0, abs(b) * 8)))
+                x0, x1 = s_ * 2.9, s_ * 3.9
+                y0, y1 = 0.45 * (abs(x0) - 0.4) / 3.8 - 0.2, 0.45 * (abs(x1) - 0.4) / 3.8 - 0.2
+                off = (-0.16 if rising else 0.16) * k
+                col = BLUE_INK if rising else RED_INK
+                g.add(VGroup(Line(P(x0, y0 + off), P(x1, y1 + off), color=col, stroke_width=7),
+                             Line(P(x0, y0), P(x0, y0 + off), color=col, stroke_width=2),
+                             Line(P(x1, y1), P(x1, y1 + off), color=col, stroke_width=2)).set_stroke(opacity=k))
             return g.rotate(b, about_point=ORIGIN).shift(PLC)
 
         plane = always_redraw(airliner)
@@ -1096,8 +1103,15 @@ class WingWarping(NarratedScene):
         line("Next time you watch a plane bank into a turn, look at its wing tips.", FadeIn(plane), FadeIn(sky),
              bank.animate.set_value(-0.18), run_time=rest(2.5), rate_func=smooth)
         done()
+        def ail_lab(side, text, col):
+            r = -0.3
+            rot = np.array([[np.cos(r), -np.sin(r), 0], [np.sin(r), np.cos(r), 0], [0, 0, 1]])
+            y = 0.45 * (3.4 - 0.4) / 3.8 - 0.2
+            return note(text, 16, col).move_to(PLC + rot @ P(side * 3.3, y + (-0.85 if side < 0 else 0.75)))
+
+        al = VGroup(ail_lab(-1, "aileron down: more lift", BLUE_INK), ail_lab(1, "aileron up: less lift", RED_INK))
         line("At one tip a hinged edge tilts down, at the other it tilts up, and the rudder works with them.",
-             bank.animate.set_value(-0.3), run_time=rest(3.0), rate_func=linear)
+             bank.animate.set_value(-0.3), FadeIn(al, run_time=1.2), run_time=rest(3.0), rate_func=linear)
         done()
         theta.set_value(0.0)
         BOXC = P(0.6, 0.6)
@@ -1106,8 +1120,8 @@ class WingWarping(NarratedScene):
                        *[Line(ORIGIN, 0.6 * np.array([np.cos(a), np.sin(a), 0]), color=SEPIA, stroke_width=0.8)
                          for a in np.linspace(0, TAU, 16, endpoint=False)]).move_to(P(-4.9, 2.2))
         dayton = note("Dayton, Ohio · summer 1899", 16, SEPIA).next_to(wheel, DOWN, buff=0.12)
-        line("It is the same twist Wilbur Wright saw in his hands, one summer day in a bicycle shop in Dayton.",
-             FadeOut(plane), FadeOut(sky), FadeIn(box), FadeIn(wheel), FadeIn(dayton), run_time=1.2)
+        line("It is the same twist that Wilbur Wright saw in his hands, one summer day, in a bicycle shop in Dayton.",
+             FadeOut(plane), FadeOut(sky), FadeOut(al), FadeIn(box), FadeIn(wheel), FadeIn(dayton), run_time=1.2)
         self.remove(plane)
         self.play(theta.animate.set_value(0.55), Rotate(wheel, -PI), run_time=rest(2.0), rate_func=smooth)
         done()

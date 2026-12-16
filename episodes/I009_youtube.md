@@ -1,9 +1,9 @@
 # I009 Wilbur Wright's Twisted Box: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I009-20261216-v2/I009_wing_warping.mp4
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I009-20261216-v3/I009_wing_warping.mp4
 Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I009-20261216-thumb2/I009_thumb.png (v2: the twisting ribbon from the box to a banking biplane; the first thumbnail is still on the v2 branch)
-Length 7:38 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (96 of 96 lines; the only silence over 3 s, 3.2 s at 1:09, is the deliberate pause before Lilienthal's death)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I009-20261216-v2/I009_short.mp4 (0:36 · 1080×1920 · narration check passed, 7 of 7 lines)
+Length 7:39 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (96 of 96 lines; the only silence over 3 s, 3.2 s at 1:09, is the deliberate pause before Lilienthal's death)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I009-20261216-v3/I009_short.mp4 (0:36 · 1080×1920 · narration check passed, 7 of 7 lines)
 
 ## Title (69 characters, the limit is 100)
 
