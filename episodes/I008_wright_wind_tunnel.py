@@ -4,6 +4,7 @@ After D. McCullough, The Wright Brothers (Simon & Schuster, 2015). Script and so
 
 Render:  manim -qh --frame_rate 30 episodes/I008_wright_wind_tunnel.py WrightWindTunnel
 Then:    scripts/finish_video.sh media/videos/I008_wright_wind_tunnel/1080p30/WrightWindTunnel.mp4 out/I008_wright_wind_tunnel.mp4
+Thumb:   manim -qh -s episodes/I008_wright_wind_tunnel.py WindTunnelThumb
 """
 import os
 import sys
@@ -552,3 +553,69 @@ class WrightWindTunnel(NarratedScene):
         self.wait(3.0)
         self.play(FadeOut(end), FadeOut(frame), run_time=1.0)
         self.wait(0.3)
+
+
+class WindTunnelThumb(Scene):
+    """Still: manim -qh -s episodes/I008_wright_wind_tunnel.py WindTunnelThumb
+    Channel style: left, one engraved picture (the tunnel with its balance and dial) and the lift equation beneath;
+    right, a short bold title, a red number hook and short italic lines."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+
+        # ---- left: the tunnel, bold enough to read at phone size ----
+        box = Rectangle(width=5.0, height=1.5, stroke_color=INK, stroke_width=6, fill_color=PAPER_DARK,
+                        fill_opacity=0.55).move_to([-2.6, 0.55, 0])
+        planks = VGroup(*[Line(box.get_corner(UL) + RIGHT * x, box.get_corner(UL) + RIGHT * x + DOWN * 0.1,
+                               color=SEPIA, stroke_width=2) for x in np.arange(0.4, 5.0, 0.4)])
+        fc = box.get_left() + LEFT * 0.72
+        ring = Circle(radius=0.7, stroke_color=INK, stroke_width=5).move_to(fc)
+        fan = VGroup(*[Ellipse(width=0.24, height=0.62, stroke_color=INK, stroke_width=2, fill_color=SEPIA,
+                               fill_opacity=0.85).shift(UP * 0.31).rotate(a + 0.4, about_point=ORIGIN)
+                       for a in (0, PI / 2, PI, 3 * PI / 2)]).move_to(fc)
+        hubdot = Dot(fc, radius=0.07, color=INK)
+        rng = np.random.default_rng(8)
+        x0, x1 = box.get_left()[0] + 0.15, box.get_right()[0] - 0.15
+        streaks = VGroup()
+        for _ in range(26):
+            x = rng.uniform(x0, x1 - 0.45)
+            y = rng.uniform(box.get_bottom()[1] + 0.15, box.get_top()[1] - 0.15)
+            if abs(x - (box.get_center()[0] + 1.2)) < 0.65 and abs(y - box.get_center()[1]) < 0.45:
+                continue
+            streaks.add(Line([x, y, 0], [x + 0.42, y, 0], color=BLUE_INK, stroke_width=4, stroke_opacity=0.85))
+        bc = box.get_center() + RIGHT * 1.2
+        wing = airfoil(1.15, 0.13, 0.09, fill=SEPIA).set_stroke(width=3).rotate(8 * DEGREES).move_to(bc + DOWN * 0.05)
+        lift = Arrow(bc + UP * 0.05 + LEFT * 0.35, bc + UP * 0.66 + LEFT * 0.35, buff=0, color=RED_INK,
+                     stroke_width=9, tip_length=0.22, max_tip_length_to_length_ratio=0.4)
+        axle = Line(bc + DOWN * 0.62, bc + UP * 1.45, color=INK, stroke_width=3)
+        dc = box.get_top() + RIGHT * 1.2 + UP * 0.8
+        dial = VGroup(Arc(radius=0.75, start_angle=15 * DEGREES, angle=150 * DEGREES, color=INK,
+                          stroke_width=5).move_arc_center_to(dc),
+                      *[Line(dc + 0.62 * np.array([np.cos(a), np.sin(a), 0]),
+                             dc + 0.75 * np.array([np.cos(a), np.sin(a), 0]), color=INK, stroke_width=3)
+                        for a in np.radians(np.arange(15, 166, 15))])
+        a = np.radians(55)
+        needle = Line(dc, dc + 0.72 * np.array([np.cos(a), np.sin(a), 0]), color=RED_INK, stroke_width=8)
+        piv = Dot(dc, radius=0.09, color=RED_INK)
+        tunnel = VGroup(box, planks, streaks, ring, fan, hubdot, axle, wing, lift, dial, needle, piv)
+        tag = serif("a 6-foot box in a bicycle shop", 30, RED_INK, italic=True).next_to(box, DOWN, buff=0.35)
+        tag.set_x(box.get_center()[0] - 0.35)
+
+        eq = MathTex("L", "=", "k", r"\;\;S\,V^2\,C_L", font_size=60, color=INK).move_to([-3.0, -2.2, 0])
+        eq[2:].shift(RIGHT * 0.18)
+        k_ring = Circle(radius=0.34, color=RED_INK, stroke_width=5).move_to(eq[2])
+        self.add(tunnel, tag, eq, k_ring)
+
+        # ---- right: title, number hook, short lines ----
+        title = VGroup(serif("The Wrights’", 84, INK, bold=True),
+                       serif("Wind Tunnel", 84, RED_INK, bold=True)).arrange(DOWN, buff=0.18, aligned_edge=LEFT)
+        hook = serif("k: 0.005 → 0.0033", 48, RED_INK, bold=True)
+        s1 = serif("the lift number everyone used was wrong", 25, INK, italic=True)
+        s2 = serif("Wilbur and Orville Wright", 25, INK, italic=True)
+        s3 = serif("Dayton, Ohio, 1901", 25, FADED, italic=True)
+        subs = VGroup(s1, s2, s3).arrange(DOWN, buff=0.08, aligned_edge=LEFT)
+        blk = VGroup(title, hook, subs).arrange(DOWN, buff=0.32, aligned_edge=LEFT)
+        blk.scale_to_fit_width(min(blk.width, 5.6)).move_to([3.6, 0.1, 0]).align_to(np.array([0.75, 0, 0]), LEFT)
+        self.add(blk)
