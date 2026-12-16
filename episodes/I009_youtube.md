@@ -5,13 +5,14 @@ Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I009-
 Length 7:39 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (96 of 96 lines; the only silence over 3 s, 3.2 s at 1:09, is the deliberate pause before Lilienthal's death)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I009-20261216-v3/I009_short.mp4 (0:36 · 1080×1920 · narration check passed, 7 of 7 lines)
 
-## Title (69 characters, the limit is 100)
+## Title (64 characters, the limit is 100)
 
-Wilbur Wright's Twisted Box: How a Cardboard Box Taught Planes to Turn
+Wilbur Wright's Twisted Box: How Planes Learned Roll, Pitch and Yaw
 
-Shorter options:
-- Wilbur Wright's Twisted Box: The Wright Brothers' Steering Puzzle
-- Wilbur Wright's Twisted Box (Wing Warping Explained)
+Other options:
+- Wilbur Wright's Twisted Box: The First Step to Roll, Pitch and Yaw
+- Wilbur Wright's Twisted Box: Roll, Pitch, Yaw and a Glider That Turned the Wrong Way
+- Wilbur Wright's Twisted Box: How a Cardboard Box Taught Planes to Turn (the first title)
 
 ## Description (copy everything between the lines)
 
