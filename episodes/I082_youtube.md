@@ -3,7 +3,7 @@
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I082-20261215-v2/I082_johnson_orbits.mp4
 Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I082-20261215-v2/I082_thumb.png
 Length 8:17 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (83 of 83 lines; the only silences over 3 s are the deliberate pauses around her death)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I082-20261215-v2/I082_short.mp4 (0:40 · 1080×1920 · narration check passed, 7 of 7 lines)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I082-20261216-short-v2/I082_short.mp4 (v2, 2026-12-16: "eighty-eight" said as two clear words, subtitles no longer fade in slowly · 0:40 · 1080×1920 · narration check passed, 7 of 7 lines)
 
 ## Title (68 characters, the limit is 100)
 
@@ -79,7 +79,7 @@ Katherine Johnson, Hidden Figures, orbital mechanics, Kepler's third law, orbita
 
 ## Pinned comment (optional)
 
-Build the three-column spreadsheet from the video and find the height where one lap takes exactly 23 hours 56 minutes. How close does your answer get to the 35,786 km that weather satellites use? Then try the Moon at 384,400 km from the centre: why does the formula come out a little long?
+Build the three-column spreadsheet from the video and find the height where one lap takes exactly 23 hours 56 minutes. How close does your answer get to the roughly 36,000 km where weather satellites hang over one spot? Then try the Moon at 384,400 km from the centre: why does the formula come out a little long?
 
 ## Short
 

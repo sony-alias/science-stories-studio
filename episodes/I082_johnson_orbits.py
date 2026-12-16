@@ -38,6 +38,7 @@ PRONOUNCE.update({
     "Canaveral": "kənˈævɚɹəl",
     "Sulphur": "sˈʌlfɚ",
     "She was a hundred and one.": "ʃiː wˈʌz ɐ hˈʌndɹɪd ænd wˈʌn.",
+    "lap took eighty-eight minutes": "lˈæp tˈʊk ˈeɪti ˈeɪt mˈɪnɪts",     # Short: was run together as one word
     "Kepler's": "kˈɛplɚz",
     "orbit's": "ˈɔːɹbɪts",
     "capsule's": "kˈæpsəlz",
@@ -1033,13 +1034,14 @@ class JohnsonShort(ShortScene):
         laps = VGroup(note("Glenn: 88 minutes", 15, INK), note("the Moon: about 27 days", 15, RED_INK)) \
             .arrange(DOWN, buff=0.05).move_to(P(0, 2.32))
         line("Glenn's lap took eighty-eight minutes. The Moon's takes about twenty-seven days.", FadeIn(laps),
-             t.animate.set_value(2 * T_OUT), run_time=max(2.0, T_OUT), rate_func=linear)
+             run_time=0.6)
+        self.play(t.animate.set_value(2 * T_OUT), run_time=max(2.0, T_OUT - 0.6), rate_func=linear)
         done()
-        line("Same Earth, same gravity. Only the size of the orbit is different.",
-             t.animate.set_value(2.25 * T_OUT), run_time=1.5, rate_func=linear)
+        line("Same Earth, same gravity. Only the size of the orbit is different.", run_time=0.6)
+        self.play(t.animate.set_value(2.25 * T_OUT), run_time=1.5, rate_func=linear)
         done()
-        line("So what is the rule? And how do you check a computer with a desk calculator?",
-             t.animate.set_value(2.6 * T_OUT), run_time=2.0, rate_func=linear)
+        line("So what is the rule? And how do you check a computer with a desk calculator?", run_time=0.6)
+        self.play(t.animate.set_value(2.6 * T_OUT), run_time=2.0, rate_func=linear)
         done()
         full = ink_card(VGroup(note("full story on the channel", 14, SEPIA),
                                serif("Katherine Johnson’s Orbit Check", 15, INK)).arrange(DOWN, buff=0.06), pad=0.16) \
