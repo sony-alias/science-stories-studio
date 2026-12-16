@@ -8,12 +8,13 @@ Short: https://github.com/sony-alias/science-stories-studio/blob/video/I081-2026
 
 ## Title (72 characters, the limit is 100)
 
-Hickam's Wild Rockets: The Hidden Rule That Decides Which Rockets Tumble
+11 Rockets Failed. Then Coal-Town Teens Taught Themselves Rocket Science
 
-Other options (owner asked on 2026-12-16 for a catchier, curiosity-led title):
-- Hickam's Wild Rockets: 11 Failures, a Blown-Up Fence, and the Secret of Flying Straight
-- Hickam's Wild Rockets: Why Do Some Rockets Tumble? (The Real October Sky)
-- Earlier title: Hickam's Wild Rockets: Why a Rocket Flies Straight (October Sky)
+Owner's choice of style on 2026-12-16 (a surprising fact, then the payoff). Other options in the same style:
+- Teenagers in a Coal Town Taught Themselves Rocket Science
+- 11 Rockets Failed. Then These Coal-Town Teens Sent One Nearly 4 Miles Up
+- They Blew Up a Fence. Three Years Later, Their Rocket Flew Nearly 4 Miles
+- Earlier titles: "Hickam's Wild Rockets: The Hidden Rule That Decides Which Rockets Tumble"; "Hickam's Wild Rockets: Why a Rocket Flies Straight (October Sky)"
 
 ## Description (copy everything between the lines)
 
@@ -60,9 +61,9 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 - https://courses.washington.edu/engr100/All_Sections/Rocket/HTML%20Handouts/01d_hnd_Rocket_Stability.htm
 - https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/rktstab.html
 
-## Tags (314 characters, the limit is 500)
+## Tags (481 characters, the limit is 500)
 
-rocket stability, center of pressure, center of gravity, Homer Hickam, Rocket Boys, October Sky, model rocket, rocket fins, Big Creek Missile Agency, Coalwood, Sputnik, rocketry for students, straw rocket, why rockets fly straight, physics explained, engineering explained, NASA, science fair, science story, Manim
+rocket science, rocket stability, center of pressure, center of gravity, Homer Hickam, Rocket Boys, October Sky, model rocket, model rocketry, rocket fins, why rockets fly straight, why rockets tumble, how rockets work, Big Creek Missile Agency, Coalwood West Virginia, Sputnik 1957, space race, teen inventors, science fair, straw rocket, paper rocket, STEM project, DIY rocket, rocketry for beginners, physics explained, engineering explained, aerodynamics, NASA, science history
 
 ## Settings
 
@@ -83,12 +84,12 @@ Build the three straw rockets: no fins, tiny fins, big fins. Mark each one's cen
 
 Upload the full video first, then the Short, so the Short can link to it.
 
-Title (52 characters): Why Does One Rocket Tumble and Another Fly Straight?
+Title (47 characters): 11 Rockets Failed. What Makes One Fly Straight?
 
 Description (copy everything between the lines)
 
 ---
-In 1957, fourteen-year-old Homer Hickam set out to build a rocket in a West Virginia coal town, and by his own count his team's first eleven rockets failed. Two rockets with the same body and the same motor show why one tumbles and the other flies straight, but what decides it? The full story is in "Hickam's Wild Rockets" on the channel.
+In 1957, fourteen-year-old Homer Hickam set out to build a rocket in a West Virginia coal town, and by his own count his team's first eleven rockets failed. Two rockets with the same body and the same motor show why one tumbles and the other flies straight, but what decides it? The full story is in "11 Rockets Failed. Then Coal-Town Teens Taught Themselves Rocket Science" on the channel.
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
@@ -96,11 +97,11 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 ---
 
 Settings
-- Related video: Hickam's Wild Rockets (the full video). This shows a link to it on the Short.
+- Related video: 11 Rockets Failed. Then Coal-Town Teens Taught Themselves Rocket Science (the full video). This shows a link to it on the Short.
 - Category Education · not made for kids · same "altered or synthetic content" answer as the full video.
 - Thumbnail: pick the frame with the two flights side by side.
 
-Pinned comment: Which two hidden points decide whether a rocket flies straight? The full story is in "Hickam's Wild Rockets" on the channel.
+Pinned comment: Which two hidden points decide whether a rocket flies straight? The full story is in "11 Rockets Failed. Then Coal-Town Teens Taught Themselves Rocket Science" on the channel.
 
 ## Instagram Reel (the same Short file works)
 
