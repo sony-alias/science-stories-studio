@@ -1,7 +1,8 @@
 # I068 The Bernoulli Family Feud: YouTube details
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I068-20261209/I068_bernoulli_feud.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I068-20261209/I068_thumb.png
+Thumbnail (v2, engraved streamlines, owner's request 2026-12-16): https://github.com/sony-alias/science-stories-studio/blob/video/I068-20261209-thumb2/I068_thumb_v2.png
+Thumbnail v1: https://github.com/sony-alias/science-stories-studio/blob/video/I068-20261209/I068_thumb.png
 Length 6:28 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (52 of 52 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I068-20261209/I068_short.mp4 (0:40 · 1080×1920 · narration check passed, 7 of 7 lines)
 
