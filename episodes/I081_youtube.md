@@ -6,13 +6,14 @@ Earlier thumbnail: https://github.com/sony-alias/science-stories-studio/blob/vid
 Length 5:36 (v2) · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (61 of 61 lines, no silence over 3 s)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214/I081_short.mp4 (0:41 · 1080×1920 · narration check passed, 8 of 8 lines)
 
-## Title (64 characters, the limit is 100)
+## Title (72 characters, the limit is 100)
 
-Hickam's Wild Rockets: Why a Rocket Flies Straight (October Sky)
+Hickam's Wild Rockets: The Hidden Rule That Decides Which Rockets Tumble
 
-Shorter options:
-- Hickam's Wild Rockets: The Two Points That Steer a Rocket
-- Hickam's Wild Rockets: The Real Rocket Boys
+Other options (owner asked on 2026-12-16 for a catchier, curiosity-led title):
+- Hickam's Wild Rockets: 11 Failures, a Blown-Up Fence, and the Secret of Flying Straight
+- Hickam's Wild Rockets: Why Do Some Rockets Tumble? (The Real October Sky)
+- Earlier title: Hickam's Wild Rockets: Why a Rocket Flies Straight (October Sky)
 
 ## Description (copy everything between the lines)
 
