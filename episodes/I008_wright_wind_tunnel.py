@@ -555,67 +555,98 @@ class WrightWindTunnel(NarratedScene):
         self.wait(0.3)
 
 
+def wing_flow(alpha_deg=6.0, mu=-0.04 + 0.13j, n=700, span=(-4.6, 4.6, -4.0, 4.0), levels=None):
+    """Exact potential flow past a Joukowski wing with the Kutta condition (circulation fixed so the flow leaves
+    the sharp trailing edge smoothly). Returns streamlines and a speed function in the wing's plane, rotated so the
+    free stream is horizontal and the wing sits nose-up at alpha."""
+    import contourpy
+    al = np.radians(alpha_deg)
+    a = abs(1 - mu)
+    beta = -np.angle(1 - mu)                       # trailing point z = 1 = mu + a e^{-i beta}
+    G = 4 * PI * a * np.sin(al + beta)             # Kutta circulation (U = 1)
+    rot = np.exp(1j * al)                          # rotate the picture so the stream is horizontal
+
+    def z_of(zeta):
+        r = np.sqrt(zeta * zeta - 4 + 0j)
+        z1, z2 = (zeta + r) / 2, (zeta - r) / 2
+        return np.where(np.abs(z1 - mu) >= np.abs(z2 - mu), z1, z2)
+
+    def w(z):
+        q = z - mu
+        return q * np.exp(-1j * al) + a * a * np.exp(1j * al) / q + 1j * G / (2 * PI) * np.log(q)
+
+    def speed(zeta):
+        z = z_of(zeta)
+        q = z - mu
+        dw = np.exp(-1j * al) - a * a * np.exp(1j * al) / q ** 2 + 1j * G / (2 * PI * q)
+        return np.abs(dw / (1 - 1 / (z * z)))
+
+    x0, x1, y0, y1 = span
+    X, Y = np.meshgrid(np.linspace(x0, x1, n), np.linspace(y0, y1, n))
+    zeta = (X + 1j * Y) * rot                      # picture plane -> wing plane (stream along +x in the picture)
+    z = z_of(zeta)
+    psi = np.imag(w(z))
+    inside = np.abs(z - mu) < a * 1.0005
+    psi = np.ma.array(psi, mask=inside)
+    gen = contourpy.contour_generator(X, Y, psi.filled(np.nan))
+    psi0 = G / (2 * PI) * np.log(a)               # value of the stream function on the wing itself
+    lines = []
+    for lv in psi0 + np.asarray(levels):
+        for seg in gen.lines(lv):
+            if len(seg) > 8:
+                lines.append(seg)
+    t = np.linspace(0, TAU, 400)
+    zc = mu + a * np.exp(1j * t)
+    foil = (zc + 1 / zc) / rot
+    return lines, foil, (lambda px, py: speed((px + 1j * py) * rot))
+
+
 class WindTunnelThumb(Scene):
     """Still: manim -qh -s episodes/I008_wright_wind_tunnel.py WindTunnelThumb
-    Channel style: left, one engraved picture (the tunnel with its balance and dial) and the lift equation beneath;
-    right, a short bold title, a red number hook and short italic lines."""
+    Series style: a soft round field of exact streamlines flowing round a curved wing (Joukowski wing, Kutta
+    condition), drawn finer and warmer where the air runs fastest; title block on the right."""
 
     def construct(self):
         self.camera.background_color = PAPER
         paper, frame = paper_background()
         self.add(paper, frame)
 
-        # ---- left: the tunnel, bold enough to read at phone size ----
-        box = Rectangle(width=5.0, height=1.5, stroke_color=INK, stroke_width=6, fill_color=PAPER_DARK,
-                        fill_opacity=0.55).move_to([-2.6, 0.55, 0])
-        planks = VGroup(*[Line(box.get_corner(UL) + RIGHT * x, box.get_corner(UL) + RIGHT * x + DOWN * 0.1,
-                               color=SEPIA, stroke_width=2) for x in np.arange(0.4, 5.0, 0.4)])
-        fc = box.get_left() + LEFT * 0.72
-        ring = Circle(radius=0.7, stroke_color=INK, stroke_width=5).move_to(fc)
-        fan = VGroup(*[Ellipse(width=0.24, height=0.62, stroke_color=INK, stroke_width=2, fill_color=SEPIA,
-                               fill_opacity=0.85).shift(UP * 0.31).rotate(a + 0.4, about_point=ORIGIN)
-                       for a in (0, PI / 2, PI, 3 * PI / 2)]).move_to(fc)
-        hubdot = Dot(fc, radius=0.07, color=INK)
-        rng = np.random.default_rng(8)
-        x0, x1 = box.get_left()[0] + 0.15, box.get_right()[0] - 0.15
-        streaks = VGroup()
-        for _ in range(26):
-            x = rng.uniform(x0, x1 - 0.45)
-            y = rng.uniform(box.get_bottom()[1] + 0.15, box.get_top()[1] - 0.15)
-            if abs(x - (box.get_center()[0] + 1.2)) < 0.65 and abs(y - box.get_center()[1]) < 0.45:
-                continue
-            streaks.add(Line([x, y, 0], [x + 0.42, y, 0], color=BLUE_INK, stroke_width=4, stroke_opacity=0.85))
-        bc = box.get_center() + RIGHT * 1.2
-        wing = airfoil(1.15, 0.13, 0.09, fill=SEPIA).set_stroke(width=3).rotate(8 * DEGREES).move_to(bc + DOWN * 0.05)
-        lift = Arrow(bc + UP * 0.05 + LEFT * 0.35, bc + UP * 0.66 + LEFT * 0.35, buff=0, color=RED_INK,
-                     stroke_width=9, tip_length=0.22, max_tip_length_to_length_ratio=0.4)
-        axle = Line(bc + DOWN * 0.62, bc + UP * 1.45, color=INK, stroke_width=3)
-        dc = box.get_top() + RIGHT * 1.2 + UP * 0.8
-        dial = VGroup(Arc(radius=0.75, start_angle=15 * DEGREES, angle=150 * DEGREES, color=INK,
-                          stroke_width=5).move_arc_center_to(dc),
-                      *[Line(dc + 0.62 * np.array([np.cos(a), np.sin(a), 0]),
-                             dc + 0.75 * np.array([np.cos(a), np.sin(a), 0]), color=INK, stroke_width=3)
-                        for a in np.radians(np.arange(15, 166, 15))])
-        a = np.radians(55)
-        needle = Line(dc, dc + 0.72 * np.array([np.cos(a), np.sin(a), 0]), color=RED_INK, stroke_width=8)
-        piv = Dot(dc, radius=0.09, color=RED_INK)
-        tunnel = VGroup(box, planks, streaks, ring, fan, hubdot, axle, wing, lift, dial, needle, piv)
-        tag = serif("a 6-foot box in a bicycle shop", 30, RED_INK, italic=True).next_to(box, DOWN, buff=0.35)
-        tag.set_x(box.get_center()[0] - 0.35)
+        C = np.array([-3.3, 0.25, 0])
+        S = 0.8                                        # wing-plane units -> scene units
+        RX, RY = 3.1, 2.6                             # soft oval field
+        lines, foil, speed = wing_flow(levels=np.r_[-(0.07 + 3.3 * np.linspace(0, 1, 16) ** 1.3)[::-1], 0.0, 0.07 + 3.3 * np.linspace(0, 1, 16) ** 1.3])
 
-        eq = MathTex("L", "=", "k", r"\;\;S\,V^2\,C_L", font_size=60, color=INK).move_to([-3.0, -2.2, 0])
-        eq[2:].shift(RIGHT * 0.18)
-        k_ring = Circle(radius=0.34, color=RED_INK, stroke_width=5).move_to(eq[2])
-        self.add(tunnel, tag, eq, k_ring)
+        field = VGroup()
+        for seg in lines:
+            seg = seg[::2]
+            for j in range(len(seg) - 1):
+                (xa, ya), (xb, yb) = seg[j], seg[j + 1]
+                xm, ym = (xa + xb) / 2, (ya + yb) / 2
+                e = (xm * S / RX) ** 2 + (ym * S / RY) ** 2
+                if e > 1:
+                    continue
+                v = float(speed(xm, ym))
+                hot = np.clip((v - 1.0) / 0.45, 0, 1) ** 0.8
+                col = interpolate_color(ManimColor(SEPIA), ManimColor(RED_INK), hot)
+                ln = Line(C + S * np.array([xa, ya, 0]), C + S * np.array([xb, yb, 0]),
+                          stroke_width=1.3 + 1.6 * hot, color=col)
+                ln.set_stroke(opacity=0.92 * (1 - e ** 2.2))
+                field.add(ln)
+        wing = Polygon(*[C + S * np.array([p.real, p.imag, 0]) for p in foil[::2]], stroke_color=INK,
+                       stroke_width=2, fill_color=INK, fill_opacity=1)
+        cap = serif("air speeding over a curved wing", 21, FADED, italic=True).move_to(C + DOWN * (RY + 0.05))
 
-        # ---- right: title, number hook, short lines ----
-        title = VGroup(serif("The Wrights’", 84, INK, bold=True),
-                       serif("Wind Tunnel", 84, RED_INK, bold=True)).arrange(DOWN, buff=0.18, aligned_edge=LEFT)
-        hook = serif("k: 0.005 → 0.0033", 48, RED_INK, bold=True)
-        s1 = serif("the lift number everyone used was wrong", 25, INK, italic=True)
-        s2 = serif("Wilbur and Orville Wright", 25, INK, italic=True)
-        s3 = serif("Dayton, Ohio, 1901", 25, FADED, italic=True)
-        subs = VGroup(s1, s2, s3).arrange(DOWN, buff=0.08, aligned_edge=LEFT)
-        blk = VGroup(title, hook, subs).arrange(DOWN, buff=0.32, aligned_edge=LEFT)
-        blk.scale_to_fit_width(min(blk.width, 5.6)).move_to([3.6, 0.1, 0]).align_to(np.array([0.75, 0, 0]), LEFT)
-        self.add(blk)
+        # ---- right: title block ----
+        t1 = serif("The Wrights’", 74, INK, bold=True)
+        t2 = serif("Wind Tunnel", 74, INK, bold=True)
+        hook = serif("0.005 → 0.0033", 60, RED_INK, bold=True)
+        sub1 = serif("the lift number everyone trusted was wrong", 24, INK, italic=True)
+        sub2 = serif("a bicycle shop in Dayton, Ohio, 1901", 22, FADED, italic=True)
+        title = VGroup(t1, t2).arrange(DOWN, buff=0.12, aligned_edge=LEFT)
+        hook.next_to(title, DOWN, buff=0.3, aligned_edge=LEFT)
+        subs = VGroup(sub1, sub2).arrange(DOWN, buff=0.1, aligned_edge=LEFT).next_to(hook, DOWN, buff=0.28,
+                                                                                     aligned_edge=LEFT)
+        block = VGroup(title, hook, subs)
+        block.scale_to_fit_width(min(block.width, 5.2))
+        block.move_to([4.0, 0.15, 0]).align_to(np.array([1.25, 0, 0]), LEFT)
+        self.add(field, wing, cap, block)
