@@ -52,3 +52,17 @@ Field: Engineering. Scene file: `episodes/I008_wright_wind_tunnel.py`, scene `Wr
 - U.S. Centennial of Flight Commission, 1901 essay: https://centennialofflight.net/essay/Wright_Bros/1901/WR3.htm
 - USAF Museum, Wright brothers 1901 wind tunnel: https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/198082/wright-brothers-1901-wind-tunnel/
 - Franklin Institute, Wright wind tunnel replica: https://fi.edu/en/science-and-education/collection/wind-tunnel
+
+## Short
+
+Scene `WindTunnelShort` in `episodes/I008_wright_wind_tunnel.py` (0:52, 1080×1920). Lines taken from the checked script above.
+
+1. In 1901, two bicycle makers from Dayton, Ohio, flew a glider that lifted only about a third of what the best published numbers promised.
+2. Every designer worked from one equation: lift equals a constant, times area, times speed squared, times a lift coefficient from published tables.
+3. So Wilbur and Orville Wright built a wooden box in their bicycle shop, with a fan at one end.
+4. Inside, a balance of bicycle spoke wire and old hacksaw blades set the lift of a small metal wing against the drag of flat plates.
+5. They tested around two hundred small wing shapes, angle after angle.
+6. What they found meant one number in that equation, trusted for more than a century, was wrong.
+7. Which one, and why did it matter? The full story is on the channel.
+
+The closing streamlines are exact potential flow round a Joukowski wing (illustration, not the Wrights' data).

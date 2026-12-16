@@ -5,6 +5,7 @@ After D. McCullough, The Wright Brothers (Simon & Schuster, 2015). Script and so
 Render:  manim -qh --frame_rate 30 episodes/I008_wright_wind_tunnel.py WrightWindTunnel
 Then:    scripts/finish_video.sh media/videos/I008_wright_wind_tunnel/1080p30/WrightWindTunnel.mp4 out/I008_wright_wind_tunnel.mp4
 Thumb:   manim -qh -s episodes/I008_wright_wind_tunnel.py WindTunnelThumb
+Short:   manim -qh -r 1080,1920 --frame_rate 30 episodes/I008_wright_wind_tunnel.py WindTunnelShort
 """
 import os
 import sys
@@ -650,3 +651,200 @@ class WindTunnelThumb(Scene):
         block.scale_to_fit_width(min(block.width, 5.2))
         block.move_to([4.0, 0.15, 0]).align_to(np.array([1.25, 0, 0]), LEFT)
         self.add(field, wing, cap, block)
+
+
+def P(x, y):
+    return np.array([x, y, 0.0])
+
+
+def note(text, size=17, color=FADED):
+    return serif(text, size, color, italic=True)
+
+
+class WindTunnelShort(ShortScene):
+    """Vertical Short (about 45 s).
+    Render:  manim -qh -r 1080,1920 --frame_rate 30 episodes/I008_wright_wind_tunnel.py WindTunnelShort
+    Then:    scripts/finish_video.sh media/videos/I008_wright_wind_tunnel/1920p30/WindTunnelShort.mp4 out/I008_short.mp4
+    """
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background_vertical()
+        self.add(paper, frame)
+        caption = [None]
+
+        def say(text):
+            self.vo(text)
+            new = VGroup(*[serif(l, 19, INK, italic=True) for l in wrap_lines(text.replace("'", "’"), 25)]) \
+                .arrange(DOWN, buff=0.07)
+            if new.width > 3.8:
+                new.scale_to_fit_width(3.8)
+            new.move_to([0, -1.85, 0])
+            if new.get_top()[1] > -1.2:
+                new.shift(DOWN * (new.get_top()[1] + 1.2))
+            bg = BackgroundRectangle(new, color=PAPER, fill_opacity=0.85, buff=0.08)
+            new = VGroup(bg, new)
+            anim = FadeIn(new, shift=UP * 0.08) if caption[0] is None else \
+                AnimationGroup(FadeOut(caption[0], run_time=0.25), FadeIn(new, shift=UP * 0.08), lag_ratio=0.5)
+            caption[0] = new
+            return anim
+
+        def line(text, *anims, run_time=0.8, **kw):
+            self.play(say(text), *anims, run_time=run_time, **kw)
+
+        def rest(minimum=0.3):
+            return max(minimum, getattr(self, "_vo_end", 0) - self.renderer.time - 0.05)
+
+        # ---- hook: the glider that would not lift ----
+        place = note("Kill Devil Hills, North Carolina · 1901", 14, SEPIA).move_to(P(0, 3.05))
+        glider = glider_side(span=2.4, gap=0.5).scale(0.8).move_to(P(0.2, 2.25))
+        base = -0.75
+        bar_p = Rectangle(width=0.8, height=2.1, fill_color=SEPIA, fill_opacity=0.35, stroke_color=INK,
+                          stroke_width=2).move_to(P(-0.75, base + 1.05))
+        bar_m = Rectangle(width=0.8, height=0.7, fill_color=RED_INK, fill_opacity=0.6, stroke_color=INK,
+                          stroke_width=2).move_to(P(0.75, base + 0.35))
+        axis = Line(P(-1.5, base), P(1.5, base), color=INK, stroke_width=2)
+        lp = note("promised", 15, INK).next_to(bar_p, UP, buff=0.08)
+        lm = note("measured", 15, RED_INK).next_to(bar_m, UP, buff=0.08)
+        third = serif("⅓", 44, RED_INK, bold=True).next_to(bar_m, RIGHT, buff=0.15).shift(UP * 0.3)
+        line("In 1901, two bicycle makers from Dayton, Ohio, flew a glider that lifted only about a third of "
+             "what the best published numbers promised.",
+             FadeIn(place), FadeIn(glider), run_time=0.8)
+        self.play(glider.animate.shift(LEFT * 0.35 + UP * 0.08), Create(axis), GrowFromEdge(bar_p, DOWN),
+                  FadeIn(lp), run_time=1.6)
+        self.play(GrowFromEdge(bar_m, DOWN), FadeIn(lm), run_time=1.0)
+        self.play(FadeIn(third, scale=1.4), run_time=0.6)
+        self.vo_wait()
+
+        # ---- the equation everyone used ----
+        eq = MathTex("L", "=", "k", r"\;S\;", "V^2", r"\;C_L", font_size=52, color=INK)
+        eq.scale_to_fit_width(3.1).move_to(P(0, 2.35))
+        labs = VGroup(note("lift", 13).next_to(eq[0], DOWN, buff=0.2),
+                      note("constant", 13).next_to(eq[2], DOWN, buff=0.2),
+                      note("area", 13).next_to(eq[3], DOWN, buff=0.48),
+                      note("speed²", 13).next_to(eq[4], DOWN, buff=0.2),
+                      note("lift coefficient", 13).next_to(eq[5], DOWN, buff=0.48))
+        if labs.get_right()[0] > 1.95:
+            labs[4].shift(LEFT * (labs.get_right()[0] - 1.95))
+        tbl = VGroup(*[VGroup(*[Line(ORIGIN, RIGHT * 0.5, color=INK, stroke_width=2).shift(RIGHT * 0.68 * j)
+                                for j in range(4)]).shift(DOWN * 0.2 * i) for i in range(5)])
+        tbl = VGroup(SurroundingRectangle(tbl, color=INK, stroke_width=1.2, buff=0.15), tbl).move_to(P(0, 0.15))
+        tl = note("published tables · Otto Lilienthal", 13).next_to(tbl, DOWN, buff=0.1)
+        line("Every designer worked from one equation: lift equals a constant, times area, times speed squared, "
+             "times a lift coefficient from published tables.",
+             FadeOut(VGroup(place, glider, bar_p, bar_m, axis, lp, lm, third)), Write(eq), run_time=1.2)
+        self.play(LaggedStart(*[FadeIn(l, shift=UP * 0.08) for l in labs], lag_ratio=0.4), run_time=2.4)
+        self.play(FadeIn(tbl, shift=UP * 0.1), FadeIn(tl), run_time=0.8)
+        self.vo_wait()
+
+        # ---- the tunnel ----
+        self.play(FadeOut(VGroup(eq, labs, tbl, tl)), run_time=0.5)
+        box = Rectangle(width=3.0, height=0.9, stroke_color=INK, stroke_width=3, fill_color=PAPER_DARK,
+                        fill_opacity=0.45).move_to(P(0.4, 0.75))
+        fc = box.get_left() + LEFT * 0.42
+        ring = Circle(radius=0.4, stroke_color=INK, stroke_width=2.5).move_to(fc)
+        fan = VGroup(*[Ellipse(width=0.14, height=0.36, stroke_color=INK, stroke_width=1, fill_color=SEPIA,
+                               fill_opacity=0.8).shift(UP * 0.18).rotate(a, about_point=ORIGIN)
+                       for a in (0, PI / 2, PI, 3 * PI / 2)]).move_to(fc)
+        fan.add_updater(lambda m, dt: m.rotate(dt * 8.0))
+        x_in, x_out = box.get_left()[0] + 0.08, box.get_right()[0] - 0.08
+        rng = np.random.default_rng(3)
+        streaks = VGroup(*[Line(ORIGIN, RIGHT * 0.22, color=BLUE_INK, stroke_width=2, stroke_opacity=0.75)
+                           .move_to(P(rng.uniform(x_in, x_out), rng.uniform(0.4, 1.1))) for _ in range(22)])
+
+        def flow(m, dt):
+            for s_ in m:
+                s_.shift(RIGHT * 1.6 * dt)
+                if s_.get_center()[0] > x_out:
+                    s_.move_to(P(x_in, rng.uniform(0.4, 1.1)))
+        streaks.add_updater(flow)
+        size = VGroup(note("about 6 ft long, 16 in square", 13, SEPIA).next_to(box, DOWN, buff=0.12).set_x(0))
+        where = note("the Wrights' bicycle shop · Dayton · 1901", 14, SEPIA).move_to(P(0, 3.05))
+        line("So Wilbur and Orville Wright built a wooden box in their bicycle shop, with a fan at one end.",
+             FadeIn(where), Create(box), FadeIn(ring), FadeIn(fan), FadeIn(streaks), FadeIn(size), run_time=1.2)
+        self.vo_wait()
+        bc = box.get_center() + RIGHT * 0.75
+        wing = airfoil(0.6, 0.13, 0.07, fill=SEPIA).move_to(bc + UP * 0.05)
+        plates = VGroup(*[Rectangle(width=0.05, height=0.2, fill_color=SEPIA, fill_opacity=1, stroke_width=0)
+                          .move_to(bc + DOWN * 0.28 + RIGHT * dx) for dx in (-0.16, 0, 0.16)])
+        axle = Line(bc + DOWN * 0.42, bc + UP * 1.2, color=INK, stroke_width=1.5)
+        dc = box.get_top() + RIGHT * 0.75 + UP * 0.75
+        dial = VGroup(Arc(radius=0.45, start_angle=15 * DEGREES, angle=150 * DEGREES, color=INK,
+                          stroke_width=2.5).move_arc_center_to(dc),
+                      *[Line(dc + 0.37 * np.array([np.cos(a), np.sin(a), 0]),
+                             dc + 0.45 * np.array([np.cos(a), np.sin(a), 0]), color=INK, stroke_width=1.5)
+                        for a in np.radians(np.arange(15, 166, 15))])
+        th = ValueTracker(90.0)
+        needle = always_redraw(lambda: Line(dc, dc + 0.43 * np.array([np.cos(np.radians(th.get_value())),
+                                                                       np.sin(np.radians(th.get_value())), 0]),
+                                            color=RED_INK, stroke_width=4))
+        piv = Dot(dc, radius=0.05, color=RED_INK)
+        bl = note("balance: spoke wire and hacksaw blades", 13, INK).next_to(size, DOWN, buff=0.1)
+        line("Inside, a balance of bicycle spoke wire and old hacksaw blades set the lift of a small metal wing "
+             "against the drag of flat plates.",
+             FadeIn(wing), FadeIn(plates), Create(axle), FadeIn(dial), FadeIn(needle), FadeIn(piv), FadeIn(bl),
+             run_time=1.0)
+        self.play(th.animate.set_value(58), run_time=rest(1.0), rate_func=there_and_back_with_pause)
+        self.vo_wait()
+
+        # ---- two hundred shapes ----
+        streaks.clear_updaters()
+        fan.clear_updaters()
+        needle.clear_updaters()
+        grid = VGroup()
+        for i in range(30):
+            cam = 0.03 + 0.11 * ((i * 7) % 11) / 10
+            thk = 0.03 + 0.06 * ((i * 5) % 7) / 6
+            grid.add(airfoil(0.75, cam, thk).set_stroke(width=2))
+        grid.arrange_in_grid(rows=6, cols=5, buff=(0.16, 0.3))
+        grid.scale_to_fit_width(3.5).move_to(P(0, 0.75))
+        cnt = serif("around 200 shapes", 30, RED_INK, bold=True)
+        cnt.scale_to_fit_width(min(cnt.width, 3.6)).move_to(P(0, 2.95))
+        line("They tested around two hundred small wing shapes, angle after angle.",
+             FadeOut(VGroup(box, ring, fan, streaks, size, where, wing, plates, axle, dial, needle, piv, bl)),
+             run_time=0.5)
+        self.play(LaggedStart(*[FadeIn(g, scale=0.7) for g in grid], lag_ratio=0.08), FadeIn(cnt),
+                  run_time=rest(1.5))
+        self.vo_wait()
+
+        # ---- the tease: streamlines round a wing, and a question about k ----
+        Cf = P(0, 0.75)
+        Sf, RX, RY = 0.44, 1.95, 1.35
+        lines_, foil, speed = wing_flow(levels=np.r_[-(0.07 + 3.3 * np.linspace(0, 1, 14) ** 1.3)[::-1], 0.0,
+                                                     0.07 + 3.3 * np.linspace(0, 1, 14) ** 1.3])
+        field = VGroup()
+        for seg in lines_:
+            seg = seg[::3]
+            for j in range(len(seg) - 1):
+                (xa, ya), (xb, yb) = seg[j], seg[j + 1]
+                xm, ym = (xa + xb) / 2, (ya + yb) / 2
+                e = (xm * Sf / RX) ** 2 + (ym * Sf / RY) ** 2
+                if e > 1:
+                    continue
+                hot = np.clip((float(speed(xm, ym)) - 1.0) / 0.45, 0, 1) ** 0.8
+                ln = Line(Cf + Sf * np.array([xa, ya, 0]), Cf + Sf * np.array([xb, yb, 0]),
+                          stroke_width=1.1 + 1.2 * hot,
+                          color=interpolate_color(ManimColor(SEPIA), ManimColor(RED_INK), hot))
+                ln.set_stroke(opacity=0.92 * (1 - e ** 2.2))
+                field.add(ln)
+        wingf = Polygon(*[Cf + Sf * np.array([p.real, p.imag, 0]) for p in foil[::2]], stroke_color=INK,
+                        stroke_width=1.5, fill_color=INK, fill_opacity=1)
+        eq2 = MathTex("L", "=", "k", r"\;S\,V^2\,C_L", font_size=46, color=INK).move_to(P(0, 2.85))
+        eq2[2:].shift(RIGHT * 0.12)
+        eq2[3:].shift(RIGHT * 0.1)
+        kq = VGroup(Circle(radius=0.26, color=RED_INK, stroke_width=4).move_to(eq2[2]),
+                    serif("?", 40, RED_INK, bold=True).next_to(eq2[2], UP, buff=0.18).shift(RIGHT * 0.05))
+        line("What they found meant one number in that equation, trusted for more than a century, was wrong.",
+             FadeOut(VGroup(grid, cnt)), FadeIn(field), FadeIn(wingf), FadeIn(eq2), run_time=1.2)
+        self.play(Create(kq[0]), FadeIn(kq[1], scale=1.4), run_time=0.8)
+        self.vo_wait()
+        full = ink_card(VGroup(note("full story on the channel", 14, SEPIA), serif("The Wrights’ Wind Tunnel", 22, INK))
+                        .arrange(DOWN, buff=0.06), pad=0.16).move_to(P(0, -0.85))
+        line("Which one, and why did it matter? The full story is on the channel.",
+             FadeIn(full, shift=UP * 0.1), run_time=0.8)
+        self.vo_wait()
+        chan = VGroup(serif("Ideas, Figured Out", 26, INK), note("the people behind the ideas", 14)) \
+            .arrange(DOWN, buff=0.06).move_to(P(0, -1.85))
+        self.play(FadeOut(caption[0]), run_time=0.4)
+        self.play(FadeIn(chan), run_time=0.6)
+        self.wait(1.6)
