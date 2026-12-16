@@ -16,6 +16,18 @@ Owner's choice of style on 2026-12-16 (a surprising fact, then the payoff). Othe
 - They Blew Up a Fence. Three Years Later, Their Rocket Flew Nearly 4 Miles
 - Earlier titles: "Hickam's Wild Rockets: The Hidden Rule That Decides Which Rockets Tumble"; "Hickam's Wild Rockets: Why a Rocket Flies Straight (October Sky)"
 
+## A/B test (title and thumbnail), set up by the owner on 2026-12-16
+
+Thumbnails on branch video/I081-20261214-ab:
+- A. "Hickam's Wild Rockets: Why Do Some Rockets Tumble? (The Real October Sky)" with I081_thumb_A_wild_rockets.png (the fountain of flight paths, scene HickamThumbArt)
+  https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214-ab/I081_thumb_A_wild_rockets.png
+- B. "Teenagers in a Coal Town Taught Themselves Rocket Science" with I081_thumb_B_coal_town.png (engraved Coalwood at night, Sputnik's arc, six teenagers, the rocket on a long red trail; scene HickamThumbTown)
+  https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214-ab/I081_thumb_B_coal_town.png
+- C. "11 Rockets Failed. Then These Coal-Town Teens Sent One Nearly 4 Miles Up" with I081_thumb_C_11_failed.png (eleven curling failures from the episode's model, then one straight red climb; scene HickamThumbFailed)
+  https://github.com/sony-alias/science-stories-studio/blob/video/I081-20261214-ab/I081_thumb_C_11_failed.png
+
+The Short should say "the linked video" rather than one title while the test runs.
+
 ## Description (copy everything between the lines)
 
 ---
@@ -89,7 +101,7 @@ Title (47 characters): 11 Rockets Failed. What Makes One Fly Straight?
 Description (copy everything between the lines)
 
 ---
-In 1957, fourteen-year-old Homer Hickam set out to build a rocket in a West Virginia coal town, and by his own count his team's first eleven rockets failed. Two rockets with the same body and the same motor show why one tumbles and the other flies straight, but what decides it? The full story is in "11 Rockets Failed. Then Coal-Town Teens Taught Themselves Rocket Science" on the channel.
+In 1957, fourteen-year-old Homer Hickam set out to build a rocket in a West Virginia coal town, and by his own count his team's first eleven rockets failed. Two rockets with the same body and the same motor show why one tumbles and the other flies straight, but what decides it? The full story is in the linked video on the channel.
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
@@ -97,11 +109,11 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 ---
 
 Settings
-- Related video: 11 Rockets Failed. Then Coal-Town Teens Taught Themselves Rocket Science (the full video). This shows a link to it on the Short.
+- Related video: the full video (the link follows it whichever A/B title wins). This shows a link to it on the Short.
 - Category Education · not made for kids · same "altered or synthetic content" answer as the full video.
 - Thumbnail: pick the frame with the two flights side by side.
 
-Pinned comment: Which two hidden points decide whether a rocket flies straight? The full story is in "11 Rockets Failed. Then Coal-Town Teens Taught Themselves Rocket Science" on the channel.
+Pinned comment: Which two hidden points decide whether a rocket flies straight? The full story is in the linked video on the channel.
 
 ## Instagram Reel (the same Short file works)
 

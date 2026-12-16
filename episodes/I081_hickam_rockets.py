@@ -1049,3 +1049,130 @@ class HickamThumbArt(Scene):
         blk = VGroup(title, hook, subs).arrange(DOWN, buff=0.28, aligned_edge=LEFT)
         blk.scale_to_fit_width(min(blk.width, 5.9)).move_to([3.6, 0.0, 0]).align_to(P(0.55, 0), LEFT)
         self.add(blk)
+
+
+def _hatched_hill(pts, n=60, color=SEPIA):
+    hill = VMobject(stroke_color=INK, stroke_width=2.2).set_points_smoothly(pts)
+    hatch = VGroup()
+    for k in range(n):
+        q = hill.point_from_proportion((k + 0.5) / n)
+        hatch.add(Line(q + DOWN * 0.06, q + DOWN * 0.36 + LEFT * 0.22, color=color, stroke_width=1,
+                       stroke_opacity=0.55))
+    return VGroup(hatch, hill)
+
+
+def _title_block(l1, l2, hook, lines, x_left=0.55, width=5.9):
+    title = VGroup(serif(l1, 84, INK, bold=True), serif(l2, 84, RED_INK, bold=True)) \
+        .arrange(DOWN, buff=0.04, aligned_edge=LEFT)
+    hk = serif(hook, 38, RED_INK, bold=True)
+    subs = VGroup(*[serif(t, 25, INK if i < len(lines) - 1 else FADED, italic=True) for i, t in enumerate(lines)]) \
+        .arrange(DOWN, buff=0.06, aligned_edge=LEFT)
+    blk = VGroup(title, hk, subs).arrange(DOWN, buff=0.28, aligned_edge=LEFT)
+    blk.scale_to_fit_width(min(blk.width, width)).move_to([3.6, 0.0, 0]).align_to(P(x_left, 0), LEFT)
+    return blk
+
+
+class HickamThumbTown(Scene):
+    """A/B thumbnail for 'Teenagers in a Coal Town Taught Themselves Rocket Science' (owner, 2026-12-16).
+    Still: manim -qh -s episodes/I081_hickam_rockets.py HickamThumbTown
+    An engraved coal town at night: hills, the mine tipple, company houses, Sputnik's arc across the stars,
+    six teenagers on the slack dump, and their rocket climbing on a long curving red trail (stylised)."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        rng = np.random.default_rng(1957)
+        stars = VGroup(*[Dot(P(x, y), radius=rng.uniform(0.012, 0.03), color=INK).set_opacity(rng.uniform(0.3, 0.7))
+                         for x, y in zip(rng.uniform(-6.4, -0.4, 70), rng.uniform(0.6, 3.5, 70))])
+        sput_arc = VGroup(*[ArcBetweenPoints(P(-6.6, 1.6 + 0.06 * k), P(-0.4, 3.0 + 0.06 * k), angle=-0.45,
+                                             color=SEPIA, stroke_width=0.8, stroke_opacity=0.35 - 0.05 * k)
+                            for k in range(5)])
+        sput = VGroup(Dot(radius=0.06, color=INK), *[Line(ORIGIN, 0.26 * np.array([np.cos(a), np.sin(a), 0]),
+                                                           color=INK, stroke_width=1.2) for a in (2.4, 2.7, 3.6, 3.9)]) \
+            .move_to(sput_arc[0].point_from_proportion(0.32))
+        sput_l = note("Sputnik, October 1957", 17, SEPIA).next_to(sput, DOWN, buff=0.12).shift(RIGHT * 0.3)
+        stars = VGroup(*[s_ for s_ in stars if np.linalg.norm(s_.get_center() - sput_l.get_center()) > 1.3])
+        far = _hatched_hill([P(-6.6, -0.9), P(-5.4, -0.2), P(-4.3, -0.65), P(-3.0, 0.15), P(-1.6, -0.5),
+                             P(-0.2, -0.1)], n=55, color=FADED)
+        far[0].set_stroke(opacity=0.35)
+        houses = VGroup()
+        for k in range(6):
+            base = Rectangle(width=0.46, height=0.32, stroke_color=INK, stroke_width=1.3, fill_color=PAPER,
+                             fill_opacity=1).move_to(P(-6.05 + 0.55 * k, -1.5))
+            roof = Polygon(base.get_corner(UL) + LEFT * 0.05, base.get_corner(UR) + RIGHT * 0.05,
+                           base.get_top() + UP * 0.2, stroke_color=INK, stroke_width=1.3, fill_color=SEPIA,
+                           fill_opacity=0.6)
+            win = Square(0.09, stroke_width=0, fill_color="#d9a441", fill_opacity=0.9).move_to(base)
+            houses.add(VGroup(base, roof, win))
+        tip = VGroup(Rectangle(width=0.75, height=1.3, stroke_color=INK, stroke_width=1.5, fill_color=PAPER,
+                               fill_opacity=1).move_to(P(-1.25, -0.95)),
+                     Line(P(-1.62, -0.3), P(-0.88, -1.6), color=INK, stroke_width=1.1),
+                     Line(P(-0.88, -0.3), P(-1.62, -1.6), color=INK, stroke_width=1.1),
+                     Polygon(P(-1.67, -0.3), P(-0.83, -0.3), P(-1.25, 0.08), stroke_color=INK, stroke_width=1.5,
+                             fill_color=SEPIA, fill_opacity=0.6),
+                     Line(P(-0.88, -0.6), P(0.1, -1.6), color=INK, stroke_width=2.2))
+        tip_l = note("the mine", 15, FADED).next_to(tip, UP, buff=0.08)
+        near = _hatched_hill([P(-6.6, -1.95), P(-5.2, -1.72), P(-3.6, -1.68), P(-2.2, -1.82), P(-0.9, -1.85),
+                              P(0.2, -2.1)], n=70)
+        boys = VGroup(*[person(0.42 + 0.06 * (k % 3)).move_to(P(-2.6 + 0.27 * k, -1.54)) for k in range(6)])
+        launch = P(-2.95, -1.66)
+        trail = VGroup()
+        for w_, op in ((9, 0.18), (5, 0.35), (2.6, 1.0)):
+            trail.add(VMobject(stroke_color=RED_INK, stroke_width=w_, stroke_opacity=op).set_points_smoothly(
+                [launch, P(-2.9, -0.7), P(-2.7, 0.5), P(-2.3, 1.7), P(-1.9, 2.6)]))
+        smoke = VGroup(*[Circle(radius=r, stroke_color=SEPIA, stroke_width=1, stroke_opacity=0.5)
+                         .move_to(launch + P(dx, 0.08)) for r, dx in ((0.16, -0.25), (0.2, 0.05), (0.13, 0.3),
+                                                                      (0.1, -0.45))])
+        end = trail[-1].get_end()
+        d = trail[-1].point_from_proportion(1.0) - trail[-1].point_from_proportion(0.97)
+        rk = Rocket("big", s=0.17, angle=np.arctan2(d[1], d[0]), markers=False)
+        rk.shift(end - rk.world(0.0))
+        self.add(stars, sput_arc, sput, sput_l, far, houses, tip, tip_l, near, smoke, trail, rk, boys)
+        self.add(_title_block("Coal Town", "Rocket Boys", "taught themselves rocket science",
+                              ["six teenagers and a mining town", "after Sputnik: 1957 to 1960",
+                               "Coalwood, West Virginia"]))
+
+
+class HickamThumbFailed(Scene):
+    """A/B thumbnail for '11 Rockets Failed. Then These Coal-Town Teens Sent One Nearly 4 Miles Up' (owner, 2026-12-16).
+    Still: manim -qh -s episodes/I081_hickam_rockets.py HickamThumbFailed
+    Eleven engraved failures (paths from the episode's pitch model, each ending in a small red cross),
+    then one red trail rising straight to 'nearly 4 miles'."""
+
+    def construct(self):
+        self.camera.background_color = PAPER
+        paper, frame = paper_background()
+        self.add(paper, frame)
+        O = P(-3.7, -2.05)
+        S = 2.5
+        fails = VGroup()
+        marks = VGroup()
+        specs = [(-0.5, 1), (-0.35, -1), (-0.25, 1), (-0.18, -1), (-0.12, 1), (-0.42, -1), (-0.3, 1),
+                 (-0.21, -1), (-0.15, 1), (-0.09, -1), (-0.55, 1)]
+        for k, (m, side) in enumerate(specs):
+            pts, _ = curl_run(m, side * (3 + k % 3) * DEGREES, T=4.0)
+            pts = pts[::3]
+            for w_, op in ((3.5, 0.15), (1.4, 0.8)):
+                fails.add(VMobject(stroke_color=SEPIA if k % 2 else INK, stroke_width=w_, stroke_opacity=op)
+                          .set_points_smoothly([O + S * P(px, py) for px, py in pts]))
+            e = O + S * P(*pts[-1]) + UP * 0.05
+            marks.add(VGroup(Line(e + P(-0.09, -0.09), e + P(0.09, 0.09), color=RED_INK, stroke_width=3),
+                             Line(e + P(-0.09, 0.09), e + P(0.09, -0.09), color=RED_INK, stroke_width=3)))
+        marks = VGroup()
+        count = VGroup(serif("11 failed", 30, RED_INK, bold=True), note("Hickam’s count", 17, SEPIA)) \
+            .arrange(DOWN, buff=0.04).move_to(P(-5.45, 2.85))
+        pts, ang = curl_run(MARGIN["big"], 4 * DEGREES, T=2.9)
+        hero = VGroup(*[VMobject(stroke_color=RED_INK, stroke_width=w_, stroke_opacity=op).set_points_smoothly(
+            [O + RIGHT * 2.3 + 0.95 * S * P(px, py) for px, py in pts[::4]]) for w_, op in ((12, 0.15), (6, 1.0))])
+        top = hero[-1].get_end()
+        rk = Rocket("big", s=0.25, angle=PI / 2 - ang, markers=False)
+        rk.shift(top - rk.world(0.0) + UP * 0.05)
+        four = VGroup()
+        arrow = CurvedArrow(P(-4.3, 2.3), P(-1.95, 2.75), angle=-0.6, color=RED_INK, stroke_width=4, tip_length=0.2)
+        then = note("then", 24, RED_INK).next_to(arrow, UP, buff=0.05)
+        ground = _hatched_hill([P(-6.4, -2.3), P(-4.8, -2.06), O + RIGHT * 1.0, P(-0.6, -2.3)], n=55)
+        self.add(ground, fails, marks, count, hero, rk, four, arrow, then)
+        self.add(_title_block("11 Failed.", "Then One Flew.", "nearly 4 miles up",
+                              ["coal-town teenagers, 1957 to 1960", "the rocket they called Auk XXXI",
+                               "Coalwood, West Virginia"]))
