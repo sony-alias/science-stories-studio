@@ -1,8 +1,8 @@
-# I074 The Principle of Optimality: YouTube details (v2)
+# I074 The Principle of Optimality: YouTube details (v3)
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v2/I074_bellman_optimality_v2.mp4 (v2 after the owner's review on 2026-12-17; v1 on video/I074-20261211)
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v3/I074_bellman_optimality_v3.mp4 (v3 after the owner's review on 2026-12-18: cadence fixes, keys explained, road numbers off the lines, no teaser; v2 on video/I074-20261218-v2, v1 on video/I074-20261211)
 Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v2/I074_thumb_v2.png (channel style: left, the dungeon with the greedy route (−31 health), a red arrow, the same dungeon with every red number filled in backwards from the exit and the best route shaded (−18); right, "Bellman's Backwards Plan", hook "31 → 18", three italic lines)
-Length 12:02 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (111 of 111 lines)
+Length 12:10 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (114 of 114 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v2/I074_short_v2.mp4 (0:42 · 1080×1920 · narration check passed, 8 of 8 lines)
 
 ## Title (61 characters, the limit is 100; curiosity-led, per the 2026-12-17 Style Notes lesson)
@@ -37,23 +37,22 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 
 0:00 The principle of optimality
 0:05 Richard Bellman at RAND, 1950
-0:42 A name to hide the mathematics
-1:27 The dungeon
-2:03 The greedy plan
-2:32 Trying every route
-2:48 Start at the end
-3:13 A puzzle-book maze
-3:27 A small dungeon, room by room
-5:03 The big dungeon, swept backwards
-5:30 1,100 years or 7 minutes
-5:54 The principle of optimality
-6:49 Kierkegaard and Massé
-7:30 The catch: the curse of dimensionality
-8:07 Shortest routes and the Bellman–Ford algorithm
-9:08 Reinforcement learning
-10:04 Games, robots and language models
-11:23 Try it yourself
-11:47 Next in this series
+0:45 A name to hide the mathematics
+1:29 The dungeon
+2:06 The greedy plan
+2:35 Trying every route
+2:51 Start at the end
+3:18 A puzzle-book maze
+3:33 A small dungeon, room by room
+5:09 The big dungeon, swept backwards
+5:36 1,100 years or 7 minutes
+6:01 The principle of optimality
+6:56 Kierkegaard and Massé
+7:37 The catch: the curse of dimensionality
+8:22 Shortest routes and the Bellman–Ford algorithm
+9:26 Reinforcement learning
+10:22 Games, robots and language models
+11:40 Try it yourself
 
 ## Source links (for your records or a pinned comment; not in the description)
 
@@ -91,7 +90,7 @@ Richard Bellman, dynamic programming, principle of optimality, Bellman equation,
 - Subtitles: the narration lines are in episodes/I074_script.md. You can paste them and use YouTube's auto-sync, or keep the burnt-in subtitles alone.
 - Playlist: Mathematics, and a new "Reinforcement learning" playlist if you start one (this is its first episode)
 - Licence: Standard YouTube Licence
-- End screen: link I058 Euler's Impossible Walk now; switch to the next reinforcement-learning episode once it is published
+- End screen: link I058 Euler's Impossible Walk (no next-episode teaser in the video, per the owner)
 
 ## Pinned comment (optional)
 

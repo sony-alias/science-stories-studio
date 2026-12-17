@@ -300,7 +300,8 @@ class BellmanOptimality(NarratedScene):
     health, 'start at the end' built as a reveal (a maze, then a 3 x 3 dungeon walked square by square), the big
     numbers as clocks, the principle with Kierkegaard, Massé and its catch (with the curse of dimensionality there),
     routing explained from scratch, a longer reinforcement-learning section (learning the values, Q-learning,
-    AlphaGo Zero, robots, RLHF) and a teaser for the next episode."""
+    AlphaGo Zero, robots, RLHF). v3 (owner, 2026-12-18): cadence fixes, keys explained, road numbers off the lines,
+    no teaser."""
 
     def construct(self):
         self.camera.background_color = PAPER
@@ -366,6 +367,8 @@ class BellmanOptimality(NarratedScene):
              run_time=1.0)
         self.play(FadeIn(rand, shift=UP * 0.1), run_time=0.8)
         done()
+        self.play(clear(), run_time=0.5)
+        self.wait(1.0)                                        # owner (v2 review): a real break before the chess beat
 
         # chess: a gain now, a loss later (illustration)
         sq = 0.34
@@ -417,10 +420,14 @@ class BellmanOptimality(NarratedScene):
         chain = VGroup(edges, *nodes.values())
         pick = [1, 0, 2, 1, 1]
         hl = [emap[k, pick[k], pick[k + 1]] for k in range(4)]
-        line("Bellman worked on problems like that, chains of decisions where each one shapes the next. He called "
-             "them multistage decision processes.", FadeIn(chain), FadeIn(stage_l), run_time=1.0)
+        self.wait(0.5)
+        line("Bellman worked on problems like that.", FadeIn(chain), run_time=1.0)
+        done()
+        line("They were chains of decisions, where each choice shapes the next one.", FadeIn(stage_l), run_time=0.8)
         self.play(LaggedStart(*[e.animate.set_stroke(RED_INK, 4) for e in hl], lag_ratio=0.6),
                   run_time=max(1.0, rest() - 0.3))
+        done()
+        line("He called them multistage decision processes.", run_time=0.7)
         done()
         line("His first task, he later wrote, was to find a name for them. And that was harder than it sounds.",
              run_time=0.8)
@@ -590,7 +597,12 @@ class BellmanOptimality(NarratedScene):
 
         # ================= the reveal =================
         q3 = serif("Is there a third way?", 34, INK, bold=True).move_to(P(2.6, 1.6))
-        line("Greedy fails. Trying everything is hopeless. Is there a third way?", FadeIn(q3), run_time=0.8)
+        line("So the greedy plan fails.", run_time=0.7)
+        done()
+        line("And trying every route is hopeless.", run_time=0.7)
+        done()
+        self.wait(0.7)
+        line("Is there a third way?", FadeIn(q3), run_time=0.8)
         done()
         self.wait(0.6)
         line("Bellman noticed something odd about the problem.", run_time=0.7)
@@ -605,7 +617,7 @@ class BellmanOptimality(NarratedScene):
         odd2 = note("at the exit: nothing left to decide", 19, RED_INK).move_to(P(2.6, -0.1))
         line("But there's one room where there's nothing left to decide.", FadeIn(odd2), run_time=0.8)
         done()
-        line("The exit.", Create(exit_ring), run_time=0.7)
+        line("That room is the exit.", Create(exit_ring), run_time=0.7)
         done()
         self.wait(0.5)
         big = serif("Start at the end.", 40, RED_INK, bold=True).move_to(P(2.6, -1.3))
@@ -747,7 +759,7 @@ class BellmanOptimality(NarratedScene):
         line("So the best you can possibly do is lose nine. Greedy lost twelve.", Create(r0), run_time=0.8)
         done()
         bsh3 = g3.shade(BEST3, opacity=0.3)
-        line("And the route itself? Walk forwards, always through the door to the smaller red number.",
+        line("To find the route itself, walk forwards, always through the door to the smaller red number.",
              run_time=0.7)
         self.play(LaggedStart(*[FadeIn(c) for c in bsh3], lag_ratio=0.5), run_time=max(1.5, rest() - 0.3))
         done()
@@ -809,7 +821,8 @@ class BellmanOptimality(NarratedScene):
                   run_time=max(2.0, rest() - 0.2), rate_func=linear)
         done()
         self.wait(0.6)
-        line("Bellman's way needs four hundred sums. At one a second, that's under seven minutes.", FadeIn(c2[:3]),
+        line("Bellman's way needs four hundred sums. Even doing one sum every second, that takes under seven "
+             "minutes.", FadeIn(c2[:3]),
              run_time=0.8)
         self.play(Rotate(c2[2], angle=-TAU * 0.11, about_point=c2[0].get_center()), FadeIn(c2[3]),
                   run_time=max(1.5, rest() - 0.2))
@@ -955,9 +968,11 @@ class BellmanOptimality(NarratedScene):
         keyb = VGroup(*[VGroup(*[Square(0.16, stroke_color=INK, stroke_width=0.6, stroke_opacity=0.6)
                                  for _ in range(10)]).arrange(RIGHT, buff=0.02) for _ in range(10)]) \
             .arrange(DOWN, buff=0.02).move_to(P(3.0, 0.5))
-        k_n = VGroup(note("+ keys, 0 to 9", 17, INK), note("2,500 numbers", 17, RED_INK)).arrange(DOWN, buff=0.04) \
+        k_n = VGroup(note("+ keys carried, 0 to 9", 17, INK), note("2,500 numbers", 17, RED_INK)).arrange(DOWN, buff=0.04) \
             .next_to(keyb, DOWN, buff=0.2)
-        line("Add keys, from zero to nine, and it's two and a half thousand.", FadeIn(keyb), FadeIn(k_n),
+        line("Now say you also carry keys for locked doors, anywhere from none to nine. Every count of potions now "
+             "needs ten red numbers, one for each count of keys. That's two and a half thousand.", FadeIn(keyb),
+             FadeIn(k_n),
              run_time=0.8)
         done()
         ten = serif("track 10 such things: 250,000,000,000 numbers", 26, RED_INK, bold=True).move_to(P(0, -2.2))
@@ -979,7 +994,12 @@ class BellmanOptimality(NarratedScene):
         net = VGroup()
         for u, v, w in ROADS:
             l_ = Line(cities[u], cities[v], color=INK, stroke_width=2)
-            net.add(l_, serif(str(w), 18, SEPIA).move_to(l_.get_center() + P(0.14, 0.16)))
+            d_ = l_.get_unit_vector()
+            nrm = np.array([-d_[1], d_[0], 0.0])
+            if nrm[1] < 0 or (abs(nrm[1]) < 1e-6 and nrm[0] < 0):
+                nrm = -nrm                                    # put each number above (or left of) its road
+            lab = serif(str(w), 20, SEPIA).move_to(l_.get_center() + nrm * 0.24)
+            net.add(l_, BackgroundRectangle(lab, color=PAPER, fill_opacity=0.9, buff=0.04), lab)
         dots = VGroup(*[Dot(p, radius=0.11, color=INK) for p in cities.values()])
         lab_s = note("from here", 15, SEPIA).next_to(cities["S"], LEFT, buff=0.2).shift(DOWN * 0.35)
         lab_t = note("to here", 15, RED_INK).next_to(cities["T"], RIGHT, buff=0.2).shift(DOWN * 0.35)
@@ -987,7 +1007,9 @@ class BellmanOptimality(NarratedScene):
         line("Start with a problem Bellman wrote about himself, in 1958. Here are some towns, joined by roads. "
              "Each number is how many minutes a road takes.", FadeIn(net), FadeIn(dots), FadeIn(net_n), run_time=1.0)
         done()
-        line("What's the quickest way from this town to that one?", FadeIn(lab_s), FadeIn(lab_t), run_time=0.8)
+        self.wait(0.8)
+        line("Here's the question. What's the quickest way from this town to that one?", FadeIn(lab_s), FadeIn(lab_t),
+             run_time=0.8)
         done()
         rr = VGroup(serif("It’s the dungeon again.", 26, INK, bold=True),
                     note("a town’s time to the goal =", 18, INK),
@@ -1204,16 +1226,6 @@ class BellmanOptimality(NarratedScene):
         self.wait(0.6)
         self.play(clear(), FadeOut(VGroup(ty, g2, dice, steps)), run_time=0.8)
 
-        # ================= teaser =================
-        nxt = VGroup(spaced("Next in this series", 18, SEPIA),
-                     serif("Learning from reward", 36, INK, bold=True),
-                     note("where the idea came from, long before computers", 18, FADED)).arrange(DOWN, buff=0.15) \
-            .move_to(P(0, 0.6))
-        line("Next in this series: the idea of learning by trial and reward is much older than computers. It "
-             "starts with animals.", FadeIn(nxt, shift=UP * 0.1), run_time=1.0)
-        done()
-        self.wait(0.8)
-        self.play(clear(), FadeOut(nxt), run_time=0.8)
 
         end = VGroup(serif("Science Stories", 40, INK),
                      ornament(2.6),

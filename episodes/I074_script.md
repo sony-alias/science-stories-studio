@@ -1,4 +1,6 @@
-# I074 The Principle of Optimality: how Richard Bellman learned to plan backwards (v2)
+# I074 The Principle of Optimality: how Richard Bellman learned to plan backwards (v3)
+
+v3 after the owner's review on 2026-12-18: a real pause between the RAND line and the chess beat; 'Bellman worked on problems like that' split into three lines; 'So the greedy plan fails.' / 'And trying every route is hopeless.' / a pause / 'Is there a third way?'; 'That room is the exit.' (not a bare 'The exit.'); no question at 'To find the route itself'; 'Even doing one sum every second'; keys explained ('keys for locked doors, anywhere from none to nine ... ten red numbers, one for each count of keys'); road numbers set off their lines; a pause before 'Here's the question'; the 'next in this series' teaser removed.
 
 v2 after the owner's review on 2026-12-17: a chess hook before "multistage decision processes"; the toy grid recast
 as a dungeon of 25 rooms that cost health (not a map, since routing comes later); "start at the end" built up as a
@@ -24,114 +26,117 @@ The learning illustration (guesses after 1, 4 and 40 runs) is simulated in the f
 1. Science Stories. The principle of optimality.
 2. In the autumn of 1950, a thirty-year-old mathematician named Richard Bellman was working at the RAND Corporation, a research centre for the US Air Force.
 3. Think of a game of chess. A move that wins a piece now can lose you the whole game ten moves later. Every choice changes the choices still to come.
-4. Bellman worked on problems like that, chains of decisions where each one shapes the next. He called them multistage decision processes.
-5. His first task, he later wrote, was to find a name for them. And that was harder than it sounds.
-6. In his telling, the Secretary of Defense, Charles Wilson, had a pathological fear and hatred of the word research.
-7. He chose programming, which then meant planning, not writing code.
-8. And he added dynamic, because, he wrote, it's impossible to use the word dynamic in a pejorative sense.
-9. It was, in his words, something not even a Congressman could object to.
-10. It's a good story. But the dates don't quite fit.
-11. Wilson only became Secretary of Defense in January 1953, and Bellman was already publishing on dynamic programming in 1952.
-12. So memory may have polished the story. What isn't in doubt is the idea behind the name.
-13. To see Bellman's idea, let's play a game.
-14. You're in a dungeon of twenty-five rooms, laid out in a five by five grid.
-15. You come in at the top left. The exit is at the bottom right.
-16. The doors only open to the right, or downwards. Once you're through a door, there's no going back.
-17. And every room has something in it that hurts. A trap, a monster, a swarm of bats.
-18. The number in each room is how much health it costs you to pass through, the first room and the last included.
-19. Your goal is to reach the exit losing as little health as possible. Which way should you go?
-20. The obvious plan is to be greedy. In every room, step into the cheaper of the two rooms ahead.
-21. A one. Then another one. Then another. It looks wonderful.
-22. Then the rooms ahead turn into a nest of monsters, and every door leads deeper in.
-23. By the exit, the greedy plan has cost you thirty-one health.
-24. Each step looked good on its own. But every door you choose changes which doors you'll have later.
-25. That's exactly what makes a problem multistage.
-26. The safe plan is to try every route. In this dungeon there are seventy of them, and the best costs eighteen.
-27. But the count explodes. Ten rooms by ten has nearly fifty thousand routes. Twenty by twenty, about thirty-five billion.
-28. Greedy fails. Trying everything is hopeless. Is there a third way?
-29. Bellman noticed something odd about the problem.
-30. At the entrance, you face the most choices, and you know the least about what's ahead.
-31. But there's one room where there's nothing left to decide.
-32. The exit.
-33. So Bellman's idea was to start there, at the end, and work backwards.
-34. You may have seen this trick before. A maze in a puzzle book.
-35. Many people find it easier to trace one from the exit, back to the start.
-36. Bellman turned that trick into mathematics. Let's try it on a smaller dungeon first.
-37. Nine rooms. The greedy plan here goes right, right, and then has to walk into the seven. It loses twelve.
-38. Now let's do it Bellman's way. In each room, we'll write one red number: the least health you can possibly lose from that room to the exit.
-39. Start in the exit. From here, there's nothing left to cross but the exit room itself. One.
-40. The room above it has only one door left, down into the exit. Seven, plus one. Eight.
-41. To the left of the exit: two, plus one. Three. And beyond it: one, plus three. Four.
-42. The top right room can only go down: one, plus eight. Nine.
-43. Now the middle room. This is the interesting one, because it has two doors. To the right, a room worth eight. Below, a room worth three.
-44. We don't need to know anything beyond those two rooms. Their red numbers already hold the best of everything that comes after.
-45. So the middle room costs its own six, plus the smaller of eight and three. Nine.
-46. That's the whole rule. Your own cost, plus the smaller red number through the next door.
-47. The room on the left: three, plus the smaller of nine and four. Seven.
-48. The room at the top: one, plus the smaller of nine and nine. Ten.
-49. And the entrance: two, plus the smaller of ten and seven. Nine.
-50. So the best you can possibly do is lose nine. Greedy lost twelve.
-51. And the route itself? Walk forwards, always through the door to the smaller red number.
-52. You never tried a single route. The best one simply fell out of the numbers.
-53. Now the same rule, on the big dungeon. We sweep backwards from the exit, one diagonal at a time.
-54. At the entrance, the number is eighteen. Greedy lost thirty-one. The best route loses only eighteen.
-55. Follow the smaller numbers forwards, and the route slips down the left side, never going near the monsters.
-56. Now picture a dungeon twenty rooms by twenty.
-57. If you checked one route every second, day and night, trying them all would take about eleven hundred years.
-58. Bellman's way needs four hundred sums. At one a second, that's under seven minutes.
-59. Eleven centuries, or a coffee break. That's the difference between trying and thinking backwards.
-60. But why is it allowed to work backwards like this?
-61. Take the best route, and stop anywhere along it.
-62. The rest of the route, from that room to the exit, must itself be the best route from that room.
-63. If it weren't, you could swap in the better ending, and the whole route would get cheaper. But it was already the best.
-64. Bellman called this the principle of optimality.
-65. In his 1957 book, Dynamic Programming, he put it this way.
-66. Whatever your first decision, the decisions that remain must be the best ones from wherever that first decision leaves you.
-67. A RAND colleague, Oliver Gross, objected. The principle, he said, wasn't rigorous.
-68. Bellman's reply, as he tells it, was this. Of course not. It's not even precise.
-69. Precise or not, it captures something deep. One big decision can be broken into a chain of small ones, and solved from the end.
-70. The idea reaches well beyond mathematics. In his journal in 1843, the philosopher Søren Kierkegaard wrote that life must be understood backwards, but it has to be lived forwards.
-71. Bellman's method does both. You understand the problem backwards, from the end. Then you live it forwards, one room at a time.
-72. Engineers had reasoned backwards before, too. In the 1940s, the French engineer Pierre Massé studied a dam's reservoir. Release water now, or keep it for later?
-73. Bellman's step was to turn reasoning like this into one general method, for any chain of decisions.
-74. But there's a catch.
-75. The principle only works if the room you're in tells you everything that matters for the rest of the journey.
-76. Say you also carry healing potions. Now the best plan depends on how many you have left, so every room needs ten red numbers, one for each count. Two hundred and fifty in all.
-77. Add keys, from zero to nine, and it's two and a half thousand.
-78. Each new thing to track multiplies the table. Track ten such things, and you need two hundred and fifty billion red numbers.
-79. Bellman gave this problem a name. He called it the curse of dimensionality.
-80. Even so, that chain of small decisions shows up everywhere today.
-81. Start with a problem Bellman wrote about himself, in 1958. Here are some towns, joined by roads. Each number is how many minutes a road takes.
-82. What's the quickest way from this town to that one?
-83. It's the dungeon again. A town's time to the goal is one road, plus the best time from the town at the other end.
-84. Fill the times in backwards, from the goal.
-85. The quickest trip takes seven minutes, and following the smaller numbers traces the route.
-86. A version of the same method, now called the Bellman-Ford algorithm, is used to send traffic between computers.
-87. Each router only talks to its neighbours, the way each room only looked right and down. It passes on its best time to each destination, and the answers spread backwards from the goal.
-88. Finding the fastest route in a navigation app is the same kind of problem.
-89. But the biggest heir to Bellman's idea may be in artificial intelligence.
-90. In our dungeon, we knew every room's cost before we started.
-91. Now imagine you don't. The rooms are dark, and the only way to learn what's in them is to walk in.
-92. That's the world of reinforcement learning. A program learns by trial and reward.
-93. It keeps a guess for every room's red number. At first, the guesses are just zeros.
-94. After each step, it checks its guess against Bellman's rule: the cost it just paid, plus its guess for the best room beyond.
-95. If the two disagree, it nudges the guess. Run after run, the guesses improve.
-96. After enough runs, they settle on the true values, the same red numbers we worked out by hand.
-97. One of the best-known versions, called Q-learning, was introduced by Chris Watkins in 1989. At its core is a Bellman equation.
-98. Games came first. In 2017, DeepMind's Go program, AlphaGo Zero, learned to play by reinforcement learning, without studying a single human game.
-99. Then robots. In 2019, researchers trained a four-legged robot called ANYmal in a simulation, then moved what it learned onto the real machine.
-100. It ran faster than before, and it could pick itself up after a fall.
-101. The same year, a robot hand trained in simulation solved a Rubik's Cube in the real world. Not every time, but often.
-102. And then the chatbots. In 2022, OpenAI described a method called reinforcement learning from human feedback.
-103. People ranked a language model's answers. A second model learned to predict those rankings, and that became the reward.
-104. Then the language model was tuned, by reinforcement learning, to earn more of that reward.
-105. In their tests, people preferred the tuned model's answers to those of the original GPT-3, even though the tuned model was a hundred times smaller.
-106. That method is a distant relative of Bellman's equation, not a copy of it. But it grows from the same root. Judge a step by where it leads.
-107. Try it yourself. Draw a five by five dungeon on paper, and roll a die to put a cost in every room.
-108. Starting from the exit, write in each room's red number, working backwards.
-109. Then ask a friend to cross it by being greedy, and compare how much health you each lose.
-110. Bellman's lesson fits in one line. To plan the journey, start from where you want to end up.
-111. Next in this series: the idea of learning by trial and reward is much older than computers. It starts with animals.
+4. Bellman worked on problems like that.
+5. They were chains of decisions, where each choice shapes the next one.
+6. He called them multistage decision processes.
+7. His first task, he later wrote, was to find a name for them. And that was harder than it sounds.
+8. In his telling, the Secretary of Defense, Charles Wilson, had a pathological fear and hatred of the word research.
+9. He chose programming, which then meant planning, not writing code.
+10. And he added dynamic, because, he wrote, it's impossible to use the word dynamic in a pejorative sense.
+11. It was, in his words, something not even a Congressman could object to.
+12. It's a good story. But the dates don't quite fit.
+13. Wilson only became Secretary of Defense in January 1953, and Bellman was already publishing on dynamic programming in 1952.
+14. So memory may have polished the story. What isn't in doubt is the idea behind the name.
+15. To see Bellman's idea, let's play a game.
+16. You're in a dungeon of twenty-five rooms, laid out in a five by five grid.
+17. You come in at the top left. The exit is at the bottom right.
+18. The doors only open to the right, or downwards. Once you're through a door, there's no going back.
+19. And every room has something in it that hurts. A trap, a monster, a swarm of bats.
+20. The number in each room is how much health it costs you to pass through, the first room and the last included.
+21. Your goal is to reach the exit losing as little health as possible. Which way should you go?
+22. The obvious plan is to be greedy. In every room, step into the cheaper of the two rooms ahead.
+23. A one. Then another one. Then another. It looks wonderful.
+24. Then the rooms ahead turn into a nest of monsters, and every door leads deeper in.
+25. By the exit, the greedy plan has cost you thirty-one health.
+26. Each step looked good on its own. But every door you choose changes which doors you'll have later.
+27. That's exactly what makes a problem multistage.
+28. The safe plan is to try every route. In this dungeon there are seventy of them, and the best costs eighteen.
+29. But the count explodes. Ten rooms by ten has nearly fifty thousand routes. Twenty by twenty, about thirty-five billion.
+30. So the greedy plan fails.
+31. And trying every route is hopeless.
+32. Is there a third way?
+33. Bellman noticed something odd about the problem.
+34. At the entrance, you face the most choices, and you know the least about what's ahead.
+35. But there's one room where there's nothing left to decide.
+36. That room is the exit.
+37. So Bellman's idea was to start there, at the end, and work backwards.
+38. You may have seen this trick before. A maze in a puzzle book.
+39. Many people find it easier to trace one from the exit, back to the start.
+40. Bellman turned that trick into mathematics. Let's try it on a smaller dungeon first.
+41. Nine rooms. The greedy plan here goes right, right, and then has to walk into the seven. It loses twelve.
+42. Now let's do it Bellman's way. In each room, we'll write one red number: the least health you can possibly lose from that room to the exit.
+43. Start in the exit. From here, there's nothing left to cross but the exit room itself. One.
+44. The room above it has only one door left, down into the exit. Seven, plus one. Eight.
+45. To the left of the exit: two, plus one. Three. And beyond it: one, plus three. Four.
+46. The top right room can only go down: one, plus eight. Nine.
+47. Now the middle room. This is the interesting one, because it has two doors. To the right, a room worth eight. Below, a room worth three.
+48. We don't need to know anything beyond those two rooms. Their red numbers already hold the best of everything that comes after.
+49. So the middle room costs its own six, plus the smaller of eight and three. Nine.
+50. That's the whole rule. Your own cost, plus the smaller red number through the next door.
+51. The room on the left: three, plus the smaller of nine and four. Seven.
+52. The room at the top: one, plus the smaller of nine and nine. Ten.
+53. And the entrance: two, plus the smaller of ten and seven. Nine.
+54. So the best you can possibly do is lose nine. Greedy lost twelve.
+55. To find the route itself, walk forwards, always through the door to the smaller red number.
+56. You never tried a single route. The best one simply fell out of the numbers.
+57. Now the same rule, on the big dungeon. We sweep backwards from the exit, one diagonal at a time.
+58. At the entrance, the number is eighteen. Greedy lost thirty-one. The best route loses only eighteen.
+59. Follow the smaller numbers forwards, and the route slips down the left side, never going near the monsters.
+60. Now picture a dungeon twenty rooms by twenty.
+61. If you checked one route every second, day and night, trying them all would take about eleven hundred years.
+62. Bellman's way needs four hundred sums. Even doing one sum every second, that takes under seven minutes.
+63. Eleven centuries, or a coffee break. That's the difference between trying and thinking backwards.
+64. But why is it allowed to work backwards like this?
+65. Take the best route, and stop anywhere along it.
+66. The rest of the route, from that room to the exit, must itself be the best route from that room.
+67. If it weren't, you could swap in the better ending, and the whole route would get cheaper. But it was already the best.
+68. Bellman called this the principle of optimality.
+69. In his 1957 book, Dynamic Programming, he put it this way.
+70. Whatever your first decision, the decisions that remain must be the best ones from wherever that first decision leaves you.
+71. A RAND colleague, Oliver Gross, objected. The principle, he said, wasn't rigorous.
+72. Bellman's reply, as he tells it, was this. Of course not. It's not even precise.
+73. Precise or not, it captures something deep. One big decision can be broken into a chain of small ones, and solved from the end.
+74. The idea reaches well beyond mathematics. In his journal in 1843, the philosopher Søren Kierkegaard wrote that life must be understood backwards, but it has to be lived forwards.
+75. Bellman's method does both. You understand the problem backwards, from the end. Then you live it forwards, one room at a time.
+76. Engineers had reasoned backwards before, too. In the 1940s, the French engineer Pierre Massé studied a dam's reservoir. Release water now, or keep it for later?
+77. Bellman's step was to turn reasoning like this into one general method, for any chain of decisions.
+78. But there's a catch.
+79. The principle only works if the room you're in tells you everything that matters for the rest of the journey.
+80. Say you also carry healing potions. Now the best plan depends on how many you have left, so every room needs ten red numbers, one for each count. Two hundred and fifty in all.
+81. Now say you also carry keys for locked doors, anywhere from none to nine. Every count of potions now needs ten red numbers, one for each count of keys. That's two and a half thousand.
+82. Each new thing to track multiplies the table. Track ten such things, and you need two hundred and fifty billion red numbers.
+83. Bellman gave this problem a name. He called it the curse of dimensionality.
+84. Even so, that chain of small decisions shows up everywhere today.
+85. Start with a problem Bellman wrote about himself, in 1958. Here are some towns, joined by roads. Each number is how many minutes a road takes.
+86. Here's the question. What's the quickest way from this town to that one?
+87. It's the dungeon again. A town's time to the goal is one road, plus the best time from the town at the other end.
+88. Fill the times in backwards, from the goal.
+89. The quickest trip takes seven minutes, and following the smaller numbers traces the route.
+90. A version of the same method, now called the Bellman-Ford algorithm, is used to send traffic between computers.
+91. Each router only talks to its neighbours, the way each room only looked right and down. It passes on its best time to each destination, and the answers spread backwards from the goal.
+92. Finding the fastest route in a navigation app is the same kind of problem.
+93. But the biggest heir to Bellman's idea may be in artificial intelligence.
+94. In our dungeon, we knew every room's cost before we started.
+95. Now imagine you don't. The rooms are dark, and the only way to learn what's in them is to walk in.
+96. That's the world of reinforcement learning. A program learns by trial and reward.
+97. It keeps a guess for every room's red number. At first, the guesses are just zeros.
+98. After each step, it checks its guess against Bellman's rule: the cost it just paid, plus its guess for the best room beyond.
+99. If the two disagree, it nudges the guess. Run after run, the guesses improve.
+100. After enough runs, they settle on the true values, the same red numbers we worked out by hand.
+101. One of the best-known versions, called Q-learning, was introduced by Chris Watkins in 1989. At its core is a Bellman equation.
+102. Games came first. In 2017, DeepMind's Go program, AlphaGo Zero, learned to play by reinforcement learning, without studying a single human game.
+103. Then robots. In 2019, researchers trained a four-legged robot called ANYmal in a simulation, then moved what it learned onto the real machine.
+104. It ran faster than before, and it could pick itself up after a fall.
+105. The same year, a robot hand trained in simulation solved a Rubik's Cube in the real world. Not every time, but often.
+106. And then the chatbots. In 2022, OpenAI described a method called reinforcement learning from human feedback.
+107. People ranked a language model's answers. A second model learned to predict those rankings, and that became the reward.
+108. Then the language model was tuned, by reinforcement learning, to earn more of that reward.
+109. In their tests, people preferred the tuned model's answers to those of the original GPT-3, even though the tuned model was a hundred times smaller.
+110. That method is a distant relative of Bellman's equation, not a copy of it. But it grows from the same root. Judge a step by where it leads.
+111. Try it yourself. Draw a five by five dungeon on paper, and roll a die to put a cost in every room.
+112. Starting from the exit, write in each room's red number, working backwards.
+113. Then ask a friend to cross it by being greedy, and compare how much health you each lose.
+114. Bellman's lesson fits in one line. To plan the journey, start from where you want to end up.
 
 ## Decisions and doubts (v2 additions)
 
@@ -151,8 +156,8 @@ The learning illustration (guesses after 1, 4 and 40 runs) is simulated in the f
 - RLHF: Ouyang et al. 2022 and OpenAI's post (people rank outputs, a reward model, PPO; 1.3B InstructGPT preferred over
   175B GPT-3). The narration calls it "a distant relative of Bellman's equation, not a copy", because RLHF's
   policy-gradient tuning is not the Bellman recursion itself.
-- The teaser points to I079 (learning from reward, starting with animals), which is queued, without a date.
-- Length about 12 minutes, past the 9-10 the owner allowed; trimmed by merging lines, not by dropping any requested point.
+- v2 had a teaser for the next RL episode; the owner removed it in v3 (to be planned later).
+- Length 12:10 (v3), past the 9-10 the owner allowed; trimmed by merging lines, not by dropping any requested point.
 
 ## Short (BellmanShort)
 
