@@ -1,50 +1,58 @@
-# I074 The Principle of Optimality: YouTube details
+# I074 The Principle of Optimality: YouTube details (v2)
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261211/I074_bellman_optimality.mp4
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261211/I074_thumb.png (channel style: left, the toy grid with the greedy route (31), a red arrow, the same grid with every cost-to-finish filled in backwards and the best route shaded (18); right, "Bellman's Backwards Plan", hook "31 → 18", three italic lines)
-Length 6:11 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (67 of 67 lines)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261211/I074_short.mp4 (0:41 · 1080×1920 · narration check passed, 8 of 8 lines)
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v2/I074_bellman_optimality_v2.mp4 (v2 after the owner's review on 2026-12-17; v1 on video/I074-20261211)
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v2/I074_thumb_v2.png (channel style: left, the dungeon with the greedy route (−31 health), a red arrow, the same dungeon with every red number filled in backwards from the exit and the best route shaded (−18); right, "Bellman's Backwards Plan", hook "31 → 18", three italic lines)
+Length 12:02 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (111 of 111 lines)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v2/I074_short_v2.mp4 (0:42 · 1080×1920 · narration check passed, 8 of 8 lines)
 
 ## Title (61 characters, the limit is 100; it opens with the thumbnail's title)
 
 Bellman's Backwards Plan: The Idea Behind Dynamic Programming
 
 Shorter options:
-- Bellman's Backwards Plan: Why the Best Route Starts at the End
+- Bellman's Backwards Plan: Why the Best Route Starts at the Exit
+- Bellman's Backwards Plan: From a 1950 Puzzle to Today's AI
 - The Principle of Optimality: How Richard Bellman Planned Backwards
-- Dynamic Programming: A Name Chosen to Hide the Maths
 
 ## Description (copy everything between the lines)
 
 ---
-In the autumn of 1950, the 30-year-old mathematician Richard Bellman was working at the RAND Corporation, a research centre for the US Air Force, on what he called multistage decision processes: problems where every choice changes the ones still to come. His first task, he later wrote, was to find a name. In his telling, the Secretary of Defense hated the word "research", so Bellman chose "dynamic programming", something "not even a Congressman could object to". The dates don't quite fit, since Charles Wilson only took office in January 1953, but the idea behind the name has lasted.
+In the autumn of 1950, the 30-year-old mathematician Richard Bellman was working at the RAND Corporation, a research centre for the US Air Force, on what he called multistage decision processes: chains of decisions where every choice changes the ones still to come, like a chess move that wins a piece now and loses the game later. His first task, he later wrote, was to find a name. In his telling, the Secretary of Defense hated the word "research", so Bellman chose "dynamic programming", something "not even a Congressman could object to". The dates don't quite fit, since Charles Wilson only took office in January 1953, but the idea behind the name has lasted.
 
-This video follows that idea through a small grid puzzle: the greedy route that looks wonderful and then hits a wall, the 70 routes on a 5 by 5 grid and the 35 billion on a 20 by 20 one, and Bellman's way out, which is to start at the finish and work backwards, one square at a time. It also covers the principle of optimality and why it makes working backwards safe, Bellman's 1958 paper on routing and the Bellman–Ford algorithm, navigation and reinforcement learning, and the limit Bellman himself named, the curse of dimensionality.
+This video follows that idea through a dungeon of 25 rooms, where every room costs you health and the doors only open right or down. The greedy plan looks wonderful and then walks into a nest of monsters; trying every route is hopeless on a big dungeon. Bellman's way out is to start at the exit, the one room with nothing left to decide, and work backwards, which we do room by room on a small dungeon before sweeping the big one. It also covers the principle of optimality and why it makes working backwards safe, Kierkegaard's line about understanding life backwards, Pierre Massé's reservoirs, the curse of dimensionality, shortest routes and the Bellman–Ford algorithm, and how reinforcement learning grew from Bellman's equation: Q-learning, AlphaGo Zero, robots trained in simulation, and reinforcement learning from human feedback in language models.
 
-Try it yourself: draw a 5 by 5 grid on paper and roll a die to put a cost in every square. Starting from the bottom right, write in each square's cost to finish: its own number plus the smaller of the two numbers to its right and below. Then ask a friend to cross the grid by always taking the cheaper next square, and compare the two routes.
+Try it yourself: draw a 5 by 5 dungeon on paper and roll a die to put a cost in every room. Starting from the exit, write in each room's red number: its own cost plus the smaller of the two red numbers to its right and below. Then ask a friend to cross the dungeon by always taking the cheaper next room, and compare how much health you each lose.
 
-Story after Richard Bellman, Eye of the Hurricane: An Autobiography (1984). Sources: Stuart Dreyfus, "Richard Bellman on the birth of dynamic programming", Operations Research (2002); J. J. O'Connor and E. F. Robertson, "Richard Ernest Bellman", MacTutor History of Mathematics; INFORMS, "Richard E. Bellman" biographical profile; US Department of Defense Historical Office, "Charles E. Wilson"; John Rust, "Has dynamic programming improved decision making?" (2018); Wikipedia, "Richard E. Bellman", "Bellman equation", "Bellman–Ford algorithm" and "Dynamic programming".
+Story after Richard Bellman, Eye of the Hurricane: An Autobiography (1984). Sources: Stuart Dreyfus, "Richard Bellman on the birth of dynamic programming", Operations Research (2002); J. J. O'Connor and E. F. Robertson, "Richard Ernest Bellman", MacTutor History of Mathematics; INFORMS, "Richard E. Bellman" biographical profile; US Department of Defense Historical Office, "Charles E. Wilson"; John Rust, "Has dynamic programming improved decision making?" (2018); Pierre Massé, "Application des probabilités en chaîne à l'hydrologie statistique et au jeu des réservoirs" (1944); B. F. Lamond and A. Boukhtouta, "Water Reservoir Applications of Markov Decision Processes", Handbook of Markov Decision Processes; J. Hwangbo et al., "Learning agile and dynamic motor skills for legged robots", Science Robotics (2019); OpenAI, "Solving Rubik's Cube with a robot hand" (2019); L. Ouyang et al., "Training language models to follow instructions with human feedback" (2022); Wikipedia, "Richard E. Bellman", "Bellman equation", "Bellman–Ford algorithm", "Dynamic programming", "Q-learning" and "Pierre Massé".
 
-The silhouette is stylised, not a likeness; the grid is a toy example whose numbers were all computed, and the road network and the curse-of-dimensionality squares are illustrations.
+The silhouette is stylised, not a likeness; the dungeons are toy examples whose numbers were all computed; the chess board, maze, dam, road network, robot and chat icons are illustrations, and the learning animation is a simplified simulation. Kierkegaard is paraphrased, since translations of his journal differ.
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
-#dynamicprogramming #bellman #mathematics #algorithms
+#dynamicprogramming #reinforcementlearning #bellman #mathematics
 ---
 
 ## Chapters (optional: paste at the end of the description if you want chapter markers)
 
 0:00 The principle of optimality
 0:05 Richard Bellman at RAND, 1950
-0:34 A name to hide the mathematics
-1:22 The grid puzzle
-1:40 The greedy plan
-2:06 Trying every route
-2:28 Start at the end
-3:46 Why working backwards works
-4:39 Where it works today
-5:23 The curse of dimensionality
-5:42 Try it yourself
+0:42 A name to hide the mathematics
+1:27 The dungeon
+2:03 The greedy plan
+2:32 Trying every route
+2:48 Start at the end
+3:13 A puzzle-book maze
+3:27 A small dungeon, room by room
+5:03 The big dungeon, swept backwards
+5:30 1,100 years or 7 minutes
+5:54 The principle of optimality
+6:49 Kierkegaard and Massé
+7:30 The catch: the curse of dimensionality
+8:07 Shortest routes and the Bellman–Ford algorithm
+9:08 Reinforcement learning
+10:04 Games, robots and language models
+11:23 Try it yourself
+11:47 Next in this series
 
 ## Source links (for your records or a pinned comment; not in the description)
 
@@ -58,11 +66,20 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 - https://en.wikipedia.org/wiki/Bellman_equation
 - https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm
 - https://en.wikipedia.org/wiki/Dynamic_programming
+- https://en.wikipedia.org/wiki/Q-learning
+- https://en.wikiquote.org/wiki/Kierkegaard
+- https://www.numdam.org/item/JSFS_1944__85__204_0/
+- https://en.wikipedia.org/wiki/Pierre_Mass%C3%A9
+- https://www.ee.technion.ac.il/~adam/MDPHandBook/17.pdf
+- https://arxiv.org/abs/1901.08652
+- https://openai.com/index/solving-rubiks-cube
+- https://arxiv.org/abs/2203.02155
+- https://openai.com/research/instruction-following
 - https://conversableeconomist.com/2022/08/24/why-is-it-called-dynamic-programming/
 
-## Tags (about 360 characters, the limit is 500)
+## Tags (about 410 characters, the limit is 500)
 
-Richard Bellman, dynamic programming, principle of optimality, Bellman equation, Bellman-Ford algorithm, shortest path, greedy algorithm, RAND Corporation, Eye of the Hurricane, curse of dimensionality, reinforcement learning, operations research, history of mathematics, algorithms explained, working backwards, science story, Manim
+Richard Bellman, dynamic programming, principle of optimality, Bellman equation, reinforcement learning, Q-learning, AlphaGo Zero, RLHF, Bellman-Ford algorithm, shortest path, greedy algorithm, curse of dimensionality, RAND Corporation, Eye of the Hurricane, Kierkegaard, Pierre Masse, robot learning, operations research, history of mathematics, algorithms explained, working backwards, science story, Manim
 
 ## Settings
 
@@ -71,13 +88,15 @@ Richard Bellman, dynamic programming, principle of optimality, Bellman equation,
 - Audience: No, it's not made for kids
 - Altered or synthetic content: No. The narration is a synthetic voice, but it doesn't depict a real person saying something, and the visuals are animations and diagrams, so YouTube's disclosure rule shouldn't apply. Check YouTube's current wording when you upload.
 - Subtitles: the narration lines are in episodes/I074_script.md. You can paste them and use YouTube's auto-sync, or keep the burnt-in subtitles alone.
-- Playlist: Mathematics (the first of the reinforcement-learning and optimisation ideas)
+- Playlist: Mathematics, and a new "Reinforcement learning" playlist if you start one (this is its first episode)
 - Licence: Standard YouTube Licence
-- End screen: link I058 Euler's Impossible Walk (another route puzzle that is solved by thinking instead of trying every walk)
+- End screen: link I058 Euler's Impossible Walk now; switch to the next reinforcement-learning episode once it is published
 
 ## Pinned comment (optional)
 
-Challenge: on the grid in the video, change just one square so that the greedy route becomes the best route. Which square, and to what number? Then roll your own grid and tell us how much the greedy route lost by.
+Challenge: in the big dungeon from the video, change just one room so that the greedy plan becomes the best plan. Which room, and to what number? Then roll your own dungeon and tell us how much health the greedy plan lost.
+
+- Challenge answer (for replies): raise the 1 in the top row, second room, to 5 or more; the greedy plan then goes down the left side and loses 18, the best.
 
 ## Short
 
@@ -87,7 +106,7 @@ Upload the full video first, then the Short, so the Short can link to it.
 - Description:
 
   ---
-  In 1950 Richard Bellman needed a name for his mathematics, and chose dynamic programming. The idea behind it is a puzzle: on this grid, the greedy route that takes the cheapest step every time costs 31, but the best route costs 18. Bellman found it without trying every route, by starting at the end. But why does that work? The full story is in "Bellman's Backwards Plan" on the channel.
+  In 1950 Richard Bellman needed a name for his mathematics, and chose dynamic programming. The idea behind it fits inside a game: in a dungeon of 25 rooms, the greedy plan that always takes the cheapest next room loses 31 health, but the best route loses only 18. Bellman found it without trying a single route, by starting at the exit. But why does that work? The full story is in "Bellman's Backwards Plan" on the channel.
 
   Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
@@ -95,6 +114,5 @@ Upload the full video first, then the Short, so the Short can link to it.
   ---
 
 - Related video: Bellman's Backwards Plan (the full episode)
-- Pinned comment: Before you watch the full video: can you find the 18 route yourself?
-- Instagram Reel caption: Cross the grid, right or down only, paying the number on every square. The greedy route takes the cheapest step each time and costs 31. The best route costs 18. In 1950 Richard Bellman found a way to get it without trying every route: he started at the end. Why does that work? Full story on our YouTube channel, Ideas, Figured Out. #dynamicprogramming #mathematics #algorithms #science
-- Challenge answer (for replies): raise the 1 in the top row, second square, to 5 or more; the greedy route then goes down the left side and costs 18, the best.
+- Pinned comment: Before you watch the full video: can you find the route that loses only 18?
+- Instagram Reel caption: A dungeon of 25 rooms. Every room costs you health, and the doors only open right or down. The greedy plan takes the cheapest next room every time and loses 31. The best route loses only 18. In 1950 Richard Bellman found it without trying a single route: he started at the exit. Why does that work? Full story on our YouTube channel, Ideas, Figured Out. #dynamicprogramming #mathematics #algorithms #science
