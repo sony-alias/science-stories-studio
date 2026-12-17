@@ -2,7 +2,10 @@
 
 Story after Stanislaw Ulam, *Adventures of a Mathematician* (1976). The book itself was not consulted
 directly; every fact below was checked against the sources listed at the end.
-Voice: Kokoro af_heart at speed 0.9. Scenes `UlamMonteCarlo` (5:41), `UlamShort` (0:44) and `UlamThumb` in `episodes/I076_ulam_monte_carlo.py`.
+Voice: Kokoro af_heart at speed 0.9. Scenes `UlamMonteCarlo`, `UlamShort` (0:44) and `UlamThumb` in `episodes/I076_ulam_monte_carlo.py`.
+
+v2 (2026-12-18, owner's review): three lines rewritten for cadence (the diagnosis, "lay the game out, say", the Pixar
+line) and a new chapter, *Monte Carlo in machine learning*, for the Machine Learning playlist.
 
 ## Narration
 
@@ -11,7 +14,9 @@ Voice: Kokoro af_heart at speed 0.9. Scenes `UlamMonteCarlo` (5:41), `UlamShort`
 **The morning in 1946**
 - One morning in 1946, in Los Angeles, a mathematician named Stanislaw Ulam woke up and found that he could not speak.
 - He had just become a professor at the University of Southern California.
-- Doctors found encephalitis, an inflammation of the brain. Within hours, he was in emergency surgery.
+- *(a beat)* Doctors found that he had encephalitis.
+- That's an inflammation of the brain.
+- Within hours, he was in emergency surgery.
 - He survived. And while he recovered, he passed the time playing solitaire.
 - His game was called Canfield. Fifty-two cards are laid out by strict rules, and most of the time, the game does not come out.
 - So Ulam asked himself a simple question. What are the chances that a game of Canfield comes out?
@@ -26,7 +31,8 @@ Voice: Kokoro af_heart at speed 0.9. Scenes `UlamMonteCarlo` (5:41), `UlamShort`
 
 **The idea**
 - Then he had a more practical thought.
-- Why not lay the game out, say, a hundred times, and simply count how many times it comes out?
+- Why not just play the game a hundred times?
+- Then simply count how many times it comes out.
 - If it came out in three games of a hundred, the chance would be about three in a hundred.
 - You don't calculate the answer. You sample it.
 
@@ -72,7 +78,72 @@ Voice: Kokoro af_heart at speed 0.9. Scenes `UlamMonteCarlo` (5:41), `UlamShort`
 - That idea now works in many fields.
 - Los Alamos still develops a Monte Carlo code called MCNP. It is used for radiation shielding, reactor design and medical physics.
 - Weather forecasters run their models many times from slightly different starts, to see how sure a forecast is.
-- And animated films are lit by tracing random paths of light. Pixar's first feature film made this way was Finding Dory, in 2016.
+- And animated films are lit by tracing random paths of light.
+- Pixar first made a whole film this way in 2016.
+- That film was Finding Dory.
+
+**Monte Carlo in machine learning** (new in v2)
+- Ulam's idea is also at the heart of machine learning.
+- It turns up there in at least four different ways.
+
+*1. Learning from a random handful*
+- The first is how most neural networks learn.
+- A network makes predictions, and we measure how wrong they are, on average.
+- To improve, it needs to know which way to nudge each of its settings to make that average error smaller.
+- That direction is called the gradient.
+- But training data can hold millions of examples. Measuring them all at every step is far too slow.
+- So the network takes a small random handful of examples, called a mini-batch, and estimates the direction from those alone.
+- That's Ulam's trick again. Don't calculate the average. Sample it.
+- It's called stochastic gradient descent, and it's the standard way to train neural networks.
+- Here's the nuance. Each step points roughly the right way, but it wobbles.
+- With four examples in a batch, the arrows scatter widely. With sixty-four, they scatter about four times less.
+- It's the same square-root law as the darts.
+- So in practice, many quick, wobbly steps usually beat a few slow, exact ones.
+
+*2. A walk through what is likely*
+- The second idea came out of Los Alamos in 1953.
+- Five scientists published a way to simulate how atoms arrange themselves. It ran on a Los Alamos computer called the MANIAC.
+- Nicholas Metropolis was the first author.
+- But Marshall Rosenbluth later said that he and his wife, Arianna, did almost all the work. Arianna wrote all the code.
+- Their method is a walk that wanders through the possibilities, and spends more time where they are more likely.
+- At each step, it proposes a small random move.
+- If the new spot is more likely, it always goes there.
+- If it's less likely, it goes there only sometimes. The chance is how likely the new spot is, divided by how likely the old one is.
+- Here's the subtle part. The rule only ever compares two spots. So you never need the total of all the probabilities, which is often impossible to calculate.
+- Count where the walker spends its time, and the shape of the whole landscape appears.
+- This family of methods is called Markov chain Monte Carlo. It became a cornerstone of modern data science.
+- In machine learning, it lets you keep many models instead of one. Here, the walker samples lines that fit eight points.
+- Near the data, they agree. Far from it, they fan out. The spread shows what the data can't tell you.
+- But there's a catch. Each step starts from the last one, so neighbouring samples are alike.
+- And the first steps still remember where the walk began, so they are thrown away.
+
+*3. Judging moves with random games*
+- Third, games. From the early nineteen-nineties, programmers tried Ulam's trick on the game of Go.
+- In 2006, Rémi Coulom gave it a name. Monte Carlo tree search.
+- To judge a move, play many random games from it, right to the end, and count how often you win.
+- Here it is on tic-tac-toe. Three hundred random games after each possible move.
+- One move wins far more often than the rest. It's the move a good player would choose.
+- Reinforcement learning often judges a position the same way, by averaging the rewards of many complete games.
+- In 2016, a program from DeepMind called AlphaGo joined this search to neural networks, and beat the professional player Lee Sedol, four games to one.
+- It still played fast random games to help judge each position.
+- Its successor, AlphaGo Zero, dropped those random games entirely. A neural network judged each position instead.
+- It learned only by playing against itself, starting from completely random play.
+- Then it beat the version that had beaten Lee Sedol, a hundred games to nothing.
+- The random games were gone. The sampling wasn't. It learned from millions of its own games.
+
+*4. Measuring a network's doubt*
+- Fourth, doubt. In 2016, Yarin Gal and Zoubin Ghahramani showed a cheap way to ask a network how sure it is.
+- Many networks are trained with dropout, which switches off random parts of the network at each step.
+- They kept dropout switched on when making predictions, and ran the same input through many times.
+- Each run gives a slightly different answer. The average is the prediction. The spread is the doubt.
+- They called it MC dropout. The M C stands for Monte Carlo.
+- The nuance is that it's only an approximation.
+- Far from the training data, the spread should be much wider. In a small network we trained for this video, it was only a little wider.
+- So it's a useful warning light, not an exact measurement.
+
+*Wrap*
+- So machine learning samples at every level. It samples to train, to believe, to play, and to doubt.
+- And every time, it pays Ulam's price. To halve the noise, you need four times the samples.
 
 **Try it yourself**
 - Try it yourself. Draw a square on paper, and a quarter circle from one corner, with the square's side as its radius.
@@ -99,6 +170,17 @@ Voice: Kokoro af_heart at speed 0.9. Scenes `UlamMonteCarlo` (5:41), `UlamShort`
   3,000 shown on screen. The error plot is the root-mean-square error of 200 independent runs, computed,
   against 1.64/√N (1.64 = 4·√(p(1−p)), p = π/4).
 - Neutron paths, the weather ensemble and the light paths are schematics.
+- Machine-learning chapter, all computed in the scene file and checked with asserts:
+  - Gradients: a toy line fit to 2,000 points (y = 1.5x + 0.5 + noise). 40 mini-batches of 4 and of 64 from the
+    same starting guess; their scatter (RMS) differs by 3.9 times (1/√16 = 1/4). The path is 40 steps with
+    batches of 8 and ends within 0.15 of the bottom of the error bowl.
+  - Metropolis walk: 6,000 steps on a made-up two-hill landscape, first 100 thrown away; 60% of the kept steps lie
+    near the big hill, 14% near the small one. 30 lines sampled for 8 points: spread ±0.10 at the data, ±0.70 at x = 2.
+  - Tic-tac-toe (X at 0 and 8, O at 2 and 4, X to move): X wins out of 300 random games after each move:
+    square 1: 61, 3: 113, 5: 65, 6: 204, 7: 132. Square 6 blocks O's diagonal and makes two threats.
+  - MC dropout: a 1-128-128-1 tanh network with dropout 0.2, trained on 44 noisy points of sin(1.4x) between
+    -2.2 and 2.2; 100 passes at x = 1.2 give average 0.99 (true 0.99), spread ±0.14; at x = 3.8, spread ±0.18,
+    only 1.3 times wider. The network drawing is a schematic.
 
 ## Sources
 
@@ -128,3 +210,35 @@ Voice: Kokoro af_heart at speed 0.9. Scenes `UlamMonteCarlo` (5:41), `UlamShort`
    film, Finding Dory (2016). https://en.wikipedia.org/wiki/Path_tracing
 9. Wikipedia, "Canfield (solitaire)": a game that cannot be completed successfully very often.
    https://en.wikipedia.org/wiki/Canfield_(solitaire)
+
+Machine-learning chapter (v2)
+
+10. Wikipedia, "Equation of State Calculations by Fast Computing Machines": Metropolis, A. W. and M. N. Rosenbluth,
+    A. H. and E. Teller, J. Chem. Phys. 21, 1087 (1953); MANIAC at Los Alamos; acceptance rule (always if the energy
+    falls, otherwise with probability exp(-ΔE/kT)); Marshall Rosenbluth's account that he and Arianna did the work.
+    https://en.wikipedia.org/wiki/Equation_of_State_Calculations_by_Fast_Computing_Machines
+11. S. Chen, "Rosenbluth, Metropolis and the Monte Carlo algorithm", APS News (March 2022): "Arianna did all the
+    programming"; "he and Arianna did almost all the work"; Metropolis "provided the computer"; MCMC "a cornerstone
+    of modern data science". https://www.aps.org/apsnews/2022/03/rosenbluth-metropolis-monte-carlo-algorithm
+12. Wikipedia, "Stochastic gradient descent": gradient estimated from a randomly selected subset (mini-batch);
+    Robbins and Monro (1951); "the de facto standard algorithm for training artificial neural networks".
+    https://en.wikipedia.org/wiki/Stochastic_gradient_descent
+13. L. Bottou, F. E. Curtis, J. Nocedal, "Optimization Methods for Large-Scale Machine Learning", SIAM Review (2018),
+    §3.3: SG "employs information more efficiently than a batch method" and is favoured for large data under a time
+    budget. https://arxiv.org/pdf/1606.04838
+14. R. S. Sutton and A. G. Barto, *Reinforcement Learning: An Introduction*, ch. 5 slides: Monte Carlo methods "learn
+    from complete sample returns"; "average returns observed after visits to s".
+    https://people.cs.umass.edu/~barto/courses/cs687/Chapter%205.pdf
+15. Wikipedia, "Monte Carlo tree search": random playouts to the end; Brügmann's Go program (1992, report 1993);
+    Coulom named it in 2006; AlphaGo (2016) combined it with neural networks and beat Lee Sedol 4-1.
+    https://en.wikipedia.org/wiki/Monte_Carlo_tree_search
+16. D. Silver et al., "Mastering the game of Go with deep neural networks and tree search", Nature 529 (2016): MCTS
+    combined with policy and value networks; leaf evaluation mixes the value network with a fast rollout.
+    https://www.cs.princeton.edu/courses/archive/spring16/cos598F/Google-go-nature16.pdf
+17. DeepMind, "AlphaGo Zero: Starting from scratch" (18 October 2017): no rollouts; self-play "starting from
+    completely random play"; 100-0 against the version that beat Lee Sedol after three days.
+    https://deepmind.google/blog/alphago-zero-starting-from-scratch/ ; Wikipedia, "AlphaGo Zero": 4.9 million
+    self-play games in the first three days. https://en.wikipedia.org/wiki/AlphaGo_Zero
+18. Y. Gal and Z. Ghahramani, "Dropout as a Bayesian Approximation", ICML (2016), §4: "T stochastic forward passes
+    ... averaging the results"; variance from the sample variance; "We refer to this Monte Carlo estimate as MC
+    dropout." http://proceedings.mlr.press/v48/gal16.pdf

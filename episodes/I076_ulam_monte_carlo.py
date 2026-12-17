@@ -30,6 +30,16 @@ PRONOUNCE.update({
     "MCNP": "ˌɛmsˌiːˌɛnpˈiː",
     "Pixar's": "pˈɪksɑːɹz",
     "Fermi": "fˈɜːɹmi",
+    "Arianna": "ˌɑːɹiˈɑːnə",
+    "Marshall Rosenbluth": "mˈɑːɹʃəl ɹˈoʊzənbluːθ",
+    "Rémi Coulom": "ɹˈeɪmi kuːlˈɔm",
+    "Yarin Gal": "jˈɑːɹɪn ɡˈɑːl",
+    "Zoubin Ghahramani": "zˈuːbɪn ɡˌɑːɹɐmˈɑːni",
+    "Lee Sedol": "lˈiː sɛdˈoʊl",
+    "Sutton Monro": "sˈʌʔn mʌnɹˈoʊ",
+    "AlphaGo Zero": "ˈælfəɡˌoʊ zˈɪɹoʊ",
+    "AlphaGo": "ˈælfəɡˌoʊ",
+    "MC dropout": "ˌɛmsˈiː dɹˈɑːpaʊt",
 })
 
 # ---------------- every number said or shown ----------------
@@ -63,6 +73,175 @@ del _runs, _cin
 
 # illustrative tally of a hundred games (not real games): three come out
 TALLY_WINS = {11, 47, 83}
+
+# ---------------- machine-learning chapter: every number said or shown is computed here ----------------
+# 1. stochastic gradient descent on a toy line fit (2,000 points, y = 1.5x + 0.5 + noise)
+_r = np.random.default_rng(1951)
+SG_N = 2000
+SG_X = _r.uniform(-1, 1, SG_N)
+SG_Y = 1.5 * SG_X + 0.5 + _r.normal(0, 0.5, SG_N)
+
+
+def sg_grad(t, idx):
+    e = t[0] * SG_X[idx] + t[1] - SG_Y[idx]
+    return np.array([2 * np.mean(e * SG_X[idx]), 2 * np.mean(e)])
+
+
+SG_T0 = np.array([-1.0, 2.5])                                  # where the arrows start
+SG_FULL = sg_grad(SG_T0, np.arange(SG_N))
+SG_A = np.array([[np.mean(SG_X ** 2), np.mean(SG_X)], [np.mean(SG_X), 1.0]])
+SG_BEST = np.linalg.solve(SG_A, [np.mean(SG_X * SG_Y), np.mean(SG_Y)])   # bottom of the error bowl
+
+
+def sg_batches(n, k, seed):
+    rr = np.random.default_rng(seed)
+    return np.array([sg_grad(SG_T0, rr.choice(SG_N, n, replace=False)) for _ in range(k)])
+
+
+SG_G4, SG_G64 = sg_batches(4, 400, 0), sg_batches(64, 400, 1)
+SG_S4 = float(np.sqrt(np.mean(np.sum((SG_G4 - SG_FULL) ** 2, axis=1))))
+SG_S64 = float(np.sqrt(np.mean(np.sum((SG_G64 - SG_FULL) ** 2, axis=1))))
+assert 3.4 < SG_S4 / SG_S64 < 4.6                              # "about four times less"
+SG_LR = 0.15
+
+
+def sg_path(n, steps=40, seed=3):
+    rr = np.random.default_rng(seed)
+    t = SG_T0.copy()
+    out = [t.copy()]
+    for _ in range(steps):
+        idx = np.arange(SG_N) if n is None else rr.choice(SG_N, n, replace=False)
+        t = t - SG_LR * sg_grad(t, idx)
+        out.append(t.copy())
+    return np.array(out)
+
+
+SG_PATH = sg_path(8)
+assert np.linalg.norm(SG_PATH[-1] - SG_BEST) < 0.15            # "it reaches the bottom"
+
+# 2. a Metropolis walk on a made-up two-hill landscape
+MH_A, MH_B = np.array([-1.2, 0.6]), np.array([1.3, -0.7])
+
+
+def mh_logp(z):
+    a = np.exp(-0.5 * np.sum((z - MH_A) ** 2) / 0.35)
+    b = 0.6 * np.exp(-0.5 * np.sum((z - MH_B) ** 2) / 0.25)
+    return np.log(a + b + 1e-300)
+
+
+_r = np.random.default_rng(1953)
+_z = np.array([2.6, 2.0])
+MH_S, MH_PROP, MH_ACC = [_z.copy()], [], []
+for _ in range(6000):
+    q = _z + _r.normal(0, 0.45, 2)
+    ok = np.log(_r.uniform()) < mh_logp(q) - mh_logp(_z)
+    MH_PROP.append(q)
+    MH_ACC.append(ok)
+    if ok:
+        _z = q
+    MH_S.append(_z.copy())
+MH_S = np.array(MH_S)
+MH_BURN = 100                                                  # first steps thrown away (shown grey)
+_kept = MH_S[MH_BURN:]
+MH_FA = float(np.mean(np.linalg.norm(_kept - MH_A, axis=1) < 1))
+MH_FB = float(np.mean(np.linalg.norm(_kept - MH_B, axis=1) < 1))
+assert MH_FA > 2 * MH_FB > 0.1                                 # more time on the bigger hill, but visits both
+
+# 2b. lines that fit eight points, sampled by the same kind of walk
+_r = np.random.default_rng(8)
+BL_X = _r.uniform(-0.6, 0.6, 8)
+BL_Y = 1.5 * BL_X + 0.5 + _r.normal(0, 0.3, 8)
+
+
+def bl_logp(t):
+    return -0.5 * np.sum((t[0] * BL_X + t[1] - BL_Y) ** 2) / 0.09 - 0.5 * (t[0] ** 2 + t[1] ** 2) / 25
+
+
+_t = np.array([-2.0, -1.5])
+_s = []
+for _ in range(20000):
+    q = _t + _r.normal(0, 0.25, 2)
+    if np.log(_r.uniform()) < bl_logp(q) - bl_logp(_t):
+        _t = q
+    _s.append(_t.copy())
+BL_LINES = np.array(_s)[2000::600]                              # 30 lines, well apart in the walk
+BL_SD0 = float(np.std(BL_LINES[:, 1]))
+BL_SD2 = float(np.std(BL_LINES[:, 0] * 2 + BL_LINES[:, 1]))
+assert len(BL_LINES) == 30 and BL_SD2 > 4 * BL_SD0             # "near the data they agree; far from it they fan out"
+
+# 3. random playouts in tic-tac-toe: X (1) to move; O (2) threatens the 2-4-6 diagonal
+TTT = [1, 0, 2, 0, 2, 0, 0, 0, 1]
+_LINES3 = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
+
+
+def _ttt_winner(b):
+    for a, c, d in _LINES3:
+        if b[a] and b[a] == b[c] == b[d]:
+            return b[a]
+    return 0 if all(b) else None
+
+
+def _ttt_playout(b, turn, rr):
+    b = b[:]
+    while True:
+        w = _ttt_winner(b)
+        if w is not None:
+            return w
+        m = rr.choice([i for i in range(9) if not b[i]])
+        b[m] = turn
+        turn = 3 - turn
+
+
+_r = np.random.default_rng(2006)
+TTT_WINS = {}
+for _m in [i for i in range(9) if not TTT[i]]:
+    _b = TTT[:]
+    _b[_m] = 1
+    TTT_WINS[_m] = sum(_ttt_playout(_b, 2, _r) == 1 for _ in range(300))
+TTT_BEST = max(TTT_WINS, key=TTT_WINS.get)
+assert TTT_BEST == 6 and TTT_WINS[6] > 1.4 * max(v for k, v in TTT_WINS.items() if k != 6)   # "far more often"
+
+# 4. MC dropout: a small network (1-128-128-1, tanh, dropout 0.2) trained on 44 noisy points of a sine curve
+_r = np.random.default_rng(2016)
+DR_X = np.concatenate([_r.uniform(-2.2, -0.4, 22), _r.uniform(0.4, 2.2, 22)])
+DR_Y = np.sin(1.4 * DR_X) + _r.normal(0, 0.08, DR_X.size)
+_H, DR_P = 128, 0.2
+_W = [_r.normal(0, 1.5, (1, _H)), _r.normal(0, 1.5, _H), _r.normal(0, 1 / np.sqrt(_H), (_H, _H)), np.zeros(_H),
+      _r.normal(0, 1 / np.sqrt(_H), (_H, 1)), np.zeros(1)]
+
+
+def dr_forward(x, rr):
+    z1 = x[:, None] @ _W[0] + _W[1]
+    h1 = np.tanh(z1)
+    d1 = (rr.uniform(size=h1.shape) > DR_P) / (1 - DR_P)
+    a1 = h1 * d1
+    z2 = a1 @ _W[2] + _W[3]
+    h2 = np.tanh(z2)
+    d2 = (rr.uniform(size=h2.shape) > DR_P) / (1 - DR_P)
+    a2 = h2 * d2
+    return (a2 @ _W[4] + _W[5])[:, 0], (x, z1, d1, a1, z2, d2, a2)
+
+
+_m1 = [np.zeros_like(w) for w in _W]
+_v1 = [np.zeros_like(w) for w in _W]
+for _it in range(4000):                                        # Adam, weight decay 1e-3
+    _out, (_x, _z1, _d1, _a1, _z2, _d2, _a2) = dr_forward(DR_X, _r)
+    _e = 2 * (_out - DR_Y)[:, None] / DR_X.size
+    _dz2 = (_e @ _W[4].T) * _d2 * (1 - np.tanh(_z2) ** 2)
+    _dz1 = (_dz2 @ _W[2].T) * _d1 * (1 - np.tanh(_z1) ** 2)
+    _g = [_x[:, None].T @ _dz1, _dz1.sum(0), _a1.T @ _dz2, _dz2.sum(0), _a2.T @ _e, _e.sum(0)]
+    for _k in range(6):
+        g = _g[_k] + 1e-3 * _W[_k]
+        _m1[_k] = 0.9 * _m1[_k] + 0.1 * g
+        _v1[_k] = 0.999 * _v1[_k] + 0.001 * g * g
+        _W[_k] -= 3e-3 * (_m1[_k] / (1 - 0.9 ** (_it + 1))) / (np.sqrt(_v1[_k] / (1 - 0.999 ** (_it + 1))) + 1e-8)
+_r = np.random.default_rng(17)
+DR_NEAR, DR_FAR = 1.2, 3.8                                     # an input like the training data, and one far from it
+DR_PN = np.array([dr_forward(np.array([DR_NEAR]), _r)[0][0] for _ in range(100)])
+DR_PF = np.array([dr_forward(np.array([DR_FAR]), _r)[0][0] for _ in range(100)])
+DR_SN, DR_SF = float(DR_PN.std()), float(DR_PF.std())
+assert abs(DR_PN.mean() - np.sin(1.4 * DR_NEAR)) < 0.15        # near the data, the average is about right
+assert 1.0 < DR_SF / DR_SN < 1.8                               # "only a little wider" far from the data
 
 
 def P(x, y):
@@ -225,8 +404,13 @@ class UlamMonteCarlo(NarratedScene):
                                note("an inflammation of the brain", 17, INK),
                                note("emergency surgery within hours", 17, INK)).arrange(DOWN, buff=0.08), pad=0.25) \
             .move_to(P(1.9, -1.0))
-        line("Doctors found encephalitis, an inflammation of the brain. Within hours, he was in emergency surgery.",
-             FadeIn(diag, shift=UP * 0.1), run_time=0.9)
+        diag = VGroup(VGroup(diag[0], diag[1]), diag[2])   # the card frame, then its three lines one by one
+        self.wait(0.6)                         # a beat before the diagnosis (owner's review 2026-12-17)
+        line("Doctors found that he had encephalitis.", FadeIn(diag[0]), FadeIn(diag[1][0]), run_time=0.9)
+        done()
+        line("That's an inflammation of the brain.", FadeIn(diag[1][1]), run_time=0.6)
+        done()
+        line("Within hours, he was in emergency surgery.", FadeIn(diag[1][2]), run_time=0.6)
         done()
         self.wait(0.3)
         line("He survived. And while he recovered, he passed the time playing solitaire.",
@@ -296,8 +480,9 @@ class UlamMonteCarlo(NarratedScene):
                                 note("the number of successful plays”", 22, RED_INK),
                                 note("Ulam, 1983, quoted in Eckhardt, Los Alamos Science (1987)", 12, SEPIA))
                          .arrange(DOWN, buff=0.07), pad=0.25).move_to(P(1.9, 1.3))
-        line("Why not lay the game out, say, a hundred times, and simply count how many times it comes out?",
-             FadeIn(quote, shift=UP * 0.1), run_time=0.9)
+        line("Why not just play the game a hundred times?", FadeIn(quote, shift=UP * 0.1), run_time=0.9)
+        done()
+        line("Then simply count how many times it comes out.", run_time=0.6)
         done()
         tally = VGroup()
         for k in range(100):
@@ -687,12 +872,468 @@ class UlamMonteCarlo(NarratedScene):
                 [cam.get_left(), b1, P(lrng.uniform(-1.2, 1.0) + xs[2], 1.3 + lrng.uniform(0, 0.4)), lamp.get_center()]))
         p3 = VGroup(serif("Film", 22, INK, bold=True), note("random paths of light;", 15, INK),
                     note("Finding Dory, Pixar, 2016", 15, INK)).arrange(DOWN, buff=0.04).move_to(P(xs[2], -0.8))
-        line("And animated films are lit by tracing random paths of light. Pixar's first feature film made this way "
-             "was Finding Dory, in 2016.", FadeIn(VGroup(lamp, cam, floor_, ball)), FadeIn(p3), run_time=0.8)
+        line("And animated films are lit by tracing random paths of light.", FadeIn(VGroup(lamp, cam, floor_, ball)),
+             FadeIn(p3[:2]), run_time=0.8)
         self.play(LaggedStart(*[Create(r) for r in rays], lag_ratio=0.25), run_time=max(1.0, rest() - 0.3))
+        done()
+        line("Pixar first made a whole film this way in 2016.", run_time=0.6)
+        done()
+        line("That film was Finding Dory.", FadeIn(p3[2]), run_time=0.6)
         done()
         self.play(clear(), FadeOut(VGroup(head, wall, tracks, p1, wax, ens, p2, lamp, cam, floor_, ball, rays, p3)),
                   run_time=0.8)
+
+        # ================= machine learning =================
+        # (added 2026-12-18 at the owner's request, for the Machine Learning playlist)
+        # ---- bridge and the four ideas
+        head = spaced("Monte Carlo in machine learning", 22, RED_INK).move_to(P(0, 3.0))
+        names = ["learning from a random handful", "a walk through what is likely", "judging moves with random games",
+                 "measuring a network’s doubt"]
+        tiles = VGroup()
+        for k, nm in enumerate(names):
+            nt = note(nm, 18, INK)
+            nt.scale_to_fit_width(min(nt.width, 2.55))
+            t = VGroup(serif(str(k + 1), 40, RED_INK, bold=True), nt).arrange(DOWN, buff=0.15)
+            box = RoundedRectangle(corner_radius=0.08, width=2.8, height=1.6, stroke_color=INK, stroke_width=1.4)
+            tiles.add(VGroup(box, t.move_to(box)))
+        tiles.arrange(RIGHT, buff=0.2).move_to(P(0, 0.4))
+        line("Ulam's idea is also at the heart of machine learning.",
+             FadeIn(head, shift=DOWN * 0.1), run_time=0.9)
+        done()
+        line("It turns up there in at least four different ways.",
+             LaggedStart(*[FadeIn(t, shift=UP * 0.1) for t in tiles], lag_ratio=0.25), run_time=1.6)
+        done()
+        self.play(clear(), FadeOut(tiles), FadeOut(head), run_time=0.7)
+
+        def section(k):
+            return VGroup(serif(str(k), 26, RED_INK, bold=True), spaced(names[k - 1], 18)) \
+                .arrange(RIGHT, buff=0.25).move_to(P(0, 3.05))
+
+        # =============== 1. stochastic gradient descent ===============
+        h1 = section(1)
+        # left: the data and the current line
+        dax = Axes(x_range=[-1, 1, 0.5], y_range=[-2, 4, 1], x_length=4.4, y_length=3.3,
+                   axis_config={"color": INK, "stroke_width": 1.6, "include_ticks": False, "include_tip": False}) \
+            .move_to(P(-3.9, 0.55))
+        dax_l = note("training data: 2,000 points (toy example)", 14).next_to(dax, DOWN, buff=0.1)
+        show = np.random.default_rng(5).choice(SG_N, 300, replace=False)
+        pts = VGroup(*[Dot(dax.c2p(SG_X[i], SG_Y[i]), radius=0.025, color=FADED) for i in show])
+        guess = dax.plot(lambda x: SG_T0[0] * x + SG_T0[1], x_range=[-1, 0.45], color=SEPIA, stroke_width=3)
+        guess_l = note("the network’s guess", 14, SEPIA).move_to(dax.c2p(-0.55, 3.72))
+        line("The first is how most neural networks learn.", FadeIn(h1), FadeIn(dax), FadeIn(pts), FadeIn(dax_l),
+             run_time=0.9)
+        done()
+        errs = VGroup(*[DashedLine(dax.c2p(SG_X[i], SG_Y[i]), dax.c2p(SG_X[i], SG_T0[0] * SG_X[i] + SG_T0[1]),
+                                   color=RED_INK, stroke_width=1.2, dash_length=0.05)
+                        for i in show[:40] if SG_T0[0] * SG_X[i] + SG_T0[1] < 4])
+        line("A network makes predictions, and we measure how wrong they are, on average.", Create(guess),
+             FadeIn(guess_l), run_time=0.9)
+        self.play(LaggedStart(*[Create(e) for e in errs], lag_ratio=0.03), run_time=max(1.0, rest() - 0.3))
+        done()
+        # right: the error bowl over the two settings (slope, intercept)
+        pax = Axes(x_range=[-2, 4, 1], y_range=[-1, 3.2, 1], x_length=5.4, y_length=3.9,
+                   axis_config={"color": INK, "stroke_width": 1.6, "include_ticks": False, "include_tip": False}) \
+            .move_to(P(2.9, 0.4))
+        pax_l = VGroup(note("setting 1 (slope)", 14).next_to(pax, DOWN, buff=0.08),
+                       note("setting 2", 14).rotate(PI / 2).next_to(pax, LEFT, buff=0.08))
+        evals, evecs = np.linalg.eigh(SG_A)
+        rings = VGroup()
+        for lev in (0.08, 0.3, 0.7, 1.25):
+            ring = [SG_BEST + evecs @ (np.sqrt(lev / evals) * np.array([math.cos(a), math.sin(a)]))
+                    for a in np.linspace(0, 2 * PI, 90)]
+            rings.add(VMobject(stroke_color=SEPIA, stroke_width=1.4, stroke_opacity=0.8)
+                      .set_points_smoothly([pax.c2p(*q) for q in ring]))
+        bowl_l = note("contours of the average error (computed)", 14).next_to(pax, UP, buff=0.08)
+        here = Dot(pax.c2p(*SG_T0), radius=0.08, color=INK)
+        bottom = Dot(pax.c2p(*SG_BEST), radius=0.07, color=RED_INK)
+        line("To improve, it needs to know which way to nudge each of its settings to make that average error smaller.",
+             FadeIn(pax), FadeIn(pax_l), FadeIn(rings), FadeIn(bowl_l), FadeIn(here), run_time=1.0)
+        self.wait(max(0.3, rest() - 1.2))
+        self.play(FadeIn(bottom, scale=1.5), run_time=0.6)
+        done()
+        DISP = 0.32                                    # arrow length scale on screen (direction is what matters)
+        step_full = -DISP * SG_FULL
+        g_arrow = Arrow(pax.c2p(*SG_T0), pax.c2p(*(SG_T0 + step_full)), color=RED_INK, buff=0, stroke_width=5,
+                        max_tip_length_to_length_ratio=0.25)
+        g_l = VGroup(note("the gradient:", 14, RED_INK), note("downhill, from all 2,000", 14, RED_INK)) \
+            .arrange(DOWN, buff=0.03).move_to(pax.c2p(-1.05, -0.55))
+        line("That direction is called the gradient.", GrowArrow(g_arrow), FadeIn(g_l), run_time=0.9)
+        done()
+        line("But training data can hold millions of examples. Measuring them all at every step is far too slow.",
+             Indicate(pts, color=RED_INK, scale_factor=1.0), run_time=1.0)
+        done()
+        mb = np.random.default_rng(0).choice(SG_N, 4, replace=False)
+        mb_d = VGroup(*[Dot(dax.c2p(SG_X[i], SG_Y[i]), radius=0.08, color=RED_INK) for i in mb])
+        line("So the network takes a small random handful of examples, called a mini-batch, and estimates the direction "
+             "from those alone.", FadeOut(errs), pts.animate.set_opacity(0.35), FadeIn(mb_d, scale=2), run_time=1.0)
+        done()
+        line("That's Ulam's trick again. Don't calculate the average. Sample it.", run_time=0.8)
+        done()
+        sgd = ink_card(VGroup(serif("stochastic gradient descent", 22, INK, bold=True),
+                              note("roots: Robbins and Monro, 1951", 15, SEPIA),
+                              note("today the standard way to train neural networks", 15, INK)).arrange(DOWN, buff=0.06),
+                       pad=0.16).scale(0.9).move_to(P(-3.9, -1.95))
+        line("It's called stochastic gradient descent, and it's the standard way to train neural networks.",
+             FadeOut(dax_l), FadeIn(sgd, shift=UP * 0.1), run_time=0.9)
+        done()
+        # the wobble
+        def fan(G, color, width):
+            return VGroup(*[Line(pax.c2p(*SG_T0), pax.c2p(*(SG_T0 - DISP * g)), color=color, stroke_width=width,
+                                 stroke_opacity=0.55) for g in G[:40]])
+        fan4, fan64 = fan(SG_G4, INK, 1.6), fan(SG_G64, INK, 1.6)
+        f4_l = note("40 batches of 4", 15, INK).move_to(pax.c2p(-1.0, -0.6))
+        f64_l = note("40 batches of 64", 15, INK).move_to(pax.c2p(-1.0, -0.6))
+        line("Here's the nuance. Each step points roughly the right way, but it wobbles.", FadeOut(g_l), run_time=0.7)
+        done()
+        line("With four examples in a batch, the arrows scatter widely. With sixty-four, they scatter about four times "
+             "less.", LaggedStart(*[Create(f) for f in fan4], lag_ratio=0.03), FadeIn(f4_l), run_time=1.6)
+        self.wait(max(0.3, rest() - 2.6))
+        self.play(FadeOut(fan4), FadeOut(f4_l), LaggedStart(*[Create(f) for f in fan64], lag_ratio=0.03),
+                  FadeIn(f64_l), run_time=1.4)
+        done()
+        law = MathTex(r"\text{wobble} \propto \frac{1}{\sqrt{\text{batch size}}}", font_size=34, color=RED_INK) \
+            .move_to(pax.c2p(2.4, 2.75))
+        law_n = note(f"computed: {SG_S4 / SG_S64:.1f} times less", 13, INK).next_to(law, DOWN, buff=0.05)
+        line("It's the same square-root law as the darts.", FadeIn(law), FadeIn(law_n), run_time=0.9)
+        done()
+        trail = VMobject(stroke_color=RED_INK, stroke_width=3).set_points_as_corners([pax.c2p(*q) for q in SG_PATH])
+        walker = Dot(pax.c2p(*SG_T0), radius=0.07, color=RED_INK)
+        tr_l = note("40 steps, batches of 8 (computed)", 14, RED_INK).move_to(pax.c2p(2.4, 2.75))
+        line("So in practice, many quick, wobbly steps usually beat a few slow, exact ones.", FadeOut(fan64),
+             FadeOut(f64_l), FadeOut(g_arrow), FadeOut(law), FadeOut(law_n), run_time=0.7)
+        fit = dax.plot(lambda x: SG_PATH[-1][0] * x + SG_PATH[-1][1], x_range=[-1, 1], color=RED_INK, stroke_width=3)
+        self.play(Create(trail), MoveAlongPath(walker, trail), FadeIn(tr_l), run_time=max(2.0, rest() - 1.4),
+                  rate_func=linear)
+        self.play(Transform(guess, fit), FadeOut(guess_l), FadeOut(mb_d), run_time=1.0)
+        done()
+        self.play(clear(), FadeOut(VGroup(h1, dax, pts, guess, pax, pax_l, rings, bowl_l, here, bottom, trail, walker,
+                                          tr_l, sgd)), run_time=0.8)
+
+        # =============== 2. Metropolis and Markov chain Monte Carlo ===============
+        h2 = section(2)
+        paper53 = ink_card(VGroup(spaced("1953 · Journal of Chemical Physics", 13, SEPIA),
+                                  serif("Equation of State Calculations", 22, INK),
+                                  serif("by Fast Computing Machines", 22, INK),
+                                  note("N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller, E. Teller", 13,
+                                       INK)).arrange(DOWN, buff=0.08), pad=0.25).move_to(P(0, 1.3))
+        line("The second idea came out of Los Alamos in 1953.", FadeIn(h2), run_time=0.8)
+        done()
+        maniac = note("run on the MANIAC computer at Los Alamos", 15, SEPIA).next_to(paper53, DOWN, buff=0.2)
+        line("Five scientists published a way to simulate how atoms arrange themselves. It ran on a Los Alamos computer "
+             "called the MANIAC.", FadeIn(paper53, shift=UP * 0.1), run_time=0.9)
+        self.wait(max(0.3, rest() - 2.0))
+        self.play(FadeIn(maniac), run_time=0.6)
+        done()
+        line("Nicholas Metropolis was the first author.", Indicate(paper53[2][3], color=RED_INK, scale_factor=1.05),
+             run_time=0.9)
+        done()
+        ar = ink_card(VGroup(note("Marshall Rosenbluth, later:", 15, SEPIA),
+                             note("he and his wife Arianna did almost all the work;", 17, INK),
+                             note("Arianna wrote all the code", 17, RED_INK),
+                             note("APS News (2022), from both Rosenbluths’ accounts", 12, SEPIA)).arrange(DOWN, buff=0.06),
+                      pad=0.22).move_to(P(0, -1.3))
+        line("But Marshall Rosenbluth later said that he and his wife, Arianna, did almost all the work. Arianna wrote all "
+             "the code.", FadeOut(maniac), FadeIn(ar, shift=UP * 0.1), run_time=0.9)
+        done()
+        self.play(clear(), FadeOut(paper53), FadeOut(ar), run_time=0.6)
+        # the landscape
+        max_ = Axes(x_range=[-3, 3, 1], y_range=[-2.2, 2.6, 1], x_length=6.0, y_length=4.6,
+                    axis_config={"color": INK, "stroke_width": 1.2, "include_ticks": False, "include_tip": False}) \
+            .move_to(P(-3.3, 0.15))
+        hills = VGroup()
+        for c, var, w in ((MH_A, 0.35, 1.0), (MH_B, 0.25, 0.6)):
+            for k in (3, 2, 1):
+                r = math.sqrt(var) * k * 0.75
+                hills.add(Ellipse(width=2 * r * max_.x_length / 6, height=2 * r * max_.y_length / 4.8,
+                                  stroke_width=1.2, stroke_color=SEPIA, fill_color=SEPIA,
+                                  fill_opacity=0.08 * w * (4 - k)).move_to(max_.c2p(*c)))
+        hill_l = note("how likely each spot is: two hills (a made-up example)", 14).next_to(max_, DOWN, buff=0.08)
+        line("Their method is a walk that wanders through the possibilities, and spends more time where they are more "
+             "likely.", FadeIn(hills), FadeIn(hill_l), run_time=1.0)
+        done()
+        cur = Dot(max_.c2p(*MH_S[0]), radius=0.09, color=RED_INK).set_z_index(5)
+        rule = VGroup(serif("At each step, propose a small random move.", 21, INK),
+                      serif("More likely?  Always go.", 21, INK),
+                      serif("Less likely?  Go with chance", 21, INK),
+                      MathTex(r"\frac{\text{likelihood of new spot}}{\text{likelihood of old spot}}", font_size=34,
+                              color=RED_INK)).arrange(DOWN, buff=0.18, aligned_edge=LEFT).move_to(P(3.3, 1.1))
+        rule[3].shift(RIGHT * 0.4)
+        line("At each step, it proposes a small random move.", FadeIn(cur), FadeIn(rule[0]), run_time=0.8)
+        done()
+        line("If the new spot is more likely, it always goes there.", FadeIn(rule[1]), run_time=0.7)
+        done()
+        line("If it's less likely, it goes there only sometimes. The chance is how likely the new spot is, divided by how "
+             "likely the old one is.", FadeIn(rule[2]), run_time=0.8)
+        self.wait(max(0.3, rest() - 3.5))
+        self.play(FadeIn(rule[3]), run_time=0.7)
+        done()
+        # first 40 steps, with rejected proposals
+        steps_shown = 40
+        walk = VGroup()
+        rejects = VGroup()
+        anims = []
+        for i in range(steps_shown):
+            a, b = MH_S[i], MH_S[i + 1]
+            if MH_ACC[i]:
+                seg = Line(max_.c2p(*a), max_.c2p(*b), color=RED_INK, stroke_width=2)
+                walk.add(seg)
+                anims.append(AnimationGroup(Create(seg), cur.animate.move_to(max_.c2p(*b))))
+            else:
+                x = Cross(Square(0.12), stroke_color=FADED, stroke_width=2).move_to(max_.c2p(*MH_PROP[i]))
+                rejects.add(x)
+                anims.append(FadeIn(x))
+        sub = ink_card(VGroup(note("The rule only compares two spots.", 19, INK),
+                              note("The total of all the probabilities never appears,", 19, INK),
+                              note("so it never has to be calculated.", 19, RED_INK)).arrange(DOWN, buff=0.06),
+                       pad=0.2).move_to(P(3.3, -1.7))
+        line("Here's the subtle part. The rule only ever compares two spots. So you never need the total of all the "
+             "probabilities, which is often impossible to calculate.", run_time=0.6)
+        self.play(Succession(*anims), run_time=max(2.0, rest() - 2.5), rate_func=linear)
+        self.play(FadeIn(sub, shift=UP * 0.1), run_time=0.7)
+        done()
+        cloud = VGroup(*[Dot(max_.c2p(*q), radius=0.022, color=RED_INK, fill_opacity=0.6)
+                         for q in MH_S[MH_BURN::4]])
+        cl_l = note(f"{len(MH_S) - MH_BURN:,} steps: {MH_FA:.0%} near the big hill, {MH_FB:.0%} near the small one",
+                    14, INK).move_to(hill_l)
+        line("Count where the walker spends its time, and the shape of the whole landscape appears.",
+             FadeOut(rejects), FadeOut(walk), FadeOut(cur), FadeOut(sub), FadeOut(rule),
+             LaggedStart(*[FadeIn(d) for d in cloud], lag_ratio=0.0015), run_time=2.4)
+        self.play(FadeOut(hill_l), FadeIn(cl_l), run_time=0.5)
+        done()
+        mcmc = ink_card(VGroup(serif("Markov chain Monte Carlo", 24, INK, bold=True),
+                               note("“a cornerstone of modern data science”, APS News (2022)", 14, SEPIA))
+                        .arrange(DOWN, buff=0.06), pad=0.2).move_to(P(3.3, 1.9))
+        line("This family of methods is called Markov chain Monte Carlo. It became a cornerstone of modern data science.",
+             FadeIn(mcmc, shift=UP * 0.1), run_time=0.9)
+        done()
+        # many lines that fit eight points
+        bax = Axes(x_range=[-2, 2, 1], y_range=[-4, 5, 1], x_length=4.6, y_length=3.4,
+                   axis_config={"color": INK, "stroke_width": 1.2, "include_ticks": False, "include_tip": False}) \
+            .move_to(P(3.3, -0.85))
+        bl_pts = VGroup(*[Dot(bax.c2p(x, y), radius=0.06, color=INK) for x, y in zip(BL_X, BL_Y)])
+        bl_lines = VGroup(*[bax.plot(lambda x, t=t: t[0] * x + t[1], x_range=[-2, 2], color=RED_INK, stroke_width=1.3,
+                                     stroke_opacity=0.5) for t in BL_LINES])
+        bl_l = note(f"30 sampled lines: spread ±{BL_SD0:.2f} at the data, ±{BL_SD2:.2f} far away", 13, INK) \
+            .next_to(bax, DOWN, buff=0.05)
+        line("In machine learning, it lets you keep many models instead of one. Here, the walker samples lines that fit "
+             "eight points.", FadeIn(bax), FadeIn(bl_pts), run_time=0.8)
+        self.play(LaggedStart(*[Create(l_) for l_ in bl_lines], lag_ratio=0.08), run_time=max(1.2, rest() - 0.3))
+        done()
+        line("Near the data, they agree. Far from it, they fan out. The spread shows what the data can't tell you.",
+             FadeIn(bl_l), run_time=0.8)
+        done()
+        burn = VGroup(*[Dot(max_.c2p(*q), radius=0.03, color=FADED) for q in MH_S[:MH_BURN]])
+        burn_path = VMobject(stroke_color=FADED, stroke_width=1.5).set_points_as_corners(
+            [max_.c2p(*q) for q in MH_S[:MH_BURN]])
+        burn_l = note(f"first {MH_BURN} steps: thrown away", 15, FADED).next_to(max_.c2p(*MH_S[0]), DOWN, buff=0.15)
+        line("But there's a catch. Each step starts from the last one, so neighbouring samples are alike.",
+             FadeOut(VGroup(bax, bl_pts, bl_lines, bl_l, mcmc)), Create(burn_path), run_time=1.4)
+        done()
+        line("And the first steps still remember where the walk began, so they are thrown away.", FadeIn(burn),
+             FadeIn(burn_l), run_time=0.8)
+        done()
+        self.play(clear(), FadeOut(VGroup(h2, max_, hills, cloud, cl_l, burn, burn_path, burn_l)), run_time=0.8)
+
+        # =============== 3. games: Monte Carlo tree search ===============
+        h3 = section(3)
+        self.play(FadeIn(h3), run_time=0.5)
+        tl = VGroup(note("from the early 1990s: Monte Carlo tried on Go", 17, INK),
+                    note("2006: Rémi Coulom names it", 17, INK),
+                    serif("Monte Carlo tree search", 26, RED_INK, bold=True)).arrange(DOWN, buff=0.12) \
+            .move_to(P(0, 1.6))
+        line("Third, games. From the early nineteen-nineties, programmers tried Ulam's trick on the game of Go.",
+             FadeIn(tl[0]), run_time=0.8)
+        done()
+        line("In 2006, Rémi Coulom gave it a name. Monte Carlo tree search.", FadeIn(tl[1]), run_time=0.7)
+        self.wait(max(0.3, rest() - 1.8))
+        self.play(FadeIn(tl[2], shift=UP * 0.1), run_time=0.6)
+        done()
+        line("To judge a move, play many random games from it, right to the end, and count how often you win.",
+             tl.animate.scale(0.7).move_to(P(3.6, 2.35)), run_time=0.9)
+        done()
+        # the tic-tac-toe board
+        s = 0.95
+        o = P(-4.2, 0.0)
+        grid = VGroup(*[Line(o + P((k - 1.5) * s, -1.5 * s), o + P((k - 1.5) * s, 1.5 * s), color=INK, stroke_width=3)
+                        for k in (1, 2)],
+                      *[Line(o + P(-1.5 * s, (k - 1.5) * s), o + P(1.5 * s, (k - 1.5) * s), color=INK, stroke_width=3)
+                        for k in (1, 2)])
+
+        def cell(i):
+            return o + P((i % 3 - 1) * s, (1 - i // 3) * s)
+
+        marks = VGroup()
+        for i, v in enumerate(TTT):
+            if v == 1:
+                marks.add(VGroup(Line(cell(i) + P(-0.28, -0.28), cell(i) + P(0.28, 0.28), color=INK, stroke_width=6),
+                                 Line(cell(i) + P(-0.28, 0.28), cell(i) + P(0.28, -0.28), color=INK, stroke_width=6)))
+            elif v == 2:
+                marks.add(Circle(radius=0.3, color=SEPIA, stroke_width=6).move_to(cell(i)))
+        nums = VGroup(*[serif(str(TTT_WINS[i]), 24, RED_INK if i == TTT_BEST else FADED, bold=i == TTT_BEST)
+                        .move_to(cell(i)) for i in TTT_WINS])
+        b_l = VGroup(note("X to move. In each empty square:", 15, INK),
+                     note("X wins out of 300 random games (computed)", 15, INK)).arrange(DOWN, buff=0.03) \
+            .next_to(grid, DOWN, buff=0.3)
+        line("Here it is on tic-tac-toe. Three hundred random games after each possible move.", FadeIn(grid),
+             FadeIn(marks), FadeIn(b_l), run_time=0.9)
+        self.wait(max(0.3, rest() - 1.6))
+        self.play(LaggedStart(*[FadeIn(n_, scale=1.4) for n_ in nums], lag_ratio=0.15), run_time=1.2)
+        done()
+        ring = Circle(radius=0.42, color=RED_INK, stroke_width=4).move_to(cell(TTT_BEST))
+        why = VGroup(note("it blocks O’s diagonal", 15, RED_INK), note("and makes two threats at once", 15, RED_INK)) \
+            .arrange(DOWN, buff=0.03).next_to(grid, UP, buff=0.2)
+        line("One move wins far more often than the rest. It's the move a good player would choose.", Create(ring),
+             FadeIn(why), run_time=0.9)
+        done()
+        rl = ink_card(VGroup(serif("reinforcement learning", 21, INK, bold=True),
+                             note("value of a position = average reward", 16, INK),
+                             note("over many complete episodes (Sutton and Barto)", 14, SEPIA)).arrange(DOWN, buff=0.05),
+                      pad=0.2).move_to(P(2.6, 0.75))
+        line("Reinforcement learning often judges a position the same way, by averaging the rewards of many complete "
+             "games.", FadeIn(rl, shift=UP * 0.1), run_time=0.9)
+        done()
+        ag = ink_card(VGroup(spaced("2016 · AlphaGo", 15, SEPIA),
+                             note("tree search + neural networks", 17, INK),
+                             note("still uses fast random games", 17, INK),
+                             serif("4–1 against Lee Sedol", 21, RED_INK)).arrange(DOWN, buff=0.06), pad=0.2)
+        agz = ink_card(VGroup(spaced("2017 · AlphaGo Zero", 15, SEPIA),
+                              note("no random rollouts: a network judges", 17, INK),
+                              note("self-play from random play", 17, INK),
+                              note("about 4.9 million games in 3 days", 17, INK),
+                              serif("100–0 against AlphaGo Lee", 21, RED_INK)).arrange(DOWN, buff=0.06), pad=0.2)
+        VGroup(ag, agz).arrange(RIGHT, buff=0.3).move_to(P(2.5, -1.45))
+        line("In 2016, a program from DeepMind called AlphaGo joined this search to neural networks, and beat the "
+             "professional player Lee Sedol, four games to one.", FadeOut(rl), FadeIn(ag, shift=UP * 0.1),
+             run_time=0.9)
+        done()
+        line("It still played fast random games to help judge each position.", Indicate(ag[2][2], color=RED_INK),
+             run_time=0.9)
+        done()
+        line("Its successor, AlphaGo Zero, dropped those random games entirely. A neural network judged each position "
+             "instead.", FadeIn(agz[0], agz[1], agz[2][0], agz[2][1]), run_time=0.9)
+        done()
+        line("It learned only by playing against itself, starting from completely random play.", FadeIn(agz[2][2]),
+             FadeIn(agz[2][3]), run_time=0.9)
+        done()
+        line("Then it beat the version that had beaten Lee Sedol, a hundred games to nothing.", FadeIn(agz[2][4]),
+             run_time=0.9)
+        done()
+        line("The random games were gone. The sampling wasn't. It learned from millions of its own games.",
+             Indicate(agz[2][3], color=RED_INK), run_time=0.8)
+        done()
+        self.play(clear(), FadeOut(VGroup(h3, tl, grid, marks, nums, b_l, ring, why, ag, agz)), run_time=0.8)
+
+        # =============== 4. MC dropout ===============
+        h4 = section(4)
+        # a schematic network: 1 - 6 - 6 - 1
+        lay_x = [-5.4, -4.2, -3.0, -1.8]
+        cols = [[0.0], [1.5, 0.9, 0.3, -0.3, -0.9, -1.5], [1.5, 0.9, 0.3, -0.3, -0.9, -1.5], [0.0]]
+        nodes = [[Circle(radius=0.13, color=INK, stroke_width=2, fill_color=PAPER, fill_opacity=1)
+                  .move_to(P(x, y + 0.3)) for y in c] for x, c in zip(lay_x, cols)]
+        edges = VGroup(*[Line(a.get_center(), b.get_center(), color=FADED, stroke_width=0.8)
+                         for L in range(3) for a in nodes[L] for b in nodes[L + 1]])
+        net = VGroup(edges, *[n for col in nodes for n in col])
+        net_l = note("a network (schematic)", 14).next_to(net, DOWN, buff=0.15)
+        self.play(FadeIn(h4), FadeIn(net), FadeIn(net_l), run_time=0.8)
+        gg = ink_card(VGroup(note("Yarin Gal and Zoubin Ghahramani, 2016:", 16, SEPIA),
+                             note("“Dropout as a Bayesian Approximation”", 17, INK)).arrange(DOWN, buff=0.05), pad=0.2) \
+            .move_to(P(2.9, 2.2))
+        line("Fourth, doubt. In 2016, Yarin Gal and Zoubin Ghahramani showed a cheap way to ask a network how sure it "
+             "is.",
+             FadeIn(gg, shift=UP * 0.1), run_time=0.9)
+        done()
+        rng_d = np.random.default_rng(11)
+
+        def dropped():
+            g = VGroup()
+            for col in nodes[1:3]:
+                for n in col:
+                    if rng_d.uniform() < 0.34:
+                        g.add(VGroup(n.copy().set_fill(FADED, 0.8),
+                                     Cross(n, stroke_color=RED_INK, stroke_width=2.5, scale_factor=0.9)))
+            return g
+
+        d1 = dropped()
+        line("Many networks are trained with dropout, which switches off random parts of the network at each step.",
+             FadeIn(d1), run_time=0.8)
+        self.wait(max(0.3, rest() - 1.5))
+        d2 = dropped()
+        self.play(FadeOut(d1), FadeIn(d2), run_time=0.5)
+        done()
+        # strips of predictions
+        sax = NumberLine(x_range=[-1.6, 1.6, 0.4], length=6.0, color=INK, include_numbers=False, stroke_width=1.6) \
+            .move_to(P(2.9, 0.65))
+        sax2 = sax.copy().move_to(P(2.9, -1.45))
+        near_l = note(f"an input like the training data (x = {DR_NEAR}): the network’s answers", 15, INK) \
+            .next_to(sax, UP, buff=0.35)
+        far_l = note(f"an input far from all training data (x = {DR_FAR})", 15, INK).next_to(sax2, UP, buff=0.35)
+        jit = np.random.default_rng(4).uniform(-0.12, 0.12, 100)
+        dots_n = VGroup(*[Dot(sax.n2p(v) + P(0, 0.15 + j), radius=0.035, color=RED_INK, fill_opacity=0.7)
+                          for v, j in zip(DR_PN, jit)])
+        dots_f = VGroup(*[Dot(sax2.n2p(v) + P(0, 0.15 + j), radius=0.035, color=RED_INK, fill_opacity=0.7)
+                          for v, j in zip(DR_PF, jit)])
+        line("They kept dropout switched on when making predictions, and ran the same input through many times.",
+             FadeIn(sax), FadeIn(near_l), FadeOut(d2), run_time=0.8)
+        for k in range(3):
+            dk = dropped()
+            self.play(FadeIn(dk), FadeIn(dots_n[k * 33:(k + 1) * 33], lag_ratio=0.05), run_time=0.8)
+            self.play(FadeOut(dk), run_time=0.25)
+        self.play(FadeIn(dots_n[99:]), run_time=0.2)
+        done()
+        mean_n = Line(sax.n2p(DR_PN.mean()) + P(0, -0.05), sax.n2p(DR_PN.mean()) + P(0, 0.4), color=INK, stroke_width=4)
+        br_n = VGroup(Line(sax.n2p(DR_PN.mean() - DR_SN), sax.n2p(DR_PN.mean() + DR_SN), color=SEPIA, stroke_width=5)
+                      .shift(DOWN * 0.22))
+        st_n = note(f"average {DR_PN.mean():.2f} · spread ±{DR_SN:.2f}  (100 runs, computed)", 14, INK) \
+            .next_to(sax, DOWN, buff=0.3)
+        line("Each run gives a slightly different answer. The average is the prediction. The spread is the doubt.",
+             run_time=0.6)
+        self.wait(max(0.3, rest() - 3.4))
+        self.play(Create(mean_n), run_time=0.6)
+        self.wait(max(0.3, rest() - 1.6))
+        self.play(Create(br_n), FadeIn(st_n), run_time=0.7)
+        done()
+        mcd = serif("MC dropout", 30, RED_INK, bold=True).move_to(P(-3.6, -2.4))
+        line("They called it MC dropout. The M C stands for Monte Carlo.", FadeIn(mcd, shift=UP * 0.1), run_time=0.8)
+        done()
+        line("The nuance is that it's only an approximation.", run_time=0.7)
+        done()
+        mean_f = Line(sax2.n2p(DR_PF.mean()) + P(0, -0.05), sax2.n2p(DR_PF.mean()) + P(0, 0.4), color=INK,
+                      stroke_width=4)
+        br_f = Line(sax2.n2p(DR_PF.mean() - DR_SF), sax2.n2p(DR_PF.mean() + DR_SF), color=SEPIA, stroke_width=5) \
+            .shift(DOWN * 0.22)
+        st_f = note(f"spread ±{DR_SF:.2f}: only {DR_SF / DR_SN:.1f} times wider", 14, RED_INK) \
+            .next_to(sax2, DOWN, buff=0.3)
+        tiny = note("a small network trained for this video: 1 input, two layers of 128, dropout 0.2", 12) \
+            .next_to(st_f, DOWN, buff=0.08)
+        line("Far from the training data, the spread should be much wider. In a small network we trained for this "
+             "video, it was only a little wider.", FadeIn(sax2), FadeIn(far_l), run_time=0.8)
+        self.play(FadeIn(dots_f, lag_ratio=0.02), run_time=1.4)
+        self.play(Create(mean_f), Create(br_f), FadeIn(st_f), FadeIn(tiny), run_time=0.8)
+        done()
+        line("So it's a useful warning light, not an exact measurement.", run_time=0.7)
+        done()
+        self.play(clear(), FadeOut(VGroup(h4, net, net_l, gg, sax, sax2, near_l, far_l, dots_n, dots_f, mean_n, br_n,
+                                          st_n, mcd, mean_f, br_f, st_f, tiny)), run_time=0.8)
+
+        # =============== wrap ===============
+        verbs = ["to train", "to believe", "to play", "to doubt"]
+        tiles2 = VGroup()
+        for k, (nm, vb) in enumerate(zip(names, verbs)):
+            nt = note(nm, 15, INK)
+            nt.scale_to_fit_width(min(nt.width, 2.5))
+            t = VGroup(serif(vb, 28, RED_INK, bold=True), nt).arrange(DOWN, buff=0.12)
+            box = RoundedRectangle(corner_radius=0.08, width=2.8, height=1.5, stroke_color=INK, stroke_width=1.4)
+            tiles2.add(VGroup(box, t.move_to(box)))
+        tiles2.arrange(RIGHT, buff=0.2).move_to(P(0, 1.2))
+        line("So machine learning samples at every level. It samples to train, to believe, to play, and to doubt.",
+             LaggedStart(*[FadeIn(t, shift=UP * 0.1) for t in tiles2], lag_ratio=0.3), run_time=2.0)
+        done()
+        price = MathTex(r"\text{noise} \propto \frac{1}{\sqrt{N}}", font_size=48, color=INK).move_to(P(0, -1.1))
+        price_n = note("half the noise costs four times the samples", 17, RED_INK).next_to(price, DOWN, buff=0.15)
+        line("And every time, it pays Ulam's price. To halve the noise, you need four times the samples.",
+             FadeIn(price), FadeIn(price_n), run_time=0.9)
+        done()
+        self.play(clear(), FadeOut(VGroup(tiles2, price, price_n)), run_time=0.8)
 
         # ================= try it yourself =================
         ty = spaced("Try it yourself", 22, RED_INK).move_to(P(0, 3.0))
@@ -743,8 +1384,12 @@ class UlamMonteCarlo(NarratedScene):
                           "notes", 17),
                      note("facts checked against Eckhardt and Metropolis, Los Alamos Science (1987); MacTutor; "
                           "LANL (2023); Wolter (2013); Wikipedia", 16),
-                     note("silhouette stylised · card deal, tally, neutrons, ENIAC and today’s uses schematic · darts "
-                          "a real random sample · Manim · synthetic narration", 15)
+                     note("machine learning: Metropolis et al. (1953); APS News (2022); Robbins and Monro (1951); "
+                          "Bottou, Curtis and Nocedal (2018);", 16),
+                     note("Sutton and Barto; Silver et al. (2016); DeepMind (2017); Gal and Ghahramani (2016)", 16),
+                     note("silhouette stylised · card deal, tally, neutrons, ENIAC, today’s uses and the network "
+                          "schematic", 15),
+                     note("darts, gradients, walks, lines, games and dropout computed · Manim · synthetic narration", 15)
                      ).arrange(DOWN, buff=0.22).move_to([0, 0.3, 0])
         for m in end:
             if m.width > 12.8:
