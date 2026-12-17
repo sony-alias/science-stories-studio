@@ -5,12 +5,13 @@ Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I074-
 Length 12:02 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (111 of 111 lines)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v2/I074_short_v2.mp4 (0:42 · 1080×1920 · narration check passed, 8 of 8 lines)
 
-## Title (61 characters, the limit is 100; it opens with the thumbnail's title)
+## Title (61 characters, the limit is 100; curiosity-led, per the 2026-12-17 Style Notes lesson)
 
-Bellman's Backwards Plan: The Idea Behind Dynamic Programming
+Why the Best Plan Starts at the End: Bellman's Backwards Plan
 
-Shorter options:
-- Bellman's Backwards Plan: Why the Best Route Starts at the Exit
+Other options (name-led first):
+- Bellman's Backwards Plan: The Idea Behind Dynamic Programming
+- Greedy Lost 31 Health. Thinking Backwards Lost 18. (Bellman, 1950)
 - Bellman's Backwards Plan: From a 1950 Puzzle to Today's AI
 - The Principle of Optimality: How Richard Bellman Planned Backwards
 
