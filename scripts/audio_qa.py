@@ -149,6 +149,12 @@ def visual_lint(path, scene=None):
     defs = {n.name: n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
     scenes = [n for n in tree.body if isinstance(n, ast.ClassDef)
               and any(isinstance(b, ast.FunctionDef) and b.name == "construct" for b in n.body)]
+    names = {c.name for c in scenes}
+    for n in tree.body:            # subclasses of a scene in this file (I029ThumbB(I029Thumb)) are scenes too
+        if isinstance(n, ast.ClassDef) and n.name not in names and any(
+                isinstance(b, ast.Name) and b.id in names for b in n.bases):
+            scenes.append(n)
+            names.add(n.name)
     skipped = set() if legacy == "absent" else legacy
     todo = [c for c in scenes if (scene is None or c.name == scene) and c.name not in skipped]
     seen, hits = set(), []

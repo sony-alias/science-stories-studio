@@ -21,6 +21,7 @@ This module depends only on Manim and numpy (no import of worlds_of_flow at load
 """
 from manim import *
 import numpy as np
+import os
 
 # ---------------- canvas and semantic palette (fixed: the colour always means the same thing) ----------------
 DARK_BG = "#000000"        # pure black canvas
@@ -289,6 +290,10 @@ class DarkScene:
         a = a.mean(axis=1) if a.ndim > 1 else a
         nz = np.nonzero(np.abs(a) > 1e-3)[0]
         t = getattr(self, "_line_start", self.renderer.time) + ((nz[-1] / sr) if len(nz) else len(a) / sr) + 0.05
+        log = os.environ.get("CUE_LOG")             # diagnostics: predicted landing vs where the picture already is
+        if log:
+            with open(log, "a", encoding="utf-8") as f:
+                f.write(f"{t:.3f}\t{self.renderer.time:.3f}\t{upto}\n")
         if t - self.renderer.time > 0.03:
             self.wait(t - self.renderer.time)
 
