@@ -26,6 +26,7 @@ VOICE, VOICE_LANG, VOICE_SPEED = "af_heart", "en-us", 0.93   # NIGHTLY.md 4b: 0.
 # Voice auditions: WOF_VOICE=bm_george (etc.) swaps the voice for one render; British voices (b*_) phonemise as en-gb.
 # The narration cache is keyed on the voice, so switching back costs nothing.
 VOICE = os.environ.get("WOF_VOICE", VOICE)
+VOICE_SPEED = float(os.environ.get("WOF_SPEED", VOICE_SPEED))   # auditions / re-checking renders made at another speed
 if VOICE[:1] == "b":
     VOICE_LANG = "en-gb"
 _HERE = os.path.dirname(os.path.abspath(__file__))
