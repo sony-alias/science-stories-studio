@@ -40,13 +40,20 @@ PRONOUNCE.update({
     # NIGHTLY.md 4b: break the long noun stack in the spoken form only (captions keep the plain spelling)
     "reinforcement learning from human feedback": "ɹˌiːɪnfˈɔːɹsmənt lˈɜːnɪŋ, fɹʌm hjˈuːmən fˈiːdbæk",
     "you live it forwards": "juː lˈɪv ɪt fˈɔːɹwɚdz",   # 'live' is a heteronym (Style Notes)
+    # audio_qa.py gate: names and acronyms whose phonemes were checked and are right as the voice says them
+    # (identity entries record the check without changing the audio)
+    "Richard Bellman": "Richard Bellman", "Bellman": "Bellman", "Corporation": "Corporation",
+    "US Air Force": "US Air Force", "Secretary of Defense": "Secretary of Defense", "Charles Wilson": "Charles Wilson",
+    "Wilson": "Wilson", "Congressman": "Congressman", "January": "January", "Dynamic Programming": "Dynamic Programming",
+    "Oliver Gross": "Oliver Gross", "French": "French", "Chris Watkins": "Chris Watkins", "DeepMind's": "DeepMind's",
+    "Go program": "Go program", "Rubik's Cube": "Rubik's Cube", "OpenAI": "OpenAI",
+    "leads deeper": "leads deeper", "where it leads": "where it leads",   # heteronym context: 'leeds'
 })
 
 # NIGHTLY.md 4b: clips scripts/audio_qa.py flagged as rushed (> 215 WPM speaking at 0.93), regenerated slower
 LINE_SPEED.update({
     'To the left of the exit: two, plus one.': 0.85,
     'So the middle room costs its own six, plus the smaller of eight and three.': 0.84,
-    'You never tried a single route. The best one simply fell out of the numbers.': 0.86,
     'It ran faster than before, and it could pick itself up after a fall.': 0.85,
     'And then the chatbots.': 0.85,
     'Judge a step by where it leads.': 0.74,
@@ -56,10 +63,6 @@ LINE_SPEED.update({
     'You come in at the top left. The exit is at the bottom right.': 0.78,
     'The number in each room is how much health it costs you to pass through, the first room and the last included.':
         0.83,
-    'So the greedy plan fails.': 0.88,
-    'Is there a third way?': 0.7,
-    "But there's one room where there's nothing left to decide.": 0.87,
-    'That room is the exit.': 0.74,
     'You may have seen this trick before. A maze in a puzzle book.': 0.81,
     'But why is it allowed to work backwards like this?': 0.8,
     'The rest of the route, from that room to the exit, must itself be the best route from that room.': 0.81,
@@ -96,16 +99,16 @@ PAUSE_AFTER = [
     ("By the exit, the greedy plan", H), ("Each step looked good", H), ("That's exactly what makes", S),
     ("The safe plan is to try every route", H), ("But the count explodes", HH),
     # 3 Backwards sweep
-    ("So the greedy plan fails.", B), ("And trying every route is hopeless.", B), ("Is there a third way?", H),
+    ("So the greedy plan fails.", H),
     ("Bellman noticed something odd", B), ("At the entrance, you face", B), ("But there's one room where", B),
-    ("That room is the exit.", B), ("So Bellman's idea was to start there", H), ("You may have seen this trick", B),
+    ("So Bellman's idea was to start there", H), ("You may have seen this trick", B),
     ("Many people find it easier", B), ("Bellman turned that trick", B), ("Nine rooms.", B),
     ("Now let's do it Bellman's way", B), ("One.", B), ("Eight.", B), ("Three.", B), ("Four.", B), ("Nine.", B),
     ("Seven.", B), ("Ten.", B), ("Now the middle room", B), ("We don't need to know", B),
-    ("That's the whole rule", H), ("So the best you can possibly do", H), ("To find the route itself", B),
-    ("You never tried a single route", S), ("Now the same rule, on the big dungeon", B),
+    ("That's the whole rule", H), ("So the best you can possibly do", H), ("To find the route itself", S),
+    ("Now the same rule, on the big dungeon", B),
     ("At the entrance, the number is eighteen", H), ("Follow the smaller numbers forwards", S),
-    ("Now picture a dungeon twenty", B), ("If you checked one route every second", HH),
+    ("Now picture a dungeon twenty", HH),
     ("Bellman's way needs four hundred sums", HH), ("Eleven centuries, or a coffee break", S),
     # 4 Principle and catch
     ("But why is it allowed", H), ("Take the best route, and stop", B), ("The rest of the route", B),
@@ -130,7 +133,7 @@ PAUSE_AFTER = [
 
 
 FLOW = [
-    "Bellman worked on problems like that.", "And he added dynamic", "A one. Then another one.",
+    "And he added dynamic", "A one. Then another one.",
     "Then the rooms ahead turn", "Start in the exit.", "The room above it", "To the left of the exit",
     "And beyond it", "The top right room", "So the middle room costs", "The room on the left", "The room at the top",
     "And the entrance", "In his 1957 book", "In our dungeon, we knew", "Then robots.",
@@ -1708,9 +1711,30 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
             short = pause_after(prev) - (self.renderer.time - self._prev_clip_end)
             if short > 0.03:
                 self.wait(short)
+        self._line_start, self._cur_line = self.renderer.time, text
         self.vo(text)
         self._prev_line = text
         self._prev_clip_end = getattr(self, "_vo_end", self.renderer.time) - self.VO_GAP
+
+    def cue(self, upto):
+        """SCRIPT_STYLE.md: inside a grouped beat, wait until the voice has finished `upto` (the call's opening
+        sentence or sentences), so the next picture change lands on the sentence it belongs to. Timed from the
+        same words synthesised on their own, at the grouped line's speed."""
+        import soundfile as sf
+        sp = LINE_SPEED.get(self._cur_line, wof.VOICE_SPEED)
+        had = upto in LINE_SPEED
+        LINE_SPEED.setdefault(upto, sp)
+        try:
+            path, _ = speak(upto)
+        finally:
+            if not had:
+                LINE_SPEED.pop(upto, None)
+        a, sr = sf.read(path)
+        a = a.mean(axis=1) if a.ndim > 1 else a
+        nz = np.nonzero(np.abs(a) > 1e-3)[0]
+        t = self._line_start + ((nz[-1] / sr) if len(nz) else len(a) / sr) + 0.05
+        if t - self.renderer.time > 0.03:
+            self.wait(t - self.renderer.time)
 
     def rest(self):
         return max(0.3, getattr(self, "_vo_end", 0) - self.renderer.time)
@@ -1809,16 +1833,16 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
                     edges.add(e)
         squares = list(board)
         targets = [npos[i % len(npos)] for i in range(64)]
-        self.say("Bellman worked on problems like that.")
+        pick = [1, 0, 2, 1, 1]
+        path = [emap[k, pick[k], pick[k + 1]] for k in range(4)]
+        gold_path = VGroup(*[glow(e.copy().set_stroke(GOLD, width=3), GOLD) for e in path])
+        self.say("Bellman worked on problems like that. They were chains of decisions, where each choice shapes the "
+                 "next one.")
         self.play(FadeOut(VGroup(wq, wk, br, hit, ill)), FadeOut(VGroup(sil, who, stl), shift=LEFT * 0.3),
                   *[sq.animate.move_to(t).scale(0.25).set_fill(opacity=0) for sq, t in zip(squares, targets)],
                   run_time=1.4)
         self.play(FadeOut(board), FadeIn(dots), Create(edges, lag_ratio=0.02), run_time=0.9)
-        self.vo_wait()
-        pick = [1, 0, 2, 1, 1]
-        path = [emap[k, pick[k], pick[k + 1]] for k in range(4)]
-        gold_path = VGroup(*[glow(e.copy().set_stroke(GOLD, width=3), GOLD) for e in path])
-        self.say("They were chains of decisions, where each choice shapes the next one.")
+        self.cue("Bellman worked on problems like that.")
         for k, gp in enumerate(gold_path):
             nxt = nodes[k + 1, pick[k + 1]]
             self.play(Create(gp), Flash(nxt, color=GOLD, line_length=0.12, num_lines=8, flash_radius=0.16),
@@ -2107,21 +2131,18 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
         g = self.g
         self.play(self.tracker.set_active(2), run_time=0.4)
         ghost = g.shade(GREEDY, CORAL, 0.3)
-        self.say("So the greedy plan fails.")
-        self.play(FadeIn(ghost), FadeOut(self.best_cells), run_time=0.6)
-        self.fill(ghost.animate.set_fill(opacity=0))
-        self.vo_wait()
-        self.say("And trying every route is hopeless.")
-        self.play(Indicate(self.routes, color=ACT, scale_factor=1.0), run_time=0.6)
-        self.fill(FadeOut(self.routes, lag_ratio=0.02))
-        self.vo_wait()
-        self.remove(ghost)
         dim_all = VGroup(*g.costs.values(), self.ent, self.ext, self.l_in, self.l_ex)
-        self.play(dim_all.animate.set_opacity(0.15), self.dots.animate.set_opacity(0.4), run_time=0.8)
-        self.wait(0.4)
         qm = MathTex("?", font_size=90, color=FG).move_to(P(3.3, 0.3))
-        self.say("Is there a third way?")
-        self.play(FadeIn(qm, scale=0.7), run_time=0.8)
+        self.say("So the greedy plan fails. And trying every route is hopeless. Is there a third way?")
+        self.play(FadeIn(ghost), FadeOut(self.best_cells), run_time=0.6)
+        self.play(ghost.animate.set_fill(opacity=0), run_time=0.6)
+        self.cue("So the greedy plan fails.")
+        self.play(Indicate(self.routes, color=ACT, scale_factor=1.0), run_time=0.6)
+        self.play(FadeOut(self.routes, lag_ratio=0.02), run_time=0.8)
+        self.remove(ghost)
+        self.cue("So the greedy plan fails. And trying every route is hopeless.")
+        self.play(dim_all.animate.set_opacity(0.15), self.dots.animate.set_opacity(0.4), FadeIn(qm, scale=0.7),
+                  run_time=0.8)
         self.vo_wait()
         self.say("Bellman noticed something odd about the problem.")
         self.play(FadeOut(qm), dim_all.animate.set_opacity(1), self.dots.animate.set_opacity(1), run_time=1.0)
@@ -2135,13 +2156,12 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
                        for p in g.cells if p != (0, 0) and p != (0, 1) and p != (1, 0)])
         self.fill(FadeIn(fog, lag_ratio=0.03))
         self.vo_wait()
-        self.say("But there's one room where there's nothing left to decide.")
+        ring = glow(Circle(radius=0.55, color=EMER, stroke_width=3).move_to(g.pos(4, 4)), EMER).set_z_index(7)
+        self.say("But there's one room where there's nothing left to decide. That room is the exit.")
         self.play(FadeOut(two), FadeOut(fog), frame.animate.set(width=config.frame_width * 0.62)
                   .move_to(g.pos(4, 4) + LEFT * 0.6 + UP * 0.4), run_time=2.0)
-        self.fill(Indicate(self.ext, color=EMER, scale_factor=1.0), rate_func=there_and_back)
-        self.vo_wait()
-        self.say("That room is the exit.")
-        ring = glow(Circle(radius=0.55, color=EMER, stroke_width=3).move_to(g.pos(4, 4)), EMER).set_z_index(7)
+        self.play(Indicate(self.ext, color=EMER, scale_factor=1.0), rate_func=there_and_back, run_time=0.8)
+        self.cue("But there's one room where there's nothing left to decide.")
         self.play(FadeIn(ring, scale=1.4), Flash(g.pos(4, 4), color=EMER, flash_radius=0.6, num_lines=14),
                   run_time=1.0)
         self.vo_wait()
@@ -2151,6 +2171,9 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
         self.play(GrowArrow(back[-1]), FadeIn(back[:-1]), run_time=1.2)
         self.fill(frame.animate.set(width=config.frame_width).move_to(ORIGIN))
         self.vo_wait()
+        if os.environ.get("I074_AUDITION"):        # voice audition: stop after the rewritten "third way" passage
+            self.wait(1.0)
+            return
 
         # 3:18 the maze
         open_, mpath = maze()
@@ -2330,11 +2353,12 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
         self.beat()
         bsh = VGroup(*[g3.cells[p].copy().set_fill(GOLD, opacity=0.2).set_stroke(GOLD, width=3).set_z_index(1)
                        for p in BEST3])
-        self.say("To find the route itself, walk forwards, always through the door to the smaller gold number.")
+        first = "To find the route itself, walk forwards, always through the door to the smaller gold number."
+        self.say(first + " You never tried a single route. The best one simply fell out of the numbers.")
         self.play(FadeOut(r0), run_time=0.4)
-        self.fill(LaggedStart(*[FadeIn(c) for c in bsh], lag_ratio=0.6), rate_func=linear)
-        self.vo_wait()
-        self.say("You never tried a single route. The best one simply fell out of the numbers.")
+        self.play(LaggedStart(*[FadeIn(c) for c in bsh], lag_ratio=0.6), rate_func=linear,
+                  run_time=max(1.0, self._line_start + speak(first)[1] - self.renderer.time - 0.3))
+        self.cue(first)
         self.fill(Indicate(VGroup(*[g3.vals[p] for p in BEST3]), color=GOLD, scale_factor=1.2),
                   rate_func=there_and_back)
         self.vo_wait()
@@ -2380,14 +2404,15 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
         self.big = dict(g=g5, e=e5, il=i5l, el=e5l, r18=r18, cmp=cmp, best=bcells, rule=rule)
 
         # 5:36 eleven centuries or seven minutes
-        self.say("Now picture a dungeon twenty rooms by twenty.")
+        self.say("Now picture a dungeon twenty rooms by twenty. If you checked one route every second, day and night, "
+                 "trying them all would take about eleven hundred years.")
         self.play(FadeOut(VGroup(g5.all(), e5, i5l, e5l, r18, cmp, bcells, rule)),
                   self.show_dots(False), run_time=1.0)
         div = Line(UP * 2.6, DOWN * 2.6, color=DIM, stroke_width=1)
         g20 = VGroup(*[Dot(P(0.8 + 0.2 * j, 1.9 - 0.2 * i), radius=0.035, color=DIM) for i in range(20)
                        for j in range(20)])
-        self.fill(Create(div), FadeIn(g20, lag_ratio=0.002))
-        self.vo_wait()
+        self.play(Create(div), FadeIn(g20, lag_ratio=0.002), run_time=1.6)
+        self.cue("Now picture a dungeon twenty rooms by twenty.")
         hg = VGroup(Polygon(P(-0.55, 0.8), P(0.55, 0.8), P(0.07, 0.05), P(-0.07, 0.05)),
                     Polygon(P(-0.07, -0.05), P(0.07, -0.05), P(0.55, -0.8), P(-0.55, -0.8)),
                     Line(P(-0.7, 0.8), P(0.7, 0.8)), Line(P(-0.7, -0.8), P(0.7, -0.8))) \
@@ -2398,8 +2423,6 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
         cnt = always_redraw(lambda: MathTex(r"%s\ \text{yr}" % f"{int(yrs.get_value()):,}".replace(",", "{,}"),
                                             font_size=52, color=CORAL).move_to(P(-2.4, 0.6)))
         lab_l = caps("every route · 1 per second", 11, FAINT).move_to(P(-3.4, -1.6))
-        self.say("If you checked one route every second, day and night, trying them all would take about eleven "
-                 "hundred years.")
         self.play(Create(hg), FadeIn(cnt), FadeIn(lab_l), run_time=0.9)
         self.play(yrs.animate.set_value(1120), FadeIn(sand), run_time=max(2.0, self.rest() - 1.0),
                   rate_func=rate_functions.ease_in_expo)

@@ -31,15 +31,19 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 
 ## 4. Write the script
 
+- **Load `SCRIPT_STYLE.md` first and follow it for every script draft** (voice, the five-part arc, the beat and TTS
+  rules). Re-read the draft against it before step 4b; `scripts/audio_qa.py` enforces its mechanical rules.
 - Length as set in **Settings → Format**: a deeper standalone explainer, typically **6 to 12 minutes** when the idea
   warrants it (roughly 900 to 1,700 words of narration at the step 4b pace). There is no 2–4 minute cap: a story that
   is gripping and clear, built from first principles, matters more than a target length. Don't pad a small idea.
 - **Never open the narration with "Science Stories."** (or any channel or series name). Every video must play
   cleanly as a standalone upload: start on the person, the moment or the hook.
-- Shape: a person and a puzzle in the first 20 seconds; the failed or obvious answer; the idea built up
-  visually, one step at a time; the payoff; why it matters now; for engineering, one *Try it yourself*
-  step a student can do with cheap materials (from the Idea's "Try it yourself" column).
-- Spoken English, short sentences, no jargon without a picture. One idea per line of narration.
+- Shape: the `SCRIPT_STYLE.md` arc (cold open on a concrete anomaly within 0:45; the naive attempt and its exact
+  bottleneck; a toy-model warm-up; the turning point with real trade-offs; a callback or scale-anchor close), then why
+  it matters now; for engineering, one *Try it yourself* step a student can do with cheap materials (from the Idea's
+  "Try it yourself" column).
+- Spoken English, contractions, varied sentence lengths, no jargon without a picture. One beat per narration call:
+  2–3 related sentences, at least 4 words, ending on `.` or `?`, each paired with a picture change.
 - Save the script as `episodes/<IdeaID>_script.md` with the sources at the end.
 
 ## 4b. Narration pacing and pronunciation QA (mandatory, before any Manim render)
@@ -52,9 +56,9 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
    - The kit already leaves `0.35 s` after every line (`NarratedScene.VO_GAP`): that is the standard sentence gap.
    - After a rhetorical question or a key reveal, `0.75 s` in all: `self.vo_wait()` then `self.wait(0.4)`.
    - At a section transition, `1.2 s` in all: `self.vo_wait()` then `self.wait(0.85)`.
-   - For a spoken sum, pause before the answer by giving the answer its own line ("Seven, plus one." / "Eight."),
-     never a `[pause]` marker inside a sentence (Style Notes: the fragments are synthesised separately and the
-     joins sound off).
+   - Keep grouped beats whole (`SCRIPT_STYLE.md`): the pauses go in `self.wait()` between calls, never as a
+     fragment line or a `[pause]` marker inside a sentence (Style Notes: the fragments are synthesised separately and
+     the joins sound off). To time a visual to a later sentence inside a call, use `self.cue(...)`.
 3. **Pronunciation pass.** Before generating audio, scan the script for foreign names, acronyms and noun stacks of four
    or more words ("reinforcement learning from human feedback").
    - Map tricky terms through the kit's pronunciation map, `TTS_PRONUNCIATION_MAP` (the same dict as `PRONOUNCE`),
@@ -63,7 +67,11 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
    - Break a long noun stack with a subtle comma in the spoken form only, by mapping the whole phrase in
      `TTS_PRONUNCIATION_MAP` with a comma between words in its IPA (never inside one word or name).
 4. **Pre-render audio QA.** Generate all the clips first and check them before rendering any video:
-   `python3 scripts/audio_qa.py episodes/<file>.py <Scene>` (and again for the Short's scene). It:
+   `python3 scripts/audio_qa.py episodes/<file>.py <Scene>` (and again for the Short's scene). It is a gate: it
+   **fails** (exit 1) on any narration call under 4 words, ending on `,` `:` `;` or a dangling and/but/or/so, with
+   no picture change after it, or containing an acronym, proper noun or raw math/unit that `TTS_PRONUNCIATION_MAP`
+   doesn't cover; it **warns** on heteronyms without context in the map and on calls over 45 words
+   (`--lint-only` runs just these text checks, without synthesising). It also:
    - flags any clip speaking faster than 215 WPM (rushed even for speed 0.93) and prints the episode's rates;
    - transcribes every clip when faster-whisper (or whisper) and its model are available, and lists the words the
      transcript is missing: regenerate any clip where a technical term or proper noun is misheard or slurred (fix it
@@ -138,11 +146,13 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
    - Look at every `note: ... of silence` line too. A pause longer than about 3 seconds should be deliberate.
    - Keep the times it prints: they are the chapter times for step 8.
    - Check the paced rate it prints against step 4b (135–145 WPM, pauses included).
-4. **Make the thumbnail** (`out/<IdeaID>_thumb.png`) by following the skill
-   `.claude/skills/dark-mode-math-thumbnail/SKILL.md`: pure black, editorial serif headline with a gold key word,
-   a coral-to-emerald contrast metric, a cyan `MathTex` equation, one glowing hero visual of the mechanism on the
-   right, no condensed fonts, and only material from the first half of the script. Build it as a still scene
-   (`class <Name>Thumb(Scene)`) and check it at phone size.
+4. **Make the thumbnails** (`out/<IdeaID>_thumb.png` and `out/<IdeaID>_thumb_b.png`) by following the skill
+   `.claude/skills/dark-mode-math-thumbnail/SKILL.md`: one of the four dark-mode templates (Split Comparison, Single
+   Anomaly + Arrow, Silhouette/Portrait + Blueprint, Pure Visual Paradox, rotated between episodes), a concrete
+   2–4 word hook that complements the title without repeating it (no empty one- or two-word flexes), editorial serif
+   plus LaTeX, one accent, only material from the first half of the script. Claude lays out and renders both A/B
+   variants as still scenes (`<Name>Thumb`, `<Name>ThumbB`, differing in one variable); an image model is used only
+   for text-free hero art. Check both at phone size and note the template and the A/B variable in Run notes.
 5. **Make the Short.** Every episode gets a vertical Short that sends viewers to the full video.
    - Script, 35 to 60 seconds (about 90 to 150 words): the person and the puzzle in the first sentence, the one
      best visual from the episode, then end on the open question and "The full story is on the channel."
