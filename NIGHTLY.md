@@ -109,18 +109,20 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 ## 7. Render and finish
 
 1. `manim -qh --frame_rate 30 episodes/<file>.py <Scene>`
-2. `scripts/finish_video.sh --music <track> --music-db <dB> <rendered>.mp4 out/<IdeaID>_<short_name>.mp4`
+2. `scripts/finish_video.sh --music <track> --music-lufs <LUFS> <rendered>.mp4 out/<IdeaID>_<short_name>.mp4`
    **Music bed.** Read the Idea's `Music` column in **Ideas** (if the column exists) and pass it on:
-   - blank (or no column): `--music default --music-db -26`;
+   - blank (or no column): `--music default --music-lufs -46`;
    - `none`: `--music none` (narration only);
-   - a track name from `assets/music/` without `.mp3` (e.g. `porches_and_universes`), optionally followed by a gain,
-     e.g. `porches_and_universes -30`: `--music porches_and_universes --music-db -30`. A track name alone keeps `-26`.
-   The script loops the track to the video's length, cuts it by the gain, fades it in over 2 s and out over the last
-   3 s, mixes it under the narration and then runs the `-16 LUFS` pass. A track that doesn't exist is skipped with a
-   warning (say so in Run notes). The picture is always stream-copied (`-c:v copy`), so changing the track or the gain
-   later is a re-run of this script on the same Manim render, never a re-render. Use the same flags for the Short
-   (step 5 below). Write the track and gain used in Run notes. The library is in `assets/music/`; to add a track,
-   commit `assets/music/<name>.mp3` (lower-case, underscores).
+   - a track name from `assets/music/` without `.mp3` (e.g. `puzzling_paths`), optionally followed by a loudness,
+     e.g. `puzzling_paths -50`: `--music puzzling_paths --music-lufs -50`. A track name alone keeps `-46`.
+   `--music-lufs` is the bed's loudness in the finished video: `-46` sits 30 LU under the `-16 LUFS` narration;
+   lower is quieter (`-50`), higher is louder (`-42`). The script measures each track and levels it, so the same number
+   sounds the same whichever track is used. It loops the track to the video's length, fades it in over 2 s and out
+   over the last 3 s, mixes it under the narration and then runs the `-16 LUFS` pass. A track that doesn't exist is
+   skipped with a warning (say so in Run notes). The picture is always stream-copied (`-c:v copy`), so changing the
+   track or the level later is a re-run of this script on the same Manim render, never a re-render. Use the same
+   flags for the Short (step 5 below). Write the track and level used in Run notes. The library is in
+   `assets/music/`; to add a track, commit `assets/music/<name>.mp3` (lower-case, underscores).
 3. **Check the narration (required).** `python3 scripts/check_narration.py episodes/<file>.py out/<IdeaID>_<short_name>.mp4 <Scene>`
    It finds every narration line in the finished soundtrack and must end with
    `all narration lines present, in order`. Still frames cannot show missing audio, so this check is not optional.
@@ -149,7 +151,7 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
      3.8 units wide. End with a dark channel card ("Ideas, Figured Out").
    - Render: `manim -ql -r 540,960 --frame_rate 30 episodes/<file>.py <Name>Short`, take a still every 3 seconds and
      fix what is wrong; then `manim -qh -r 1080,1920 --frame_rate 30 ...` and
-     `scripts/finish_video.sh --music <track> --music-db <dB> media/videos/<file>/1920p30/<Name>Short.mp4 out/<IdeaID>_short.mp4`.
+     `scripts/finish_video.sh --music <track> --music-lufs <LUFS> media/videos/<file>/1920p30/<Name>Short.mp4 out/<IdeaID>_short.mp4`.
    - Run the narration check on it too:
      `python3 scripts/check_narration.py episodes/<file>.py out/<IdeaID>_short.mp4 <Name>Short`
      (pass the scene name for the full video as well, now that the file holds two scenes).
