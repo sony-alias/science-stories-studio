@@ -34,6 +34,9 @@ where they are more specific.
 
 - **One beat = one call.** Group 2–3 related sentences into one `self.vo()` call. Don't split a thought into short
   shards: every call has **at least 4 words** (a lone "Eight." is a shard; "Seven, plus one, makes eight." is a beat).
+- **Merge only what belongs together.** Fold a fragment under 4 words into its sentence, and join tightly coupled
+  clauses. Keep a **rhetorical question or a reveal as its own call**, set off by a `self.wait()` before it ("Is there
+  a third way?" after `self.wait(0.75)`): the silence is the drama.
 - **Timing lives in `self.wait()`.** Pauses, holds and reveals are `self.wait()` / `self.beat()` /
   `self.section_pause()` between calls (NIGHTLY.md 4b), never a fragment line and never a `[pause]` inside a sentence.
   To land a visual on the second sentence of a grouped call, wait for that sentence (`self.cue("first sentence")`
@@ -55,6 +58,6 @@ where they are more specific.
 
 | Shards (old) | One beat (new) |
 |---|---|
-| "So the greedy plan fails." / "And trying every route is hopeless." / "Is there a third way?" | "So the greedy plan fails. And trying every route is hopeless. Is there a third way?" + `self.beat()` |
+| "So the greedy plan fails." / "And trying every route is hopeless." / "Is there a third way?" | "So the greedy plan fails. And trying every route is hopeless." then `self.wait(0.75)` then "Is there a third way?" (the question stays its own call) |
 | "But there's one room where there's nothing left to decide." / "That room is the exit." | "But there's one room where there's nothing left to decide. That room is the exit." |
-| "Seven, plus one." / "Eight." | "Seven, plus one, makes eight." (or keep the visual reveal on the answer with `self.cue`) |
+| "Seven, plus one." / "Eight." | "Seven, plus one, makes eight.", with `self.cue("… Seven, plus one, makes")` landing the answer on the screen as it's said |

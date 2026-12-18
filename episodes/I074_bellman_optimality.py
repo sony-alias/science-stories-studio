@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import worlds_of_flow as wof  # noqa: E402
 from worlds_of_flow import *  # noqa: E402,F401,F403  palette, NarratedScene, helpers
 
-wof.VOICE_SPEED = 0.93         # NIGHTLY.md step 4b (owner, 2026-12-18): 0.93, paced with 0.35/0.75/1.2 s pauses
+wof.VOICE_SPEED = float(os.environ.get("WOF_SPEED", "0.93"))   # NIGHTLY.md step 4b (owner, 2026-12-18): 0.93, paced with 0.35/0.75/1.2 s pauses
 
 PRONOUNCE.update({
     "Bellman's": "bˈɛlmənz",
@@ -52,14 +52,14 @@ PRONOUNCE.update({
 
 # NIGHTLY.md 4b: clips scripts/audio_qa.py flagged as rushed (> 215 WPM speaking at 0.93), regenerated slower
 LINE_SPEED.update({
-    'To the left of the exit: two, plus one.': 0.85,
-    'So the middle room costs its own six, plus the smaller of eight and three.': 0.84,
     'It ran faster than before, and it could pick itself up after a fall.': 0.85,
     'And then the chatbots.': 0.85,
     'Judge a step by where it leads.': 0.74,
     # full-video pass (2026-12-18): the other 17 clips audio_qa.py flagged, slowed to about 205 WPM speaking
     'His first task, he later wrote, was to find a name for them. And that was harder than it sounds.': 0.86,
     "It's a good story. But the dates don't quite fit.": 0.85,
+    'Is there a third way?': 0.7,
+    'To the left of the exit: two, plus one, makes three.': 0.87,
     'You come in at the top left. The exit is at the bottom right.': 0.78,
     'The number in each room is how much health it costs you to pass through, the first room and the last included.':
         0.83,
@@ -99,12 +99,11 @@ PAUSE_AFTER = [
     ("By the exit, the greedy plan", H), ("Each step looked good", H), ("That's exactly what makes", S),
     ("The safe plan is to try every route", H), ("But the count explodes", HH),
     # 3 Backwards sweep
-    ("So the greedy plan fails.", H),
+    ("So the greedy plan fails.", B), ("Is there a third way?", H),
     ("Bellman noticed something odd", B), ("At the entrance, you face", B), ("But there's one room where", B),
     ("So Bellman's idea was to start there", H), ("You may have seen this trick", B),
     ("Many people find it easier", B), ("Bellman turned that trick", B), ("Nine rooms.", B),
-    ("Now let's do it Bellman's way", B), ("One.", B), ("Eight.", B), ("Three.", B), ("Four.", B), ("Nine.", B),
-    ("Seven.", B), ("Ten.", B), ("Now the middle room", B), ("We don't need to know", B),
+    ("Now let's do it Bellman's way", B), ("Now the middle room", B), ("We don't need to know", B),
     ("That's the whole rule", H), ("So the best you can possibly do", H), ("To find the route itself", S),
     ("Now the same rule, on the big dungeon", B),
     ("At the entrance, the number is eighteen", H), ("Follow the smaller numbers forwards", S),
@@ -133,10 +132,8 @@ PAUSE_AFTER = [
 
 
 FLOW = [
-    "And he added dynamic", "A one. Then another one.",
-    "Then the rooms ahead turn", "Start in the exit.", "The room above it", "To the left of the exit",
-    "And beyond it", "The top right room", "So the middle room costs", "The room on the left", "The room at the top",
-    "And the entrance", "In his 1957 book", "In our dungeon, we knew", "Then robots.",
+    "And he added dynamic", "A one. Then another one.", "Then the rooms ahead turn", "In his 1957 book",
+    "In our dungeon, we knew", "Then robots.",
 ]
 
 
@@ -2133,16 +2130,18 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
         ghost = g.shade(GREEDY, CORAL, 0.3)
         dim_all = VGroup(*g.costs.values(), self.ent, self.ext, self.l_in, self.l_ex)
         qm = MathTex("?", font_size=90, color=FG).move_to(P(3.3, 0.3))
-        self.say("So the greedy plan fails. And trying every route is hopeless. Is there a third way?")
+        self.say("So the greedy plan fails. And trying every route is hopeless.")
         self.play(FadeIn(ghost), FadeOut(self.best_cells), run_time=0.6)
         self.play(ghost.animate.set_fill(opacity=0), run_time=0.6)
         self.cue("So the greedy plan fails.")
         self.play(Indicate(self.routes, color=ACT, scale_factor=1.0), run_time=0.6)
         self.play(FadeOut(self.routes, lag_ratio=0.02), run_time=0.8)
         self.remove(ghost)
-        self.cue("So the greedy plan fails. And trying every route is hopeless.")
-        self.play(dim_all.animate.set_opacity(0.15), self.dots.animate.set_opacity(0.4), FadeIn(qm, scale=0.7),
-                  run_time=0.8)
+        self.vo_wait()
+        self.play(dim_all.animate.set_opacity(0.15), self.dots.animate.set_opacity(0.4), run_time=0.8)
+        self.wait(0.75)                                   # the dramatic pause before the question
+        self.say("Is there a third way?")
+        self.play(FadeIn(qm, scale=0.7), run_time=0.8)
         self.vo_wait()
         self.say("Bellman noticed something odd about the problem.")
         self.play(FadeOut(qm), dim_all.animate.set_opacity(1), self.dots.animate.set_opacity(1), run_time=1.0)
@@ -2263,40 +2262,38 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
             return FadeIn(ar)
 
         def answer(full, cell):
-            """NIGHTLY.md 4b: the answer of a spoken sum is its own line (said just before this), so the voice pauses
-            before it."""
+            """SCRIPT_STYLE.md: the answer ends the sum's own sentence ("Seven, plus one, makes eight."); call this right
+            after self.cue(<the words before the answer>), so the answer lands as it's said."""
             self.play(*show_sum(full), run_time=0.5)
             drop(*cell)
             self.vo_wait()
 
-        self.say("Start in the exit. From here, there's nothing left to cross but the exit room itself.")
-        self.fill(Indicate(e3, color=EMER, scale_factor=1.0))
-        self.vo_wait()
-        self.say("One.")
+        start = "Start in the exit. From here, there's nothing left to cross but the exit room itself."
+        self.say(start + " So its gold number is one.")
+        self.play(Indicate(e3, color=EMER, scale_factor=1.0), run_time=1.2)
+        self.cue(start + " So its gold number is")
         answer(r"1", (2, 2))
-        self.say("The room above it has only one door left, down into the exit. Seven, plus one.")
+        above = "The room above it has only one door left, down into the exit."
+        self.say(above + " Seven, plus one, makes eight.")
         self.play(door((1, 2), (2, 2)), run_time=0.7)
-        self.wait(max(0.3, self.rest() - 1.6))
+        self.cue(above)
         self.play(*show_sum(r"7 + 1"), run_time=0.7)
-        self.vo_wait()
-        self.say("Eight.")
+        self.cue(above + " Seven, plus one, makes")
         answer(r"7 + 1 = 8", (1, 2))
-        self.say("To the left of the exit: two, plus one.")
+        self.say("To the left of the exit: two, plus one, makes three.")
         self.play(door((2, 1), (2, 2)), *show_sum(r"2 + 1"), run_time=0.8)
-        self.vo_wait()
-        self.say("Three.")
+        self.cue("To the left of the exit: two, plus one, makes")
         answer(r"2 + 1 = 3", (2, 1))
-        self.say("And beyond it: one, plus three.")
+        self.say("And beyond it: one, plus three, makes four.")
         self.play(door((2, 0), (2, 1)), *show_sum(r"1 + 3"), run_time=0.8)
-        self.vo_wait()
-        self.say("Four.")
+        self.cue("And beyond it: one, plus three, makes")
         answer(r"1 + 3 = 4", (2, 0))
-        self.say("The top right room can only go down: one, plus eight.")
+        top = "The top right room can only go down:"
+        self.say(top + " one, plus eight, makes nine.")
         self.play(door((0, 2), (1, 2)), run_time=0.7)
-        self.wait(max(0.3, self.rest() - 1.4))
+        self.cue(top)
         self.play(*show_sum(r"1 + 8"), run_time=0.7)
-        self.vo_wait()
-        self.say("Nine.")
+        self.cue(top + " one, plus eight, makes")
         answer(r"1 + 8 = 9", (0, 2))
         mid = glow(g3.cells[1, 1].copy().set_fill(opacity=0).set_stroke(GOLD, width=3), GOLD).set_z_index(6)
         d1 = glow(Arrow(g3.pos(1, 1), g3.pos(1, 2), buff=0.4, color=ACT, stroke_width=3,
@@ -2318,10 +2315,10 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
                   rate_func=there_and_back)
         self.play(beyond.animate.set_opacity(1), run_time=0.3)
         self.beat()
-        self.say("So the middle room costs its own six, plus the smaller of eight and three.")
-        self.fill(*show_sum(r"6 + \min(8,\ 3)"))
-        self.vo_wait()
-        self.say("Nine.")
+        mid_sum = "So the middle room costs its own six, plus the smaller of eight and three."
+        self.say(mid_sum + " That's nine.")
+        self.play(*show_sum(r"6 + \min(8,\ 3)"), run_time=1.0)
+        self.cue(mid_sum)
         answer(r"6 + \min(8,\ 3) = 9", (1, 1))
         rule = MathTex(r"V", r"=", r"c", r"+", r"\min(V_{\rightarrow},\ V_{\downarrow})", font_size=50, color=GOLD) \
             .move_to(P(3.0, 1.55))
@@ -2330,20 +2327,17 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
         self.play(FadeOut(VGroup(mid, d1, d2)), Write(rule), run_time=1.4)
         self.fill(Create(rule_g))
         self.beat()
-        self.say("The room on the left: three, plus the smaller of nine and four.")
-        self.fill(*show_sum(r"3 + \min(9,\ 4)"))
-        self.vo_wait()
-        self.say("Seven.")
+        self.say("The room on the left: three, plus the smaller of nine and four. That's seven.")
+        self.play(*show_sum(r"3 + \min(9,\ 4)"), run_time=1.0)
+        self.cue("The room on the left: three, plus the smaller of nine and four.")
         answer(r"3 + \min(9,\ 4) = 7", (1, 0))
-        self.say("The room at the top: one, plus the smaller of nine and nine.")
-        self.fill(*show_sum(r"1 + \min(9,\ 9)"))
-        self.vo_wait()
-        self.say("Ten.")
+        self.say("The room at the top: one, plus the smaller of nine and nine. That's ten.")
+        self.play(*show_sum(r"1 + \min(9,\ 9)"), run_time=1.0)
+        self.cue("The room at the top: one, plus the smaller of nine and nine.")
         answer(r"1 + \min(9,\ 9) = 10", (0, 1))
-        self.say("And the entrance: two, plus the smaller of ten and seven.")
-        self.fill(*show_sum(r"2 + \min(10,\ 7)"))
-        self.vo_wait()
-        self.say("Nine.")
+        self.say("And the entrance: two, plus the smaller of ten and seven. That's nine.")
+        self.play(*show_sum(r"2 + \min(10,\ 7)"), run_time=1.0)
+        self.cue("And the entrance: two, plus the smaller of ten and seven.")
         answer(r"2 + \min(10,\ 7) = 9", (0, 0))
         r0 = glow(Circle(radius=0.55, color=GOLD, stroke_width=3).move_to(g3.pos(0, 0)), GOLD).set_z_index(7)
         nine = MathTex(r"-9", font_size=56, color=GOLD).move_to(P(3.0, 0.3))
