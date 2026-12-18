@@ -50,7 +50,101 @@ LINE_SPEED.update({
     'It ran faster than before, and it could pick itself up after a fall.': 0.85,
     'And then the chatbots.': 0.85,
     'Judge a step by where it leads.': 0.74,
+    # full-video pass (2026-12-18): the other 17 clips audio_qa.py flagged, slowed to about 205 WPM speaking
+    'His first task, he later wrote, was to find a name for them. And that was harder than it sounds.': 0.86,
+    "It's a good story. But the dates don't quite fit.": 0.85,
+    'You come in at the top left. The exit is at the bottom right.': 0.78,
+    'The number in each room is how much health it costs you to pass through, the first room and the last included.':
+        0.83,
+    'So the greedy plan fails.': 0.88,
+    'Is there a third way?': 0.7,
+    "But there's one room where there's nothing left to decide.": 0.87,
+    'That room is the exit.': 0.74,
+    'You may have seen this trick before. A maze in a puzzle book.': 0.81,
+    'But why is it allowed to work backwards like this?': 0.8,
+    'The rest of the route, from that room to the exit, must itself be the best route from that room.': 0.81,
+    "If it weren't, you could swap in the better ending, and the whole route would get cheaper. But it was already "
+    "the best.": 0.84,
+    "But there's a catch.": 0.77,
+    "The principle only works if the room you're in tells you everything that matters for the rest of the journey.":
+        0.86,
+    "It's the dungeon again. A town's time to the goal is one road, plus the best time from the town at the other end.":
+        0.88,
+    'Fill the times in backwards, from the goal.': 0.79,
+    'Then ask a friend to cross it by being greedy, and compare how much health you each lose.': 0.86,
+    # the Short
+    'He started at the exit. But why does that work?': 0.83,
+    'The full story is on the channel.': 0.76,
 })
+
+# NIGHTLY.md 4b silence after a line, in seconds from the end of its clip to the start of the next line (animations in
+# between count). Every line ends on at least a 0.75 s beat (the step 4b reveal pause), except the FLOW lines that
+# run straight on into the next (a spoken sum into its answer, a clause into its follow-up), which keep the standard
+# 0.35 s gap. 1.2 at a section or topic turn; 1.8 / 2.4 where a big number or the principle itself needs to sink in.
+# This is what brings the paced rate to the step 4b target of 135-145 WPM at speed 0.93. Matched by prefix.
+B, S, H, HH = 0.75, 1.2, 1.8, 2.4
+PAUSE_AFTER = [
+    # 1 Setup
+    ("The principle of optimality.", S), ("In the autumn of 1950", S), ("Think of a game of chess", H),
+    ("They were chains of decisions", B), ("He called them multistage", B), ("His first task", B),
+    ("In his telling", B), ("He chose programming", B), ("It was, in his words", B), ("It's a good story", B),
+    ("Wilson only became", B), ("So memory may have polished", S),
+    # 2 Dungeon
+    ("To see Bellman's idea", B), ("You're in a dungeon", H), ("You come in at the top left", B),
+    ("The doors only open", B), ("And every room has something", H), ("The number in each room", B),
+    ("Your goal is to reach the exit", H), ("The obvious plan is to be greedy", H),
+    ("By the exit, the greedy plan", H), ("Each step looked good", H), ("That's exactly what makes", S),
+    ("The safe plan is to try every route", H), ("But the count explodes", HH),
+    # 3 Backwards sweep
+    ("So the greedy plan fails.", B), ("And trying every route is hopeless.", B), ("Is there a third way?", H),
+    ("Bellman noticed something odd", B), ("At the entrance, you face", B), ("But there's one room where", B),
+    ("That room is the exit.", B), ("So Bellman's idea was to start there", H), ("You may have seen this trick", B),
+    ("Many people find it easier", B), ("Bellman turned that trick", B), ("Nine rooms.", B),
+    ("Now let's do it Bellman's way", B), ("One.", B), ("Eight.", B), ("Three.", B), ("Four.", B), ("Nine.", B),
+    ("Seven.", B), ("Ten.", B), ("Now the middle room", B), ("We don't need to know", B),
+    ("That's the whole rule", H), ("So the best you can possibly do", H), ("To find the route itself", B),
+    ("You never tried a single route", S), ("Now the same rule, on the big dungeon", B),
+    ("At the entrance, the number is eighteen", H), ("Follow the smaller numbers forwards", S),
+    ("Now picture a dungeon twenty", B), ("If you checked one route every second", HH),
+    ("Bellman's way needs four hundred sums", HH), ("Eleven centuries, or a coffee break", S),
+    # 4 Principle and catch
+    ("But why is it allowed", H), ("Take the best route, and stop", B), ("The rest of the route", B),
+    ("If it weren't", B), ("Bellman called this the principle", H), ("Whatever your first decision", HH),
+    ("A RAND colleague", B), ("Bellman's reply", B), ("Precise or not", S), ("The idea reaches well beyond", H),
+    ("Bellman's method does both", S), ("Engineers had reasoned backwards", B), ("Bellman's step was to turn", S),
+    ("But there's a catch.", B), ("The principle only works if", B), ("Say you also carry healing", H),
+    ("Now say you also carry keys", H), ("Each new thing to track", H), ("Bellman gave this problem a name", S),
+    # 5 Networks
+    ("Even so, that chain", B), ("Start with a problem Bellman wrote", H), ("Here's the question.", H),
+    ("It's the dungeon again", B), ("Fill the times in backwards", B), ("The quickest trip takes", H),
+    ("A version of the same method", H), ("Each router only talks", B), ("Finding the fastest route", S),
+    # 6 AI and RL
+    ("But the biggest heir", B), ("Now imagine you don't", B), ("That's the world of reinforcement", B),
+    ("It keeps a guess", B), ("After each step, it checks", B), ("If the two disagree", B),
+    ("After enough runs", H), ("One of the best-known versions", S), ("Games came first", B),
+    ("It ran faster than before", B), ("The same year, a robot hand", S), ("And then the chatbots.", B),
+    ("In 2022, OpenAI described", B), ("People ranked", B), ("Then the language model was tuned", B),
+    ("In their tests", B), ("That method is a distant relative", B), ("Judge a step by where it leads.", HH),
+    ("Try it yourself.", B), ("Starting from the exit, write", B), ("Then ask a friend", S),
+]
+
+
+FLOW = [
+    "Bellman worked on problems like that.", "And he added dynamic", "A one. Then another one.",
+    "Then the rooms ahead turn", "Start in the exit.", "The room above it", "To the left of the exit",
+    "And beyond it", "The top right room", "So the middle room costs", "The room on the left", "The room at the top",
+    "And the entrance", "In his 1957 book", "In our dungeon, we knew", "Then robots.",
+]
+
+
+def pause_after(text):
+    if any(text.startswith(p) for p in FLOW):
+        return 0.0
+    for prefix, secs in PAUSE_AFTER:
+        if text.startswith(prefix):
+            return secs
+    return B
+
 
 # ---------------- the toy grid, and every number said about it ----------------
 G = np.array([
@@ -1606,8 +1700,17 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
 
     # ---------------- helpers ----------------
     def say(self, text):
-        """Narration only (no subtitles): starts the line; animations that follow play under it."""
+        """Narration only (no subtitles): starts the line; animations that follow play under it. First holds the
+        silence that PAUSE_AFTER asks for after the previous line (NIGHTLY.md 4b), counting any animation since."""
+        self.vo_wait()
+        prev = getattr(self, "_prev_line", None)
+        if prev is not None:
+            short = pause_after(prev) - (self.renderer.time - self._prev_clip_end)
+            if short > 0.03:
+                self.wait(short)
         self.vo(text)
+        self._prev_line = text
+        self._prev_clip_end = getattr(self, "_vo_end", self.renderer.time) - self.VO_GAP
 
     def rest(self):
         return max(0.3, getattr(self, "_vo_end", 0) - self.renderer.time)
@@ -2924,9 +3027,26 @@ class BellmanThumb(Scene):
         self.add(lab, blk)
 
 
+SHORT_PAUSE_AFTER = [("Then it walks into a nest", H), ("The best route loses only eighteen", H),
+                     ("He started at the exit.", H)]
+
+
 class BellmanShort(ShortScene):
     """Dark-mode vertical Short (no burnt-in subtitles, matching the video).
     Render: manim -qh -r 1080,1920 --frame_rate 30 episodes/I074_bellman_optimality.py BellmanShort"""
+
+    def vo(self, text):
+        """NIGHTLY.md 4b: a 0.75 s beat after every line (longer where listed), counting animations since."""
+        self.vo_wait()
+        prev = getattr(self, "_prev_line", None)
+        if prev is not None:
+            want = next((v for p, v in SHORT_PAUSE_AFTER if prev.startswith(p)), B)
+            short = want - (self.renderer.time - self._prev_clip_end)
+            if short > 0.03:
+                self.wait(short)
+        super().vo(text)
+        self._prev_line = text
+        self._prev_clip_end = getattr(self, "_vo_end", self.renderer.time) - self.VO_GAP
 
     def construct(self):
         self.camera.background_color = BG

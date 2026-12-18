@@ -78,7 +78,7 @@ if [[ -n "$BED" ]]; then
   echo "music: $(basename "$BED") (${BED_L} LUFS) -> ${MUSIC_LUFS} LUFS in the finished video" \
        "(narration ${VO_L} LUFS raw; bed gain ${GAIN} dB), looped, fade in 2 s, fade out from ${FADE_OUT} s" >&2
   ffmpeg -v error -y -i "$IN" -stream_loop -1 -i "$BED" \
-    -filter_complex "[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=${GAIN}dB,atrim=0:${DUR},asetpts=N/SR/TB,afade=t=in:st=0:d=2,afade=t=out:st=${FADE_OUT}:d=3[bed];[0:a]aresample=48000,aformat=channel_layouts=stereo[vo];[vo][bed]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,${LOUD}[a]" \
+    -filter_complex "[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=${GAIN}dB,atrim=0:${DUR},asetpts=N/SR/TB,afade=t=in:st=0:d=2,afade=t=out:st=${FADE_OUT}:d=3[bed];[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=${DUR}[vo];[vo][bed]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,${LOUD}[a]" \
     -map 0:v -map "[a]" -c:v copy -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$OUT"
 else
   echo "music: none" >&2

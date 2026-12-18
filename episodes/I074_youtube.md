@@ -2,7 +2,7 @@
 
 Video: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-dark/I074_bellman_optimality_dark.mp4 (dark-mode rebuild, 2026-12-18; paper-style v3 on video/I074-20261218-v3)
 Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-dark/I074_thumb_dark.png (dark: the dungeon's greedy route in coral (-31) and the gold values swept back from the emerald exit with the best route (-18), a gold arrow running round from the exit to the entrance; "Bellman's Backwards Plan", "start at the exit", "the idea behind today's AI")
-Length 11:57 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (114 of 114 lines) · no burnt-in subtitles: upload the narration in episodes/I074_script.md as captions
+Length 13:10 (step 4b pacing re-render, 2026-12-18: speed 0.93, paced 143 WPM; music bed default at −46 LUFS; the stored files on the video branch below are the earlier 11:57 cut) · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (124 of 124 lines) · no burnt-in subtitles: upload the narration in episodes/I074_script.md as captions
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-dark/I074_short_dark.mp4 (0:41 · 1080×1920 · dark, no burnt-in subtitles · narration check passed, 8 of 8 lines)
 
 
@@ -37,23 +37,23 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 ## Chapters (optional: paste at the end of the description if you want chapter markers)
 
 0:00 The principle of optimality
-0:03 Richard Bellman at RAND, 1950
-0:41 A name to hide the mathematics
-1:26 The dungeon
-2:02 The greedy plan
-2:30 Trying every route
-2:48 Start at the end
-3:13 A puzzle-book maze
-3:27 A small dungeon, room by room
-5:02 The big dungeon, swept backwards
-5:29 1,100 years or 7 minutes
-5:52 The principle of optimality
-6:47 Kierkegaard and Massé
-7:27 The catch: the curse of dimensionality
-8:11 Shortest routes and the Bellman–Ford algorithm
-9:12 Reinforcement learning
-10:09 Games, robots and language models
-11:27 Try it yourself
+0:02 Richard Bellman at RAND, 1950
+0:35 A name to hide the mathematics
+1:28 The dungeon
+2:10 The greedy plan
+2:43 Trying every route
+3:02 Start at the end
+3:33 A puzzle-book maze
+3:43 A small dungeon, room by room
+5:37 The big dungeon, swept backwards
+6:06 1,100 years or 7 minutes
+6:34 The principle of optimality
+7:36 Kierkegaard and Massé
+8:18 The catch: the curse of dimensionality
+9:08 Shortest routes and the Bellman–Ford algorithm
+10:15 Reinforcement learning
+11:15 Games, robots and language models
+12:38 Try it yourself
 
 ## Source links (for your records or a pinned comment; not in the description)
 
