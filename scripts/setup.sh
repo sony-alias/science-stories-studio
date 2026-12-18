@@ -13,8 +13,8 @@ fi
 command -v ffmpeg >/dev/null || { echo "ffmpeg is required"; exit 1; }
 
 echo "== python packages"
-python3 -c "import manim, kokoro_onnx, soundfile" 2>/dev/null || \
-  pip install -q --break-system-packages manim kokoro-onnx soundfile
+python3 -c "import manim, kokoro_onnx, soundfile, wordfreq" 2>/dev/null || \
+  pip install -q --break-system-packages manim kokoro-onnx soundfile wordfreq
 
 echo "== narration voice (Kokoro, offline)"
 mkdir -p kokoro

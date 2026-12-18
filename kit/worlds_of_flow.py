@@ -23,6 +23,12 @@ import re
 # Set NARRATE = False to render silent versions with the original timing.
 NARRATE = True
 VOICE, VOICE_LANG, VOICE_SPEED = "af_heart", "en-us", 0.93   # NIGHTLY.md 4b: 0.93, never 1.0
+# Voice auditions: WOF_VOICE=bm_george (etc.) swaps the voice for one render; British voices (b*_) phonemise as en-gb.
+# The narration cache is keyed on the voice, so switching back costs nothing.
+VOICE = os.environ.get("WOF_VOICE", VOICE)
+VOICE_SPEED = float(os.environ.get("WOF_SPEED", VOICE_SPEED))   # auditions / re-checking renders made at another speed
+if VOICE[:1] == "b":
+    VOICE_LANG = "en-gb"
 _HERE = os.path.dirname(os.path.abspath(__file__))
 KOKORO_DIR = os.environ.get("KOKORO_DIR") or next(
     (d for d in (os.path.join(_HERE, "kokoro"), os.path.join(_HERE, "..", "kokoro")) if os.path.isdir(d)),
@@ -189,8 +195,17 @@ PRONOUNCE = {
     "let's send \"A\"": "lˈɛts sˈɛnd ˈeɪ",
     "Leyland": "lˈeɪlənd",
     "Lenstra": "lˈɛnstɹə",
+    # plain-spelling overrides (no IPA symbols): the respelling is spoken instead; see _phonemes
+    "RAND": "Rand",
 }
-TTS_PRONUNCIATION_MAP = PRONOUNCE   # NIGHTLY.md 4b name for the same map: spoken form only, captions keep the script
+# NIGHTLY.md 4b name for the same map: spoken form only, captions keep the script.
+# Add overrides per episode with PRONOUNCE.update({...}) (== TTS_PRONUNCIATION_MAP.update). A value is either
+#   IPA ("Bellman's": "bˈɛlmənz"), used as-is, or
+#   a plain respelling with only letters, spaces, hyphens, apostrophes, commas and full stops ("RAND": "Rand",
+#   "GPT-3": "G P T three"), which is phonemised in its place. Mapping a word to itself ("Bellman": "Bellman")
+#   records that it was listened to and is said correctly; scripts/audio_qa.py fails on names, acronyms and raw
+#   math/units that the map doesn't cover.
+TTS_PRONUNCIATION_MAP = PRONOUNCE
 LINE_SPEED = {}   # NIGHTLY.md 4b: a slower speed for single clips that scripts/audio_qa.py flags as rushed
 _kokoro = None
 
@@ -340,16 +355,26 @@ def _tts():
     return _kokoro
 
 
+_RESPELL = re.compile(r"[A-Za-z0-9' ,.\-]+")
+
+
+def is_respelling(value):
+    """True for a plain-spelling override ("Rand"), False for IPA ("ɹˈænd")."""
+    return bool(_RESPELL.fullmatch(value))
+
+
 def _phonemes(text):
     k = _tts()
-    keys = sorted(PRONOUNCE, key=len, reverse=True)
+    # identity entries ("Bellman": "Bellman") only record that a word was checked: they don't change the audio
+    keys = sorted((x for x, v in PRONOUNCE.items() if v != x), key=len, reverse=True)
     parts = re.split("(" + "|".join(re.escape(x) for x in keys) + ")", text)
     out = []
     for part in parts:
         if not part:
             continue
         if part in PRONOUNCE:
-            out.append(PRONOUNCE[part])
+            val = PRONOUNCE[part]
+            out.append(k.tokenizer.phonemize(val, VOICE_LANG) if is_respelling(val) else val)
         elif part.strip():
             out.append(k.tokenizer.phonemize(part, VOICE_LANG))
     return " ".join(out)

@@ -31,15 +31,19 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 
 ## 4. Write the script
 
+- **Load `SCRIPT_STYLE.md` first and follow it for every script draft** (voice, the five-part arc, the beat and TTS
+  rules). Re-read the draft against it before step 4b; `scripts/audio_qa.py` enforces its mechanical rules.
 - Length as set in **Settings → Format**: a deeper standalone explainer, typically **6 to 12 minutes** when the idea
   warrants it (roughly 900 to 1,700 words of narration at the step 4b pace). There is no 2–4 minute cap: a story that
   is gripping and clear, built from first principles, matters more than a target length. Don't pad a small idea.
 - **Never open the narration with "Science Stories."** (or any channel or series name). Every video must play
   cleanly as a standalone upload: start on the person, the moment or the hook.
-- Shape: a person and a puzzle in the first 20 seconds; the failed or obvious answer; the idea built up
-  visually, one step at a time; the payoff; why it matters now; for engineering, one *Try it yourself*
-  step a student can do with cheap materials (from the Idea's "Try it yourself" column).
-- Spoken English, short sentences, no jargon without a picture. One idea per line of narration.
+- Shape: the `SCRIPT_STYLE.md` arc (cold open on a concrete anomaly within 0:45; the naive attempt and its exact
+  bottleneck; a toy-model warm-up; the turning point with real trade-offs; a callback or scale-anchor close), then why
+  it matters now; for engineering, one *Try it yourself* step a student can do with cheap materials (from the Idea's
+  "Try it yourself" column).
+- Spoken English, contractions, varied sentence lengths, no jargon without a picture. One beat per narration call:
+  2–3 related sentences, at least 4 words, ending on `.` or `?`, each paired with a picture change.
 - Save the script as `episodes/<IdeaID>_script.md` with the sources at the end.
 
 ## 4b. Narration pacing and pronunciation QA (mandatory, before any Manim render)
@@ -49,12 +53,15 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
    *while speaking* at this speed, so the **135–145 WPM target is the paced rate over the whole narration, pauses
    included**, and the silence padding below is what brings it there.
 2. **Silence padding.**
-   - The kit already leaves `0.35 s` after every line (`NarratedScene.VO_GAP`): that is the standard sentence gap.
+   - **One speed for the whole episode** (`SCRIPT_STYLE.md`): `VOICE_SPEED = 0.93` everywhere, no `LINE_SPEED`
+     overrides and no slower rhetorical questions. Silence does the pacing.
+   - Between normal beats, **`0.7 s`** in all: `DarkScene.say()` waits until `BREATH = 0.7` s has passed since the
+     previous clip ended (animations in between count). The kit's `0.35 s` `NarratedScene.VO_GAP` is only the floor.
    - After a rhetorical question or a key reveal, `0.75 s` in all: `self.vo_wait()` then `self.wait(0.4)`.
    - At a section transition, `1.2 s` in all: `self.vo_wait()` then `self.wait(0.85)`.
-   - For a spoken sum, pause before the answer by giving the answer its own line ("Seven, plus one." / "Eight."),
-     never a `[pause]` marker inside a sentence (Style Notes: the fragments are synthesised separately and the
-     joins sound off).
+   - Keep grouped beats whole (`SCRIPT_STYLE.md`): the pauses go in `self.wait()` between calls, never as a
+     fragment line or a `[pause]` marker inside a sentence (Style Notes: the fragments are synthesised separately and
+     the joins sound off). To time a visual to a later sentence inside a call, use `self.cue(...)`.
 3. **Pronunciation pass.** Before generating audio, scan the script for foreign names, acronyms and noun stacks of four
    or more words ("reinforcement learning from human feedback").
    - Map tricky terms through the kit's pronunciation map, `TTS_PRONUNCIATION_MAP` (the same dict as `PRONOUNCE`),
@@ -63,7 +70,13 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
    - Break a long noun stack with a subtle comma in the spoken form only, by mapping the whole phrase in
      `TTS_PRONUNCIATION_MAP` with a comma between words in its IPA (never inside one word or name).
 4. **Pre-render audio QA.** Generate all the clips first and check them before rendering any video:
-   `python3 scripts/audio_qa.py episodes/<file>.py <Scene>` (and again for the Short's scene). It:
+   `python3 scripts/audio_qa.py episodes/<file>.py <Scene>` (and again for the Short's scene). It is a gate: it
+   **fails** (exit 1) on any narration call under 4 words, ending on `,` `:` `;` or a dangling and/but/or/so, with
+   no picture change after it, or containing an acronym, proper noun or raw math/unit that `TTS_PRONUNCIATION_MAP`
+   doesn't cover, or (visual lint) on any scene that uses the parchment styling (see the dark-mode visual contract
+   in step 5); it **warns** on heteronyms without context in the map, on calls over 45 words and on any per-line
+   speed override (`--lint-only` runs the text and visual checks without synthesising; `--visual-lint` runs only the
+   visual check). Narration built from fixed pieces (`self.say(first + " ...")`) is checked too. It also:
    - flags any clip speaking faster than 215 WPM (rushed even for speed 0.93) and prints the episode's rates;
    - transcribes every clip when faster-whisper (or whisper) and its model are available, and lists the words the
      transcript is missing: regenerate any clip where a technical term or proper noun is misheard or slurred (fix it
@@ -78,9 +91,7 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
   engine, `kit/dark_mode.py`** (reference episode: `episodes/I074_bellman_optimality.py`, scene `BellmanOptimality`):
   - pure black `#000000` canvas with the faint `dot_grid()`; `class <Name>(DarkScene, NarratedScene, MovingCameraScene)`
     and `self.dark_setup()` set both up;
-  - the fixed semantic palette, same meaning in every episode: `STRUCT_DIM` `#3B4252` neutral structure,
-    `STRUCT_ACTIVE` `#88C0D0` what the narration points at, `GOLD` `#F4D06F` the optimal/key quantity and the "aha",
-    `CORAL` `#FF5C5C` traps and failures, `EMERALD` `#50FA7B` goals and solutions, `VIOLET` `#BD93F9` abstraction and AI;
+  - the fixed semantic palette of the **dark-mode visual contract** below (same meaning in every episode);
   - continuous morphs (`Transform`/`ReplacementTransform` from one picture into the next) rather than cuts or
     fade-to-blank, `glow()` on the strokes that matter, and `self.fill(...)` / `self.hold(...)` / `keep_alive()` so the
     picture never sits still under a line longer than about 5 seconds;
@@ -92,17 +103,44 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
     the script is uploaded as YouTube closed captions.
   The parchment helpers (`paper_background`, `serif`, `ink_card`, `cameo`) stay in the kit for older episodes only;
   the v1 setup is preserved on the git branch `archive/v1-parchment`.
-- Use `self.vo(...)` for every narration line, then the animations that go with it. Show the actual
-  mechanism, not decoration. Prefer real equations and real data when they help.
+- Use `self.say(...)` for every narration beat (`SCRIPT_STYLE.md`: 2–3 related sentences), then the animations that
+  go with it; `self.cue("<opening sentence>")` lands a picture change on a later sentence of the same beat. Show the
+  actual mechanism, not decoration. Prefer real equations and real data when they help.
 - Add `PRONOUNCE` entries for any names or heteronyms in the script.
 - Kit lessons: a mobject removed in the middle of `play()` stays drawn until the end of that `play()`, so
   set its opacity to 0 first, or recycle mobjects. Check every text for overlap and for staying inside the
   frame.
 - **Engineering & hardware scenes:** Draw physical machines (airfoils, motors, gears, circuits, probes) as crisp
   technical blueprints—dark slate fill (`#3B4252`) with thin `#88C0D0` outlines and subtle diagonal hatching for
-  cutaways. Reserve `glow()` strictly for active forces, streamlines, signals, and key measurements (gold = useful
-  output/lift/thrust, coral = drag/stall/loss/noise, emerald = target/readout); keep historical silhouettes and static
-  hardware un-glowed.
+  cutaways. Reserve `glow()` strictly for active forces, streamlines, signals, and key measurements (emerald = useful
+  output/lift/thrust/target/readout, coral = drag/stall/loss/noise; the frame's single gold accent may mark the one
+  number that matters); keep historical silhouettes and static hardware un-glowed.
+
+### Dark-mode visual contract (every new scene; `scripts/audio_qa.py` enforces the background rule)
+
+Import the engine as `import dark_mode as dm` (or `from dark_mode import *`) and keep to these locks:
+
+| | Use | Never |
+|---|---|---|
+| **Background** | `dm.DARK_BG` (`#000000`) + `dm.dot_grid()` (`self.dark_setup()` does both; `dm.dark_background_vertical()` for Shorts) | `PAPER`, `PAPER_DARK`, `paper_background()`, `paper_background_vertical()`, any parchment texture |
+| **Primary text and lines** | `dm.FG` (`#D8DEE9`) | `INK`, `SEPIA`, `RED_INK`, `BLUE_INK` |
+| **Inactive / naive structure** | `dm.STRUCT_DIM` (`#3B4252`) | |
+| **Active / optimal path** | `dm.STRUCT_ACTIVE` (`#88C0D0`) | |
+| **Failure / cost** | `dm.CORAL` (`#FF5C5C`) | |
+| **Optimal / solution** | `dm.EMERALD` (`#50FA7B`) with `dm.glow()` | glow on static hardware or silhouettes |
+| **Accent** | `dm.GOLD` (`#F4D06F`) for **one** accent or underline per frame | gold on several elements at once |
+| **Abstraction / AI** | `dm.VIOLET` (`#BD93F9`), sparingly | |
+| **Typography** | `dm.DARK_SERIF` for editorial hooks and titles; `dm.caps()` for compact labels; `MathTex` for every number and formula | condensed fonts; **burnt-in subtitles** |
+
+**Reuse rule.** When you borrow geometry from a legacy parchment episode (its circuits, grids, machines), import or
+copy the shapes and recolour them through `kit/dark_mode.py` (strokes to `dm.FG` / `dm.STRUCT_DIM` /
+`dm.STRUCT_ACTIVE`, fills to `dm.DARK_BG`); never import its `PAPER` / `INK` styling. The visual lint
+(`python3 scripts/audio_qa.py episodes/<file>.py --visual-lint`) hard-fails any scene, or module-level helper it uses,
+that names `PAPER`, `PAPER_DARK`, `paper_background`, `paper_background_vertical`, `SEPIA`, `INK`, `RED_INK` or
+`BLUE_INK`. Pre-v2 files and scenes are grandfathered in `scripts/visual_legacy.txt`, which is frozen: don't add new
+episodes to it. (The lint can't see colours that a helper imported from another module sets by default, so recolour
+borrowed parts explicitly.) `episodes/I074_bellman_optimality.py` predates the contract and uses `GOLD` for its values;
+new episodes follow the one-accent rule.
 
 ## 6. Check before the full render
 
@@ -138,11 +176,13 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
    - Look at every `note: ... of silence` line too. A pause longer than about 3 seconds should be deliberate.
    - Keep the times it prints: they are the chapter times for step 8.
    - Check the paced rate it prints against step 4b (135–145 WPM, pauses included).
-4. **Make the thumbnail** (`out/<IdeaID>_thumb.png`) by following the skill
-   `.claude/skills/dark-mode-math-thumbnail/SKILL.md`: pure black, editorial serif headline with a gold key word,
-   a coral-to-emerald contrast metric, a cyan `MathTex` equation, one glowing hero visual of the mechanism on the
-   right, no condensed fonts, and only material from the first half of the script. Build it as a still scene
-   (`class <Name>Thumb(Scene)`) and check it at phone size.
+4. **Make the thumbnails** (`out/<IdeaID>_thumb.png` and `out/<IdeaID>_thumb_b.png`) by following the skill
+   `.claude/skills/dark-mode-math-thumbnail/SKILL.md`: one of the four dark-mode templates (Split Comparison, Single
+   Anomaly + Arrow, Silhouette/Portrait + Blueprint, Pure Visual Paradox, rotated between episodes), a concrete
+   2–4 word hook that complements the title without repeating it (no empty one- or two-word flexes), editorial serif
+   plus LaTeX, one accent, only material from the first half of the script. Claude lays out and renders both A/B
+   variants as still scenes (`<Name>Thumb`, `<Name>ThumbB`, differing in one variable); an image model is used only
+   for text-free hero art. Check both at phone size and note the template and the A/B variable in Run notes.
 5. **Make the Short.** Every episode gets a vertical Short that sends viewers to the full video.
    - Script, 35 to 60 seconds (about 90 to 150 words): the person and the puzzle in the first sentence, the one
      best visual from the episode, then end on the open question and "The full story is on the channel."

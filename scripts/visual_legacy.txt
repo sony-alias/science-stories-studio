@@ -1,0 +1,46 @@
+# Grandfathered parchment (v1) episodes for scripts/audio_qa.py's visual lint (NIGHTLY.md "Dark-mode visual contract").
+# One entry per line: a whole file, or file::Scene1,Scene2 to grandfather only those scenes. Frozen at the v2 merge
+# (2026-12-18): new episodes must not be added here; recolour borrowed geometry through kit/dark_mode.py instead.
+episodes/I005_circulation_lift.py
+episodes/I006_navier_stokes.py
+episodes/I007_froude_model_ships.py
+episodes/I008_wright_wind_tunnel.py
+episodes/I009_wing_warping.py
+episodes/I010_spinning_wing.py
+episodes/I011_shannon_switches.py
+episodes/I012_inventing_the_bit.py
+episodes/I014_transistor_birth.py
+episodes/I019_tacoma_flutter.py
+episodes/I021_griffith_cracks.py
+episodes/I022_hooke_arch.py
+episodes/I024_apollo_1202.py
+episodes/I026_ramanujan_letter.py
+episodes/I030_wiles_fermat.py
+episodes/I032_archimedes_pi.py
+episodes/I036_riemann_primes.py
+episodes/I037_mary_cipher.py
+episodes/I039_secret_keys.py
+episodes/I040_time_is_position.py
+episodes/I043_ice_water_oring.py
+episodes/I045_planck_desperation.py
+episodes/I048_lorenz_coffee.py
+episodes/I049_feigenbaum_number.py
+episodes/I051_huygens_clocks.py
+episodes/I053_model.py
+episodes/I053_wobbly_bridge.py
+episodes/I055_langtons_ant.py
+episodes/I057_shower_delay.py
+episodes/I058_konigsberg_bridges.py
+episodes/I062_note_g.py
+episodes/I064_madhava_pi.py
+episodes/I068_bernoulli_feud.py
+episodes/I069_poiseuille_flow.py
+episodes/I076_ulam_monte_carlo.py
+episodes/I079_sutton_td.py
+episodes/I081_hickam_rockets.py
+episodes/I082_johnson_orbits.py
+episodes/I092_rsa_public_lock.py
+episodes/I094_easy_hard.py
+episodes/I095_public_lock.py
+episodes/I096_shor_rhythm.py
+episodes/I074_bellman_optimality.py::BellmanOptimalityPaper,BellmanThumbPaper,BellmanShortPaper
