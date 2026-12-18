@@ -98,6 +98,11 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 - Kit lessons: a mobject removed in the middle of `play()` stays drawn until the end of that `play()`, so
   set its opacity to 0 first, or recycle mobjects. Check every text for overlap and for staying inside the
   frame.
+- **Engineering & hardware scenes:** Draw physical machines (airfoils, motors, gears, circuits, probes) as crisp
+  technical blueprints—dark slate fill (`#3B4252`) with thin `#88C0D0` outlines and subtle diagonal hatching for
+  cutaways. Reserve `glow()` strictly for active forces, streamlines, signals, and key measurements (gold = useful
+  output/lift/thrust, coral = drag/stall/loss/noise, emerald = target/readout); keep historical silhouettes and static
+  hardware un-glowed.
 
 ## 6. Check before the full render
 
