@@ -30,24 +30,9 @@ def episode_lines(path, scene=None):
     import importlib.util
     spec = importlib.util.spec_from_file_location("episode", path)   # runs the file, so its PRONOUNCE entries apply
     spec.loader.exec_module(importlib.util.module_from_spec(spec))
-    out = []
-    tree = ast.parse(open(path).read())
-    if scene:
-        tree = next((c for c in ast.walk(tree) if isinstance(c, ast.ClassDef) and c.name == scene), None)
-        if tree is None:
-            sys.exit(f"no class {scene} in {path}")
-    for n in ast.walk(tree):
-        if isinstance(n, ast.Call) and n.args and isinstance(n.args[0], ast.Constant) \
-                and isinstance(n.args[0].value, str):
-            name = getattr(n.func, "attr", None) or getattr(n.func, "id", None)
-            if name in ("line", "say", "vo"):
-                out.append((n.lineno, n.args[0].value))
-    seen, uniq = set(), []
-    for ln, t in sorted(out):
-        if t not in seen:
-            seen.add(t)
-            uniq.append((ln, t))
-    return uniq
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import narration_ast
+    return narration_ast.texts(path, scene)     # literals, and strings built from fixed pieces (first + " ...")
 
 
 def main(ep, video, scene=None):

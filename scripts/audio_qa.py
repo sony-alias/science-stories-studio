@@ -57,6 +57,10 @@ COMMON_CAPS = {"I", "I'm", "I'd", "I've", "I'll", "OK"}
 
 
 # ---------------------------------------------------------------- source parsing
+sys.path.insert(0, HERE)
+import narration_ast  # noqa: E402
+
+
 def _calls_in(node, skip_nested=True):
     """Call nodes under node, not descending into nested function/lambda bodies."""
     stack = [node]
@@ -70,42 +74,29 @@ def _calls_in(node, skip_nested=True):
             stack.append(c)
 
 
-def _name(call):
-    f = call.func
-    return getattr(f, "attr", None) or getattr(f, "id", None)
-
-
-def _is_narration(call):
-    return (_name(call) in NARRATION and call.args and isinstance(call.args[0], ast.Constant)
-            and isinstance(call.args[0].value, str))
+_name = narration_ast.call_name
 
 
 def cue_texts(path, scene=None):
-    """[(lineno, text)] for self.cue("...") calls with a literal string (the cue is timed at the beat's speed)."""
-    tree = ast.parse(open(path, encoding="utf-8").read())
-    if scene:
-        tree = next((c for c in ast.walk(tree) if isinstance(c, ast.ClassDef) and c.name == scene), tree)
-    return sorted((n.lineno, n.args[0].value) for n in ast.walk(tree)
-                  if isinstance(n, ast.Call) and _name(n) == "cue" and n.args and isinstance(n.args[0], ast.Constant)
-                  and isinstance(n.args[0].value, str))
+    """[(lineno, text)] for self.cue(...) calls whose text is fixed in the source (timed at the beat's speed)."""
+    found, _ = narration_ast.narration(path, scene, names=("cue",))
+    return [(ln, t) for ln, t, _, _ in found]
 
 
 def narration_calls(path, scene=None):
-    """[(lineno, text, has_cue)] in source order, one entry per call (duplicates kept for the lint)."""
-    tree = ast.parse(open(path, encoding="utf-8").read())
-    if scene:
-        tree = next((c for c in ast.walk(tree) if isinstance(c, ast.ClassDef) and c.name == scene), None)
-        if tree is None:
-            sys.exit(f"no class {scene} in {path}")
+    """([(lineno, text, has_cue)], unresolved) in source order, one entry per call (duplicates kept for the lint).
+    Text may be a literal or built from fixed pieces (first + " ..."); calls whose text can't be resolved are
+    returned separately and fail the lint."""
+    found, unresolved = narration_ast.narration(path, scene)
+    by_fn = {}
+    for ln, t, call, fn in found:
+        by_fn.setdefault(id(fn), (fn, []))[1].append((ln, t, call))
     out = []
-    funcs = [f for f in ast.walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))]
-    for fn in funcs:
+    for fn, items in by_fn.values():
         nested = {n.name for n in ast.walk(fn) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n is not fn}
         nested -= WAITISH
-        calls = list(_calls_in(fn))
-        narr = sorted((c for c in calls if _is_narration(c)), key=lambda c: (c.lineno, c.col_offset))
         cues = []
-        for c in calls:
+        for c in _calls_in(fn):
             nm = _name(c)
             if isinstance(c.func, ast.Attribute) and isinstance(c.func.value, ast.Name) and c.func.value.id == "self" \
                     and nm in SCENE_CHANGES:
@@ -113,12 +104,13 @@ def narration_calls(path, scene=None):
             elif isinstance(c.func, ast.Name) and nm in nested:
                 cues.append(c.lineno)
         fn_end = getattr(fn, "end_lineno", 10 ** 9)
-        for i, c in enumerate(narr):
+        items.sort(key=lambda x: (x[0], x[2].col_offset))
+        for i, (ln, t, c) in enumerate(items):
             start = getattr(c, "end_lineno", c.lineno)
-            stop = narr[i + 1].lineno if i + 1 < len(narr) else fn_end + 1
-            has = len(c.args) > 1 or any(start < ln < stop for ln in cues)
-            out.append((c.lineno, c.args[0].value, has))
-    return sorted(out)
+            stop = items[i + 1][0] if i + 1 < len(items) else fn_end + 1
+            has = len(c.args) > 1 or any(start < x < stop for x in cues)
+            out.append((ln, t, has))
+    return sorted(out), unresolved
 
 
 # ---------------------------------------------------------------- text checks
@@ -233,7 +225,7 @@ def main(ep, scene=None, lint_only=False):
     spec.loader.exec_module(importlib.util.module_from_spec(spec))
     import worlds_of_flow as wof
     from worlds_of_flow import speak, strip_pauses
-    calls = narration_calls(ep, scene)
+    calls, unresolved = narration_calls(ep, scene)
     zipf = _zipf()
     print(f"== script lint: {len(calls)} narration calls"
           + ("" if zipf else " (wordfreq not installed: sentence-initial names not checked)"))
@@ -260,7 +252,10 @@ def main(ep, scene=None, lint_only=False):
         if sp is not None and abs(sp - wof.VOICE_SPEED) > 1e-9:
             n_warn += 1
             print(f"warn line {ln}: cue {text[:72]}\n      ! per-line speed {sp} overrides VOICE_SPEED {wof.VOICE_SPEED}")
-    print(f"lint: {n_fail} failing call(s), {n_warn} with warnings, {len(calls) - n_fail} passing")
+    for ln, expr in unresolved:
+        n_fail += 1
+        print(f"FAIL line {ln}: narration text {expr!r} isn't fixed in the source, so it can't be checked")
+    print(f"lint: {n_fail} failing call(s), {n_warn} with warnings, {len(calls) - n_fail + len(unresolved)} passing")
     if lint_only:
         return 1 if n_fail else 0
 
