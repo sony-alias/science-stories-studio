@@ -295,8 +295,9 @@ def subtitle_group(text):
     return new
 
 
-class BellmanOptimality(NarratedScene):
-    """v2 (owner's review, 2026-12-17): chess hook before 'multistage', the toy grid as a dungeon of rooms that cost
+class BellmanOptimalityPaper(NarratedScene):
+    """The paper-style v3 (kept for reference; the dark rebuild is BellmanOptimality below).
+    v2 (owner's review, 2026-12-17): chess hook before 'multistage', the toy grid as a dungeon of rooms that cost
     health, 'start at the end' built as a reveal (a maze, then a 3 x 3 dungeon walked square by square), the big
     numbers as clocks, the principle with Kierkegaard, Massé and its catch (with the curse of dimensionality there),
     routing explained from scratch, a longer reinforcement-learning section (learning the values, Q-learning,
@@ -1372,3 +1373,328 @@ class BellmanShort(ShortScene):
         self.play(FadeOut(caption[0]), run_time=0.4)
         self.play(FadeIn(chan), run_time=0.6)
         self.wait(2.4)
+
+
+# =====================================================================================================================
+#  DARK-MODE REBUILD (owner's brief, 2026-12-18): a continuous, cinematic, dark mathematical essay.
+#  Render one section for a checkpoint:  I074_SECTIONS=1 manim -ql ... BellmanOptimality
+#  Sections: 1 Setup (0:00-1:29), 2 Dungeon (1:29-2:51), 3 Backwards sweep (2:51-6:01),
+#            4 Principle & catch (6:01-8:22), 5 Networks (8:22-9:26), 6 AI & RL (9:26-end)
+# =====================================================================================================================
+BG = "#000000"
+DOTC = "#1E222D"        # dot grid
+DIM = "#3B4252"         # neutral structure
+ACT = "#88C0D0"         # active structure
+GOLD = "#F4D06F"        # optimal path, Bellman values, "aha"
+CORAL = "#FF5C5C"       # greedy traps, monsters, warnings
+EMER = "#50FA7B"        # exit, goal, solution
+VIOLET = "#BD93F9"      # dimensionality, AI, RL
+FG = "#D8DEE9"          # the few words on screen
+FAINT = "#4C566A"       # honesty labels (toy example, illustration, ...)
+
+
+def caps(text, size=22, color=FG, spacing=0.06, weight=NORMAL):
+    """Small-caps label: upper case, letter-spaced."""
+    t = " ".join(text.upper()) if spacing else text.upper()
+    return Text(t, font=SERIF, font_size=size, color=color, weight=weight)
+
+
+def tag(text, size=13, color=FAINT):
+    """Tiny italic honesty label (illustration, toy example, ...)."""
+    return Text(text, font=SERIF, font_size=size, color=color, slant=ITALIC)
+
+
+def glow(mob, color=None, widths=(12, 6), opacities=(0.08, 0.25)):
+    """Simulated glow: wider, faint copies of the stroke underneath. Returns VGroup(underlays..., mob)."""
+    col = color or mob.get_stroke_color()
+    base_w = max(mob.get_stroke_width(), 1)
+    unders = []
+    for w, o in zip(widths, opacities):
+        u = mob.copy().set_fill(opacity=0).set_stroke(col, width=base_w + w, opacity=o)
+        unders.append(u)
+    return VGroup(*unders, mob)
+
+
+def glow_dot(point, color, r=0.08):
+    core = Dot(point, radius=r, color=color)
+    halo = VGroup(Dot(point, radius=r * 3.2, color=color, fill_opacity=0.08),
+                  Dot(point, radius=r * 1.9, color=color, fill_opacity=0.22))
+    return VGroup(halo, core)
+
+
+def dot_grid(w=14.4, h=8.2, step=0.4, color=DOTC, r=0.015):
+    xs = np.arange(-w / 2, w / 2 + 1e-6, step)
+    ys = np.arange(-h / 2, h / 2 + 1e-6, step)
+    return VGroup(*[Dot([x, y, 0], radius=r, color=color) for x in xs for y in ys]).set_z_index(-10)
+
+
+CHAPTERS = ["Setup", "The Dungeon", "Backwards Sweep", "Principle & Catch", "Networks", "AI & RL"]
+
+
+class Tracker(VGroup):
+    """Six-node chapter progress bar, bottom-left. set_active(k) returns an animation."""
+
+    def __init__(self):
+        super().__init__()
+        self.x0, self.y0, self.dx = -6.55, -3.62, 0.3
+        self.line = Line(P(self.x0, self.y0), P(self.x0 + 5 * self.dx, self.y0), color=DIM, stroke_width=1)
+        self.nodes = VGroup(*[Circle(radius=0.045, color=DIM, stroke_width=1.2, fill_color=BG, fill_opacity=1)
+                              .move_to(P(self.x0 + k * self.dx, self.y0)) for k in range(6)])
+        self.halo = Dot(self.nodes[0].get_center(), radius=0.13, color=GOLD, fill_opacity=0.18)
+        self.label = Text(CHAPTERS[0].upper(), font=SERIF, font_size=11, color=GOLD) \
+            .next_to(self.line, RIGHT, buff=0.18)
+        self.add(self.line, self.halo, self.nodes, self.label)
+        self.k = -1
+        self.set_z_index(20)
+
+    def state(self, k):
+        t = self.copy()
+        for i, n in enumerate(t.nodes):
+            if i < k:
+                n.set_stroke(ACT, opacity=0.7).set_fill(ACT, opacity=0.45)
+            elif i == k:
+                n.set_stroke(GOLD, opacity=1).set_fill(GOLD, opacity=1)
+            else:
+                n.set_stroke(DIM, opacity=1).set_fill(BG, opacity=1)
+        t.halo.move_to(t.nodes[k].get_center())
+        t.label.become(Text(CHAPTERS[k].upper(), font=SERIF, font_size=11, color=GOLD)
+                       .next_to(t.line, RIGHT, buff=0.18))
+        return t
+
+    def set_active(self, k):
+        self.k = k
+        return Transform(self, self.state(k))
+
+
+def mini_board(center, size=0.9, opacity=1.0):
+    """8 x 8 board as 64 squares (dim outlines, faint fill on the dark squares)."""
+    s = size / 8
+    sq = VGroup()
+    for r in range(8):
+        for c in range(8):
+            dark = (r + c) % 2 == 1
+            sq.add(Square(s, stroke_color=DIM, stroke_width=1, stroke_opacity=opacity,
+                          fill_color=ACT if dark else BG, fill_opacity=(0.10 if dark else 0) * opacity)
+                   .move_to(center + P((c - 3.5) * s, (3.5 - r) * s)))
+    return sq
+
+
+def line_silhouette(scale=1.0, color=ACT):
+    """The kit's stylised profile, drawn as a thin glowing outline inside an oval (not a likeness)."""
+    pts = [np.array([x, y, 0]) for x, y in PROFILE]
+    head = VMobject(stroke_color=color, stroke_width=2.2).set_points_smoothly(pts + [pts[0]])
+    oval = Ellipse(width=2.5, height=3.2, stroke_color=DIM, stroke_width=1.5)
+    head.scale(0.95).move_to(oval.get_center() + DOWN * 0.08)
+    return VGroup(oval, glow(head, color)).scale(scale)
+
+
+class BellmanOptimality(NarratedScene, MovingCameraScene):
+    """Dark-mode rebuild (owner's brief and storyboard, approved 2026-12-18). No burnt-in subtitles: the script goes
+    up as YouTube captions. Every narration line is unchanged from v3, so the cached audio and timing carry over."""
+
+    def construct(self):
+        self.camera.background_color = BG
+        want = os.environ.get("I074_SECTIONS", "1,2,3,4,5,6")
+        self.sections = {int(x) for x in want.split(",") if x.strip()}
+        self.tracker = Tracker()
+        frame = self.camera.frame
+        self.tracker.add_updater(lambda m: m.move_to(
+            frame.get_center() + (m.get_center() - frame.get_center()) * 0 +
+            np.array([-frame.width / 2 + 0.45 + m.width / 2, -frame.height / 2 + 0.38, 0])))
+        self.add(self.tracker)
+        self.dots = dot_grid().set_opacity(0)
+        self.add(self.dots)
+        for k, fn in enumerate([self.s1_setup], start=1):
+            if k in self.sections:
+                fn()
+
+    # ---------------- helpers ----------------
+    def say(self, text):
+        """Narration only (no subtitles): starts the line; animations that follow play under it."""
+        self.vo(text)
+
+    def rest(self):
+        return max(0.3, getattr(self, "_vo_end", 0) - self.renderer.time)
+
+    def fill(self, *anims, min_t=0.6, rate_func=smooth):
+        """Play anims over whatever is left of the current line (so nothing sits still)."""
+        self.play(*anims, run_time=max(min_t, self.rest() - 0.05), rate_func=rate_func)
+
+    def show_dots(self, on=True):
+        return self.dots.animate.set_opacity(1 if on else 0)
+
+    # ================= Section 1: Setup (0:00-1:29) =================
+    def s1_setup(self):
+        frame = self.camera.frame
+        self.play(self.tracker.set_active(0), run_time=0.01)
+        # 0:00 title
+        title = caps("The Principle of Optimality", 34, FG)
+        rule = Line(LEFT * 3.2, RIGHT * 3.2, color=GOLD, stroke_width=1.5).next_to(title, DOWN, buff=0.35)
+        self.say("Science Stories. The principle of optimality.")
+        self.play(Write(title, run_time=1.6, lag_ratio=0.08))
+        rule_g = glow(rule, GOLD)
+        self.play(Create(rule_g), run_time=0.8)
+        self.vo_wait()
+        self.play(FadeOut(title, shift=UP * 0.15), FadeOut(rule_g), run_time=0.6)
+
+        # 0:05 Bellman at RAND, a slow push-in
+        sil = line_silhouette(0.9).move_to(P(-3.6, 0.35))
+        who = VGroup(caps("Richard Bellman", 18, FG), caps("RAND · 1950", 13, ACT)).arrange(DOWN, buff=0.12) \
+            .next_to(sil, DOWN, buff=0.3)
+        stl = tag("silhouette stylised, not a likeness", 11).next_to(who, DOWN, buff=0.1)
+        self.say("In the autumn of 1950, a thirty-year-old mathematician named Richard Bellman was working at the "
+                 "RAND Corporation, a research centre for the US Air Force.")
+        self.play(Create(sil[0]), Create(sil[1], lag_ratio=0), run_time=1.6)
+        self.play(FadeIn(who, shift=UP * 0.1), FadeIn(stl), run_time=0.8)
+        self.fill(frame.animate.scale(0.9).move_to(P(-1.6, 0.2)), rate_func=linear)
+        self.vo_wait()
+        self.wait(1.0)                                    # the owner's break before the chess beat
+
+        # 0:17 chess: gain now, loss later
+        board = mini_board(P(2.6, 0.35), size=3.2)
+        s = 3.2 / 8
+        cpos = lambda r, c: P(2.6 + (c - 3.5) * s, 0.35 + (3.5 - r) * s)    # noqa: E731
+
+        def piece(r, c, letter, color):
+            ring = Circle(radius=0.15, stroke_color=color, stroke_width=2, fill_color=BG, fill_opacity=1) \
+                .move_to(cpos(r, c))
+            return VGroup(ring, Text(letter, font=SERIF, font_size=15, color=color).move_to(ring))
+        wq, bn = piece(5, 2, "Q", FG), piece(3, 2, "N", DIM)
+        wk, br = piece(7, 6, "K", FG), piece(1, 6, "R", CORAL)
+        ill = tag("illustration", 11).next_to(board, DOWN, buff=0.1)
+        self.say("Think of a game of chess. A move that wins a piece now can lose you the whole game ten moves "
+                 "later. Every choice changes the choices still to come.")
+        self.play(frame.animate.scale(1 / 0.9).move_to(ORIGIN),
+                  LaggedStart(*[FadeIn(q, scale=0.6) for q in sorted(board, key=lambda m: m.get_x() - m.get_y())],
+                              lag_ratio=0.015), run_time=1.6)
+        self.play(FadeIn(VGroup(wq, bn, wk, br)), FadeIn(ill), run_time=0.5)
+        flash = glow(Circle(radius=0.22, color=GOLD, stroke_width=2).move_to(cpos(3, 2)), GOLD)
+        self.play(wq.animate.move_to(cpos(3, 2)), FadeOut(bn), run_time=0.9)
+        self.play(FadeIn(flash, scale=1.4), rate_func=there_and_back, run_time=0.8)
+        self.remove(flash)
+        self.wait(max(0.3, self.rest() - 4.2))
+        trail = DashedLine(cpos(1, 6), cpos(7, 6), color=CORAL, stroke_width=2, dash_length=0.08)
+        self.play(Create(trail), br.animate.move_to(cpos(7, 6)), FadeOut(wk), run_time=1.1)
+        hit = glow(Square(s, color=CORAL, stroke_width=2.5).move_to(cpos(7, 6)), CORAL)
+        self.play(FadeIn(hit), FadeOut(trail), run_time=0.5)
+        self.fill(Indicate(hit, color=CORAL, scale_factor=1.15), rate_func=there_and_back)
+        self.vo_wait()
+
+        # 0:28-0:38 the board flows into a chain of decisions
+        xs = [-3.2, -1.6, 0.0, 1.6, 3.2]
+        ys = [1.2, 0.2, -0.8]
+        nodes = {(0, 1): P(xs[0], ys[1])}
+        for k in range(1, 5):
+            for r in range(3):
+                nodes[k, r] = P(xs[k], ys[r])
+        npos = list(nodes.values())
+        dots = VGroup(*[Dot(p, radius=0.07, color=ACT) for p in npos])
+        edges, emap = VGroup(), {}
+        for k in range(4):
+            for a_ in ([1] if k == 0 else [0, 1, 2]):
+                for b_ in range(3):
+                    e = Line(nodes[k, a_], nodes[k + 1, b_], color=DIM, stroke_width=1.5)
+                    emap[k, a_, b_] = e
+                    edges.add(e)
+        squares = list(board)
+        targets = [npos[i % len(npos)] for i in range(64)]
+        self.say("Bellman worked on problems like that.")
+        self.play(FadeOut(VGroup(wq, wk, br, hit, ill)), FadeOut(VGroup(sil, who, stl), shift=LEFT * 0.3),
+                  *[sq.animate.move_to(t).scale(0.25).set_fill(opacity=0) for sq, t in zip(squares, targets)],
+                  run_time=1.4)
+        self.play(FadeOut(board), FadeIn(dots), Create(edges, lag_ratio=0.02), run_time=0.9)
+        self.vo_wait()
+        pick = [1, 0, 2, 1, 1]
+        path = [emap[k, pick[k], pick[k + 1]] for k in range(4)]
+        gold_path = VGroup(*[glow(e.copy().set_stroke(GOLD, width=3), GOLD) for e in path])
+        self.say("They were chains of decisions, where each choice shapes the next one.")
+        for k, gp in enumerate(gold_path):
+            nxt = nodes[k + 1, pick[k + 1]]
+            self.play(Create(gp), Flash(nxt, color=GOLD, line_length=0.12, num_lines=8, flash_radius=0.16),
+                      run_time=max(0.5, (self.rest() - 0.2) / (4 - k)))
+        self.vo_wait()
+        stage = VGroup(*[caps(f"choice {k + 1}", 11, FAINT, spacing=0).move_to(P((xs[k] + xs[k + 1]) / 2, 1.75))
+                         for k in range(4)])
+        lab = caps("multistage", 20, GOLD).move_to(P(0, -1.9))
+        self.say("He called them multistage decision processes.")
+        self.play(LaggedStart(*[FadeIn(t, shift=DOWN * 0.1) for t in stage], lag_ratio=0.2), FadeIn(lab), run_time=1.2)
+        self.fill(*[Indicate(gp[-1], color=GOLD, scale_factor=1.0) for gp in gold_path], rate_func=there_and_back)
+        self.vo_wait()
+        q = MathTex(r"?", font_size=72, color=FG).move_to(P(0, -1.9))
+        self.say("His first task, he later wrote, was to find a name for them. And that was harder than it sounds.")
+        self.play(ReplacementTransform(lab, q), run_time=0.8)
+        self.fill(q.animate.scale(1.15).set_opacity(0.6), rate_func=there_and_back)
+        self.vo_wait()
+
+        # 0:45 the chain collapses into a small board glyph in the corner (it returns at 1:29)
+        glyph = mini_board(P(5.9, 3.0), size=0.7, opacity=0.6)
+        chain = VGroup(dots, edges, gold_path, stage, q)
+        self.play(ReplacementTransform(chain, glyph), run_time=1.0)
+        self.glyph = glyph
+
+        # 0:45-1:09 the name
+        research = caps("research", 40, CORAL).move_to(P(0, 1.3))
+        strike = Line(research.get_left() + LEFT * 0.15, research.get_right() + RIGHT * 0.15, color=CORAL,
+                      stroke_width=3)
+        wil = tag("as Bellman told it: the Secretary of Defense, Charles Wilson", 13, FAINT) \
+            .next_to(research, UP, buff=0.35)
+        self.say("In his telling, the Secretary of Defense, Charles Wilson, had a pathological fear and hatred of the "
+                 "word research.")
+        self.play(FadeIn(wil), run_time=0.6)
+        self.play(Write(research), run_time=1.2)
+        self.wait(max(0.3, self.rest() - 1.4))
+        strike_g = glow(strike, CORAL)
+        self.play(Create(strike_g), research.animate.set_opacity(0.35), run_time=0.8)
+        self.vo_wait()
+        prog = caps("programming", 44, ACT).move_to(P(0, -0.35))
+        prog_n = tag("in 1950: planning a schedule, not writing code", 13).next_to(prog, DOWN, buff=0.22)
+        self.say("He chose programming, which then meant planning, not writing code.")
+        self.play(AddTextLetterByLetter(prog, time_per_char=0.06), run_time=1.6)
+        self.play(FadeIn(prog_n, shift=UP * 0.05), run_time=0.5)
+        self.vo_wait()
+        dyn = caps("dynamic", 44, GOLD).next_to(prog, UP, buff=0.3)
+        self.say("And he added dynamic, because, he wrote, it's impossible to use the word dynamic in a pejorative "
+                 "sense.")
+        self.play(FadeOut(VGroup(research, wil, strike_g)), run_time=0.5)
+        self.play(FadeIn(dyn, shift=DOWN * 0.6), run_time=0.9, rate_func=rush_from)
+        self.fill(Indicate(dyn, color=GOLD, scale_factor=1.06), rate_func=there_and_back)
+        self.vo_wait()
+        dp = VGroup(dyn, prog)
+        src = tag("Bellman, Eye of the Hurricane (1984), p. 159", 12).next_to(prog_n, DOWN, buff=0.15)
+        self.say("It was, in his words, something not even a Congressman could object to.")
+        under = glow(Line(prog.get_left(), prog.get_right(), color=GOLD, stroke_width=2).next_to(prog, DOWN, 0.08),
+                     GOLD)
+        self.play(Create(under), FadeIn(src), run_time=1.0)
+        self.fill(dp.animate.scale(1.03), rate_func=there_and_back)
+        self.vo_wait()
+
+        # 1:09-1:29 the dates
+        tl = NumberLine(x_range=[1950, 1954, 1], length=8.4, color=DIM, include_numbers=False,
+                        stroke_width=1.5, tick_size=0.06).move_to(P(0, -0.6))
+        yrs = VGroup(*[MathTex(str(y), font_size=26, color=FAINT).next_to(tl.n2p(y), DOWN, buff=0.18)
+                       for y in range(1950, 1955)])
+        self.say("It's a good story. But the dates don't quite fit.")
+        self.play(FadeOut(VGroup(prog_n, src, under)), dp.animate.scale(0.45).move_to(P(0, 2.5)), run_time=0.9)
+        self.play(Create(tl), LaggedStart(*[FadeIn(y) for y in yrs], lag_ratio=0.15), run_time=1.2)
+        self.vo_wait()
+
+        def tick(year, color, text, up=True):
+            p = tl.n2p(year)
+            mark = glow(Line(p + DOWN * 0.12, p + UP * 0.12, color=color, stroke_width=3), color)
+            lab = caps(text, 12, color, spacing=0).next_to(p, UP if up else DOWN, buff=0.35 if up else 0.65)
+            return VGroup(mark, lab)
+        t1 = tick(1950.8, GOLD, "naming, as told")
+        t3 = tick(1953.08, CORAL, "Wilson in office", up=False)
+        t2 = tick(1952.6, GOLD, "first DP papers")
+        self.play(FadeIn(t1, shift=DOWN * 0.1), run_time=0.6)
+        self.say("Wilson only became Secretary of Defense in January 1953, and Bellman was already publishing on "
+                 "dynamic programming in 1952.")
+        self.play(FadeIn(t3, shift=UP * 0.1), run_time=0.8)
+        self.wait(max(0.3, self.rest() - 3.0))
+        self.play(FadeIn(t2, shift=DOWN * 0.1), run_time=0.8)
+        self.vo_wait()
+        self.say("So memory may have polished the story. What isn't in doubt is the idea behind the name.")
+        self.play(Indicate(t1, color=GOLD), Indicate(t2, color=GOLD), t3.animate.set_opacity(0.5), run_time=1.6)
+        self.fill(FadeOut(VGroup(tl, yrs, t1, t2, t3)), dp.animate.move_to(ORIGIN).scale(1.3))
+        self.vo_wait()
+        self.play(FadeOut(dp, scale=0.9), run_time=0.6)
