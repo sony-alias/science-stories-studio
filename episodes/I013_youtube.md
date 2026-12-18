@@ -1,0 +1,107 @@
+# I013 Theseus, the Mouse That Learned a Maze: YouTube details
+
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_theseus_mouse.mp4
+Thumbnail A: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_thumb.png
+Thumbnail B: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_thumb_b.png
+Length 8:06 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (52 of 52 lines, 141 WPM paced)
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_short.mp4 (0:40 · 1080×1920 · narration check passed, 6 of 6 lines)
+
+## Title (66 characters, the limit is 100)
+
+A Mouse Made of Wood Learned a Maze in 1950. Its Brain Was 75 Relays
+
+Shorter options:
+- Claude Shannon's Mouse That Learned a Maze
+- Theseus: The Mouse That Never Made the Same Mistake Twice
+
+## Description (copy everything between the lines)
+
+---
+In 1950, Claude Shannon, the Bell Labs mathematician who had founded information theory two years earlier, built a maze at home with his wife Betty. Its mouse, Theseus, was a block of wood with a magnet inside and copper-wire whiskers, pushed around by an electromagnet under the floor. On its first run it bumped into wall after wall. On its second, Bell Labs said, it went straight to the goal in twelve to fifteen seconds without a single false move. Its whole brain was about seventy-five relays.
+
+This video follows that story through the trick most of us learn as children, a hand on the wall, and why it walks in circles when the goal sits on an island. It also covers Shannon's own rules for exploring, the one arrow per square that the mouse remembers, why following those arrows can never go round in a circle, the "vicious circle" Shannon showed scientists in New York in March 1951 and the counter he built to break it, and the robot Micromouse contests that began in 1977.
+
+Try it yourself: draw a five by five maze on squared paper and put the goal on an island in the middle. Trace it first with one finger kept on the wall and watch it fail. Then play Shannon's rule with a pencil: keep one arrow in each square for the way you last left it, and on entering a square try that arrow turned a quarter turn counterclockwise, skipping the way you came. Count your moves on the first run, then follow the arrows on the second.
+
+Story after Jimmy Soni and Rob Goodman, A Mind at Play (2017). Sources: Claude Shannon, "Presentation of a Maze-Solving Machine", Transactions of the Eighth Conference on Cybernetics (1951); Time, "Science: Mouse with a Memory" (1952); MIT Technology Review, "Mighty Mouse" (2018); MIT Museum, "Claude Elwood Shannon with 'Theseus'"; IEEE Spectrum, "The Amazing Micromouse Contest" (2014); Wikipedia, "Macy conferences" and "Micromouse".
+
+The maze on screen is our own reconstruction running Shannon's rules exactly, not the layout in his film; the four-square loop, the relay patterns and the flood fill are illustrations, and the silhouettes are stylised, not likenesses.
+
+Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
+
+#robotics #claudeshannon #engineering #artificialintelligence
+---
+
+## Chapters (optional: paste at the end of the description if you want chapter markers)
+
+0:00 A mouse that learns
+1:14 Theseus and the thread
+1:33 The hand-on-the-wall trick
+2:21 Why it needs memory
+2:56 Shannon's rule on a tiny maze
+4:01 The way home
+5:03 The second run
+5:29 The vicious circle
+6:23 Theseus today and Micromouse
+7:22 Try it yourself
+7:54 The thread in the floor
+
+## Source links (for your records or a pinned comment; not in the description)
+
+- https://aitopics.org/download/classics:9CD65266
+- https://time.com/archive/6618783/science-mouse-with-a-memory
+- https://www.technologyreview.com/2018/12/19/138508/mighty-mouse/
+- https://mitmuseum.mit.edu/collections/object/GCP-00023020
+- https://cyberneticzoo.com/mazesolvers/1951-maze-solving-mouse-claude-shannon-american/
+- https://en.wikipedia.org/wiki/Macy_conferences
+- https://spectrum.ieee.org/the-amazing-micromouse-contest
+- https://en.wikipedia.org/wiki/Micromouse
+- https://www.thinkbrg.com/insights/publications/nervous-system-claude-shannons-magic-mouse/
+
+## Tags (about 360 characters, the limit is 500)
+
+Claude Shannon, Theseus, maze solving, maze-solving mouse, Bell Labs, relays, machine learning history, artificial intelligence history, Micromouse, wall follower, robotics, cybernetics, Macy conferences, Betty Shannon, A Mind at Play, engineering history, science story, how machines learn, maze algorithm, Manim
+
+## Settings
+
+- Category: Education
+- Language: English · Caption language: English
+- Audience: No, it's not made for kids
+- Altered or synthetic content: No. The narration is a synthetic voice, but it doesn't depict a real person saying something, and the visuals are animations, so YouTube's disclosure rule shouldn't apply. Check YouTube's current wording when you upload.
+- Subtitles: no burnt-in subtitles. Upload the narration in episodes/I013_script.md as closed captions (YouTube's auto-sync works on the plain text).
+- Playlist: Engineering (alongside I011 Shannon's Switches and I012 Inventing the Bit)
+- Licence: Standard YouTube Licence
+- End screen: link I012 Inventing the Bit as the next video
+- Thumbnails: A (I013_thumb.png, hook "One Arrow Per Square") and B (I013_thumb_b.png, hook "Second Run: No Mistakes"); the hook is the only variable. Template D (pure visual). Upload A first; use Test & Compare if available, or swap to B after 48 hours if A's click-through rate is under the channel median.
+
+## Pinned comment (optional)
+
+Draw a 5 × 5 maze with the goal on an island and try the hand-on-the-wall trick, then Shannon's one-arrow rule. How many moves did your first run take, and your second?
+
+## Short
+
+Upload the full video first, then the Short, so the Short can link to it.
+
+Title (44 characters): A Wooden Mouse That Learned a Maze in 1950
+
+Description (copy everything between the lines)
+
+---
+In 1950, Claude Shannon built a wooden mouse whose brain was about seventy-five relays under the floor. After one bumpy run, it went straight to the goal, with each square of the maze remembering just one thing. How can that be enough? The full story is in "A Mouse Made of Wood Learned a Maze in 1950" on the channel.
+
+Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
+
+#robotics #claudeshannon #engineering #shorts
+---
+
+Settings
+- Related video: A Mouse Made of Wood Learned a Maze in 1950 (the full video). This shows a link to it on the Short.
+- Category Education · not made for kids · same "altered or synthetic content" answer as the full video.
+- Thumbnail: pick the frame with the arrows and "one arrow per square" (around 0:15).
+
+Pinned comment: One arrow per square, and the mouse never takes a wrong turn on its second run. Why does that work? The full story is in "A Mouse Made of Wood Learned a Maze in 1950" on the channel.
+
+## Instagram Reel (the same Short file works)
+
+Caption: In 1950, Claude Shannon built a wooden mouse with a brain of about seventy-five relays. After one bumpy run, it found the goal without a single wrong turn. Full story on YouTube: Ideas, Figured Out.
+Hashtags: #robotics #claudeshannon #engineering #sciencehistory #ai
