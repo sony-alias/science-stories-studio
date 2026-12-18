@@ -191,6 +191,7 @@ PRONOUNCE = {
     "Lenstra": "lˈɛnstɹə",
 }
 TTS_PRONUNCIATION_MAP = PRONOUNCE   # NIGHTLY.md 4b name for the same map: spoken form only, captions keep the script
+LINE_SPEED = {}   # NIGHTLY.md 4b: a slower speed for single clips that scripts/audio_qa.py flags as rushed
 _kokoro = None
 
 # ---------- language: WOF_LANG=ml renders the Malayalam version ----------
@@ -410,11 +411,12 @@ def speak(text):
                       .replace("Γ", "gamma"))
     ph = _phonemes(clean)
     # keyed on the pronunciation, so fixing a word in PRONOUNCE regenerates just the lines that use it
-    key = hashlib.sha1(f"{VOICE}|{VOICE_SPEED}|{ph}".encode()).hexdigest()[:16]
+    sp = LINE_SPEED.get(text, VOICE_SPEED)
+    key = hashlib.sha1(f"{VOICE}|{sp}|{ph}".encode()).hexdigest()[:16]
     path = os.path.join(VO_CACHE, f"{key}.wav")
     if not os.path.exists(path):
         os.makedirs(VO_CACHE, exist_ok=True)
-        audio, sr = _tts().create(ph, voice=VOICE, speed=VOICE_SPEED, is_phonemes=True)
+        audio, sr = _tts().create(ph, voice=VOICE, speed=sp, is_phonemes=True)
         sf.write(path, audio, sr)
     info = sf.info(path)
     return path, info.frames / info.samplerate

@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import worlds_of_flow as wof  # noqa: E402
 from worlds_of_flow import *  # noqa: E402,F401,F403  palette, NarratedScene, helpers
 
-wof.VOICE_SPEED = 0.9          # owner's reviews: slower, clearer narration
+wof.VOICE_SPEED = 0.93         # NIGHTLY.md step 4b (owner, 2026-12-18): 0.93, paced with 0.35/0.75/1.2 s pauses
 
 PRONOUNCE.update({
     "Bellman's": "bˈɛlmənz",
@@ -37,7 +37,19 @@ PRONOUNCE.update({
     "Watkins": "wˈɑːtkɪnz",
     "A RAND colleague": "ɐ ɹˈænd kˈɑːliːɡ",
     "1940s": "nˈaɪntiːn fˈɔːɹɾiz",
+    # NIGHTLY.md 4b: break the long noun stack in the spoken form only (captions keep the plain spelling)
+    "reinforcement learning from human feedback": "ɹˌiːɪnfˈɔːɹsmənt lˈɜːnɪŋ, fɹʌm hjˈuːmən fˈiːdbæk",
     "you live it forwards": "juː lˈɪv ɪt fˈɔːɹwɚdz",   # 'live' is a heteronym (Style Notes)
+})
+
+# NIGHTLY.md 4b: clips scripts/audio_qa.py flagged as rushed (> 215 WPM speaking at 0.93), regenerated slower
+LINE_SPEED.update({
+    'To the left of the exit: two, plus one.': 0.85,
+    'So the middle room costs its own six, plus the smaller of eight and three.': 0.84,
+    'You never tried a single route. The best one simply fell out of the numbers.': 0.86,
+    'It ran faster than before, and it could pick itself up after a fall.': 0.85,
+    'And then the chatbots.': 0.85,
+    'Judge a step by where it leads.': 0.74,
 })
 
 # ---------------- the toy grid, and every number said about it ----------------
@@ -1609,6 +1621,16 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
     def show_dots(self, on=True):
         return self.dots.animate.set_opacity(1 if on else 0)
 
+    def beat(self):
+        """NIGHTLY.md 4b: 0.75 s after a rhetorical question or key reveal (0.35 s gap + 0.4 s)."""
+        self.vo_wait()
+        self.wait(0.4)
+
+    def section_pause(self):
+        """NIGHTLY.md 4b: 1.2 s at a section transition (0.35 s gap + 0.85 s)."""
+        self.vo_wait()
+        self.wait(0.85)
+
     # ================= Section 1: Setup (0:00-1:29) =================
     def s1_setup(self):
         frame = self.camera.frame
@@ -2079,7 +2101,7 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
         m12 = MathTex(r"-12", font_size=56, color=CORAL).move_to(P(3.2, 1.6))
         self.play(LaggedStart(*[FadeIn(c) for c in gs], lag_ratio=0.5), run_time=max(1.2, self.rest() - 1.0))
         self.play(FadeIn(m12, shift=LEFT * 0.2), run_time=0.6)
-        self.vo_wait()
+        self.beat()
         key = VGroup(MathTex(r"V", font_size=48, color=GOLD), tag("least health lost from this room to the exit",
                                                                      14, FG)).arrange(RIGHT, buff=0.25) \
             .move_to(P(3.0, 2.7))
@@ -2114,30 +2136,42 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
             arrows.add(ar)
             return FadeIn(ar)
 
-        self.say("Start in the exit. From here, there's nothing left to cross but the exit room itself. One.")
-        self.play(*show_sum(r"1"), Indicate(e3, color=EMER, scale_factor=1.0), run_time=0.9)
-        self.wait(max(0.3, self.rest() - 1.0))
-        drop(2, 2)
+        def answer(full, cell):
+            """NIGHTLY.md 4b: the answer of a spoken sum is its own line (said just before this), so the voice pauses
+            before it."""
+            self.play(*show_sum(full), run_time=0.5)
+            drop(*cell)
+            self.vo_wait()
+
+        self.say("Start in the exit. From here, there's nothing left to cross but the exit room itself.")
+        self.fill(Indicate(e3, color=EMER, scale_factor=1.0))
         self.vo_wait()
-        self.say("The room above it has only one door left, down into the exit. Seven, plus one. Eight.")
+        self.say("One.")
+        answer(r"1", (2, 2))
+        self.say("The room above it has only one door left, down into the exit. Seven, plus one.")
         self.play(door((1, 2), (2, 2)), run_time=0.7)
-        self.wait(max(0.3, self.rest() - 2.6))
-        self.play(*show_sum(r"7 + 1 = 8"), run_time=0.8)
-        drop(1, 2)
+        self.wait(max(0.3, self.rest() - 1.6))
+        self.play(*show_sum(r"7 + 1"), run_time=0.7)
         self.vo_wait()
-        self.say("To the left of the exit: two, plus one. Three. And beyond it: one, plus three. Four.")
-        self.play(door((2, 1), (2, 2)), *show_sum(r"2 + 1 = 3"), run_time=0.8)
-        drop(2, 1)
-        self.wait(max(0.3, self.rest() - 2.5))
-        self.play(door((2, 0), (2, 1)), *show_sum(r"1 + 3 = 4"), run_time=0.8)
-        drop(2, 0)
+        self.say("Eight.")
+        answer(r"7 + 1 = 8", (1, 2))
+        self.say("To the left of the exit: two, plus one.")
+        self.play(door((2, 1), (2, 2)), *show_sum(r"2 + 1"), run_time=0.8)
         self.vo_wait()
-        self.say("The top right room can only go down: one, plus eight. Nine.")
+        self.say("Three.")
+        answer(r"2 + 1 = 3", (2, 1))
+        self.say("And beyond it: one, plus three.")
+        self.play(door((2, 0), (2, 1)), *show_sum(r"1 + 3"), run_time=0.8)
+        self.vo_wait()
+        self.say("Four.")
+        answer(r"1 + 3 = 4", (2, 0))
+        self.say("The top right room can only go down: one, plus eight.")
         self.play(door((0, 2), (1, 2)), run_time=0.7)
-        self.wait(max(0.3, self.rest() - 2.0))
-        self.play(*show_sum(r"1 + 8 = 9"), run_time=0.7)
-        drop(0, 2)
+        self.wait(max(0.3, self.rest() - 1.4))
+        self.play(*show_sum(r"1 + 8"), run_time=0.7)
         self.vo_wait()
+        self.say("Nine.")
+        answer(r"1 + 8 = 9", (0, 2))
         mid = glow(g3.cells[1, 1].copy().set_fill(opacity=0).set_stroke(GOLD, width=3), GOLD).set_z_index(6)
         d1 = glow(Arrow(g3.pos(1, 1), g3.pos(1, 2), buff=0.4, color=ACT, stroke_width=3,
                         max_tip_length_to_length_ratio=0.25), ACT).set_z_index(6)
@@ -2157,40 +2191,40 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
         self.fill(Indicate(VGroup(g3.vals[1, 2], g3.vals[2, 1]), color=GOLD, scale_factor=1.2),
                   rate_func=there_and_back)
         self.play(beyond.animate.set_opacity(1), run_time=0.3)
+        self.beat()
+        self.say("So the middle room costs its own six, plus the smaller of eight and three.")
+        self.fill(*show_sum(r"6 + \min(8,\ 3)"))
         self.vo_wait()
-        self.say("So the middle room costs its own six, plus the smaller of eight and three. Nine.")
-        self.play(*show_sum(r"6 + \min(8,\ 3) = 9"), run_time=1.0)
-        self.wait(max(0.3, self.rest() - 1.0))
-        drop(1, 1)
-        self.vo_wait()
+        self.say("Nine.")
+        answer(r"6 + \min(8,\ 3) = 9", (1, 1))
         rule = MathTex(r"V", r"=", r"c", r"+", r"\min(V_{\rightarrow},\ V_{\downarrow})", font_size=50, color=GOLD) \
             .move_to(P(3.0, 1.55))
         rule_g = glow(SurroundingRectangle(rule, color=GOLD, buff=0.2, corner_radius=0.08, stroke_width=1.5), GOLD)
         self.say("That's the whole rule. Your own cost, plus the smaller gold number through the next door.")
         self.play(FadeOut(VGroup(mid, d1, d2)), Write(rule), run_time=1.4)
         self.fill(Create(rule_g))
+        self.beat()
+        self.say("The room on the left: three, plus the smaller of nine and four.")
+        self.fill(*show_sum(r"3 + \min(9,\ 4)"))
         self.vo_wait()
-        self.say("The room on the left: three, plus the smaller of nine and four. Seven.")
-        self.play(*show_sum(r"3 + \min(9,\ 4) = 7"), run_time=0.9)
-        self.wait(max(0.3, self.rest() - 1.0))
-        drop(1, 0)
+        self.say("Seven.")
+        answer(r"3 + \min(9,\ 4) = 7", (1, 0))
+        self.say("The room at the top: one, plus the smaller of nine and nine.")
+        self.fill(*show_sum(r"1 + \min(9,\ 9)"))
         self.vo_wait()
-        self.say("The room at the top: one, plus the smaller of nine and nine. Ten.")
-        self.play(*show_sum(r"1 + \min(9,\ 9) = 10"), run_time=0.9)
-        self.wait(max(0.3, self.rest() - 1.0))
-        drop(0, 1)
+        self.say("Ten.")
+        answer(r"1 + \min(9,\ 9) = 10", (0, 1))
+        self.say("And the entrance: two, plus the smaller of ten and seven.")
+        self.fill(*show_sum(r"2 + \min(10,\ 7)"))
         self.vo_wait()
-        self.say("And the entrance: two, plus the smaller of ten and seven. Nine.")
-        self.play(*show_sum(r"2 + \min(10,\ 7) = 9"), run_time=0.9)
-        self.wait(max(0.3, self.rest() - 1.0))
-        drop(0, 0)
-        self.vo_wait()
+        self.say("Nine.")
+        answer(r"2 + \min(10,\ 7) = 9", (0, 0))
         r0 = glow(Circle(radius=0.55, color=GOLD, stroke_width=3).move_to(g3.pos(0, 0)), GOLD).set_z_index(7)
         nine = MathTex(r"-9", font_size=56, color=GOLD).move_to(P(3.0, 0.3))
         self.say("So the best you can possibly do is lose nine. Greedy lost twelve.")
         self.play(FadeIn(r0, scale=1.3), FadeOut(ssum[0]), FadeIn(nine), run_time=0.9)
         self.fill(m12.animate.set_opacity(1).scale(1.3), rate_func=there_and_back)
-        self.vo_wait()
+        self.beat()
         bsh = VGroup(*[g3.cells[p].copy().set_fill(GOLD, opacity=0.2).set_stroke(GOLD, width=3).set_z_index(1)
                        for p in BEST3])
         self.say("To find the route itself, walk forwards, always through the door to the smaller gold number.")
@@ -2729,7 +2763,7 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
                  "time, but often.")
         self.play(FadeIn(cube, scale=0.5), FadeIn(rl2), run_time=0.9)
         self.fill(Rotate(cube, PI, rate_func=smooth))
-        self.vo_wait()
+        self.section_pause()
         robots = VGroup(dog, floor, rl1, cube, rl2)
 
         # language models
@@ -2741,9 +2775,11 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
                                 stroke_width=2.5, fill_color=BG, fill_opacity=1)).move_to(P(4.3, 0.75))
         lm1 = VGroup(caps("language models", 14, VIOLET), caps("RLHF · 2022", 11, FAINT)).arrange(DOWN, buff=0.08) \
             .move_to(P(4.3, -0.4))
-        self.say("And then the chatbots. In 2022, OpenAI described a method called reinforcement learning from human "
-                 "feedback.")
-        self.play(robots.animate.set_opacity(0.4), Create(bubble), FadeIn(lm1), run_time=1.4)
+        self.say("And then the chatbots.")
+        self.play(robots.animate.set_opacity(0.4), Create(bubble), run_time=max(1.0, self.rest() - 0.1))
+        self.beat()
+        self.say("In 2022, OpenAI described a method called reinforcement learning from human feedback.")
+        self.play(FadeIn(lm1), run_time=0.9)
         self.fill(Indicate(bubble, color=VIOLET, scale_factor=1.06), rate_func=there_and_back)
         self.vo_wait()
         boxes = VGroup(*[VGroup(RoundedRectangle(corner_radius=0.08, width=1.5, height=0.5, stroke_color=c,
@@ -2776,15 +2812,18 @@ class BellmanOptimality(NarratedScene, MovingCameraScene):
         self.play(GrowFromEdge(bars[1], DOWN), FadeIn(bl[1]), run_time=0.8)
         self.play(GrowFromEdge(bars[0], DOWN), FadeIn(bl[0]), run_time=0.8)
         self.fill(FadeIn(pref, shift=DOWN * 0.1))
-        self.vo_wait()
+        self.beat()
         hair = VGroup(*[DashedLine(eq.get_bottom(), m.get_top(), color=GOLD, stroke_width=1, dash_length=0.06)
                         for m in (go, dog, bubble)])
         self.say("That method is a distant relative of Bellman's equation, not a copy of it. But it grows from the "
-                 "same root. Judge a step by where it leads.")
+                 "same root.")
         self.play(games.animate.set_opacity(1), robots.animate.set_opacity(1), FadeOut(VGroup(bars, bl, pref)),
                   run_time=0.8)
-        self.fill(Create(hair, lag_ratio=0.3), Indicate(eq, color=GOLD, scale_factor=1.06))
-        self.vo_wait()
+        self.fill(Create(hair, lag_ratio=0.3))
+        self.beat()
+        self.say("Judge a step by where it leads.")
+        self.fill(Indicate(eq, color=GOLD, scale_factor=1.06))
+        self.section_pause()
         self.play(FadeOut(VGroup(games, robots, bubble, lm1, boxes, arr, hair, eq)), run_time=1.0)
 
         # 11:40 try it yourself
