@@ -22,7 +22,7 @@ import re
 #   (or point the KOKORO_DIR environment variable at them).
 # Set NARRATE = False to render silent versions with the original timing.
 NARRATE = True
-VOICE, VOICE_LANG, VOICE_SPEED = "af_heart", "en-us", 0.95
+VOICE, VOICE_LANG, VOICE_SPEED = "af_heart", "en-us", 0.93   # NIGHTLY.md 4b: 0.93, never 1.0
 _HERE = os.path.dirname(os.path.abspath(__file__))
 KOKORO_DIR = os.environ.get("KOKORO_DIR") or next(
     (d for d in (os.path.join(_HERE, "kokoro"), os.path.join(_HERE, "..", "kokoro")) if os.path.isdir(d)),
@@ -190,6 +190,7 @@ PRONOUNCE = {
     "Leyland": "lˈeɪlənd",
     "Lenstra": "lˈɛnstɹə",
 }
+TTS_PRONUNCIATION_MAP = PRONOUNCE   # NIGHTLY.md 4b name for the same map: spoken form only, captions keep the script
 _kokoro = None
 
 # ---------- language: WOF_LANG=ml renders the Malayalam version ----------

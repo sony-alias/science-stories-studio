@@ -8,7 +8,8 @@ Give SceneName when the file holds more than one narrated scene (for example the
 It collects the text of every line(...), say(...) and self.vo(...) call in the episode file, finds each line's
 cached Kokoro audio, and locates it in the video's soundtrack by cross-correlation. It fails (exit 1) when a line
 is missing or out of order, or when the soundtrack is much shorter than the picture. It also lists every silence
-longer than 3 seconds so they can be looked at.
+longer than 3 seconds so they can be looked at, and the paced rate in words per minute over the whole narration,
+pauses included (NIGHTLY.md step 4b: 135-145 WPM).
 """
 import ast
 import os
@@ -59,6 +60,8 @@ def main(ep, video, scene=None):
                                  "stream=duration", "-of", "csv=p=0", video], capture_output=True, text=True)
                  .stdout.strip())
     bad, last = [], -1.0
+    from worlds_of_flow import strip_pauses
+    first_t, end_t, n_words = None, 0.0, 0
     for ln, text in episode_lines(ep, scene):
         path, dur = speak(text)
         a, sr = sf.read(path)
@@ -77,6 +80,9 @@ def main(ep, video, scene=None):
             bad.append((ln, text, f"match {score:.2f} at {t0:.1f}s"))
         else:
             last = t0
+            first_t = t0 if first_t is None else first_t
+            end_t = t0 + dur
+            n_words += len(strip_pauses(text).split())
     # silences longer than 3 s
     fr = SR // 10
     rms = np.array([np.sqrt(np.mean(raw[i:i + fr] ** 2)) for i in range(0, len(raw) - fr, fr)])
@@ -90,6 +96,10 @@ def main(ep, video, scene=None):
                 print(f"note: {run * 0.1:.1f}s of silence from {(k - run) * 0.1:.1f}s")
             run = 0
     adur = len(raw) / SR
+    if first_t is not None and end_t > first_t:
+        wpm = 60 * n_words / (end_t - first_t)
+        print(f"paced rate {wpm:.0f} WPM over the narration, pauses included (NIGHTLY.md 4b target 135-145)"
+              + ("" if 135 <= wpm <= 145 else "  <- outside target"))
     print(f"soundtrack {adur:.1f}s, picture {vdur:.1f}s")
     if adur < vdur - 15:
         bad.append((0, "", f"soundtrack ends {vdur - adur:.1f}s before the picture"))

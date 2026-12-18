@@ -38,6 +38,36 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 - Spoken English, short sentences, no jargon without a picture. One idea per line of narration.
 - Save the script as `episodes/<IdeaID>_script.md` with the sources at the end.
 
+## 4b. Narration pacing and pronunciation QA (mandatory, before any Manim render)
+
+1. **Base speed.** Generate Kokoro narration at `speed=0.93`, never `1.0`, for a calm, 3Blue1Brown-style cadence: set
+   `wof.VOICE_SPEED = 0.93` in the episode file (the kit default). Kokoro speaks about 200–205 words per minute
+   *while speaking* at this speed, so the **135–145 WPM target is the paced rate over the whole narration, pauses
+   included**, and the silence padding below is what brings it there.
+2. **Silence padding.**
+   - The kit already leaves `0.35 s` after every line (`NarratedScene.VO_GAP`): that is the standard sentence gap.
+   - After a rhetorical question or a key reveal, `0.75 s` in all: `self.vo_wait()` then `self.wait(0.4)`.
+   - At a section transition, `1.2 s` in all: `self.vo_wait()` then `self.wait(0.85)`.
+   - For a spoken sum, pause before the answer by giving the answer its own line ("Seven, plus one." / "Eight."),
+     never a `[pause]` marker inside a sentence (Style Notes: the fragments are synthesised separately and the
+     joins sound off).
+3. **Pronunciation pass.** Before generating audio, scan the script for foreign names, acronyms and noun stacks of four
+   or more words ("reinforcement learning from human feedback").
+   - Map tricky terms through the kit's pronunciation map, `TTS_PRONUNCIATION_MAP` (the same dict as `PRONOUNCE`),
+     as whole phrases with IPA. This changes only what the voice says: the script, the YouTube captions and any
+     on-screen text keep the original spelling.
+   - Break a long noun stack with a subtle comma in the spoken form only, by mapping the whole phrase in
+     `TTS_PRONUNCIATION_MAP` with a comma between words in its IPA (never inside one word or name).
+4. **Pre-render audio QA.** Generate all the clips first and check them before rendering any video:
+   `python3 scripts/audio_qa.py episodes/<file>.py <Scene>` (and again for the Short's scene). It:
+   - flags any clip speaking faster than 215 WPM (rushed even for speed 0.93) and prints the episode's rates;
+   - transcribes every clip when faster-whisper (or whisper) and its model are available, and lists the words the
+     transcript is missing: regenerate any clip where a technical term or proper noun is misheard or slurred (fix it
+     in `TTS_PRONUNCIATION_MAP` or reword), and run the check again until it passes.
+   If transcription is off (the model can't be downloaded here), listen-for words go in Self-check notes instead.
+   After the final render, `scripts/check_narration.py` prints the real paced rate: if it is outside 135–145 WPM,
+   adjust the pauses and render again. Write both rates in Self-check notes.
+
 ## 5. Build the scenes
 
 - Create `episodes/<IdeaID>_<short_name>.py` from `episodes/TEMPLATE.py`. Use the kit's look
@@ -69,6 +99,7 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
      checker's output in Self-check notes, and set the Idea back to *Queued* with a note.
    - Look at every `note: ... of silence` line too. A pause longer than about 3 seconds should be deliberate.
    - Keep the times it prints: they are the chapter times for step 8.
+   - Check the paced rate it prints against step 4b (135–145 WPM, pauses included).
 4. Make a thumbnail still (`out/<IdeaID>_thumb.png`) from the strongest frame.
 5. **Make the Short.** Every episode gets a vertical Short that sends viewers to the full video.
    - Script, 35 to 60 seconds (about 90 to 150 words): the person and the puzzle in the first sentence, the one
@@ -135,7 +166,7 @@ include the suggested title in the final message.
 ## 10. Log it
 
 Append one row to **Log**: Date (today, IST), Idea ID, leave Title (it is a formula), Status
-*Draft ready* (or *Failed check* if the video could not pass step 6 or the narration check in step 7),
+*Draft ready* (or *Failed check* if the video could not pass step 4b, step 6 or the narration check in step 7),
 Length (m:ss), Video link, Script link (the file on GitHub), Sources (URLs separated by new lines), Self-check
 notes (what was checked, the narration check result such as "28 of 28 lines present", anything still
 doubtful), leave the review columns empty, Run notes (decisions taken, problems hit), YouTube details (the
