@@ -1,4 +1,28 @@
-# I074 The Principle of Optimality: how Richard Bellman learned to plan backwards (v3)
+# I074 The Principle of Optimality: how Richard Bellman learned to plan backwards (dark-mode rebuild)
+
+Dark-mode rebuild, 2026-12-18, after the owner's brief and approved storyboard. The film is pure black, with a faint
+dot grid and simulated glow. Colours keep one meaning throughout:
+- gold: Bellman values and the optimal route
+- coral: greedy traps and warnings
+- emerald: the exit and the goal
+- violet: dimensionality and AI
+- ice blue: active structure
+
+A six-node chapter tracker sits bottom-left. There are no burnt-in subtitles, so the narration below goes up as YouTube
+captions. The shots flow into each other:
+- the chess board morphs into the 5x5 dungeon
+- all 70 routes flash, then the frame zooms out to 10x10 and 20x20
+- the maze folds into the 3x3 dungeon, which grows into the 5x5 sweep
+- the hourglass and the 400-dot clock appear side by side
+- an isometric extrusion shows potions (250) and keys (2,500), then tiles out to 2.5x10^11
+- the dungeon cells become towns and then routers
+- the dark 3x3 rooms are explored by a violet agent
+
+Narration is the v3 audio unchanged, except:
+- "Science Stories." is dropped from the opening line
+- "red number(s)" becomes "gold number(s)" (or just "numbers" for the potion/key tables) to match the new palette
+The paper-style v3 scene is kept in the file as `BellmanOptimalityPaper` (with `BellmanShortPaper`, `BellmanThumbPaper`).
+
 
 v3 after the owner's review on 2026-12-18: a real pause between the RAND line and the chess beat; 'Bellman worked on problems like that' split into three lines; 'So the greedy plan fails.' / 'And trying every route is hopeless.' / a pause / 'Is there a third way?'; 'That room is the exit.' (not a bare 'The exit.'); no question at 'To find the route itself'; 'Even doing one sum every second'; keys explained ('keys for locked doors, anywhere from none to nine ... ten red numbers, one for each count of keys'); road numbers set off their lines; a pause before 'Here's the question'; the 'next in this series' teaser removed.
 
@@ -23,7 +47,7 @@ The learning illustration (guesses after 1, 4 and 40 runs) is simulated in the f
 
 ## Narration
 
-1. Science Stories. The principle of optimality.
+1. The principle of optimality.
 2. In the autumn of 1950, a thirty-year-old mathematician named Richard Bellman was working at the RAND Corporation, a research centre for the US Air Force.
 3. Think of a game of chess. A move that wins a piece now can lose you the whole game ten moves later. Every choice changes the choices still to come.
 4. Bellman worked on problems like that.
@@ -64,20 +88,20 @@ The learning illustration (guesses after 1, 4 and 40 runs) is simulated in the f
 39. Many people find it easier to trace one from the exit, back to the start.
 40. Bellman turned that trick into mathematics. Let's try it on a smaller dungeon first.
 41. Nine rooms. The greedy plan here goes right, right, and then has to walk into the seven. It loses twelve.
-42. Now let's do it Bellman's way. In each room, we'll write one red number: the least health you can possibly lose from that room to the exit.
+42. Now let's do it Bellman's way. In each room, we'll write one gold number: the least health you can possibly lose from that room to the exit.
 43. Start in the exit. From here, there's nothing left to cross but the exit room itself. One.
 44. The room above it has only one door left, down into the exit. Seven, plus one. Eight.
 45. To the left of the exit: two, plus one. Three. And beyond it: one, plus three. Four.
 46. The top right room can only go down: one, plus eight. Nine.
 47. Now the middle room. This is the interesting one, because it has two doors. To the right, a room worth eight. Below, a room worth three.
-48. We don't need to know anything beyond those two rooms. Their red numbers already hold the best of everything that comes after.
+48. We don't need to know anything beyond those two rooms. Their gold numbers already hold the best of everything that comes after.
 49. So the middle room costs its own six, plus the smaller of eight and three. Nine.
-50. That's the whole rule. Your own cost, plus the smaller red number through the next door.
+50. That's the whole rule. Your own cost, plus the smaller gold number through the next door.
 51. The room on the left: three, plus the smaller of nine and four. Seven.
 52. The room at the top: one, plus the smaller of nine and nine. Ten.
 53. And the entrance: two, plus the smaller of ten and seven. Nine.
 54. So the best you can possibly do is lose nine. Greedy lost twelve.
-55. To find the route itself, walk forwards, always through the door to the smaller red number.
+55. To find the route itself, walk forwards, always through the door to the smaller gold number.
 56. You never tried a single route. The best one simply fell out of the numbers.
 57. Now the same rule, on the big dungeon. We sweep backwards from the exit, one diagonal at a time.
 58. At the entrance, the number is eighteen. Greedy lost thirty-one. The best route loses only eighteen.
@@ -102,9 +126,9 @@ The learning illustration (guesses after 1, 4 and 40 runs) is simulated in the f
 77. Bellman's step was to turn reasoning like this into one general method, for any chain of decisions.
 78. But there's a catch.
 79. The principle only works if the room you're in tells you everything that matters for the rest of the journey.
-80. Say you also carry healing potions. Now the best plan depends on how many you have left, so every room needs ten red numbers, one for each count. Two hundred and fifty in all.
-81. Now say you also carry keys for locked doors, anywhere from none to nine. Every count of potions now needs ten red numbers, one for each count of keys. That's two and a half thousand.
-82. Each new thing to track multiplies the table. Track ten such things, and you need two hundred and fifty billion red numbers.
+80. Say you also carry healing potions. Now the best plan depends on how many you have left, so every room needs ten numbers, one for each count. Two hundred and fifty in all.
+81. Now say you also carry keys for locked doors, anywhere from none to nine. Every count of potions now needs ten numbers, one for each count of keys. That's two and a half thousand.
+82. Each new thing to track multiplies the table. Track ten such things, and you need two hundred and fifty billion numbers.
 83. Bellman gave this problem a name. He called it the curse of dimensionality.
 84. Even so, that chain of small decisions shows up everywhere today.
 85. Start with a problem Bellman wrote about himself, in 1958. Here are some towns, joined by roads. Each number is how many minutes a road takes.
@@ -119,10 +143,10 @@ The learning illustration (guesses after 1, 4 and 40 runs) is simulated in the f
 94. In our dungeon, we knew every room's cost before we started.
 95. Now imagine you don't. The rooms are dark, and the only way to learn what's in them is to walk in.
 96. That's the world of reinforcement learning. A program learns by trial and reward.
-97. It keeps a guess for every room's red number. At first, the guesses are just zeros.
+97. It keeps a guess for every room's gold number. At first, the guesses are just zeros.
 98. After each step, it checks its guess against Bellman's rule: the cost it just paid, plus its guess for the best room beyond.
 99. If the two disagree, it nudges the guess. Run after run, the guesses improve.
-100. After enough runs, they settle on the true values, the same red numbers we worked out by hand.
+100. After enough runs, they settle on the true values, the same gold numbers we worked out by hand.
 101. One of the best-known versions, called Q-learning, was introduced by Chris Watkins in 1989. At its core is a Bellman equation.
 102. Games came first. In 2017, DeepMind's Go program, AlphaGo Zero, learned to play by reinforcement learning, without studying a single human game.
 103. Then robots. In 2019, researchers trained a four-legged robot called ANYmal in a simulation, then moved what it learned onto the real machine.
@@ -134,7 +158,7 @@ The learning illustration (guesses after 1, 4 and 40 runs) is simulated in the f
 109. In their tests, people preferred the tuned model's answers to those of the original GPT-3, even though the tuned model was a hundred times smaller.
 110. That method is a distant relative of Bellman's equation, not a copy of it. But it grows from the same root. Judge a step by where it leads.
 111. Try it yourself. Draw a five by five dungeon on paper, and roll a die to put a cost in every room.
-112. Starting from the exit, write in each room's red number, working backwards.
+112. Starting from the exit, write in each room's gold number, working backwards.
 113. Then ask a friend to cross it by being greedy, and compare how much health you each lose.
 114. Bellman's lesson fits in one line. To plan the journey, start from where you want to end up.
 
