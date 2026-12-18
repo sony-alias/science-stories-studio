@@ -12,7 +12,8 @@ Usage:  python3 scripts/audio_qa.py episodes/<file>.py [SceneName] [--lint-only]
        self.remove / self.hold / self.move_camera ..., a helper defined in the same method, or animations passed in
        the same call, as in line("...", FadeIn(x))),
    and WARNS (no failure) on a heteronym (read, live, lead, wind, tear, close, present) with no map entry giving it
-   context, and on a call over 45 words.
+   context, on a call over 45 words, and on any beat or self.cue() that gets a per-line speed (LINE_SPEED) away from
+   the scene's VOICE_SPEED (SCRIPT_STYLE.md: one speed per episode; use self.wait() for breathing room).
    Overrides go in the episode:  PRONOUNCE.update({"Bellman": "Bellman", "RAND": "Rand", "Bellman's": "bˈɛlmənz"})
    -- IPA, or a plain respelling; mapping a name to itself records that it was listened to and is said right.
    Proper nouns are capitalised words inside a sentence, plus sentence-initial words that are rare as ordinary
@@ -77,6 +78,16 @@ def _name(call):
 def _is_narration(call):
     return (_name(call) in NARRATION and call.args and isinstance(call.args[0], ast.Constant)
             and isinstance(call.args[0].value, str))
+
+
+def cue_texts(path, scene=None):
+    """[(lineno, text)] for self.cue("...") calls with a literal string (the cue is timed at the beat's speed)."""
+    tree = ast.parse(open(path, encoding="utf-8").read())
+    if scene:
+        tree = next((c for c in ast.walk(tree) if isinstance(c, ast.ClassDef) and c.name == scene), tree)
+    return sorted((n.lineno, n.args[0].value) for n in ast.walk(tree)
+                  if isinstance(n, ast.Call) and _name(n) == "cue" and n.args and isinstance(n.args[0], ast.Constant)
+                  and isinstance(n.args[0].value, str))
 
 
 def narration_calls(path, scene=None):
@@ -229,6 +240,10 @@ def main(ep, scene=None, lint_only=False):
     n_fail = n_warn = 0
     for ln, text, has_cue in calls:
         fails, warns = lint(text, wof.TTS_PRONUNCIATION_MAP, zipf)
+        sp = wof.LINE_SPEED.get(text)
+        if sp is not None and abs(sp - wof.VOICE_SPEED) > 1e-9:
+            warns.append(f"per-line speed {sp} overrides the scene's VOICE_SPEED {wof.VOICE_SPEED} (keep one speed; "
+                         "use self.wait() for room)")
         if not has_cue:
             fails.append("no visual state change after this beat")
         n_fail += bool(fails)
@@ -240,6 +255,11 @@ def main(ep, scene=None, lint_only=False):
                 print(f"      x {f}")
             for w in warns:
                 print(f"      ! {w}")
+    for ln, text in cue_texts(ep, scene):
+        sp = wof.LINE_SPEED.get(text)
+        if sp is not None and abs(sp - wof.VOICE_SPEED) > 1e-9:
+            n_warn += 1
+            print(f"warn line {ln}: cue {text[:72]}\n      ! per-line speed {sp} overrides VOICE_SPEED {wof.VOICE_SPEED}")
     print(f"lint: {n_fail} failing call(s), {n_warn} with warnings, {len(calls) - n_fail} passing")
     if lint_only:
         return 1 if n_fail else 0

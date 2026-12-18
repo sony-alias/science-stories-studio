@@ -53,6 +53,12 @@ where they are more specific.
   (IPA or a plain respelling such as `"RAND": "Rand"`; map a name to itself once you've listened and it's right).
   Give heteronyms (read, live, lead, wind, tear, close, present) disambiguating context in the map.
 - **Keep blocks listenable.** Over 45 words in one call is too long to follow; split at a natural turn.
+- **One speed for the whole episode.** Set a single global `VOICE_SPEED` (0.93, NIGHTLY.md 4b) and leave it there:
+  no per-line `LINE_SPEED` overrides, and no slower multiplier for rhetorical questions or reveals. A different speed
+  on one line changes the voice's timbre and makes the edit audible. Breathing room comes from silence instead:
+  `self.wait(0.5)`–`self.wait(0.75)` between normal-speed beats, longer only at section turns. If
+  `scripts/audio_qa.py` flags a clip as rushed, reword or regroup it (a short line on its own rushes; fold it into
+  its sentence) rather than slowing it. `audio_qa.py` warns on any per-line override it finds.
 
 ## 4. Before / after
 
