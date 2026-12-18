@@ -1,9 +1,10 @@
-# I074 The Principle of Optimality: YouTube details (v3)
+# I074 The Principle of Optimality: YouTube details (dark-mode rebuild)
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v3/I074_bellman_optimality_v3.mp4 (v3 after the owner's review on 2026-12-18: cadence fixes, keys explained, road numbers off the lines, no teaser; v2 on video/I074-20261218-v2, v1 on video/I074-20261211)
-Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v2/I074_thumb_v2.png (channel style: left, the dungeon with the greedy route (−31 health), a red arrow, the same dungeon with every red number filled in backwards from the exit and the best route shaded (−18); right, "Bellman's Backwards Plan", hook "31 → 18", three italic lines)
-Length 12:10 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (114 of 114 lines)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-v2/I074_short_v2.mp4 (0:42 · 1080×1920 · narration check passed, 8 of 8 lines)
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-dark/I074_bellman_optimality_dark.mp4 (dark-mode rebuild, 2026-12-18; paper-style v3 on video/I074-20261218-v3)
+Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-dark/I074_thumb_dark.png (dark: the dungeon's greedy route in coral (-31) and the gold values swept back from the emerald exit with the best route (-18), a gold arrow running round from the exit to the entrance; "Bellman's Backwards Plan", "start at the exit", "the idea behind today's AI")
+Length 11:57 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (114 of 114 lines) · no burnt-in subtitles: upload the narration in episodes/I074_script.md as captions
+Short: https://github.com/sony-alias/science-stories-studio/blob/video/I074-20261218-dark/I074_short_dark.mp4 (0:41 · 1080×1920 · dark, no burnt-in subtitles · narration check passed, 8 of 8 lines)
+
 
 ## Title (61 characters, the limit is 100; curiosity-led, per the 2026-12-17 Style Notes lesson)
 
@@ -26,7 +27,7 @@ Try it yourself: draw a 5 by 5 dungeon on paper and roll a die to put a cost in 
 
 Story after Richard Bellman, Eye of the Hurricane: An Autobiography (1984). Sources: Stuart Dreyfus, "Richard Bellman on the birth of dynamic programming", Operations Research (2002); J. J. O'Connor and E. F. Robertson, "Richard Ernest Bellman", MacTutor History of Mathematics; INFORMS, "Richard E. Bellman" biographical profile; US Department of Defense Historical Office, "Charles E. Wilson"; John Rust, "Has dynamic programming improved decision making?" (2018); Pierre Massé, "Application des probabilités en chaîne à l'hydrologie statistique et au jeu des réservoirs" (1944); B. F. Lamond and A. Boukhtouta, "Water Reservoir Applications of Markov Decision Processes", Handbook of Markov Decision Processes; J. Hwangbo et al., "Learning agile and dynamic motor skills for legged robots", Science Robotics (2019); OpenAI, "Solving Rubik's Cube with a robot hand" (2019); L. Ouyang et al., "Training language models to follow instructions with human feedback" (2022); Wikipedia, "Richard E. Bellman", "Bellman equation", "Bellman–Ford algorithm", "Dynamic programming", "Q-learning" and "Pierre Massé".
 
-The silhouette is stylised, not a likeness; the dungeons are toy examples whose numbers were all computed; the chess board, maze, dam, road network, robot and chat icons are illustrations, and the learning animation is a simplified simulation. Kierkegaard is paraphrased, since translations of his journal differ.
+The silhouette is stylised, not a likeness; the dungeons are toy examples whose numbers were all computed; the chess board, maze, hourglass, dam, value tables, road network, robot and chat icons are illustrations, and the learning animation is a simplified simulation. Kierkegaard is paraphrased, since translations of his journal differ.
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
@@ -36,23 +37,23 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 ## Chapters (optional: paste at the end of the description if you want chapter markers)
 
 0:00 The principle of optimality
-0:05 Richard Bellman at RAND, 1950
-0:45 A name to hide the mathematics
-1:29 The dungeon
-2:06 The greedy plan
-2:35 Trying every route
-2:51 Start at the end
-3:18 A puzzle-book maze
-3:33 A small dungeon, room by room
-5:09 The big dungeon, swept backwards
-5:36 1,100 years or 7 minutes
-6:01 The principle of optimality
-6:56 Kierkegaard and Massé
-7:37 The catch: the curse of dimensionality
-8:22 Shortest routes and the Bellman–Ford algorithm
-9:26 Reinforcement learning
-10:22 Games, robots and language models
-11:40 Try it yourself
+0:03 Richard Bellman at RAND, 1950
+0:41 A name to hide the mathematics
+1:26 The dungeon
+2:02 The greedy plan
+2:30 Trying every route
+2:48 Start at the end
+3:13 A puzzle-book maze
+3:27 A small dungeon, room by room
+5:02 The big dungeon, swept backwards
+5:29 1,100 years or 7 minutes
+5:52 The principle of optimality
+6:47 Kierkegaard and Massé
+7:27 The catch: the curse of dimensionality
+8:11 Shortest routes and the Bellman–Ford algorithm
+9:12 Reinforcement learning
+10:09 Games, robots and language models
+11:27 Try it yourself
 
 ## Source links (for your records or a pinned comment; not in the description)
 
@@ -77,9 +78,9 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 - https://openai.com/research/instruction-following
 - https://conversableeconomist.com/2022/08/24/why-is-it-called-dynamic-programming/
 
-## Tags (about 410 characters, the limit is 500)
+## Tags (472 characters by YouTube's count, the limit is 500)
 
-Richard Bellman, dynamic programming, principle of optimality, Bellman equation, reinforcement learning, Q-learning, AlphaGo Zero, RLHF, Bellman-Ford algorithm, shortest path, greedy algorithm, curse of dimensionality, RAND Corporation, Eye of the Hurricane, Kierkegaard, Pierre Masse, robot learning, operations research, history of mathematics, algorithms explained, working backwards, science story, Manim
+dynamic programming, dynamic programming explained, reinforcement learning, how AI learns, artificial intelligence, machine learning, Richard Bellman, Bellman equation, greedy algorithm, shortest path, algorithms explained, coding interview, math puzzle, principle of optimality, Q-learning, AlphaGo Zero, RLHF, robot learning, curse of dimensionality, Bellman-Ford, optimization, decision making, computer science, history of mathematics, math explained
 
 ## Settings
 
@@ -87,7 +88,7 @@ Richard Bellman, dynamic programming, principle of optimality, Bellman equation,
 - Language: English · Caption language: English
 - Audience: No, it's not made for kids
 - Altered or synthetic content: No. The narration is a synthetic voice, but it doesn't depict a real person saying something, and the visuals are animations and diagrams, so YouTube's disclosure rule shouldn't apply. Check YouTube's current wording when you upload.
-- Subtitles: the narration lines are in episodes/I074_script.md. You can paste them and use YouTube's auto-sync, or keep the burnt-in subtitles alone.
+- Subtitles: none are burnt in. Upload the narration lines from episodes/I074_script.md as English captions (YouTube's auto-sync can time them).
 - Playlist: Mathematics, and a new "Reinforcement learning" playlist if you start one (this is its first episode)
 - Licence: Standard YouTube Licence
 - End screen: link I058 Euler's Impossible Walk (no next-episode teaser in the video, per the owner)
