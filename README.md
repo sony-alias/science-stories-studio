@@ -18,7 +18,8 @@ Publishing to YouTube and Instagram is done by hand after review.
 | `episodes/` | One file per new video (start from `episodes/TEMPLATE.py`, which is dark mode by default), its script `<IdeaID>_script.md` and its upload details `<IdeaID>_youtube.md`. `I074_bellman_optimality.py` is the reference dark-mode episode. |
 | `.claude/skills/dark-mode-math-thumbnail/SKILL.md` | The thumbnail standard: pure black, editorial serif plus LaTeX, semantic colours, one hero mechanism visual. |
 | `scripts/setup.sh` | Installs Manim, LaTeX, the Kokoro voice and checks narration works. |
-| `scripts/finish_video.sh` | Brings a rendered video to YouTube loudness (-16 LUFS). If `assets/ambient_bed.mp3` exists, it is looped under the narration at -26 dB with a 2 s fade-in and 3 s fade-out first. |
+| `scripts/finish_video.sh` | Mixes an optional looped music bed under the narration (`--music <name\|none>`, default `default`; `--music-db`, default -26; 2 s fade-in, 3 s fade-out), then brings the video to YouTube loudness (-16 LUFS). The picture is stream-copied, so swapping music takes seconds and never needs a re-render. |
+| `assets/music/` | The music library: `default.mp3` plus other beds, chosen per video in the Ideas tab's `Music` column. |
 | `scripts/audio_qa.py` | Pre-render narration QA (NIGHTLY.md step 4b): flags rushed clips and, when Whisper is available, misheard words. |
 | `scripts/check_narration.py` | Checks that every narration line is in a finished video's soundtrack, in order. Required before storing. Pass the scene name when the file also holds a Short. |
 | `scripts/store_video.sh` | Stores a finished video on its own `video/...` branch and prints its link. |
