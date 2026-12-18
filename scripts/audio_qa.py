@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pre-render narration gate (NIGHTLY.md step 4b, SCRIPT_STYLE.md section 3). Run before any Manim render.
 
-Usage:  python3 scripts/audio_qa.py episodes/<file>.py [SceneName] [--lint-only]
+Usage:  python3 scripts/audio_qa.py episodes/<file>.py [SceneName] [--lint-only | --visual-lint]
 
 1. Script lint (static, from the episode's source). For every narration call -- line("..."), say("...") and
    self.vo("...") with a literal string -- it FAILS (exit 1) when the call:
@@ -23,6 +23,11 @@ Usage:  python3 scripts/audio_qa.py episodes/<file>.py [SceneName] [--lint-only]
    (or openai-whisper) is available, transcribes each clip and flags words the transcript doesn't contain.
    It prints the speaking rate and a paced estimate (clips plus the standard 0.35 s gap). The paced rate target is
    135-145 WPM over the whole narration, pauses included; scripts/check_narration.py measures the real one.
+3. Visual lint (NIGHTLY.md "Dark-mode visual contract"; always part of the lint, or alone with --visual-lint). FAILS
+   if a scene (a class with construct()), or any module-level helper it uses, names the parchment styling: PAPER,
+   PAPER_DARK, paper_background, paper_background_vertical, SEPIA, INK, RED_INK or BLUE_INK. Legacy files and
+   scenes made before v2 are grandfathered in scripts/visual_legacy.txt; borrowed legacy geometry must be recoloured
+   through kit/dark_mode.py.
 Exits 1 if any lint check failed or any clip was flagged.
 """
 import ast
@@ -111,6 +116,71 @@ def narration_calls(path, scene=None):
             has = len(c.args) > 1 or any(start < x < stop for x in cues)
             out.append((ln, t, has))
     return sorted(out), unresolved
+
+
+# ---------------------------------------------------------------- visual lint (dark-mode contract)
+PARCHMENT = {"PAPER", "PAPER_DARK", "paper_background", "paper_background_vertical", "SEPIA", "INK", "RED_INK",
+             "BLUE_INK"}
+LEGACY_LIST = os.path.join(HERE, "visual_legacy.txt")
+
+
+def legacy_entries():
+    """{relative path: None (whole file) or set of grandfathered scene classes}."""
+    out = {}
+    if not os.path.exists(LEGACY_LIST):
+        return out
+    for raw in open(LEGACY_LIST, encoding="utf-8"):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        path, _, classes = line.partition("::")
+        out[path.strip()] = {c.strip() for c in classes.split(",") if c.strip()} or None
+    return out
+
+
+def visual_lint(path, scene=None):
+    """([(lineno, owner, name)] parchment uses, note). Scans the scene classes (or just `scene`) that aren't
+    grandfathered, plus every module-level function/class they reference, transitively."""
+    rel = os.path.relpath(os.path.abspath(path), os.path.join(HERE, ".."))
+    legacy = legacy_entries().get(rel.replace(os.sep, "/"), "absent")
+    if legacy is None:
+        return [], f"{rel} is grandfathered as a legacy (pre-v2) file"
+    tree = ast.parse(open(path, encoding="utf-8").read())
+    defs = {n.name: n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
+    scenes = [n for n in tree.body if isinstance(n, ast.ClassDef)
+              and any(isinstance(b, ast.FunctionDef) and b.name == "construct" for b in n.body)]
+    skipped = set() if legacy == "absent" else legacy
+    todo = [c for c in scenes if (scene is None or c.name == scene) and c.name not in skipped]
+    seen, hits = set(), []
+    while todo:
+        node = todo.pop()
+        if node.name in seen:
+            continue
+        seen.add(node.name)
+        for n in ast.walk(node):
+            name = n.id if isinstance(n, ast.Name) else (n.attr if isinstance(n, ast.Attribute) else None)
+            if name in PARCHMENT:
+                hits.append((n.lineno, node.name, name))
+            if isinstance(n, ast.Name) and n.id in defs and n.id not in seen and n.id not in skipped:
+                todo.append(defs[n.id])
+            if isinstance(n, ast.ClassDef) and n is not node:
+                pass
+        for b in getattr(node, "bases", []):
+            if isinstance(b, ast.Name) and b.id in defs and b.id not in seen:
+                todo.append(defs[b.id])
+    note = f"scanned {', '.join(sorted(seen)) or 'nothing'}" + (f"; grandfathered scenes: {', '.join(sorted(skipped))}"
+                                                                if skipped else "")
+    return sorted(set(hits)), note
+
+
+def run_visual_lint(ep, scene=None):
+    hits, note = visual_lint(ep, scene)
+    print(f"== visual lint: {note}")
+    for ln, owner, name in hits:
+        print(f"FAIL line {ln}: {owner} uses {name} (parchment styling; use kit/dark_mode.py: DARK_BG + dot_grid(), "
+              f"FG / STRUCT_DIM / STRUCT_ACTIVE / CORAL / EMERALD, one GOLD accent)")
+    print(f"visual lint: {len(hits)} parchment use(s)")
+    return len(hits)
 
 
 # ---------------------------------------------------------------- text checks
@@ -252,10 +322,13 @@ def main(ep, scene=None, lint_only=False):
         if sp is not None and abs(sp - wof.VOICE_SPEED) > 1e-9:
             n_warn += 1
             print(f"warn line {ln}: cue {text[:72]}\n      ! per-line speed {sp} overrides VOICE_SPEED {wof.VOICE_SPEED}")
+    n_calls_failed = n_fail
     for ln, expr in unresolved:
         n_fail += 1
         print(f"FAIL line {ln}: narration text {expr!r} isn't fixed in the source, so it can't be checked")
-    print(f"lint: {n_fail} failing call(s), {n_warn} with warnings, {len(calls) - n_fail + len(unresolved)} passing")
+    print(f"lint: {n_fail} failing call(s), {n_warn} with warnings, {len(calls) - n_calls_failed} passing")
+    n_vis = run_visual_lint(ep, scene)
+    n_fail += n_vis
     if lint_only:
         return 1 if n_fail else 0
 
@@ -292,7 +365,7 @@ def main(ep, scene=None, lint_only=False):
     print(f"target paced rate {lo}-{hi} WPM: reach it with the 0.75 s and 1.2 s pauses of NIGHTLY.md 4b, then confirm it "
           f"with scripts/check_narration.py on the finished video")
     print(f"{flagged} clip(s) flagged" if flagged else "all clips pass")
-    print(f"\nGATE: {'FAIL' if (n_fail or flagged) else 'PASS'} ({n_fail} lint failure(s), {flagged} audio flag(s))")
+    print(f"\nGATE: {'FAIL' if (n_fail or flagged) else 'PASS'} ({n_fail} lint/visual failure(s), {flagged} audio flag(s))")
     return 1 if (n_fail or flagged) else 0
 
 
@@ -300,4 +373,6 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
         sys.exit(__doc__)
+    if "--visual-lint" in sys.argv:
+        sys.exit(1 if run_visual_lint(args[0], args[1] if len(args) > 1 else None) else 0)
     sys.exit(main(args[0], args[1] if len(args) > 1 else None, lint_only="--lint-only" in sys.argv))

@@ -56,7 +56,8 @@ where they are more specific.
 - **One speed for the whole episode.** Set a single global `VOICE_SPEED` (0.93, NIGHTLY.md 4b) and leave it there:
   no per-line `LINE_SPEED` overrides, and no slower multiplier for rhetorical questions or reveals. A different speed
   on one line changes the voice's timbre and makes the edit audible. Breathing room comes from silence instead:
-  `self.wait(0.5)`–`self.wait(0.75)` between normal-speed beats, longer only at section turns. If
+  **0.7 s** between normal-speed beats by default (`DarkScene.BREATH`, set within 0.5–0.75 s), 1.2 s at section
+  turns. If
   `scripts/audio_qa.py` flags a clip as rushed, reword or regroup it (a short line on its own rushes; fold it into
   its sentence) rather than slowing it. `audio_qa.py` warns on any per-line override it finds.
 

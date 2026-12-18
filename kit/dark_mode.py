@@ -40,6 +40,7 @@ PALETTE = {
     "emerald": EMERALD, "violet": VIOLET, "fg": FG, "faint": FAINT,
 }
 
+BREATH = 0.7              # SCRIPT_STYLE.md: default silence between normal-speed beats (seconds, clip end to next start)
 DARK_SERIF = "C059"        # editorial serif (Century Schoolbook-style); never a condensed face
 ISO_K = 0.34               # isometric unit
 
@@ -244,6 +245,7 @@ class DarkScene:
     No burnt-in subtitles: say() only speaks; keep the bottom band clear for YouTube CC."""
 
     CHAPTERS = ["Setup", "The Idea", "Today"]
+    BREATH = BREATH          # per-episode override allowed (SCRIPT_STYLE.md range 0.5-0.75); never a speed change
 
     def dark_setup(self, vertical=False, dots_visible=True):
         """Black camera, dot grid, and (16:9 only) the chapter tracker pinned bottom-left."""
@@ -262,9 +264,33 @@ class DarkScene:
         if self.tracker is not None:
             self.play(self.tracker.set_active(k), run_time=0.01)
 
-    def say(self, text):
-        """Narration only: starts the line; the animations that follow play under it."""
+    def say(self, text, gap=None):
+        """Narration only (no subtitles): starts a beat after at least `gap` (default BREATH, 0.7 s) of silence since
+        the previous clip ended, counting any animation in between; the animations that follow play under it.
+        One voice speed for the whole episode: never pass a per-line speed (SCRIPT_STYLE.md)."""
+        self.vo_wait()
+        end = getattr(self, "_clip_end", None)
+        if end is not None:
+            short = (self.BREATH if gap is None else gap) - (self.renderer.time - end)
+            if short > 0.03:
+                self.wait(short)
+        self._line_start = self.renderer.time
         self.vo(text)
+        self._clip_end = getattr(self, "_vo_end", self.renderer.time) - getattr(self, "VO_GAP", 0.35)
+
+    def cue(self, upto):
+        """Inside a grouped beat, wait until the voice has finished `upto` (the call's opening sentence or
+        sentences, word for word), so the next picture change lands on the sentence it belongs to. Timed from the
+        same words synthesised on their own at the scene's speed (measured drift on I011: median 75 ms)."""
+        import soundfile as sf
+        from worlds_of_flow import speak
+        path, _ = speak(upto)
+        a, sr = sf.read(path)
+        a = a.mean(axis=1) if a.ndim > 1 else a
+        nz = np.nonzero(np.abs(a) > 1e-3)[0]
+        t = getattr(self, "_line_start", self.renderer.time) + ((nz[-1] / sr) if len(nz) else len(a) / sr) + 0.05
+        if t - self.renderer.time > 0.03:
+            self.wait(t - self.renderer.time)
 
     def rest(self):
         """Seconds left in the current line (at least 0.3)."""
@@ -302,5 +328,5 @@ __all__ = [
     "FAINT", "PALETTE", "DARK_SERIF", "ISO_K",
     "dot_grid", "dark_background", "dark_background_vertical", "glow", "glow_dot", "caps", "tag",
     "keep_alive", "still", "ChapterTracker", "chapter_tracker", "iso_project", "iso_plane", "iso_box",
-    "dark_silhouette", "DarkScene",
+    "dark_silhouette", "DarkScene", "BREATH",
 ]

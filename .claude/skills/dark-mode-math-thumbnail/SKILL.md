@@ -25,8 +25,8 @@ Rotate so neighbouring uploads don't look alike; note the template used in the L
 
 | Template | Composition | Best for |
 |---|---|---|
-| **A. Split Comparison** | Frame split by a thin `STRUCT_DIM` divider: the naive answer on the left in coral, the real answer on the right in emerald/gold, the metric under each (`31` vs `18`). Hook across the top. | Greedy vs optimal, before/after, two methods |
-| **B. Single Anomaly + Arrow** | One hero diagram on the right, everything dim except **one** glowing anomaly (a cell, a spike, a wrong number) and **one** gold arrow or underline pointing at it. Hook on the left. | A paradox in data, a failure point, "this shouldn't be possible" |
+| **A. Split Comparison** | Frame split by a thin `STRUCT_DIM` divider: the naive answer on the left in coral, the real answer on the right in emerald, the metric under each (`31` vs `18`). Hook across the top. | Greedy vs optimal, before/after, two methods |
+| **B. Single Anomaly + Arrow** | One hero diagram on the right, everything dim except **one** glowing anomaly (a cell, a spike, a wrong number) and **one** gold arrow pointing at it (the arrow is the frame's single gold accent, so the hook gets no gold underline). Hook on the left. | A paradox in data, a failure point, "this shouldn't be possible" |
 | **C. Silhouette/Portrait + Blueprint** | The person as `dark_silhouette()` (or text-free portrait art, section 5) on one side, their machine or diagram as a slate blueprint (`#3B4252` fill, thin `#88C0D0` outline, diagonal hatching) on the other; glow only on the active part. | Human-story episodes, engineering and hardware |
 | **D. Pure Visual Paradox** | No person, no comparison: one striking mathematical image (an impossible count, a sweep running backwards, a curve that shouldn't close) filling the right two-thirds, the hook on the left. | Abstract ideas whose picture is the hook |
 
@@ -52,10 +52,13 @@ A small channel can't rely on recognition, so the thumbnail has to say what's at
   a clean **sans** (e.g. Inter, Source Sans) only for tiny labels. **No condensed, narrow or display fonts.**
 - Numbers and formulas in **LaTeX** (`MathTex`), never `Text`.
 - Hook in `FG` `#D8DEE9` with exactly **one accent**: a single gold `#F4D06F` underline or highlight on the key
-  word. One accent per thumbnail, not one per line.
-- Semantic colours, same meaning as in the video: gold = the optimal / key quantity; coral `#FF5C5C` = the naive or
-  failing answer; emerald `#50FA7B` = goal / solution / readout; cyan `#88C0D0` = equation and active structure;
-  `#3B4252` = inactive structure; violet `#BD93F9` only for abstraction / AI.
+  word. One accent per thumbnail, not one per line, and nothing else gold.
+- Semantic colours, the NIGHTLY.md step 5 dark-mode visual contract: `dm.FG` for text and primary lines; coral
+  `#FF5C5C` = the naive or failing answer / cost; emerald `#50FA7B` (with `glow()`) = optimal / solution / readout;
+  cyan `#88C0D0` (`STRUCT_ACTIVE`) = equation and active path; `#3B4252` (`STRUCT_DIM`) = inactive or naive structure;
+  violet `#BD93F9` only for abstraction / AI; gold `#F4D06F` only as the single accent. Never `PAPER`, `INK`, `SEPIA`
+  or a parchment texture (`scripts/audio_qa.py --visual-lint` fails the thumbnail scene).
+- The hook and title follow `SCRIPT_STYLE.md`'s voice: concrete, no hype words.
 - `glow()` only on what's active (the path, the anomaly, the metric), never on static hardware or the silhouette.
 
 ## 5. Who makes what
@@ -109,8 +112,8 @@ class ExampleThumb(Scene):
         hook = VGroup(Text("31 Lost", font=DARK_SERIF, font_size=90, color=FG, weight=BOLD),
                       Text("vs 18", font=DARK_SERIF, font_size=90, color=FG, weight=BOLD)) \
             .arrange(DOWN, buff=0.05, aligned_edge=LEFT)
-        accent = Line(hook[1].get_corner(DL), hook[1].get_corner(DR), color=GOLD, stroke_width=6) \
-            .shift(DOWN * 0.12)                                       # the single accent underline
+        accent = Line(hook[1].get_corner(DL), hook[1].get_corner(DR), color=STRUCT_ACTIVE, stroke_width=4) \
+            .shift(DOWN * 0.12)                     # not gold: the arrow is this frame's single gold accent
         left = VGroup(hook, accent).move_to(LEFT * 3.8)
         self.add(hero, anomaly, arrow, left)
 ```

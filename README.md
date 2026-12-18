@@ -20,7 +20,10 @@ Publishing to YouTube and Instagram is done by hand after review.
 | `scripts/setup.sh` | Installs Manim, LaTeX, the Kokoro voice and checks narration works. |
 | `scripts/finish_video.sh` | Mixes an optional looped music bed under the narration (`--music <name\|none>`, default `default`; `--music-lufs`, the bed's loudness in the finished video, default -46, i.e. 30 LU under the narration; every track is measured and levelled; 2 s fade-in, 3 s fade-out), then brings the video to YouTube loudness (-16 LUFS). The picture is stream-copied, so swapping music takes seconds and never needs a re-render. |
 | `assets/music/` | The music library: `default.mp3` plus other beds, chosen per video in the Ideas tab's `Music` column. |
-| `scripts/audio_qa.py` | Pre-render narration QA (NIGHTLY.md step 4b): flags rushed clips and, when Whisper is available, misheard words. |
+| `scripts/audio_qa.py` | The pre-render gate (NIGHTLY.md step 4b): fails shard, badly ended, unmapped-name or picture-less narration beats and (visual lint) parchment styling in new scenes; warns on per-line speeds; flags rushed clips. `--lint-only`, `--visual-lint`. |
+| `scripts/narration_ast.py` | Finds narration text in an episode (literals and strings built from fixed pieces) for the gate and `check_narration.py`. |
+| `scripts/visual_legacy.txt` | Frozen list of pre-v2 parchment files and scenes the visual lint grandfathers. |
+| `SCRIPT_STYLE.md` | How every script is written: voice, five-part arc, beat and TTS rules, one voice speed, 0.7 s breaths. |
 | `scripts/check_narration.py` | Checks that every narration line is in a finished video's soundtrack, in order. Required before storing. Pass the scene name when the file also holds a Short. |
 | `scripts/store_video.sh` | Stores a finished video on its own `video/...` branch and prints its link. |
 | `scripts/make_episode.py` | Joins several narrated parts with crossfades and exact audio sync. |

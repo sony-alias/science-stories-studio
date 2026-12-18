@@ -22,9 +22,8 @@ wof.VOICE_SPEED = 0.93   # NIGHTLY.md step 4b
 PRONOUNCE.update({
     # "Name's": "IPA",   # possessives, initials, heteronyms, letters used as names (Style Notes)
 })
-LINE_SPEED.update({
-    # "A short line scripts/audio_qa.py flags as rushed.": 0.85,
-})
+# One voice speed for the whole episode (SCRIPT_STYLE.md): no LINE_SPEED overrides. A rushed clip is reworded or
+# regrouped; breathing room is self.wait() / the DarkScene BREATH (0.7 s) between beats.
 
 
 class ExampleEpisode(DarkScene, NarratedScene, MovingCameraScene):
