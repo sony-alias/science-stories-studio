@@ -31,7 +31,11 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 
 ## 4. Write the script
 
-- Length as set in **Settings → Format** (currently 2 to 4 minutes, roughly 300 to 550 words of narration).
+- Length as set in **Settings → Format**: a deeper standalone explainer, typically **6 to 12 minutes** when the idea
+  warrants it (roughly 900 to 1,700 words of narration at the step 4b pace). There is no 2–4 minute cap: a story that
+  is gripping and clear, built from first principles, matters more than a target length. Don't pad a small idea.
+- **Never open the narration with "Science Stories."** (or any channel or series name). Every video must play
+  cleanly as a standalone upload: start on the person, the moment or the hook.
 - Shape: a person and a puzzle in the first 20 seconds; the failed or obvious answer; the idea built up
   visually, one step at a time; the payoff; why it matters now; for engineering, one *Try it yourself*
   step a student can do with cheap materials (from the Idea's "Try it yourself" column).
@@ -70,8 +74,24 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 
 ## 5. Build the scenes
 
-- Create `episodes/<IdeaID>_<short_name>.py` from `episodes/TEMPLATE.py`. Use the kit's look
-  (`paper_background`, `serif`, `ink_card`, `cameo`, sepia and red ink) unless Style Notes say otherwise.
+- Create `episodes/<IdeaID>_<short_name>.py` from `episodes/TEMPLATE.py`. The default look is the **v2 dark-mode
+  engine, `kit/dark_mode.py`** (reference episode: `episodes/I074_bellman_optimality.py`, scene `BellmanOptimality`):
+  - pure black `#000000` canvas with the faint `dot_grid()`; `class <Name>(DarkScene, NarratedScene, MovingCameraScene)`
+    and `self.dark_setup()` set both up;
+  - the fixed semantic palette, same meaning in every episode: `STRUCT_DIM` `#3B4252` neutral structure,
+    `STRUCT_ACTIVE` `#88C0D0` what the narration points at, `GOLD` `#F4D06F` the optimal/key quantity and the "aha",
+    `CORAL` `#FF5C5C` traps and failures, `EMERALD` `#50FA7B` goals and solutions, `VIOLET` `#BD93F9` abstraction and AI;
+  - continuous morphs (`Transform`/`ReplacementTransform` from one picture into the next) rather than cuts or
+    fade-to-blank, `glow()` on the strokes that matter, and `self.fill(...)` / `self.hold(...)` / `keep_alive()` so the
+    picture never sits still under a line longer than about 5 seconds;
+  - the minimal bottom-left chapter tracker (`CHAPTERS` on the class, `self.chapter(k)` at each section);
+  - isometric 2D (`iso_project`, `iso_plane`, `iso_box`) for anything 3D, never `ThreeDScene`; people only as
+    `dark_silhouette()` with the honesty `tag()`;
+  - editorial serif (`caps()`, `DARK_SERIF`) and LaTeX (`MathTex`) for every number and formula;
+  - **no burnt-in subtitles.** Narrate with `self.say(...)` (speech only) and keep the bottom band of the frame clear:
+    the script is uploaded as YouTube closed captions.
+  The parchment helpers (`paper_background`, `serif`, `ink_card`, `cameo`) stay in the kit for older episodes only;
+  the v1 setup is preserved on the git branch `archive/v1-parchment`.
 - Use `self.vo(...)` for every narration line, then the animations that go with it. Show the actual
   mechanism, not decoration. Prefer real equations and real data when they help.
 - Add `PRONOUNCE` entries for any names or heteronyms in the script.
@@ -90,6 +110,9 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 
 1. `manim -qh --frame_rate 30 episodes/<file>.py <Scene>`
 2. `scripts/finish_video.sh <rendered>.mp4 out/<IdeaID>_<short_name>.mp4`
+   If `assets/ambient_bed.mp3` exists in the repository, the script loops it under the narration at `-26 dB`
+   (2 s fade-in, 3 s fade-out) before the `-16 LUFS` loudness pass; without the file it finishes exactly as before.
+   Say in Run notes whether a bed was used (`NO_AMBIENT=1` skips it for one call).
 3. **Check the narration (required).** `python3 scripts/check_narration.py episodes/<file>.py out/<IdeaID>_<short_name>.mp4 <Scene>`
    It finds every narration line in the finished soundtrack and must end with
    `all narration lines present, in order`. Still frames cannot show missing audio, so this check is not optional.
@@ -100,17 +123,22 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
    - Look at every `note: ... of silence` line too. A pause longer than about 3 seconds should be deliberate.
    - Keep the times it prints: they are the chapter times for step 8.
    - Check the paced rate it prints against step 4b (135–145 WPM, pauses included).
-4. Make a thumbnail still (`out/<IdeaID>_thumb.png`) from the strongest frame.
+4. **Make the thumbnail** (`out/<IdeaID>_thumb.png`) by following the skill
+   `.claude/skills/dark-mode-math-thumbnail/SKILL.md`: pure black, editorial serif headline with a gold key word,
+   a coral-to-emerald contrast metric, a cyan `MathTex` equation, one glowing hero visual of the mechanism on the
+   right, no condensed fonts, and only material from the first half of the script. Build it as a still scene
+   (`class <Name>Thumb(Scene)`) and check it at phone size.
 5. **Make the Short.** Every episode gets a vertical Short that sends viewers to the full video.
    - Script, 35 to 60 seconds (about 90 to 150 words): the person and the puzzle in the first sentence, the one
      best visual from the episode, then end on the open question and "The full story is on the channel."
      Tease, do not resolve. Use only lines already checked for the episode. Add it to `episodes/<IdeaID>_script.md` under
      a *Short* heading.
-   - Build it as a second class in the same episode file, `class <Name>Short(ShortScene)` (see `FeigenbaumShort`
-     in `episodes/I049_feigenbaum_number.py`). `ShortScene` sets the 4.5 x 8 vertical frame; use
-     `paper_background_vertical()`, subtitles from `wrap_lines(text, 25)` at about y = -1.85, and keep text inside
-     `SHORT_SAFE_TOP` and above the subtitles, at most 3.8 units wide. End with the channel card
-     ("Ideas, Figured Out").
+   - Build it as a second class in the same episode file, `class <Name>Short(DarkScene, ShortScene)` (see
+     `BellmanShort` in `episodes/I074_bellman_optimality.py` and `ExampleShort` in `episodes/TEMPLATE.py`).
+     `ShortScene` sets the 4.5 x 8 vertical frame; `self.dark_setup(vertical=True)` gives the pure-black
+     `dark_background_vertical()` with its finer dot grid. Style it like the main episode (same palette, glow and
+     morphs), with **no burnt-in subtitles**: keep text between `SHORT_SAFE_TOP` and `SHORT_SAFE_BOTTOM`, at most
+     3.8 units wide. End with a dark channel card ("Ideas, Figured Out").
    - Render: `manim -ql -r 540,960 --frame_rate 30 episodes/<file>.py <Name>Short`, take a still every 3 seconds and
      fix what is wrong; then `manim -qh -r 1080,1920 --frame_rate 30 ...` and
      `scripts/finish_video.sh media/videos/<file>/1920p30/<Name>Short.mp4 out/<IdeaID>_short.mp4`.
@@ -118,7 +146,7 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
      `python3 scripts/check_narration.py episodes/<file>.py out/<IdeaID>_short.mp4 <Name>Short`
      (pass the scene name for the full video as well, now that the file holds two scenes).
    - If the Short fails its checks, still store and log the full video, and say in Run notes that the Short failed.
-6. Commit the episode file, script, any kit changes, and push to `main`.
+6. Commit the episode file, script, any kit changes, and push to `main` (fetch `origin main` first).
 
 ## 8. Write the YouTube details
 

@@ -2522,3 +2522,20 @@ class SeriesOutro(NarratedScene):
         self.wait(2.5)
         self.play(FadeOut(VGroup(thanks, orn, lines, frame)), run_time=1.2)
         self.wait(0.4)
+
+
+# =====================================================================
+# v2 dark-mode engine (kit/dark_mode.py), re-exported for convenience.
+# The parchment helpers above stay as they were, so older episodes render unchanged.
+# GOLD is deliberately NOT re-exported: older episodes use Manim's GOLD (#F0AC5F); the dark gold is DARK_GOLD here,
+# or GOLD after `from dark_mode import *` (what episodes/TEMPLATE.py does).
+# =====================================================================
+import sys as _sys  # noqa: E402
+if _HERE not in _sys.path:          # e.g. `manim kit/worlds_of_flow.py DAlembertParadox` from the repo root
+    _sys.path.insert(0, _HERE)
+import dark_mode  # noqa: E402
+from dark_mode import (  # noqa: E402,F401
+    DARK_BG, DOT_GRID, STRUCT_DIM, STRUCT_ACTIVE, DARK_GOLD, CORAL, EMERALD, VIOLET, FG, FAINT, PALETTE, DARK_SERIF,
+    ISO_K, dot_grid, dark_background, dark_background_vertical, glow, glow_dot, caps, tag, keep_alive, still,
+    ChapterTracker, chapter_tracker, iso_project, iso_plane, iso_box, dark_silhouette, DarkScene,
+)

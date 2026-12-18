@@ -1,20 +1,63 @@
-"""<Idea ID> <Working title>, a Science Stories episode.
+"""<Idea ID> <Working title>, a Science Stories episode (v2 dark-mode engine, kit/dark_mode.py).
 
-Render:  manim -qh --frame_rate 30 episodes/<this file>.py <SceneName>
-Then:    scripts/finish_video.sh media/videos/<this file>/1080p30/<SceneName>.mp4 out/<Idea ID>.mp4
+Pure black, dot grid, fixed semantic palette, glow, continuous morphs, bottom-left chapter tracker, isometric 2D for
+anything 3D, and NO burnt-in subtitles: keep the bottom band clear; the script goes up as YouTube captions.
+Narration pacing and pronunciation follow NIGHTLY.md step 4b (speed 0.93; run scripts/audio_qa.py before rendering).
+Never open the narration with "Science Stories." (every video must play cleanly as a standalone upload).
+
+Render:  manim -qh --disable_caching --frame_rate 30 episodes/<this file>.py ExampleEpisode
+Then:    scripts/finish_video.sh media/videos/<this file>/1080p30/ExampleEpisode.mp4 out/<Idea ID>.mp4
+Short:   manim -qh --disable_caching -r 1080,1920 --frame_rate 30 episodes/<this file>.py ExampleShort
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kit"))
-from worlds_of_flow import *  # noqa: E402,F401,F403  palette, NarratedScene, helpers
+import worlds_of_flow as wof  # noqa: E402
+from worlds_of_flow import *  # noqa: E402,F401,F403  narration, PRONOUNCE, LINE_SPEED, NarratedScene, ShortScene
+from dark_mode import *  # noqa: E402,F401,F403  dark palette (GOLD is the dark gold here), glow, tracker, iso helpers
+
+wof.VOICE_SPEED = 0.93   # NIGHTLY.md step 4b
+
+PRONOUNCE.update({
+    # "Name's": "IPA",   # possessives, initials, heteronyms, letters used as names (Style Notes)
+})
+LINE_SPEED.update({
+    # "A short line scripts/audio_qa.py flags as rushed.": 0.85,
+})
 
 
-class ExampleEpisode(NarratedScene):
+class ExampleEpisode(DarkScene, NarratedScene, MovingCameraScene):
+    CHAPTERS = ["Setup", "The Puzzle", "The Idea", "Today"]
+
     def construct(self):
-        self.add(*paper_background())   # (paper texture, printed frame)
-        title = serif("A story worth telling", size=48)
-        self.vo("Every idea in science began with a person who was puzzled.")
-        self.play(Write(title), run_time=2)
-        self.vo_wait()
-        self.wait(1)
+        self.dark_setup()
+        self.chapter(0)
+
+        title = caps("A story worth telling", 34, FG)
+        rule = glow(Line(LEFT * 3, RIGHT * 3, color=GOLD, stroke_width=1.5).next_to(title, DOWN, buff=0.35), GOLD)
+        self.say("Every idea in science began with a person who was puzzled.")
+        self.play(Write(title, run_time=1.6, lag_ratio=0.08))
+        self.fill(Create(rule))
+        self.section_pause()
+
+        who = dark_silhouette(0.9).move_to(LEFT * 3.6 + UP * 0.35)
+        note = tag("silhouette stylised, not a likeness", 11).next_to(who, DOWN, buff=0.2)
+        self.say("Here is one of them.")
+        self.play(FadeOut(VGroup(title, rule), shift=UP * 0.15), Create(who), FadeIn(note), run_time=1.4)
+        self.hold(who)   # keep_alive() under any line longer than 5 s
+        self.beat()
+
+
+class ExampleShort(DarkScene, ShortScene):
+    """9:16 dark Short, styled like the episode. Keep text between SHORT_SAFE_TOP and SHORT_SAFE_BOTTOM."""
+
+    def construct(self):
+        self.dark_setup(vertical=True)
+        hook = VGroup(caps("A person", 18, FG), caps("and a puzzle", 14, STRUCT_ACTIVE)).arrange(DOWN, buff=0.12) \
+            .move_to(UP * 2.6)
+        self.say("One person, one puzzle, and the idea that solved it.")
+        self.fill(FadeIn(hook, shift=UP * 0.1))
+        self.say("The full story is on the channel.")
+        self.fill(hook.animate.set_color(GOLD))
+        self.beat()

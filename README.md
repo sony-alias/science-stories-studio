@@ -13,10 +13,13 @@ Publishing to YouTube and Instagram is done by hand after review.
 
 | Path | What it is |
 |---|---|
-| `kit/worlds_of_flow.py` | The style kit (including `ShortScene` and `paper_background_vertical` for 9:16 Shorts): engraved paper look, narrated scenes (`NarratedScene.vo`), offline voice, pronunciation fixes, flow and vortex helpers. Also holds the four *Worlds of Flow* plates and the series intro and outro. |
-| `episodes/` | One file per new video (start from `episodes/TEMPLATE.py`), its script `<IdeaID>_script.md` and its upload details `<IdeaID>_youtube.md`. |
+| `kit/dark_mode.py` | **The v2 dark-mode engine (the default look).** Pure black canvas and `dot_grid()`, the fixed semantic palette (`STRUCT_DIM`, `STRUCT_ACTIVE`, `GOLD`, `CORAL`, `EMERALD`, `VIOLET`), `glow()`, `keep_alive()`, the bottom-left `chapter_tracker()`, isometric 2D (`iso_project`, `iso_plane`, `iso_box`), `dark_silhouette()`, `dark_background_vertical()` for Shorts, and the `DarkScene` mixin (`say`, `fill`, `hold`, `beat`, `section_pause`). No burnt-in subtitles: the script goes up as YouTube captions. |
+| `kit/worlds_of_flow.py` | The core kit: narrated scenes (`NarratedScene.vo`), the offline voice at speed 0.93, `PRONOUNCE` / `TTS_PRONUNCIATION_MAP` and `LINE_SPEED`, `ShortScene` for 9:16 Shorts. It re-exports `kit/dark_mode.py` (the dark gold as `DARK_GOLD`, so older episodes keep Manim's `GOLD`). It still holds the v1 parchment helpers (`paper_background`, `serif`, `ink_card`, `cameo`), the four *Worlds of Flow* plates and the series intro and outro, so older episodes render unchanged. |
+| `episodes/` | One file per new video (start from `episodes/TEMPLATE.py`, which is dark mode by default), its script `<IdeaID>_script.md` and its upload details `<IdeaID>_youtube.md`. `I074_bellman_optimality.py` is the reference dark-mode episode. |
+| `.claude/skills/dark-mode-math-thumbnail/SKILL.md` | The thumbnail standard: pure black, editorial serif plus LaTeX, semantic colours, one hero mechanism visual. |
 | `scripts/setup.sh` | Installs Manim, LaTeX, the Kokoro voice and checks narration works. |
-| `scripts/finish_video.sh` | Brings a rendered video to YouTube loudness (-16 LUFS). |
+| `scripts/finish_video.sh` | Brings a rendered video to YouTube loudness (-16 LUFS). If `assets/ambient_bed.mp3` exists, it is looped under the narration at -26 dB with a 2 s fade-in and 3 s fade-out first. |
+| `scripts/audio_qa.py` | Pre-render narration QA (NIGHTLY.md step 4b): flags rushed clips and, when Whisper is available, misheard words. |
 | `scripts/check_narration.py` | Checks that every narration line is in a finished video's soundtrack, in order. Required before storing. Pass the scene name when the file also holds a Short. |
 | `scripts/store_video.sh` | Stores a finished video on its own `video/...` branch and prints its link. |
 | `scripts/make_episode.py` | Joins several narrated parts with crossfades and exact audio sync. |
@@ -26,14 +29,19 @@ Publishing to YouTube and Instagram is done by hand after review.
 
 ```bash
 bash scripts/setup.sh
-manim -qh --frame_rate 30 kit/worlds_of_flow.py DAlembertParadox
-scripts/finish_video.sh media/videos/worlds_of_flow/1080p30/DAlembertParadox.mp4 out/plate1.mp4
+cp episodes/TEMPLATE.py episodes/I000_example.py       # dark mode by default
+manim -ql --frame_rate 30 episodes/I000_example.py ExampleEpisode
+manim -qh --disable_caching --frame_rate 30 episodes/I000_example.py ExampleEpisode
+scripts/finish_video.sh media/videos/I000_example/1080p30/ExampleEpisode.mp4 out/I000_example.mp4
 ```
+
+The v1 parchment setup (engraved-paper look, burnt-in subtitles) is kept on the git branch `archive/v1-parchment`.
 
 ## Narration
 
-`self.vo("text")` speaks a line with the Kokoro voice `af_heart` and holds the scene until the line ends,
-so the picture follows the voice. Lines are cached by their phonemes, so changing a word regenerates only
+`self.vo("text")` (or `self.say("text")` in a `DarkScene`) speaks a line with the Kokoro voice `af_heart` at
+speed 0.93 and the animations that follow play under it, so the picture follows the voice. Pacing and the
+pronunciation pass follow NIGHTLY.md step 4b. Lines are cached by their phonemes, so changing a word regenerates only
 that line. When a word is said wrongly, add it to `PRONOUNCE` in the kit, as IPA. For words spelt the same
 but said differently ("lives", "tears", "close", "presents") add the whole phrase, not the single word.
 Years from 1700 to 1999 are read the way people say them.
