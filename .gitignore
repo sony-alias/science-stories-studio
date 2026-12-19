@@ -17,3 +17,4 @@ kit/branding/collage/export/
 kit/branding/collage/__pycache__/
 !kit/branding/collage/slots/*.png
 !kit/branding/upload/*.png
+!kit/branding/upload/light/*.png
