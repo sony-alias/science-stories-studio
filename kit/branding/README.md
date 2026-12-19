@@ -1,43 +1,59 @@
 # Ideas, Figured Out. branding kit
 
-Minimalist, editable vector branding for **Ideas, Figured Out.** (@Ideas_Figured_Out). Flat colour, clean strokes,
-no glow, no 3D, no effects. The marks are abstract (a monogram, a path that arrives, a frame around something), so
-they fit human stories, history, science and whatever the channel covers next; nothing in them is tied to one
-topic or method.
+Minimalist, editable vector branding for **Ideas, Figured Out.** (@Ideas_Figured_Out), in a print-and-patent style.
+The brand sign is a flat printed disc with a halftone shadow made of vector dots. The mark is drawn on the disc like a
+line in a patent drawing, and around it sits the quiet furniture of technical drawing: registration crosses, a
+compass arc, dimension ticks, a faint gear or stator section. It's artsy, but every line is a real drafting
+convention. There's no glow, no 3D and no photo collage baked in.
+
+The marks are abstract (a path that arrives, a monogram, a frame around something), so they fit human stories,
+history, science and wherever the channel goes next. People and archive photos go in the split banner's slot,
+and in the Archive Collage templates (`collage/`), not in the brand marks.
+
+**Recommended first upload:** icon `icon_path_node.svg` and banner `banner_minimalist.svg`, both in Paper &
+Vermilion (the top-level files).
 
 ## What's here
 
 ```
 kit/branding/
-  icon_monogram.svg            I + F inside O, drawn as one geometric mark          (Obsidian & Amber)
-  icon_path_node.svg           one stroke, one turn, landing on a solid node        (Obsidian & Amber)
-  icon_aperture.svg            corner brackets, an inner frame and an anchor point  (Obsidian & Amber)
-  banner_minimalist.svg        hairline grid, mark, name once, tagline, handle      (Obsidian & Amber)
-  banner_split_editorial.svg   left media slot (photo or vector), right typography  (Obsidian & Amber)
+  icon_path_node.svg           one stroke, one turn, landing on a node, drawn on the disc   (Paper & Vermilion)
+  icon_monogram.svg            the disc is the O; an I and an F drawn on it                  (Paper & Vermilion)
+  icon_aperture.svg            printer's crop marks framing a square, with an anchor point   (Paper & Vermilion)
+  banner_minimalist.svg        drafting grid, the disc mark, the name once, tagline, handle tag
+  banner_split_editorial.svg   left: dark panel with a torn edge and a photo/vector slot; right: type
+  palettes/paper_vermilion/    all five files in Paper & Vermilion  #F4EFE6 / #C83E2B  (default)
   palettes/obsidian_amber/     all five files in Obsidian & Amber   #090B0F / #F4D06F
   palettes/slate_cyan/         all five files in Slate & Cyan       #0B1017 / #38BDF8
-  palettes/paper_vermilion/    all five files in Paper & Vermilion  #F4EFE6 / #C83E2B
   build_branding.py            regenerates every SVG from one set of numbers
   export_branding.sh           exports PNG + PDF (guides stripped) to export/<palette>/ (not committed)
+  collage/                     the Archive Collage style: cut-out tool, paper textures, people templates
 ```
 
-The top-level SVGs are the default palette (identical to `palettes/obsidian_amber/`).
+The top-level SVGs are the default palette, identical to `palettes/paper_vermilion/`. The first flat-minimal
+version of this kit is in git history (commit `8cad758`).
 
 ### Icons (1024 x 1024)
 
-Stroke-based, no text. Each part is its own element with an `id` (`o-ring`, `i-stem`, `path`, `node`,
-`inner-frame`, `anchor` ...), so you can select, recolour, re-weight or move it in any vector editor. Every mark
-stays within 391 px of the centre, inside YouTube's round profile crop (radius 512 at 1024; the marks keep a margin
-inside r = 400), and still reads at 64 px.
+The mark is stroke-based with no text, and each part is its own element with an `id`:
+- `path`, `node`, `start` and `dimension-ticks`;
+- `i-stem`, `f-top-bar` and `f-mid-bar`;
+- `crop-tl` and the other crop marks, `inner-frame` and `anchor`.
 
-Each file uses exactly two colours: the background and the accent. Secondary strokes are the accent at 38-60 %
-opacity, not a third colour.
+The groups are `background`, `drawing-furniture`, `disc` (`disc-fill` plus the vector `halftone` dots) and `mark`.
+
+Everything stays within 393 px of the centre, inside YouTube's round profile crop, and the marks still read at
+64 px. Each file uses three colours: the background, the accent for the disc and drafting marks, and one ink for
+the mark and halftone.
 
 ### Banners (2560 x 1440)
 
-Layers (top-level `<g>` groups, in order): `background`, `grid` or `media-slot`, `content` (live, editable text:
-`channel-name`, `tagline`, `handle`, and `kicker` on the split banner), and **`safe-zones`**, which holds three guide
-boxes:
+Layers (top-level `<g>` groups):
+- `background`;
+- `drawing`: the grid, registration crosses, compass arc, dimension line and stator;
+- `disc-mark`, or on the split banner, `photo-slot`;
+- `content`: live, editable text (`kicker`, `channel-name`, `tagline`, `handle-tag` / `handle`);
+- **`safe-zones`**: three guide boxes.
 
 | Guide group | Area | What YouTube shows there |
 |---|---|---|
@@ -46,19 +62,32 @@ boxes:
 | `safe-mobile` | 1546 x 423, centred (x 507-2053) | every device, phones included: **keep text and logo here** |
 
 The guides are visible in the source files on purpose, as magenta outlines. **Hide or delete `safe-zones` before
-exporting.** `export_branding.sh` removes it for you.
+exporting**; `export_branding.sh` removes it for you. In all six banners, every letter of the type and the handle
+tag, and both discs, sit inside `safe-mobile` (measured on the exports).
 
-- **Minimalist:** a faint hairline grid (80 px, 7 % opacity), the path-and-node mark, the name once, a short
-  tagline and the handle. No giant or repeated title.
-- **Split-editorial:** everything left of x = 1060 is a full-height media slot. Its placeholder (a backdrop and the
-  mark in a ring) is a group called `media-placeholder`. Replace it with your own vector art, or a photo:
-  `<image href="photo.jpg" x="0" y="0" width="1060" height="1440" preserveAspectRatio="xMidYMid slice"/>`.
-  It's clipped to the slot, and the subject should sit inside x 507-1000, y 509-931. The type column runs from
-  x 1124 to 2053. The kicker reads "STORIES · HISTORY · SCIENCE"; change it to whatever the channel covers.
+- **Minimalist:** a faint drafting grid (80 px, 7 %), the disc with the path-and-node mark, then the type block:
+  - a mono kicker, "STORIES · HISTORY · SCIENCE · ENGINEERING";
+  - the name once, in condensed capitals;
+  - an italic tagline;
+  - the handle on an accent tag.
+  
+  A "FIG. 1" dimension line and registration crosses finish it. There's no giant or repeated title.
+- **Split-editorial:** everything left of x = 1100 is a dark panel with a torn paper edge. Its `photo-slot` holds
+  vector artwork by default: the disc mark over a faint stator and gear drawing. To put a person or a machine
+  there instead:
+  1. make a halftone cut-out: `python3 kit/branding/collage/make_cutout.py photo.png cutout.png`;
+  2. set `display="inline"` on `<image id="photo">` and point its `href` at the cut-out;
+  3. hide `<g id="artwork">`.
+  
+  Keep the subject inside x 507-1060, y 509-931. The type column runs from x 1180 to 2053, with the short
+  tagline "The people behind the ideas."
 
-Fonts: the name is set in C059 (Century Schoolbook style) with Georgia as the fallback; the tagline and handle in
-Inter with Arial as the fallback. If a machine lacks C059 or Inter, the fallback is used, so convert text to
-outlines in your editor if the exact face matters in a shared file.
+Fonts are free (OFL), with fallbacks:
+- the name and handle: **Anton**, falling back to Oswald, Bebas Neue or Arial Narrow;
+- the tagline: **C059** (Century Schoolbook style), falling back to Georgia;
+- the labels: **DejaVu Sans Mono**, falling back to Courier New.
+
+Install Anton for the exact look, or convert text to outlines before sharing a file.
 
 ## Editing
 
@@ -67,7 +96,7 @@ outlines in your editor if the exact face matters in a shared file.
 - **By numbers:** change a palette, the stroke weight or the geometry at the top of `build_branding.py` and run
   `python3 kit/branding/build_branding.py`. This rewrites all generated SVGs, including any hand edits to them, so
   save a hand-edited file under a new name.
-- **New palette:** add an entry to `PALETTES` in `build_branding.py` (background, accent, ink for text) and rebuild.
+- **New palette:** add an entry to `PALETTES` in `build_branding.py` (background, accent, the ink drawn on the disc, the text colour, the drafting-line colour, the split panel and its text) and rebuild.
 
 ## Export (exact commands)
 
@@ -130,14 +159,17 @@ same area, so the name and handle stay visible on a phone. The exported PNGs are
   - Or upload the **PNG** as a locked background and set the text in Canva itself.
 - **Safe zones in Canva:** upload the guide version (the source `banner_*.svg`, guides visible) to a hidden top
   layer while you lay out, then delete it before you download. Canva doesn't export SVG groups as layers.
-- **Colours:** add the palette to *Brand Kit → Colours*: #090B0F, #F4D06F, #0B1017, #38BDF8, #F4EFE6, #C83E2B,
-  plus the text colours #E8E4DA, #E2E8F0, #1E1B18.
+- **Colours:** add the palette to *Brand Kit → Colours*: #F4EFE6, #C83E2B, #1E1B18 (ink), #090B0F, #F4D06F,
+  #0B1017, #38BDF8, plus the text colours #EDE6D8 and #E2E8F0.
+- **Fonts:** in *Brand Kit → Fonts*, use Anton (Canva has it) for the name, and a classic serif italic for the
+  tagline.
 - **Download** banners as PNG (not compressed JPG) at 2560 x 1440, and check the file is under 6 MB.
 
 ## Rules of use
 
-- Two colours per piece: the palette's background and its accent (text uses the palette's ink colour).
-- No glow, gradients, drop shadows, bevels, 3D or photo collages on the marks. A photo belongs in the
-  split banner's media slot only.
-- Keep the mark's clear space at least the node's diameter on every side; don't stretch, rotate or outline it.
+- Each piece uses the palette's background and accent, plus one ink colour. The halftone is real dots, never a
+  filter.
+- No glow, gradients, drop shadows, bevels, 3D or photo collages on the marks. Photos belong in the split banner's
+  slot and the Archive Collage templates only.
+- Keep the disc's clear space at least a quarter of its radius on every side; don't stretch, rotate or outline it.
 - The name is written "Ideas, Figured Out." with the full stop. The handle is @Ideas_Figured_Out.
