@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1202: Run the Apollo-style scheduler yourself</title>
+<meta name="claude:search" content="An interactive priority-scheduler toy on a black, dot-grid page. You set how much time a thief steals, switch between priority and first-come-first-served, turn restarts on or off and watch jobs pile into eight waiting places until a 1202 alarm, with a live bar, chairs and a queue plot. A companion to a video about Apollo 11's program alarms; also a real-time scheduling or executive overflow simulator.">
+<style>
+  :root { --bg:#000; --fg:#D8DEE9; --dim:#3B4252; --active:#88C0D0; --coral:#FF5C5C; --emerald:#50FA7B;
+          --gold:#F4D06F; --faint:#7d879a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 "Century Schoolbook", "C059", Georgia, serif;
+         background-image: radial-gradient(#1E222D 1px, transparent 1px); background-size: 22px 22px; }
+  main { max-width: 900px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-weight: normal; font-size: 30px; margin: 0 0 4px; }
+  .sub { color: var(--faint); font-style: italic; margin: 0 0 22px; }
+  .caps { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--faint); }
+  .panel { border: 1px solid var(--dim); border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 22px; }
+  label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  input[type=range] { flex: 1; accent-color: var(--coral); }
+  input[type=checkbox] { accent-color: var(--active); width: 18px; height: 18px; }
+  .val { font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; color: var(--coral); }
+  button { background: transparent; color: var(--fg); border: 1px solid var(--active); border-radius: 6px;
+           padding: 7px 14px; font: inherit; cursor: pointer; }
+  button:hover { background: rgba(136,192,208,.12); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  canvas { width: 100%; display: block; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .stat b { display: block; font-size: 26px; font-weight: normal; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--emerald); } .bad { color: var(--coral); }
+  code, pre { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; }
+  pre { background: #0b0d12; border: 1px solid var(--dim); border-radius: 8px; padding: 12px; overflow-x: auto; }
+  .note { color: var(--faint); font-size: 14px; font-style: italic; }
+</style>
+</head>
+<body>
+<main>
+  <h1>1202: run the scheduler yourself</h1>
+  <p class="sub">A companion to the Ideas, Figured Out video on Apollo 11's program alarms. Our own toy, not Apollo code.</p>
+
+  <div class="panel">
+    <div class="caps">The toy world</div>
+    <p>One processor gets <b>10 units of time</b> each round. Four jobs want a turn every round:
+      guidance (priority 1, cost 3, vital), steering (2, cost 2, vital), engine (3, cost 2, vital) and the display
+      (priority 9, cost 2, not vital). That leaves one unit spare. A <span class="bad">thief</span> can steal part of
+      each round, like Apollo 11's rendezvous radar counters. Jobs that can't run wait for the next round; if more than
+      <b>eight</b> are waiting, that's a <span class="bad">1202</span>, and a restart (if it's on) keeps only the vital jobs.</p>
+  </div>
+
+  <div class="panel controls">
+    <label>Thief takes <input id="thief" type="range" min="0" max="40" step="1" value="13"><span class="val" id="thiefv">13%</span></label>
+    <label><input id="prio" type="checkbox" checked> Serve by priority (off = first come, first served)</label>
+    <label><input id="restart" type="checkbox" checked> Restart on a 1202, keeping vital jobs</label>
+    <label><input id="vital" type="checkbox"> Mark the display as vital</label>
+    <div class="row"><button id="play">Play</button><button id="step">One round</button><button id="reset">Reset</button>
+      <span class="caps" id="round">round 0</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="caps">This round</div>
+    <canvas id="bar" height="110"></canvas>
+    <div class="caps" style="margin-top:10px">The waiting room: eight places</div>
+    <canvas id="chairs" height="70"></canvas>
+  </div>
+
+  <div class="panel">
+    <div class="caps">Jobs waiting after each round</div>
+    <canvas id="plot" height="230"></canvas>
+  </div>
+
+  <div class="panel stats">
+    <div class="stat"><span class="caps">1202 alarms</span><b id="alarms" class="bad">0</b></div>
+    <div class="stat"><span class="caps">guidance missed a round</span><b id="missed" class="ok">0</b></div>
+    <div class="stat"><span class="caps">display got a turn</span><b id="dispran">0</b></div>
+    <div class="stat"><span class="caps">jobs waiting now</span><b id="waiting">0</b></div>
+  </div>
+
+  <div class="panel">
+    <div class="caps">Things to try</div>
+    <p>Set the thief to 0: nothing ever waits. Put it back to 13%: guidance runs every round, the display never does,
+      and a 1202 comes every ninth round. Turn the restart off and watch the pile grow without limit. Mark the display
+      as vital and see what happens to the alarms. Switch to first come, first served and watch guidance start missing
+      rounds.</p>
+    <p class="caps">The same idea in Python (about a dozen lines)</p>
+<pre>jobs = {"guidance": (1, 3, True), "steering": (2, 2, True),
+        "engine": (3, 2, True), "display": (9, 2, False)}
+queue = []
+for tick in range(40):
+    queue += list(jobs)
+    queue.sort(key=lambda j: jobs[j][0])       # priority
+    time = 10 * (1 - 0.13)                     # the thief
+    while queue and jobs[queue[0]][1] &lt;= time:
+        time -= jobs[queue.pop(0)][1]
+    if len(queue) &gt; 8:                         # 1202
+        queue = [j for j in queue if jobs[j][2]]   # restart
+    print(tick, len(queue))</pre>
+    <p class="note">The real Apollo Guidance Computer had eight core sets for waiting jobs and a two-second guidance
+      loop; in Apollo 11's landing, unfinished copies of the guidance job piled up. This page simplifies all of it.
+      No accounts, no tracking, nothing is sent anywhere.</p>
+  </div>
+  <footer class="note" style="margin-top:26px">Story after David A. Mindell, <i>Digital Apollo</i> (2008). Facts from
+    Don Eyles, "Tales from the Lunar Module Guidance Computer" (2004), and the Apollo Lunar Surface Journal. The toy's
+    four jobs and ten units a round are our own simplification, the same toy as the video's Try it yourself code.
+    Ideas, Figured Out.</footer>
+</main>
+<script>
+(function () {
+  const C = { fg:"#D8DEE9", dim:"#3B4252", active:"#88C0D0", coral:"#FF5C5C", emerald:"#50FA7B", gold:"#F4D06F", faint:"#7d879a" };
+  const BASE = { guidance:[1,3,true], steering:[2,2,true], engine:[3,2,true], display:[9,2,false] };
+  const ORDER = ["guidance","steering","engine","display"];
+  const $ = id => document.getElementById(id);
+  let st;
+
+  function jobs() { const j = JSON.parse(JSON.stringify(BASE)); if ($("vital").checked) j.display[2] = true; return j; }
+  function reset() { st = { tick:0, queue:[], hist:[], alarms:[], missed:0, dispRan:0, last:null }; draw(); }
+
+  function step() {
+    const J = jobs(), thief = +$("thief").value / 100;
+    // every job is wanted again this round; first come, first served takes them in the order they arrive
+    const arrivals = $("prio").checked ? ORDER.slice() : ["display","engine","steering","guidance"];
+    st.queue = st.queue.concat(arrivals);
+    if ($("prio").checked) st.queue.sort((a, b) => J[a][0] - J[b][0]);
+    let time = 10 * (1 - thief); const done = [];
+    while (st.queue.length && J[st.queue[0]][1] <= time + 1e-9) { const j = st.queue.shift(); time -= J[j][1]; done.push(j); }
+    if (st.queue.includes("guidance")) st.missed++;
+    if (done.includes("display")) st.dispRan++;
+    let alarm = false;
+    if (st.queue.length > 8) { alarm = true; st.alarms.push(st.tick); if ($("restart").checked) st.queue = st.queue.filter(j => J[j][2]); }
+    st.hist.push(st.queue.length);
+    st.last = { done, thief, alarm, left: time };
+    st.tick++;
+    draw();
+  }
+
+  function fit(cv) {
+    const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = +cv.getAttribute("height");
+    if (cv.width !== Math.round(w * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); cv.style.height = h + "px"; }
+    const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h];
+  }
+  function label(g, t, x, y, col, size, align) { g.fillStyle = col; g.font = (size || 12) + "px Georgia, serif"; g.textAlign = align || "center"; g.textBaseline = "middle"; g.fillText(t, x, y); }
+
+  function drawBar() {
+    const [g, w] = fit($("bar")); const x0 = 10, W = w - 20, u = W / 10, y = 22, h = 44;
+    for (let k = 0; k <= 10; k++) { g.strokeStyle = C.dim; g.beginPath(); g.moveTo(x0 + k*u, y); g.lineTo(x0 + k*u, y + h); g.stroke(); label(g, String(k), x0 + k*u, y + h + 14, C.faint, 11); }
+    g.strokeStyle = C.dim; g.strokeRect(x0, y, W, h);
+    if (!st.last) { label(g, "press Play or One round", x0 + W/2, y + h/2, C.faint, 14); return; }
+    const J = jobs(); let x = x0;
+    const tw = st.last.thief * 10 * u;
+    g.fillStyle = "rgba(255,92,92,.35)"; g.fillRect(x0 + W - tw, y, tw, h); g.strokeStyle = C.coral; g.strokeRect(x0 + W - tw, y, tw, h);
+    if (tw > 30) label(g, "thief", x0 + W - tw/2, y + h/2, C.coral, 12);
+    for (const j of st.last.done) {
+      const ww = J[j][1] * u, col = j === "display" ? C.fg : C.active;
+      g.fillStyle = j === "display" ? "rgba(216,222,233,.18)" : "rgba(136,192,208,.25)"; g.fillRect(x, y, ww, h);
+      g.strokeStyle = col; g.strokeRect(x, y, ww, h); label(g, j, x + ww/2, y + h/2, C.fg, 12); x += ww;
+    }
+    if (st.last.alarm) label(g, "1202", x0 + W - 4, y - 10, C.coral, 14, "right");
+  }
+
+  function drawChairs() {
+    const [g, w] = fit($("chairs")); const n = Math.max(8, st.queue.length), s = Math.min(54, (w - 20) / (n + 1) - 6);
+    for (let k = 0; k < n; k++) {
+      const x = 10 + k * (s + 6), y = 8; const over = k >= 8;
+      g.strokeStyle = over ? C.coral : C.dim; g.setLineDash(over ? [4,3] : []); g.strokeRect(x, y, s, s); g.setLineDash([]);
+      const j = st.queue[k];
+      if (j) { g.fillStyle = j === "display" ? "rgba(216,222,233,.3)" : "rgba(136,192,208,.4)"; g.fillRect(x+4, y+4, s-8, s-8);
+        label(g, j.slice(0, 4), x + s/2, y + s/2, C.fg, 10); }
+    }
+  }
+
+  function drawPlot() {
+    const [g, w, h] = fit($("plot")); const L = 34, B = 26, T = 10, R = 10, N = Math.max(40, st.hist.length);
+    const ymax = Math.max(10, ...st.hist, 0), X = i => L + (w - L - R) * i / (N - 1), Y = v => h - B - (h - B - T) * v / ymax;
+    g.strokeStyle = C.dim; g.beginPath(); g.moveTo(L, T); g.lineTo(L, h - B); g.lineTo(w - R, h - B); g.stroke();
+    for (let v = 0; v <= ymax; v += Math.ceil(ymax / 5)) label(g, String(v), L - 8, Y(v), C.faint, 11, "right");
+    for (let i = 0; i < N; i += 10) label(g, String(i), X(i), h - B + 14, C.faint, 11);
+    g.setLineDash([5, 4]); g.strokeStyle = C.faint; g.beginPath(); g.moveTo(L, Y(8)); g.lineTo(w - R, Y(8)); g.stroke(); g.setLineDash([]);
+    label(g, "eight places", w - R - 4, Y(8) - 9, C.faint, 11, "right");
+    if (st.hist.length) {
+      g.strokeStyle = $("restart").checked ? C.active : C.coral; g.lineWidth = 2; g.beginPath();
+      st.hist.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.stroke(); g.lineWidth = 1;
+      for (const a of st.alarms) { g.fillStyle = C.coral; g.beginPath(); g.arc(X(a), Y(Math.min(9, ymax)), 3, 0, 7); g.fill(); }
+    }
+  }
+
+  function draw() {
+    drawBar(); drawChairs(); drawPlot();
+    $("round").textContent = "round " + st.tick; $("alarms").textContent = st.alarms.length;
+    $("missed").textContent = st.missed; $("missed").className = st.missed ? "bad" : "ok";
+    $("dispran").textContent = st.dispRan; $("waiting").textContent = st.queue.length;
+  }
+
+  let timer = null;
+  $("play").onclick = () => { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play"; return; }
+    $("play").textContent = "Pause"; timer = setInterval(() => { if (st.tick >= 200) { clearInterval(timer); timer = null; $("play").textContent = "Play"; } else step(); }, 260); };
+  $("step").onclick = step;
+  $("reset").onclick = reset;
+  $("thief").oninput = () => { $("thiefv").textContent = $("thief").value + "%"; };
+  for (const id of ["prio", "restart", "vital"]) $(id).onchange = reset;
+  window.addEventListener("resize", () => draw());
+  // test hook (docs/toys/README.md): run n rounds headlessly with the current settings and return the counts
+  window.__scheduler = { set(o) { if ("thief" in o) { $("thief").value = o.thief; $("thiefv").textContent = o.thief + "%"; }
+      for (const k of ["prio", "restart", "vital"]) if (k in o) $(k).checked = o[k]; reset(); },
+    run(n) { for (let i = 0; i < n; i++) step(); return { alarms: st.alarms.slice(), missed: st.missed, dispRan: st.dispRan,
+      hist: st.hist.slice(), waiting: st.queue.length }; } };
+  reset();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

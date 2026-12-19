@@ -35,3 +35,4 @@ mechanism. They are linked from the YouTube description ("Companion:") and the p
 | Episode | Toy |
 |---|---|
 | I013 Theseus, the Mouse That Learned a Maze | `docs/toys/I013_theseus/index.html`: build a 5 x 5 maze, step Shannon's arrows, compare the hand on the wall, trigger the 24-count breakout |
+| I024 1202: The Alarm on the Way to the Moon (v4) | `docs/toys/I024_scheduler/index.html`: four jobs, ten units a round, a thief slider, priority vs first come first served, restart on/off, display vital; reproduces the video's 1202 every ninth round |
