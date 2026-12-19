@@ -25,6 +25,7 @@ Publishing to YouTube and Instagram is done by hand after review.
 | `scripts/visual_legacy.txt` | Frozen list of pre-v2 parchment files and scenes the visual lint grandfathers. |
 | `SCRIPT_STYLE.md` | How every script is written: voice, five-part arc, beat and TTS rules, one voice speed, 0.7 s breaths. |
 | `scripts/check_narration.py` | Checks that every narration line is in a finished video's soundtrack, in order. Required before storing. Pass the scene name when the file also holds a Short. |
+| `scripts/make_captions.py` | Writes timed YouTube captions (.srt) for a finished video from its own soundtrack (v2 videos have no burnt-in subtitles). |
 | `scripts/store_video.sh` | Stores a finished video on its own `video/...` branch and prints its link. |
 | `scripts/make_episode.py` | Joins several narrated parts with crossfades and exact audio sync. |
 | `NIGHTLY.md` | The step-by-step procedure each nightly run follows. |

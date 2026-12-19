@@ -201,7 +201,10 @@ new episodes follow the one-accent rule.
      `python3 scripts/check_narration.py episodes/<file>.py out/<IdeaID>_short.mp4 <Name>Short`
      (pass the scene name for the full video as well, now that the file holds two scenes).
    - If the Short fails its checks, still store and log the full video, and say in Run notes that the Short failed.
-6. Commit the episode file, script, any kit changes, and push to `main` (fetch `origin main` first).
+6. **Write the captions.** `python3 scripts/make_captions.py episodes/<file>.py out/<IdeaID>_<short_name>.mp4 <Scene> out/<IdeaID>_captions.srt`
+   (and `out/<IdeaID>_short_captions.srt` for the Short). The videos have no burnt-in subtitles, so these timed files
+   are uploaded to YouTube as closed captions; store them with the video in step 9.
+7. Commit the episode file, script, any kit changes, and push to `main` (fetch `origin main` first).
 
 ## 8. Write the YouTube details
 
@@ -238,7 +241,7 @@ include the suggested title in the final message.
 
 ## 9. Store the video
 
-1. `scripts/store_video.sh <IdeaID>-<YYYYMMDD> out/<IdeaID>_<short_name>.mp4 out/<IdeaID>_thumb.png out/<IdeaID>_short.mp4`
+1. `scripts/store_video.sh <IdeaID>-<YYYYMMDD> out/<IdeaID>_<short_name>.mp4 out/<IdeaID>_thumb.png out/<IdeaID>_thumb_b.png out/<IdeaID>_short.mp4 out/<IdeaID>_captions.srt out/<IdeaID>_short_captions.srt`
    It puts the files on their own branch, `video/<IdeaID>-<YYYYMMDD>`, and prints a link for each file.
    GitHub releases cannot be made from a session, which is why videos live on branches.
 2. Keep each call under about 50 MB. If the video is bigger, re-encode it first:
