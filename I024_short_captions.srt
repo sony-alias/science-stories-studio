@@ -1,0 +1,42 @@
+1
+00:00:00,021 --> 00:00:04,146
+Five minutes from the Moon, Apollo
+11’s computer flashes a warning.
+
+2
+00:00:04,166 --> 00:00:06,144
+Its code is 1202.
+
+3
+00:00:06,954 --> 00:00:09,304
+It had about ten percent
+of its time to spare.
+
+4
+00:00:09,324 --> 00:00:14,309
+A radar, left on just in case, was
+stealing about thirteen percent.
+
+5
+00:00:15,287 --> 00:00:19,239
+Unfinished jobs piled up until there
+was nowhere to put the next one.
+
+6
+00:00:20,254 --> 00:00:23,695
+In Houston, a twenty-six-year-old
+had seconds to decide.
+
+7
+00:00:23,715 --> 00:00:27,658
+Abort, or trust a computer
+that says it’s overloaded?
+
+8
+00:00:28,454 --> 00:00:30,054
+Find out what they decided.
+
+9
+00:00:30,074 --> 00:00:31,981
+The full story is on the channel.
+
