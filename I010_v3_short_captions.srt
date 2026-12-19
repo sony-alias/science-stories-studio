@@ -1,0 +1,47 @@
+1
+00:00:00,021 --> 00:00:02,943
+Look along a propeller blade,
+and you’ll see it twist,
+
+2
+00:00:02,963 --> 00:00:05,450
+steep near the hub and
+almost flat at the tip.
+
+3
+00:00:05,470 --> 00:00:10,315
+In 1903, the Wright brothers had
+to work out that shape on paper.
+
+4
+00:00:13,054 --> 00:00:15,586
+So near the hub, the air arrives steeply,
+
+5
+00:00:15,606 --> 00:00:19,134
+about fifty-six degrees off
+the plane the blade turns in.
+
+6
+00:00:19,154 --> 00:00:23,728
+At the tip, it arrives almost
+side-on, at about sixteen degrees.
+
+7
+00:00:26,454 --> 00:00:30,131
+So how does one blade, carved
+by hand from glued-up spruce,
+
+8
+00:00:30,151 --> 00:00:31,906
+handle both of those angles?
+
+9
+00:00:34,654 --> 00:00:37,289
+The Wrights found the answer
+with careful arithmetic.
+
+10
+00:00:37,309 --> 00:00:39,432
+The full story is on the channel.
+
