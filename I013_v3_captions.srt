@@ -1,0 +1,632 @@
+1
+00:00:00,054 --> 00:00:03,857
+In 1952, Bell Labs made a
+short film about a mouse.
+
+2
+00:00:03,877 --> 00:00:09,011
+It’s put down in a maze it has never
+seen, and it starts bumping into walls.
+
+3
+00:00:11,454 --> 00:00:14,008
+It bumps, backs up,
+turns, and tries again.
+
+4
+00:00:14,028 --> 00:00:16,019
+And eventually, it finds the goal.
+
+5
+00:00:20,754 --> 00:00:22,425
+Then it’s put back where it started.
+
+6
+00:00:22,445 --> 00:00:26,974
+And this time, it runs straight to
+the goal, without a single wrong turn.
+
+7
+00:00:28,921 --> 00:00:31,017
+That would be impressive for a real mouse.
+
+8
+00:00:31,037 --> 00:00:36,763
+But this one is made of wood, with a
+magnet inside, and whiskers of copper wire.
+
+9
+00:00:38,687 --> 00:00:40,602
+Its brain isn’t in its head at all.
+
+10
+00:00:40,622 --> 00:00:42,925
+Instead, it sits under the floor.
+
+11
+00:00:43,687 --> 00:00:46,443
+The brain is made of
+about seventy-five relays.
+
+12
+00:00:46,463 --> 00:00:50,042
+Each relay is a switch that
+an electromagnet flips.
+
+13
+00:00:51,987 --> 00:00:54,482
+Those switches can’t see,
+and they can’t think.
+
+14
+00:00:56,420 --> 00:01:00,408
+So how, exactly, could a pile of
+switches learn its way through a maze?
+
+15
+00:01:02,487 --> 00:01:04,577
+The man who built it was Claude Shannon.
+
+16
+00:01:04,597 --> 00:01:09,417
+In 1948, he’d written the paper
+that founded information theory.
+
+17
+00:01:11,854 --> 00:01:16,436
+In 1950 he built this maze at home,
+with help from his wife, Betty.
+
+18
+00:01:16,456 --> 00:01:19,263
+She was a mathematician at Bell Labs too.
+
+19
+00:01:21,720 --> 00:01:23,284
+He named the mouse Theseus,
+
+20
+00:01:23,304 --> 00:01:26,687
+after the Greek hero who went
+into the labyrinth of Crete.
+
+21
+00:01:26,707 --> 00:01:31,077
+In the myth, Theseus found his way
+back out by following a thread.
+
+22
+00:01:33,020 --> 00:01:34,855
+Shannon’s mouse carries no thread.
+
+23
+00:01:34,875 --> 00:01:38,036
+Whatever it learns has to be
+written into those switches.
+
+24
+00:01:40,287 --> 00:01:43,465
+Let’s begin with a trick most
+of us learned as children.
+
+25
+00:01:43,485 --> 00:01:44,972
+Put one hand on a wall.
+
+26
+00:01:44,992 --> 00:01:46,911
+Then never ever let it go.
+
+27
+00:01:48,854 --> 00:01:50,572
+In a lot of mazes, that works!
+
+28
+00:01:50,592 --> 00:01:55,492
+Keep following the wall, and sooner or
+later, you’ll visit every place it touches.
+
+29
+00:01:57,420 --> 00:01:59,598
+Now, look at where Shannon
+could put the goal.
+
+30
+00:01:59,618 --> 00:02:04,528
+It sits on a pin, and you can plug that
+pin into any of the twenty-five squares.
+
+31
+00:02:04,548 --> 00:02:06,024
+Even the middle ones.
+
+32
+00:02:07,954 --> 00:02:10,966
+If the walls around the goal
+don’t touch the outer wall,
+
+33
+00:02:10,986 --> 00:02:12,536
+your hand never reaches them.
+
+34
+00:02:12,556 --> 00:02:14,623
+You walk the same loop forever.
+
+35
+00:02:18,154 --> 00:02:19,615
+And there’s a second problem.
+
+36
+00:02:19,635 --> 00:02:24,319
+Even when the trick works, the second
+run is exactly as slow as the first,
+
+37
+00:02:24,339 --> 00:02:26,436
+because a hand remembers nothing.
+
+38
+00:02:28,387 --> 00:02:32,972
+Shannon wanted a machine that could solve
+any maze, and get faster with practice.
+
+39
+00:02:32,992 --> 00:02:35,069
+For that, it needed memory.
+
+40
+00:02:37,754 --> 00:02:39,759
+Here’s what Shannon’s mouse remembers.
+
+41
+00:02:39,779 --> 00:02:41,883
+For every square, just one thing.
+
+42
+00:02:41,903 --> 00:02:45,147
+The direction it took the
+last time it left that square.
+
+43
+00:02:47,087 --> 00:02:49,073
+There are four directions to choose from.
+
+44
+00:02:49,093 --> 00:02:53,561
+Two switches, each on or off,
+give exactly four combinations.
+
+45
+00:02:55,487 --> 00:02:57,237
+So each square gets two relays.
+
+46
+00:02:57,257 --> 00:03:02,007
+Twenty-five squares need fifty of them,
+and that’s the mouse’s whole memory.
+
+47
+00:03:04,454 --> 00:03:06,028
+Now the rule for exploring.
+
+48
+00:03:06,048 --> 00:03:10,022
+Let’s watch it on a tiny maze,
+just three squares by three.
+
+49
+00:03:11,954 --> 00:03:13,627
+When the mouse enters a square,
+
+50
+00:03:13,647 --> 00:03:18,050
+it looks up the arrow stored there and
+turns it a quarter turn, counterclockwise.
+
+51
+00:03:18,070 --> 00:03:19,570
+That’s its first guess.
+
+52
+00:03:21,487 --> 00:03:25,589
+If its whisker touches a wall, the mouse
+goes back to the middle of the square.
+
+53
+00:03:25,609 --> 00:03:27,607
+Then it turns another quarter.
+
+54
+00:03:29,554 --> 00:03:32,639
+Whenever it leaves a square,
+the relays store that exit.
+
+55
+00:03:32,659 --> 00:03:35,102
+The new arrow overwrites the old one.
+
+56
+00:03:37,020 --> 00:03:38,252
+There’s one more rule.
+
+57
+00:03:38,272 --> 00:03:41,054
+If that first guess points
+back the way it came,
+
+58
+00:03:41,074 --> 00:03:43,409
+the mouse skips it, and turns once more.
+
+59
+00:03:44,154 --> 00:03:45,132
+Now let it run.
+
+60
+00:03:45,152 --> 00:03:48,733
+Each time the mouse leaves
+a square, one arrow changes.
+
+61
+00:03:50,654 --> 00:03:52,186
+Look at the bottom middle square.
+
+62
+00:03:52,206 --> 00:03:55,491
+Its arrow now points west,
+back toward a dead end.
+
+63
+00:04:00,520 --> 00:04:03,852
+On its next pass, the mouse
+leaves that square heading east.
+
+64
+00:04:03,872 --> 00:04:06,604
+The arrow into the dead
+end is overwritten.
+
+65
+00:04:08,554 --> 00:04:10,176
+So mistakes don’t pile up.
+
+66
+00:04:10,196 --> 00:04:15,581
+Each square keeps only its latest exit,
+and the latest exits point the way forward.
+
+67
+00:04:17,554 --> 00:04:19,926
+Shannon found that skipping
+the way back mattered.
+
+68
+00:04:19,946 --> 00:04:23,453
+Without it, the search took
+about three times as long.
+
+69
+00:04:25,387 --> 00:04:27,835
+And he said this rule
+would solve any maze,
+
+70
+00:04:27,855 --> 00:04:31,414
+even one with loops, like the
+island that beat the hand trick.
+
+71
+00:04:33,354 --> 00:04:36,326
+Now back to the big maze,
+with the goal on its island.
+
+72
+00:04:36,346 --> 00:04:39,510
+Here’s the first run
+again, every bump included.
+
+73
+00:04:46,554 --> 00:04:50,603
+It took the mouse twenty-six moves,
+and twenty-two bumps, to find the goal.
+
+74
+00:04:52,554 --> 00:04:57,077
+When it reaches the goal, a relay locks
+in, and the mouse changes strategy.
+
+75
+00:04:57,097 --> 00:05:01,769
+From now on, its first choice in every
+square is simply the stored arrow.
+
+76
+00:05:03,721 --> 00:05:06,776
+But why should following old
+arrows lead anywhere useful?
+
+77
+00:05:08,754 --> 00:05:10,402
+Think about what each arrow means.
+
+78
+00:05:10,422 --> 00:05:15,031
+It’s the last way the mouse ever left
+that square, on its way to the goal.
+
+79
+00:05:16,987 --> 00:05:20,898
+Follow an arrow, and you land in a
+square the mouse left even later.
+
+80
+00:05:20,918 --> 00:05:25,857
+Every step moves you forward in time,
+so you can never come round in a circle.
+
+81
+00:05:27,787 --> 00:05:31,223
+And the final square, where the
+mouse stops, is the goal itself.
+
+82
+00:05:31,243 --> 00:05:33,343
+So the arrows have to lead there.
+
+83
+00:05:35,287 --> 00:05:36,490
+That’s the second run.
+
+84
+00:05:36,510 --> 00:05:40,261
+Eight moves, no bumps, and not
+one detour into a dead end.
+
+85
+00:05:42,221 --> 00:05:43,635
+In Shannon’s real maze,
+
+86
+00:05:43,655 --> 00:05:47,439
+Bell Labs said the second run
+took twelve to fifteen seconds,
+
+87
+00:05:47,459 --> 00:05:49,205
+without a single false move.
+
+88
+00:05:51,154 --> 00:05:54,066
+And if you start the mouse
+somewhere it has never been,
+
+89
+00:05:54,086 --> 00:05:56,570
+it explores until it
+reaches a square it knows.
+
+90
+00:05:56,590 --> 00:05:59,052
+From there, it runs straight home.
+
+91
+00:06:01,521 --> 00:06:02,560
+But there’s a catch.
+
+92
+00:06:02,580 --> 00:06:05,345
+The arrows only describe
+the maze as it was.
+
+93
+00:06:07,287 --> 00:06:12,705
+In March 1951, Shannon showed the mouse
+to a meeting of scientists in New York.
+
+94
+00:06:12,725 --> 00:06:17,009
+He moved the walls so that its
+old arrows led round in a circle.
+
+95
+00:06:19,454 --> 00:06:21,812
+The mouse went round,
+and round, and round.
+
+96
+00:06:21,832 --> 00:06:23,933
+Shannon called it a vicious circle.
+
+97
+00:06:23,953 --> 00:06:26,280
+One listener called it a neurosis.
+
+98
+00:06:28,221 --> 00:06:29,698
+Shannon had built in a cure.
+
+99
+00:06:29,718 --> 00:06:33,401
+The relay circuit included a
+counter that watched for the loop.
+
+100
+00:06:33,421 --> 00:06:36,436
+At the twenty-fourth
+count, the mouse broke out.
+
+101
+00:06:38,387 --> 00:06:40,422
+That’s about six times round the circle.
+
+102
+00:06:40,442 --> 00:06:44,861
+Then it drops back to the exploring
+rule, which can always find a way.
+
+103
+00:06:46,787 --> 00:06:48,416
+Memory makes the mouse fast.
+
+104
+00:06:48,436 --> 00:06:51,162
+But it’s the counter, the
+willingness to forget,
+
+105
+00:06:51,182 --> 00:06:54,386
+that keeps it from getting
+stuck when the world changes.
+
+106
+00:06:56,321 --> 00:06:58,996
+Today’s learning machines
+face the same trade-off.
+
+107
+00:06:59,016 --> 00:07:03,024
+Researchers call it exploration
+versus exploitation.
+
+108
+00:07:04,954 --> 00:07:07,499
+Exploiting means using
+what you already know.
+
+109
+00:07:07,519 --> 00:07:09,813
+Exploring means trying something new.
+
+110
+00:07:11,754 --> 00:07:13,777
+Lean too hard on what it remembers,
+
+111
+00:07:13,797 --> 00:07:18,231
+and a learning machine can circle a
+stale habit, like the mouse in its loop.
+
+112
+00:07:20,687 --> 00:07:22,034
+Theseus still exists.
+
+113
+00:07:22,054 --> 00:07:26,197
+It no longer works, but it’s part
+of the MIT Museum’s collection.
+
+114
+00:07:28,154 --> 00:07:29,547
+Its idea kept running.
+
+115
+00:07:29,567 --> 00:07:34,822
+In 1977, the magazine IEEE
+Spectrum announced a contest for
+
+116
+00:07:34,842 --> 00:07:39,045
+tiny robot mice that
+solve a maze on their own.
+
+117
+00:07:41,487 --> 00:07:44,954
+The first finals were
+held in New York in 1979.
+
+118
+00:07:44,974 --> 00:07:49,886
+The standard maze is sixteen squares by
+sixteen, with the goal in the middle.
+
+119
+00:07:52,321 --> 00:07:56,619
+Many competition mice use versions
+of a method called flood fill.
+
+120
+00:07:56,639 --> 00:08:01,375
+It works out how far every square is from
+the goal, like water spreading outwards.
+
+121
+00:08:03,321 --> 00:08:07,162
+In 2018, a researcher
+at AT&T Labs told MIT
+
+122
+00:08:07,182 --> 00:08:12,728
+Technology Review that Theseus
+inspired the whole field of AI.
+
+123
+00:08:12,748 --> 00:08:13,947
+That’s a big claim,
+
+124
+00:08:13,967 --> 00:08:18,523
+but it was one of the earliest machines
+to learn from its own mistakes.
+
+125
+00:08:20,954 --> 00:08:21,962
+Try it yourself.
+
+126
+00:08:21,982 --> 00:08:24,588
+Draw a five by five maze on squared paper,
+
+127
+00:08:24,608 --> 00:08:27,359
+and put the goal on an
+island in the middle.
+
+128
+00:08:29,287 --> 00:08:33,512
+First, trace it with one finger on the
+wall, and watch the hand trick fail.
+
+129
+00:08:33,532 --> 00:08:37,458
+Then sketch Shannon’s rule with
+a pencil, one arrow per square,
+
+130
+00:08:37,478 --> 00:08:40,797
+and count your moves on the
+first run and the second.
+
+131
+00:08:42,721 --> 00:08:44,254
+If you’d like to build it,
+
+132
+00:08:44,274 --> 00:08:48,075
+a small wheeled robot with two
+touch switches can follow a wall.
+
+133
+00:08:48,095 --> 00:08:51,312
+The real challenge is
+giving it Shannon’s arrows.
+
+134
+00:08:53,254 --> 00:08:56,814
+Theseus, in the myth, needed
+a thread to find his way home.
+
+135
+00:08:56,834 --> 00:09:01,206
+Shannon’s mouse wove its thread
+into the floor, one arrow at a time.
+
+136
+00:09:03,154 --> 00:09:04,339
+If you enjoyed this,
+
+137
+00:09:04,359 --> 00:09:08,574
+liking the video and subscribing
+helps more people find these stories.
+
