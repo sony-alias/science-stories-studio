@@ -28,7 +28,8 @@ where they are more specific.
 4. **Turning point.** Introduce the mechanism, constraint or mathematical shift, with its real trade-offs and edge
    cases (where it fails, what it costs, what it needs to be true).
 5. **Callback and takeaway.** Close on a physical scale anchor ("eleven centuries, or a coffee break") or a
-   full-circle callback to the opening image. No flat summary sentence.
+   full-circle callback to the opening image. No flat summary sentence. After it, one calm like-and-subscribe
+   sentence and the quiet end-screen tail (NIGHTLY.md steps 4 and 5); nothing else follows the closing image.
 
 ## 3. Beat and TTS rules (`self.vo()` / `self.say()`)
 
@@ -53,6 +54,9 @@ where they are more specific.
   (IPA or a plain respelling such as `"RAND": "Rand"`; map a name to itself once you've listened and it's right).
   Give heteronyms (read, live, lead, wind, tear, close, present) disambiguating context in the map.
 - **Keep blocks listenable.** Over 45 words in one call is too long to follow; split at a natural turn.
+- **Read it for the ear.** Before synthesising, run the TTS checklist in NIGHTLY.md step 4b: no comma inside an
+  emphatic phrase, plurals and possessives that can't be misheard, verbs that can't be misheard, stress mapped on
+  words with a weak first vowel, and short exclamations folded into the next sentence.
 - **One speed for the whole episode.** Set a single global `VOICE_SPEED` (0.93, NIGHTLY.md 4b) and leave it there:
   no per-line `LINE_SPEED` overrides, and no slower multiplier for rhetorical questions or reveals. A different speed
   on one line changes the voice's timbre and makes the edit audible. Breathing room comes from silence instead:

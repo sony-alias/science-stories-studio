@@ -42,6 +42,9 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
   bottleneck; a toy-model warm-up; the turning point with real trade-offs; a callback or scale-anchor close), then why
   it matters now; for engineering, one *Try it yourself* step a student can do with cheap materials (from the Idea's
   "Try it yourself" column).
+- **Outro.** After the closing image, one calm sentence asking viewers to like and subscribe ("If you enjoyed this,
+  liking the video and subscribing helps more people find these stories."): said once, at the very end, never
+  before the closing image, with no sound effect and no bouncing or flashing graphic.
 - Spoken English, contractions, varied sentence lengths, no jargon without a picture. One beat per narration call:
   2–3 related sentences, at least 4 words, ending on `.` or `?`, each paired with a picture change.
 - Save the script as `episodes/<IdeaID>_script.md` with the sources at the end.
@@ -69,6 +72,13 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
      on-screen text keep the original spelling.
    - Break a long noun stack with a subtle comma in the spoken form only, by mapping the whole phrase in
      `TTS_PRONUNCIATION_MAP` with a comma between words in its IPA (never inside one word or name).
+   - **TTS checklist** (from the owner's I013 reviews; read every line against it before synthesising):
+     no comma hitch inside an emphatic phrase ("never ever let it go", not "never, ever"); plurals and possessives
+     unambiguous to the ear (write "the relay circuit included a counter", not "a counter in the relays", which
+     sounds like "relay's"); a verb the voice can't mishear for another ("sketch the rule", not "play the rule",
+     heard as "place"); words with a reduced first vowel that can sound wrong ("mistakes" heard as "mastakes")
+     mapped with a secondary stress in `TTS_PRONUNCIATION_MAP`; a short exclamation folded into its next sentence
+     so the natural pause after it is the breather (a lone 4-6 word line rushes).
 4. **Pre-render audio QA.** Generate all the clips first and check them before rendering any video:
    `python3 scripts/audio_qa.py episodes/<file>.py <Scene>` (and again for the Short's scene). It is a gate: it
    **fails** (exit 1) on any narration call under 4 words, ending on `,` `:` `;` or a dangling and/but/or/so, with
@@ -110,6 +120,14 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 - Kit lessons: a mobject removed in the middle of `play()` stays drawn until the end of that `play()`, so
   set its opacity to 0 first, or recycle mobjects. Check every text for overlap and for staying inside the
   frame.
+- **Callouts for jargon and loaded words.** When the narration introduces a technical or psychological term
+  ("vicious circle", "neurosis", "exploration versus exploitation"), show it on screen while it is spoken with
+  `dm.callout(text, color)` timed by `self.cue(...)`: restrained (italic serif, thin underline, no motion beyond a
+  short fade), in the semantic palette (coral for a failure mode, violet for AI, gold only as the frame's one accent).
+- **End-screen tail.** Finish with `self.end_screen_hold(keep=<the final picture>)`: it waits out the last line,
+  fades everything else, parks the final picture small in the left third and holds it, gently drifting, for
+  `dm.END_SCREEN_TAIL` (13 s; keep it in 12-15 s). The top band and the right two-thirds stay empty so YouTube's
+  end-screen cards (Subscribe and related videos) never cover the picture.
 - **Engineering & hardware scenes:** Draw physical machines (airfoils, motors, gears, circuits, probes) as crisp
   technical blueprints—dark slate fill (`#3B4252`) with thin `#88C0D0` outlines and subtle diagonal hatching for
   cutaways. Reserve `glow()` strictly for active forces, streamlines, signals, and key measurements (emerald = useful
@@ -231,6 +249,11 @@ Write `episodes/<IdeaID>_youtube.md` so the owner can upload by hand without wri
 - **Settings**: category (Education), language, not made for kids, the altered or synthetic content answer and
   why, the playlist by field, and the end-screen video to link.
 - **Pinned comment** (a question or challenge from the *Try it yourself* step).
+- **Companion link (optional).** If the episode has a zero-backend browser toy (a single static HTML/JS page, for
+  example a 5 x 5 maze to solve by hand, hosted on GitHub Pages), add its link in a "Companion" line under the
+  description's Try it yourself paragraph and in the pinned comment. No accounts, tracking or server.
+- **End screen:** the last 13 s of the video are a quiet hold for it (step 5); place the Subscribe element and one
+  or two related videos in the empty right two-thirds.
 - **Short**: a title under 60 characters; a description in the same style but only two or three sentences (the hook,
   the open question, "The full story is in "<episode title>" on the channel."), then the channel line and four
   hashtags ending in `#shorts`; the related video to set (the full episode; upload it first); a pinned comment;

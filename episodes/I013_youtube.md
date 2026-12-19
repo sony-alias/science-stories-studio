@@ -1,9 +1,12 @@
 # I013 Theseus, the Mouse That Learned a Maze: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_theseus_mouse.mp4
+**Upload v3** (see episodes/I013_release.md). v1 and v2 are kept for reference only.
+
+Video (v3): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-v3/I013_theseus_mouse_v3.mp4
+Captions (v3, .srt): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-v3/I013_v3_captions.srt
 Thumbnail A: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_thumb.png
 Thumbnail B: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_thumb_b.png
-Length 8:06 · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (52 of 52 lines, 141 WPM paced)
+Length 9:22 (the last 13 s are a quiet end-screen hold) · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (61 of 61 lines, 138 WPM paced)
 Short: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_short.mp4 (0:40 · 1080×1920 · narration check passed, 6 of 6 lines)
 
 ## Title (66 characters, the limit is 100)
@@ -19,9 +22,9 @@ Shorter options:
 ---
 In 1950, Claude Shannon, the Bell Labs mathematician who had founded information theory two years earlier, built a maze at home with his wife Betty. Its mouse, Theseus, was a block of wood with a magnet inside and copper-wire whiskers, pushed around by an electromagnet under the floor. On its first run it bumped into wall after wall. On its second, Bell Labs said, it went straight to the goal in twelve to fifteen seconds without a single false move. Its whole brain was about seventy-five relays.
 
-This video follows that story through the trick most of us learn as children, a hand on the wall, and why it walks in circles when the goal sits on an island. It also covers Shannon's own rules for exploring, the one arrow per square that the mouse remembers, why following those arrows can never go round in a circle, the "vicious circle" Shannon showed scientists in New York in March 1951 and the counter he built to break it, and the robot Micromouse contests that began in 1977.
+This video follows that story through the trick most of us learn as children, a hand on the wall, and why it walks in circles when the goal sits on an island. It also covers Shannon's own rules for exploring, the one arrow per square that the mouse remembers, why following those arrows can never go round in a circle, the "vicious circle" Shannon showed scientists in New York in March 1951 and the counter he built to break it, how the same trade-off between memory and exploring shows up in today's learning machines, and the robot Micromouse contests that began in 1977.
 
-Try it yourself: draw a five by five maze on squared paper and put the goal on an island in the middle. Trace it first with one finger kept on the wall and watch it fail. Then play Shannon's rule with a pencil: keep one arrow in each square for the way you last left it, and on entering a square try that arrow turned a quarter turn counterclockwise, skipping the way you came. Count your moves on the first run, then follow the arrows on the second.
+Try it yourself: draw a five by five maze on squared paper and put the goal on an island in the middle. Trace it first with one finger kept on the wall and watch it fail. Then sketch Shannon's rule with a pencil: keep one arrow in each square for the way you last left it, and on entering a square try that arrow turned a quarter turn counterclockwise, skipping the way you came. Count your moves on the first run, then follow the arrows on the second.
 
 Story after Jimmy Soni and Rob Goodman, A Mind at Play (2017). Sources: Claude Shannon, "Presentation of a Maze-Solving Machine", Transactions of the Eighth Conference on Cybernetics (1951); Time, "Science: Mouse with a Memory" (1952); MIT Technology Review, "Mighty Mouse" (2018); MIT Museum, "Claude Elwood Shannon with 'Theseus'"; IEEE Spectrum, "The Amazing Micromouse Contest" (2014); Wikipedia, "Macy conferences" and "Micromouse".
 
@@ -35,16 +38,17 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 ## Chapters (optional: paste at the end of the description if you want chapter markers)
 
 0:00 A mouse that learns
-1:14 Theseus and the thread
-1:33 The hand-on-the-wall trick
-2:21 Why it needs memory
-2:56 Shannon's rule on a tiny maze
-4:01 The way home
-5:03 The second run
-5:29 The vicious circle
-6:23 Theseus today and Micromouse
-7:22 Try it yourself
-7:54 The thread in the floor
+1:21 Theseus and the thread
+1:40 The hand-on-the-wall trick
+2:28 Why it needs memory
+3:04 Shannon's rule on a tiny maze
+4:33 The way home
+5:35 The second run
+6:01 The vicious circle
+6:56 Exploring versus remembering
+7:20 Theseus today and Micromouse
+8:20 Try it yourself
+8:53 The thread in the floor
 
 ## Source links (for your records or a pinned comment; not in the description)
 
@@ -68,10 +72,10 @@ Claude Shannon, Theseus, maze solving, maze-solving mouse, Bell Labs, relays, ma
 - Language: English · Caption language: English
 - Audience: No, it's not made for kids
 - Altered or synthetic content: No. The narration is a synthetic voice, but it doesn't depict a real person saying something, and the visuals are animations, so YouTube's disclosure rule shouldn't apply. Check YouTube's current wording when you upload.
-- Subtitles: no burnt-in subtitles. Upload the narration in episodes/I013_script.md as closed captions (YouTube's auto-sync works on the plain text).
+- Subtitles: no burnt-in subtitles. Upload I013_v3_captions.srt (link above) as closed captions.
 - Playlist: Engineering (alongside I011 Shannon's Switches and I012 Inventing the Bit)
 - Licence: Standard YouTube Licence
-- End screen: link I012 Inventing the Bit as the next video
+- End screen: the last 13 s (from about 9:09) are a quiet hold with the maze in the left third; put the Subscribe element and I012 Inventing the Bit (plus one more related video if wanted) in the empty right two-thirds
 - Thumbnails: A (I013_thumb.png, hook "One Arrow Per Square") and B (I013_thumb_b.png, hook "Second Run: No Mistakes"); the hook is the only variable. Template D (pure visual). Upload A first; use Test & Compare if available, or swap to B after 48 hours if A's click-through rate is under the channel median.
 
 ## Pinned comment (optional)

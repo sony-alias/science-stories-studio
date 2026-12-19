@@ -41,6 +41,7 @@ PALETTE = {
 }
 
 BREATH = 0.7              # SCRIPT_STYLE.md: default silence between normal-speed beats (seconds, clip end to next start)
+END_SCREEN_TAIL = 13.0    # NIGHTLY.md step 5: quiet hold after the last line, so YouTube end-screen cards fit (12-15 s)
 DARK_SERIF = "C059"        # editorial serif (Century Schoolbook-style); never a condensed face
 ISO_K = 0.34               # isometric unit
 
@@ -103,6 +104,15 @@ def caps(text, size=22, color=FG, spacing=0.06, weight=NORMAL):
 def tag(text, size=13, color=FAINT):
     """Tiny italic honesty label ('toy example', 'illustration', 'silhouette stylised, not a likeness')."""
     return Text(text, font=DARK_SERIF, font_size=size, color=color, slant=ITALIC)
+
+
+def callout(text, color=GOLD, size=30):
+    """A restrained on-screen callout for a term the narration is saying right now (jargon, a coined name, a
+    psychological word): italic editorial serif with a thin underline in the same colour. Show it while the word is
+    spoken (DarkScene.cue) and keep to the semantic palette (gold = the one accent, coral = failure, violet = AI)."""
+    t = Text(text, font=DARK_SERIF, font_size=size, color=color, slant=ITALIC)
+    rule = Line(t.get_corner(DL), t.get_corner(DR), color=color, stroke_width=1.5).shift(DOWN * 0.1)
+    return VGroup(t, rule)
 
 
 # ---------------- keep the picture alive ----------------
@@ -322,11 +332,33 @@ class DarkScene:
         self.vo_wait()
         self.wait(0.85)
 
+    def end_screen_hold(self, keep=None, seconds=END_SCREEN_TAIL, width=3.2, center=(-4.4, -0.2, 0)):
+        """NIGHTLY.md step 5: the quiet tail for YouTube's end screen. Waits for the last line, fades everything
+        except `keep` (and the dot grid), parks `keep` small in the left third, clear of the top band and of the right
+        two-thirds where the Subscribe and video cards go, and lets it drift gently for `seconds` in total."""
+        self.vo_wait()
+        fam = set(keep.get_family()) if keep is not None else set()
+        dots = getattr(self, "dots", None)
+        others = [m for m in self.mobjects if m is not dots and m not in fam]
+        anims = [FadeOut(m) for m in others]
+        run = 1.5
+        if keep is not None:
+            keep.generate_target()
+            keep.target.scale_to_fit_width(width).move_to(np.array(center, dtype=float))
+            anims.append(MoveToTarget(keep))
+        if anims:
+            self.play(*anims, run_time=run)
+        if keep is not None:
+            keep_alive(keep, pulse=0.012, drift=0.05, period=6.0)
+        self.wait(max(0.5, seconds - run))
+        if keep is not None:
+            still(keep)
+
 
 __all__ = [
     "DARK_BG", "DOT_GRID", "STRUCT_DIM", "STRUCT_ACTIVE", "GOLD", "DARK_GOLD", "CORAL", "EMERALD", "VIOLET", "FG",
     "FAINT", "PALETTE", "DARK_SERIF", "ISO_K",
     "dot_grid", "dark_background", "dark_background_vertical", "glow", "glow_dot", "caps", "tag",
     "keep_alive", "still", "ChapterTracker", "chapter_tracker", "iso_project", "iso_plane", "iso_box",
-    "dark_silhouette", "DarkScene", "BREATH",
+    "dark_silhouette", "DarkScene", "BREATH", "END_SCREEN_TAIL", "callout",
 ]

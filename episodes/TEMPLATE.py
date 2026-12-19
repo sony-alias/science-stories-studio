@@ -47,6 +47,11 @@ class ExampleEpisode(DarkScene, NarratedScene, MovingCameraScene):
         self.hold(who)   # keep_alive() under any line longer than 5 s
         self.beat()
 
+        # Outro (NIGHTLY.md steps 4 and 5): the closing image, one calm subscribe line, then the end-screen tail.
+        # self.say("If you enjoyed this, liking the video and subscribing helps more people find these stories.")
+        # self.fill(...)
+        # self.end_screen_hold(keep=<the final picture>)   # 13 s, right two-thirds and top band left empty
+
 
 class ExampleShort(DarkScene, ShortScene):
     """9:16 dark Short, styled like the episode. Keep text between SHORT_SAFE_TOP and SHORT_SAFE_BOTTOM."""
