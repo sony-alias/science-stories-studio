@@ -1,0 +1,66 @@
+1
+00:00:00,021 --> 00:00:02,943
+Look along a propeller blade,
+and you’ll see it twist,
+
+2
+00:00:02,963 --> 00:00:05,450
+steep near the hub and
+almost flat at the tip.
+
+3
+00:00:05,470 --> 00:00:10,315
+In 1903, the Wright brothers had
+to work out that shape on paper.
+
+4
+00:00:12,654 --> 00:00:16,407
+They treated a propeller as a wing,
+travelling in a spiral course.
+
+5
+00:00:16,427 --> 00:00:19,853
+Follow one point near the
+hub, and one at the tip.
+
+6
+00:00:22,187 --> 00:00:25,246
+In each turn, both move
+forward the same distance,
+
+7
+00:00:25,266 --> 00:00:27,648
+but the tip sweeps a far bigger circle.
+
+8
+00:00:27,668 --> 00:00:31,659
+Unroll one turn of each, and
+the tip’s path is much flatter.
+
+9
+00:00:34,021 --> 00:00:37,866
+So the air meets the blade at about
+fifty-six degrees near the hub,
+
+10
+00:00:37,886 --> 00:00:40,020
+and about sixteen degrees at the tip.
+
+11
+00:00:42,354 --> 00:00:46,031
+So how does one blade, carved
+by hand from glued-up spruce,
+
+12
+00:00:46,051 --> 00:00:47,806
+handle both of those angles?
+
+13
+00:00:50,154 --> 00:00:53,489
+The Wrights worked out the
+answer on paper, in 1903.
+
+14
+00:00:53,509 --> 00:00:55,606
+The full story is on the channel.
+
