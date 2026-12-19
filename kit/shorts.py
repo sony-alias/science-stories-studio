@@ -147,24 +147,34 @@ class SafeCaptions:
                     break
         return out
 
-    def _swap(self, text):
+    def _swap(self, text, extra=()):
         new = caption_mob(text, self.size)
         anims = [FadeIn(new, run_time=0.2)]
         if self.cur is not None:
             anims.append(FadeOut(self.cur, run_time=0.15))
-        self.scene.play(*anims, run_time=0.2)
+        extra = list(extra)
+        self.scene.play(*anims, *extra, run_time=0.7 if extra else 0.2)
         self.cur = new
 
-    def say(self, text):
+    def say(self, text, on=None):
+        """Speak the beat and caption it chunk by chunk. say() returns only when the beat has been captioned, so a
+        picture change written after it lands after the line. To land it on the words it belongs to, pass
+        on={"<words a caption starts with>": [animations]}: they play together with that caption's swap
+        (for example on={"At the tip": [FadeIn(tip)]})."""
         sc = self.scene
+        on = dict(on or {})
         sc.say(text)
         done = ""
         for s in sentences(text):
             for chunk in self._chunks(s):
-                self._swap(chunk)
+                key = next((k for k in on if chunk.startswith(k)), None)
+                extra = on.pop(key) if key is not None else []
+                self._swap(chunk, extra)
                 done = (done + " " + chunk).strip()
                 if done != text.strip():
                     sc.cue(done)
+        for leftover in on.values():          # keys that matched no caption start still play, at the end
+            sc.play(*leftover, run_time=0.7)
 
     def clear(self):
         if self.cur is not None:

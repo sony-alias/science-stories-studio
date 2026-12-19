@@ -10,7 +10,8 @@ Usage:  python3 scripts/audio_qa.py episodes/<file>.py [SceneName] [--lint-only 
      - contains an acronym, proper noun or raw math/unit that TTS_PRONUNCIATION_MAP (== PRONOUNCE) doesn't cover,
      - is not followed by a visual state change before the next narration call (self.play / self.fill / self.add /
        self.remove / self.hold / self.move_camera ..., a helper defined in the same method, or animations passed in
-       the same call, as in line("...", FadeIn(x))),
+       the same call, as in line("...", FadeIn(x))), or
+       SafeCaptions.say(..., on={"<caption start>": [animations]}) in kit/shorts.py)
    and WARNS (no failure) on a heteronym (read, live, lead, wind, tear, close, present) with no map entry giving it
    context, on a call over 45 words, and on any beat or self.cue() that gets a per-line speed (LINE_SPEED) away from
    the scene's VOICE_SPEED (SCRIPT_STYLE.md: one speed per episode; use self.wait() for breathing room).
@@ -113,7 +114,8 @@ def narration_calls(path, scene=None):
         for i, (ln, t, c) in enumerate(items):
             start = getattr(c, "end_lineno", c.lineno)
             stop = items[i + 1][0] if i + 1 < len(items) else fn_end + 1
-            has = len(c.args) > 1 or any(start < x < stop for x in cues)
+            has = (len(c.args) > 1 or any(k.arg == "on" for k in c.keywords)      # anims in the call (incl. on=)
+                   or any(start < x < stop for x in cues))
             out.append((ln, t, has))
     return sorted(out), unresolved
 
