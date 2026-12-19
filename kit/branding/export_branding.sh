@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Export the branding kit for YouTube Studio / Canva: PNG and PDF, with the safe-zone guides stripped from banners.
 # Usage: bash kit/branding/export_branding.sh [palette]     palette: obsidian_amber (default) | slate_cyan |
-#        paper_vermilion | all.   Output: kit/branding/export/<palette>/  (git-ignored; re-run any time)
+#        paper_vermilion | video_black | black_vermilion | all.   Output: kit/branding/export/<palette>/  (git-ignored; re-run any time)
 # Needs rsvg-convert (librsvg: apt install librsvg2-bin / brew install librsvg) and python3.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 pal="${1:-obsidian_amber}"
-[ "$pal" = all ] && set -- obsidian_amber slate_cyan paper_vermilion || set -- "$pal"
+[ "$pal" = all ] && set -- obsidian_amber slate_cyan paper_vermilion video_black black_vermilion || set -- "$pal"
 for p in "$@"; do
   src="$here/palettes/$p"; out="$here/export/$p"
   [ -d "$src" ] || { echo "no palette $p"; exit 1; }

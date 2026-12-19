@@ -24,9 +24,13 @@ kit/branding/
   banner_split_editorial.svg   left: dark panel with a torn edge and a photo/vector slot; right: type
   banner_layered.svg           the same type over switchable layers: motion streaks, an exploded drawing,
                                a callout ring, a title block and an optional macro-photo slot
+  banner_restraint.svg         v4: the videos' black and dot grid, a serif wordmark whose full stop is the
+                               icon's node, one tagline, and one thin path that ends in that full stop
   palettes/paper_vermilion/    all six files in Paper & Vermilion  #F4EFE6 / #C83E2B  (default)
   palettes/obsidian_amber/     all six files in Obsidian & Amber   #090B0F / #F4D06F
   palettes/slate_cyan/         all six files in Slate & Cyan       #0B1017 / #38BDF8
+  palettes/video_black/        every file in Video Black & Gold     #000000 / #F4D06F  (the episodes' own colours)
+  palettes/black_vermilion/    every file in Black & Vermilion      #000000 / #C83E2B
   build_branding.py            regenerates every SVG from one set of numbers
   export_branding.sh           exports PNG + PDF (guides stripped) to export/<palette>/ (not committed)
   collage/                     the Archive Collage style: cut-out tool, paper textures, people templates
@@ -100,6 +104,20 @@ the disc and the FIG. 2 callout span x 565-1915, y 534-909: 0 pixels outside `sa
   All of it is flat strokes and fills: no glow, gradients, filters or 3D. The drawing and streaks run off the right
   edge, so on phones you see only their start; nothing in them carries meaning. To change the drawing, edit the
   `layout` and axis arguments of `exploded_view()` in `build_branding.py` and rebuild.
+
+- **Restraint (v4):** fewer things, each one meant, after the pedigree of 3Blue1Brown, Veritasium and
+  SmarterEveryDay. Best in `video_black`, which uses the episodes' own colours from `kit/dark_mode.py`, so a viewer
+  arriving from a video sees the same brand.
+  - No kicker and no handle tag: YouTube prints the handle under the banner anyway.
+  - The name is a wordmark in C059 Bold, the videos' serif, in mixed case. Its full stop is the icon's node, in
+    the accent colour (`full-stop-node`); the position is measured from the font when you build.
+  - One tagline (`tagline`). Three options live in `TAGLINES` in `build_branding.py`: (a) "How did they figure it
+    out?" (the default), (b) "The people behind the ideas.", (c) "Every idea was once a problem." To switch, change
+    the default `tagline_key` of `restraint()` and rebuild, or edit the text in the SVG.
+  - One drawing (`solution-path`): a thin line from an open circle on the left that turns along the dot grid like a
+    route through a maze, runs under the name and rises into the full stop. The route from a problem to its answer;
+    on phones you see only its last stretch.
+  - The type and disc span x 562-1997, y 602-837: 0 pixels outside `safe-mobile`, in every palette.
 
 Fonts are free (OFL), with fallbacks:
 - the name and handle: **Anton**, falling back to Oswald, Bebas Neue or Arial Narrow;

@@ -13,6 +13,8 @@ Palettes (background / accent; `ink` draws the mark on the disc, `text` sets typ
     obsidian_amber   #090B0F / #F4D06F
     slate_cyan       #0B1017 / #38BDF8
     paper_vermilion  #F4EFE6 / #C83E2B   (the default; also the files at the top of kit/branding/)
+    video_black      #000000 / #F4D06F   (v4: the episodes' own colours, from kit/dark_mode.py)
+    black_vermilion  #000000 / #C83E2B
 
 The v1 flat-minimal set is in git history (commit 8cad758).
 """
@@ -29,6 +31,14 @@ PALETTES = {
                        "line": "#F4D06F", "panel": "#15181F", "panel_text": "#EDE6D8", "label": "Obsidian & Amber"},
     "slate_cyan": {"bg": "#0B1017", "accent": "#38BDF8", "ink": "#0B1017", "text": "#E2E8F0",
                    "line": "#38BDF8", "panel": "#131B26", "panel_text": "#E2E8F0", "label": "Slate & Cyan"},
+    # v4: the videos' own palette (kit/dark_mode.py): pure black, GOLD for the answer, FG text, the dot grid colour
+    "video_black": {"bg": "#000000", "accent": "#F4D06F", "ink": "#000000", "text": "#D8DEE9", "line": "#88C0D0",
+                    "panel": "#11141B", "panel_text": "#D8DEE9", "label": "Video Black & Gold",
+                    "dots": "#1E222D", "dots_op": 1, "path": "#4C566A", "path_op": 1},
+    "black_vermilion": {"bg": "#000000", "accent": "#C83E2B", "ink": "#000000", "text": "#EDE6D8",
+                        "line": "#EDE6D8", "panel": "#11141B", "panel_text": "#EDE6D8",
+                        "label": "Black & Vermilion", "dots": "#1E222D", "dots_op": 1, "path": "#4C566A",
+                        "path_op": 1},
 }
 DEFAULT = "paper_vermilion"
 DISPLAY = "'Anton', 'Oswald', 'Bebas Neue', 'League Gothic', 'Arial Narrow', sans-serif"
@@ -452,7 +462,89 @@ def layered(p):
             + safe_zone_layers() + "\n</svg>\n")
 
 
-BANNERS = {"banner_minimalist": minimalist, "banner_split_editorial": split_editorial, "banner_layered": layered}
+# ---------------------------------------------------------------- restraint banner (v4)
+# After the owner's ask for a Veritasium / SmarterEveryDay / 3Blue1Brown pedigree: fewer things, each one meant.
+#   - the videos' own look: pure black, the faint dot grid and the C059 editorial serif from kit/dark_mode.py
+#     (in the black palettes; the paper palette keeps its cream);
+#   - a wordmark, not a type block: "Ideas, Figured Out" in mixed-case serif, with the icon's node as the full stop;
+#   - one line of tagline; no kicker, no handle tag (YouTube prints the handle under the banner anyway);
+#   - one drawing: a single thin path that starts at an open circle, takes a few maze-like turns, runs under the
+#     name and rises into the full stop. The path from a problem to its answer; the answer is the accent colour.
+SERIF = "'C059', 'Century Schoolbook', 'New Century Schoolbook', Georgia, serif"
+C059_BOLD = "/usr/share/fonts/opentype/urw-base35/C059-Bold.otf"
+TAGLINES = {"a": "How did they figure it out?", "b": "The people behind the ideas.",
+            "c": "Every idea was once a problem."}
+WORD = "Ideas, Figured Out"
+
+
+def _word_width(size):
+    """Advance width of WORD in C059 Bold at `size` px (measured, so the full stop lands right after the t)."""
+    try:
+        from PIL import ImageFont
+        return ImageFont.truetype(C059_BOLD, size).getlength(WORD)
+    except Exception:                                   # no Pillow or no C059: the measured ratio at 132 px
+        return size * 1286.9 / 132
+
+
+def rounded_path(pts, r):
+    """An orthogonal polyline with each corner rounded to radius r (quarter arcs), as an SVG path."""
+    d = [f"M {pts[0][0]:.0f} {pts[0][1]:.0f}"]
+    for (x0, y0), (x1, y1), (x2, y2) in zip(pts, pts[1:], pts[2:]):
+        ux, uy = (x1 - x0, y1 - y0)
+        vx, vy = (x2 - x1, y2 - y1)
+        lu, lv = math.hypot(ux, uy), math.hypot(vx, vy)
+        a = (x1 - ux / lu * r, y1 - uy / lu * r)
+        b = (x1 + vx / lv * r, y1 + vy / lv * r)
+        sweep = 1 if ux * vy - uy * vx > 0 else 0
+        d.append(f"L {a[0]:.0f} {a[1]:.0f} A {r} {r} 0 0 {sweep} {b[0]:.0f} {b[1]:.0f}")
+    d.append(f"L {pts[-1][0]:.0f} {pts[-1][1]:.0f}")
+    return " ".join(d)
+
+
+def restraint(p, tagline_key="a"):
+    size, dr, gap = 112, 118, 78                       # name size, disc radius, disc-to-name gap
+    ww = _word_width(size)
+    node_r = round(size * 0.115)                        # the full stop, a little larger than a real one
+    group = 2 * dr + gap + ww + 0.035 * size + 2 * node_r
+    x0 = SX + (SW - group) / 2                          # the whole group centred in the all-devices box
+    dcx = x0 + dr
+    nx = dcx + dr + gap                                 # name's left edge
+    cap = 0.72 * size
+    base = MID + cap / 2 - 22                           # name and tagline block centred on the disc
+    node_x = nx + ww + 0.035 * size + node_r
+    node_y = base - node_r
+    tag_y = base + 74
+    path_y = MID + 160                                  # under the tagline, clear of the disc (bottom at MID+118)
+    # the turns sit on the 40 px dot grid, like a route through a maze drawn on it
+    pts = [(160, MID - 120), (160, MID + 40), (320, MID + 40), (320, MID - 80), (440, MID - 80), (440, path_y),
+           (node_x, path_y), (node_x, node_y + node_r + 16)]
+    dots_c, dots_op = p.get("dots", p["line"]), p.get("dots_op", 0.16)
+    path_c, path_op = p.get("path", p["line"]), p.get("path_op", 0.5)
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="1.8"/>' for x in range(40, W, 40) for y in range(40, H, 40))
+    return (banner_head("Restraint banner", "Pure black with the videos' faint dot grid. The disc mark, then the name "
+                        "set as one serif wordmark whose full stop is the icon's node, and one line of tagline. A "
+                        "single thin path starts at an open circle on the left, takes a few turns, runs under the "
+                        "name and rises into the full stop.", p)
+            + '  <g id="drawing">\n'
+            + f'    <g id="dot-grid" fill="{dots_c}" fill-opacity="{dots_op}">{dots}</g>\n'
+            + f'    <!-- the path from a problem to its answer: open start (left, desktop/TV only) to the full stop -->\n'
+            + f'    <g id="solution-path" fill="none" stroke="{path_c}" stroke-opacity="{path_op}" stroke-width="5" '
+              f'stroke-linecap="round" stroke-linejoin="round">\n'
+            + f'      <circle id="path-start" cx="{pts[0][0]}" cy="{pts[0][1] - 18}" r="14"/>\n'
+            + f'      <path id="path-line" d="{rounded_path(pts, 28)}"/>\n    </g>\n'
+            + "  </g>\n"
+            + disc_mark(p, round(dcx), MID, dr)
+            + f'''  <g id="content">
+    <text id="channel-name" x="{nx:.0f}" y="{base:.0f}" font-family="{SERIF}" font-weight="700" font-size="{size}" fill="{p["text"]}">{WORD}</text>
+    <circle id="full-stop-node" cx="{node_x:.0f}" cy="{node_y:.0f}" r="{node_r}" fill="{p["accent"]}"/>
+    <text id="tagline" x="{nx:.0f}" y="{tag_y:.0f}" font-family="{SERIF}" font-style="italic" font-size="44" fill="{p["text"]}" fill-opacity="0.72">{TAGLINES[tagline_key]}</text>
+  </g>
+'''
+            + safe_zone_layers() + "\n</svg>\n")
+
+
+BANNERS = {"banner_minimalist": minimalist, "banner_split_editorial": split_editorial, "banner_layered": layered,
+           "banner_restraint": restraint}
 
 
 def main():
