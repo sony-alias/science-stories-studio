@@ -42,9 +42,13 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
   bottleneck; a toy-model warm-up; the turning point with real trade-offs; a callback or scale-anchor close), then why
   it matters now; for engineering, one *Try it yourself* step a student can do with cheap materials (from the Idea's
   "Try it yourself" column).
-- **Outro.** After the closing image, one calm sentence asking viewers to like and subscribe ("If you enjoyed this,
-  liking the video and subscribing helps more people find these stories."): said once, at the very end, never
-  before the closing image, with no sound effect and no bouncing or flashing graphic.
+- **Adult audience.** No safety notes, warnings or "ask an adult" lines, in narration or on screen (owner, 2026-12-19:
+  the channel's audience is adult). Describe the experiment plainly and leave the judgement to the viewer.
+- **Outro.** After the closing image, one calm sentence asking viewers to like and subscribe. Standard wording (owner,
+  2026-12-19): "If this breakdown earned a like, subscribe for more engineering stories from first principles."
+  (I013's "If you enjoyed this, liking the video and subscribing helps more people find these stories." is the
+  accepted alternative.) Said once, at the very end, never before the closing image, with no sound effect and no
+  bouncing or flashing graphic.
 - Spoken English, contractions, varied sentence lengths, no jargon without a picture. One beat per narration call:
   2–3 related sentences, at least 4 words, ending on `.` or `?`, each paired with a picture change.
 - Save the script as `episodes/<IdeaID>_script.md` with the sources at the end.
@@ -106,8 +110,15 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
     fade-to-blank, `glow()` on the strokes that matter, and `self.fill(...)` / `self.hold(...)` / `keep_alive()` so the
     picture never sits still under a line longer than about 5 seconds;
   - the minimal bottom-left chapter tracker (`CHAPTERS` on the class, `self.chapter(k)` at each section);
-  - isometric 2D (`iso_project`, `iso_plane`, `iso_box`) for anything 3D, never `ThreeDScene`; people only as
-    `dark_silhouette()` with the honesty `tag()`;
+  - isometric 2D (`iso_project`, `iso_plane`, `iso_box`) for anything 3D, never `ThreeDScene`; for a machine in a
+    restrained three-quarter view, `kit/proj3d.py` (`Cam3D`, `Model3D`): real 3D geometry through a small perspective
+    camera whose `yaw`, `pitch`, `zoom` and `center_tracker` animate for subtle camera motion, faces drawn back to
+    front, a `solid` value that fades parts from wireframe to a slate silhouette, and level labels at projected
+    anchors (`cam.label`), all inside the normal DarkScene (reference: `wright_machine()` in
+    `episodes/I010_propeller_twist_v3.py`). Colour-code a part breakdown in the semantic palette (emerald = lift or
+    useful output, cyan = the control being explained, gold = the frame's one accent) and show people at their real
+    posture (the Wrights' pilot lay face down on the lower wing); people only as `dark_silhouette()` with the
+    honesty `tag()`;
   - editorial serif (`caps()`, `DARK_SERIF`) and LaTeX (`MathTex`) for every number and formula;
   - **no burnt-in subtitles.** Narrate with `self.say(...)` (speech only) and keep the bottom band of the frame clear:
     the script is uploaded as YouTube closed captions.
@@ -194,6 +205,9 @@ new episodes follow the one-accent rule.
    - Look at every `note: ... of silence` line too. A pause longer than about 3 seconds should be deliberate.
    - Keep the times it prints: they are the chapter times for step 8.
    - Check the paced rate it prints against step 4b (135–145 WPM, pauses included).
+   - **Cue drift.** `python3 scripts/cue_drift.py episodes/<file>.py out/<IdeaID>_<short_name>.mp4 <Scene>` measures
+     how far the sentence boundaries that `cue()` and the captions use land from the real pauses in the soundtrack;
+     it fails if the median is over 150 ms. Write the median and the worst in Self-check notes.
 4. **Make the thumbnails** (`out/<IdeaID>_thumb.png` and `out/<IdeaID>_thumb_b.png`) by following the skill
    `.claude/skills/dark-mode-math-thumbnail/SKILL.md`: one of the four dark-mode templates (Split Comparison, Single
    Anomaly + Arrow, Silhouette/Portrait + Blueprint, Pure Visual Paradox, rotated between episodes), a concrete
@@ -219,7 +233,10 @@ new episodes follow the one-accent rule.
      and the right action rail; `fit_safe()`, `in_safe_zone()`), narration through `SafeCaptions(self).say(...)`,
      which captions each beat inside the safe area at most two lines at a time (Reels have no caption upload, so the
      Short is the one place with burnt-in captions; the full episode still has none), and `end_card(self)` for the
-     dark channel card ("Ideas, Figured Out"). Example: `TheseusReel` in `episodes/I013_launch.py`. A launch Short may
+     dark channel card ("Ideas, Figured Out"). Example: `TheseusReel` in `episodes/I013_launch.py`. Lay it out on
+     `templates/short_safe_zone_master.png` (1080x1920, drawn from `kit/shorts.py`'s own numbers: the safe area, the
+     top bar, the bottom caption and buttons, the right action rail) and check stills of a copy of the scene with
+     `safe_guides()` drawn on top (example: `PropellerReelSafeCheck` in `episodes/I010_launch.py`). A launch Short may
      live in its own file (`episodes/<IdeaID>_launch.py`) that imports the episode file without changing it.
    - Centre everything on the frame's middle line (the safe area is symmetric: `SAFE_CENTER_X = 0`), open on a
      headline-plus-hero frame that works as the in-app thumbnail frame, and make a **cover** still

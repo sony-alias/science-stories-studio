@@ -48,7 +48,7 @@ class ExampleEpisode(DarkScene, NarratedScene, MovingCameraScene):
         self.beat()
 
         # Outro (NIGHTLY.md steps 4 and 5): the closing image, one calm subscribe line, then the end-screen tail.
-        # self.say("If you enjoyed this, liking the video and subscribing helps more people find these stories.")
+        # self.say("If this breakdown earned a like, subscribe for more engineering stories from first principles.")
         # self.fill(...)
         # self.end_screen_hold(keep=<the final picture>)   # 13 s, right two-thirds and top band left empty
 

@@ -13,6 +13,7 @@ where they are more specific.
 - **Contractions throughout.** "It's", "doesn't", "we'd", "that's", "you'll". An uncontracted "it is" only for stress.
 - **Varied sentence lengths.** A long sentence that carries the mechanism, then a short one that lands it. Never three
   short ones in a row unless it's a deliberate count.
+- **Adult audience.** No safety notes, warnings or "ask an adult" lines (NIGHTLY.md step 4).
 - **Zero lecturing.** No "it is important to note", no moralising, no rhetorical "now, class". Show the thing, then
   name it.
 
@@ -29,7 +30,8 @@ where they are more specific.
    cases (where it fails, what it costs, what it needs to be true).
 5. **Callback and takeaway.** Close on a physical scale anchor ("eleven centuries, or a coffee break") or a
    full-circle callback to the opening image. No flat summary sentence. After it, one calm like-and-subscribe
-   sentence and the quiet end-screen tail (NIGHTLY.md steps 4 and 5); nothing else follows the closing image.
+   sentence ("If this breakdown earned a like, subscribe for more engineering stories from first principles.") and
+   the quiet end-screen tail (NIGHTLY.md steps 4 and 5); nothing else follows the closing image.
 
 ## 3. Beat and TTS rules (`self.vo()` / `self.say()`)
 
