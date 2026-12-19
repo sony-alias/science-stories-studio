@@ -26,7 +26,7 @@ gold), fading from wireframe to a slate silhouette.
 4. That glider already had what a flying machine needs. Two long wings give it lift, and a small elevator in front pitches the nose up or down.
 5. At the back, a rudder works together with cables that twist the wingtips, to roll and turn the machine. The pilot lies face down on the lower wing, in a cradle at his hips.
 6. They expected the propeller to be the easy part. Ships had used screw propellers for about a century, so surely the theory was written down somewhere.
-7. It wasn't, at least not in any form they could use. In their own words, the marine engineers had only empirical formulas, rules of thumb.
+7. But it wasn't, at least not in any form they could use. In their own words, the marine engineers had only empirical formulas, which were rules of thumb drawn from experiments.
 
 ### No Theory
 
@@ -35,57 +35,59 @@ gold), fading from wireframe to a slate silhouette.
 10. With so little power to spare, a poor propeller would simply mean no flight. So they set out to design it on paper, from calculation alone.
 11. And the moment they tried, the problem slipped through their fingers. The machine moves forward, the air streams backward, and the blades whirl sideways.
 12. In their words, there was nothing standing still. So where do you even start?
-13. The obvious picture is right there in the name. A screw propeller should bore through the air the way a screw bores through wood, one thread forward with every turn.
-14. But air isn't wood. It gives way, so a propeller always slips back through the air it pushes. And a screw tells you nothing about how hard the blade pushes, or how much power it eats.
+13. The obvious idea is right there in the name. A screw propeller should pull itself through the air the way a wood screw pulls itself into a plank, one thread forward with every turn.
+14. If air worked like wood, the Wrights could simply choose the thread and know how far each turn would carry them. But air isn't solid, so a propeller always moves forward less than one thread per turn.
+15. That shortfall is called slip, and it isn't a flaw. It means the blades are shoving air backward, and shoving air backward is what pushes the machine forward.
+16. But the screw picture can't say how big that push is, or how much engine power it costs. That was the one thing the Wrights had to know, so they went looking for a better picture.
 
 ### A Spinning Wing
 
-15. The brothers' answer was this. A propeller is simply a wing, travelling in a spiral course.
-16. And wings were something they knew. In 1901, they'd measured wing shapes in a wind tunnel they built in their bicycle shop.
-17. Let's start with one small piece of wing. Air meets it at a slight angle, called the angle of attack, and the wing feels a push across the stream. That push is lift.
-18. Tilt it a little more, and the lift grows. But tilt it too far, and the smooth flow breaks away from the top. The wing stalls.
-19. Now stand that wing on its end, and swing it around a shaft. Its lift now points forward, along the shaft. That forward lift is thrust.
-20. But a spinning wing has a problem. It's one that a glider's wing never meets.
+17. The brothers' answer was this. A propeller is simply a wing, travelling in a spiral course.
+18. And wings were something they knew. In 1901, they'd measured wing shapes in a wind tunnel they built in their bicycle shop.
+19. Let's start with one small piece of wing. Air meets it at a slight angle, called the angle of attack, and the wing feels a push across the stream. That push is lift.
+20. Tilt it a little more, and the lift grows. But tilt it too far, and the smooth flow breaks away from the top. The wing stalls.
+21. Now stand that wing on its end, and swing it around a shaft. Its lift now points forward, along the shaft. That forward lift is thrust.
+22. But a spinning wing has a problem. It's one that a glider's wing never meets.
 
 ### Every Slice
 
-21. Follow two small slices of one blade, one close to the hub and one near the tip. As the propeller turns, each goes round its circle, while the whole machine carries them forward at about thirty miles an hour.
-22. So each slice travels a spiral, just as the brothers said. But they aren't the same spiral.
-23. Unroll one turn of each, and it becomes a simple slope. Both slices move forward the same distance, but the tip sweeps a far bigger circle in the same time.
-24. At five or six turns a second, the tip of a Wright propeller moves at around a hundred miles an hour. That's more than three times the speed of the machine itself.
-25. So near the hub, the air arrives steeply, about fifty-six degrees off the plane the blade turns in. At the tip, it arrives almost side-on, at about sixteen degrees.
-26. Now give the whole blade one flat setting, right for the tip. Near the hub, the air strikes the back of the blade, and that part pushes the wrong way.
-27. The fix is to twist the blade, so every slice meets its own wind at the same small angle. Steep near the hub, almost flat at the tip. That's the twist you saw at the start.
-28. Each slice is a little wing, with its own speed and its own wind. Add up their forward pushes, and you have the propeller's thrust. Add up their drag, and you know how hard the engine has to work.
+23. Follow two small slices of one blade, one close to the hub and one near the tip. As the propeller turns, each goes round its circle, while the whole machine carries them forward at about thirty miles an hour.
+24. So each slice travels a spiral, just as the brothers said. But they aren't the same spiral.
+25. Unroll one turn of each, and it becomes a simple slope. Both slices move forward the same distance, but the tip sweeps a far bigger circle in the same time.
+26. At five or six turns a second, the tip of a Wright propeller moves at around a hundred miles an hour. That's more than three times the speed of the machine itself.
+27. So near the hub, the air arrives steeply, about fifty-six degrees off the plane the blade turns in. At the tip, it arrives almost side-on, at about sixteen degrees.
+28. Now give the whole blade one flat setting, right for the tip. Near the hub, the air strikes the back of the blade, and that part pushes the wrong way.
+29. The fix is to twist the blade, so every slice meets its own wind at the same small angle. Steep near the hub, almost flat at the tip. That's the twist you saw at the start.
+30. Each slice is a little wing, with its own speed and its own wind. Add up their forward pushes, and you have the propeller's thrust. Add up their drag, and you know how hard the engine has to work.
 
 ### The Trade-off
 
-29. There's a catch, though. Those angles depend on how fast the machine is moving forward, so a fixed twist is exactly right at only one speed.
-30. Fly slower than that, and the air meets every slice at a steeper angle of attack. Much of the blade stalls, starting near the hub.
-31. Go faster than the design speed, and the angles shrink, until the tip stops pushing at all.
-32. That's why many modern aircraft have propellers whose blades can turn in the hub, so a pilot or a governor keeps that small angle as the speed changes. The Wrights' blades were fixed, so they had to choose one speed and design for it.
+31. There's a catch, though. Those angles depend on how fast the machine is moving forward, so a fixed twist is exactly right at only one speed.
+32. Fly slower than that, and the air meets every slice at a steeper angle of attack. Much of the blade stalls, starting near the hub.
+33. Go faster than the design speed, and the angles shrink, until the tip stops pushing at all.
+34. That's why many modern aircraft have propellers whose blades can turn in the hub, so a pilot or a governor keeps that small angle as the speed changes. The Wrights' blades were fixed, so they had to choose one speed and design for it.
 
 ### Carved by Hand
 
-33. Working all this out took the brothers several months. Orville later wrote that some arguments ended with each brother converted to the other's side, and no closer to agreeing.
-34. Early in 1903, they built a bigger wind tunnel and tested model propellers a little over two feet long. Then they carved the real thing.
-35. Each propeller was glued up from layers of spruce and shaped by hand with a hatchet and a drawknife. Each was about eight and a half feet from tip to tip, with cloth over the tips.
-36. There were two of them behind the wings, turning in opposite directions, so their twisting effects on the machine cancelled out. To make one turn backwards, they simply crossed one of the drive chains.
-37. By their own measure, the propellers turned sixty-six percent of the engine's work into useful push. They wrote that this was about a third more than Hiram Maxim or Samuel Langley had managed.
-38. On the seventeenth of December, 1903, at Kill Devil Hills, the engine and two hand-carved propellers carried Orville into the air. The flight lasted twelve seconds and covered a hundred and twenty feet.
+35. Working all this out took the brothers several months. Orville later wrote that some arguments ended with each brother converted to the other's side, and no closer to agreeing.
+36. Early in 1903, they built a bigger wind tunnel and tested model propellers a little over two feet long. Then they carved the real thing.
+37. Each propeller was glued up from layers of spruce and shaped by hand with a hatchet and a drawknife. Each was about eight and a half feet from tip to tip, with cloth over the tips.
+38. There were two of them behind the wings, turning in opposite directions, so their twisting effects on the machine cancelled out. To make one turn backwards, they simply crossed one of the drive chains.
+39. By their own measure, the propellers turned sixty-six percent of the engine's work into useful push. They wrote that this was about a third more than Hiram Maxim or Samuel Langley had managed.
+40. On the seventeenth of December, 1903, at Kill Devil Hills, the engine and two hand-carved propellers carried Orville into the air. The flight lasted twelve seconds and covered a hundred and twenty feet.
 
 ### Today
 
-39. A hundred years later, engineers at Old Dominion University tested replicas of the Wright propellers in a full-scale wind tunnel in Virginia. Their test manager, Robert Ash, said the Wright propellers were twenty years ahead of their time.
-40. Today the same idea is everywhere a blade meets moving air. Every aircraft propeller is a twisted wing, and helicopter rotor blades are built with a twist from root to tip.
-41. And some new wind turbine blades are even built to twist as they bend, to ease the load in strong gusts.
-42. Here's how to feel the twist for yourself. Mount a small hobby motor and its battery on a block, so its propeller blows straight up, and stand it on a kitchen scale zeroed with the motor off.
-43. Cut two propellers of the same size from a plastic lid, or carve or print them. Give one flat blades, and twist the other, steep near the hub and almost flat at the tip.
-44. Switch it on and read the scale. The extra grams are the thrust.
-45. Which one pushes harder? And what happens if you twist a blade the wrong way round?
-46. So next time you see a small plane start its engine, look along one blade, from the hub out to the tip. That twist is the Wrights' puzzle, carved into the wood.
-47. The machine moving forward, the air flying backward, the blades turning sideways. Nothing stands still, but every slice of the blade meets its own wind, just right.
-48. If this breakdown earned a like, subscribe for more engineering stories from first principles.
+41. A hundred years later, engineers at Old Dominion University tested replicas of the Wright propellers in a full-scale wind tunnel in Virginia. Their test manager, Robert Ash, said the Wright propellers were twenty years ahead of their time.
+42. Today the same idea is at work wherever blades meet moving air. Every aircraft propeller is a twisted wing, and helicopter rotor blades are built with a twist from root to tip.
+43. And some new wind turbine blades are even built to twist as they bend, to ease the load in strong gusts.
+44. Here's how to feel the twist for yourself. Mount a small hobby motor and its battery on a block, so its propeller blows straight up, and stand it on a kitchen scale zeroed with the motor off.
+45. Cut two propellers of the same size from a plastic lid, or carve or print them. Give one flat blades, and twist the other, steep near the hub and almost flat at the tip.
+46. Switch it on and read the scale. The extra grams are the thrust.
+47. Which one pushes harder? And what happens if you twist the blades the wrong way round?
+48. So next time you see a small plane start its engine, look along one blade, from the hub out to the tip. That twist is the Wrights' puzzle, carved into the wood.
+49. The machine moving forward, the air flying backward, the blades turning sideways. Nothing stands still, but every slice of the blade meets its own wind, just right.
+50. If this breakdown earned a like, subscribe for more engineering stories from first principles.
 
 ## Short / Reel
 
@@ -98,6 +100,16 @@ Scene `PropellerReel` in `episodes/I010_launch.py` (1080×1920, 20-35 s, centred
 4. The Wrights found the answer with careful arithmetic. The full story is on the channel.
 
 ## On-screen notes and decisions
+- v3.1 (owner's review, 2026-12-20): the glider now arrives still, moves to the centre in one slow 2.6 s eased move,
+  and turns by one continuous 0.3°/s drift (it had tilted abruptly at about 0:30 from stacked stop-start turns);
+  "But it wasn't, at least not in any form they could use." grouped with the quote line for its cadence (alone it
+  measured 262 WPM, rushed), and "empirical formulas, which were rules of thumb drawn from experiments" (an empirical
+  formula is one fitted to experimental results, not derived from theory); the screw passage rebuilt as a step-by-step
+  argument with counters (one thread per turn in wood; less than one in air; that shortfall, slip, is the blades
+  shoving air backward, which is what pushes the machine forward; the screw picture can't give the size of the push or
+  the engine power, which the Wrights needed). Slip as geometric minus effective pitch follows the FAA handbook; the
+  2.8-of-4 threads on screen is an illustration. "wherever blades meet moving air" and "twist the blades" replace
+  "a blade" (the voice ran "a blade" together).
 - 1902 glider breakdown (new in v3): the front elevator for pitch, wing warping for roll worked by the pilot's hip
   cradle, and from October 1902 a movable rudder linked to the warping, so one movement of the hips warped the wings
   and turned the rudder (wright-brothers.org "Wagging Its Tail" and "The Last Piece of the Puzzle"; NASA "Aircraft

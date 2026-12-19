@@ -448,7 +448,7 @@ class PropellerTwist(DarkScene, NarratedScene, MovingCameraScene):
         stag = tag("silhouettes stylised, not likenesses", 11).move_to(P(-4.0, -1.2))
         place = VGroup(label("Dayton, Ohio", 18), MathTex(r"1902", font_size=34, color=FG)) \
             .arrange(DOWN, buff=0.1).move_to(P(-4.0, 2.6))
-        cam = Cam3D(yaw=66, pitch=10, scale=0.165, center=(2.7, 0.0, 0))
+        cam = Cam3D(yaw=64, pitch=10, scale=0.165, center=(2.7, 0.0, 0))
         solid = ValueTracker(0.0)
         neutral = ValueTracker(1.0)
         focus = {g: ValueTracker(0.0) for g in ("wings", "elev", "roll", "pilot")}
@@ -466,7 +466,7 @@ class PropellerTwist(DarkScene, NarratedScene, MovingCameraScene):
         g_l = tag("their 1902 glider, three-quarter view, schematic proportions", 12).move_to(P(2.7, -1.75))
         self.play(FadeOut(self.hero, shift=UP * 0.2), run_time=0.8)
         self.play(FadeIn(place), Create(wil), Create(orv), FadeIn(names), FadeIn(stag), run_time=1.4)
-        self.fill(FadeIn(glider), FadeIn(g_l), cam.yaw.animate.set_value(63), rate_func=linear)
+        self.fill(FadeIn(glider), FadeIn(g_l))          # the glider arrives still: no camera move under this line
 
         # the three-part breakdown: wings (lift), elevator (pitch), rudder and warping (roll and yaw); pilot prone
         lifts = always_redraw(lambda: VGroup(*[glow(Arrow(cam.project((x, 0, GAP + 0.3)),
@@ -488,23 +488,29 @@ class PropellerTwist(DarkScene, NarratedScene, MovingCameraScene):
         lab_p = always_redraw(pilot_label)
         self.say("That glider already had what a flying machine needs. Two long wings give it lift, and a small "
                  "elevator in front pitches the nose up or down.")
+        # one slow, eased move to the centre (no turn at the same time), then a single continuous yaw drift for the
+        # rest of the glider sequence instead of stop-start turns (owner's review: the drawing tilted abruptly)
         self.play(FadeOut(VGroup(place, wil, orv, names, stag)), cam.center_tracker.animate.set_value(0.3),
-                  cam.zoom.animate.set_value(1.5), run_time=1.2)
+                  cam.zoom.animate.set_value(1.5), run_time=2.6, rate_func=smooth)
+        drift = VMobject()
+        drift.add_updater(lambda m, dt: cam.yaw.increment_value(-0.3 * dt))
+        self.add(drift)
         self.add(lifts, lab_w, lab_e, lab_r, lab_p)
-        self.play(neutral.animate.set_value(0.0), focus["wings"].animate.set_value(1.0),
-                  cam.yaw.animate.set_value(61), run_time=1.6, rate_func=smooth)
+        self.play(neutral.animate.set_value(0.0), focus["wings"].animate.set_value(1.0), run_time=1.6,
+                  rate_func=smooth)
         self.cue("That glider already had what a flying machine needs. Two long wings give it lift,")
-        self.fill(focus["elev"].animate.set_value(1.0), cam.yaw.animate.set_value(59.5))
+        self.fill(focus["elev"].animate.set_value(1.0))
         self.say("At the back, a rudder works together with cables that twist the wingtips, to roll and turn the "
                  "machine. The pilot lies face down on the lower wing, in a cradle at his hips.")
-        self.play(focus["roll"].animate.set_value(1.0), cam.yaw.animate.set_value(58.5), run_time=1.8)
+        self.play(focus["roll"].animate.set_value(1.0), run_time=1.8)
         self.cue("At the back, a rudder works together with cables that twist the wingtips, to roll and turn the "
                  "machine.")
         # push in on the pilot, lying face down in the hip cradle, so the posture reads (part labels fade meanwhile)
         self.fill(focus["pilot"].animate.set_value(1.0), solid.animate.set_value(0.8), lab_k.animate.set_value(0.0),
-                  cam.zoom.animate.set_value(3.4), cam.yaw.animate.set_value(50.0), cam.pitch.animate.set_value(16.0),
-                  rate_func=smooth)
+                  cam.zoom.animate.set_value(3.4), cam.pitch.animate.set_value(16.0), rate_func=smooth)
         self.beat()
+        drift.clear_updaters()
+        self.remove(drift)
 
         self.say("They expected the propeller to be the easy part. Ships had used screw propellers for about a "
                  "century, so surely the theory was written down somewhere.")
@@ -519,8 +525,10 @@ class PropellerTwist(DarkScene, NarratedScene, MovingCameraScene):
         q = quote_card(["“the marine engineers possessed only empirical formulas, and the exact action of the",
                         "screw-propeller, after a century of use, was still very obscure.”"],
                        "the Wrights, The Century Magazine, September 1908").move_to(P(0, -2.1))
-        self.say("It wasn't, at least not in any form they could use. In their own words, the marine engineers had "
-                 "only empirical formulas, rules of thumb.")
+        self.say("But it wasn't, at least not in any form they could use. In their own words, the marine engineers "
+                 "had only empirical formulas, which were rules of thumb drawn from experiments.")
+        self.play(sh.animate.set_opacity(0.45), run_time=1.0)
+        self.cue("But it wasn't, at least not in any form they could use.")
         self.play(FadeIn(q, shift=UP * 0.15), run_time=1.0)
         self.hold(q)
         self.section_pause()
@@ -608,33 +616,72 @@ class PropellerTwist(DarkScene, NarratedScene, MovingCameraScene):
         fly.clear_updaters()
         self.beat()
 
-        # the obvious answer: a screw
-        tw = ValueTracker(0.0)
-        adv = ValueTracker(0.0)
+        # the obvious answer: a screw, and why it isn't enough (owner's review: make the point clear)
+        PITCH = 0.6
+        ADV4 = 2.8                      # threads moved in four turns in air (illustration of slip)
+        tw = ValueTracker(0.0)          # turns made
+        adv = ValueTracker(0.0)         # threads moved forward
         wood = VGroup(Rectangle(width=3.6, height=1.6, fill_color=SLATE, fill_opacity=1, stroke_color=STRUCT_DIM,
                                 stroke_width=1.4),
                       *[Line(P(-1.7, y), P(1.7, y), color=HATCH, stroke_width=0.8) for y in np.linspace(-0.6, 0.6, 7)]) \
-            .move_to(P(1.6, 0.8))
-        scr = always_redraw(lambda: wood_screw(tw.get_value(), adv.get_value(), y=0.8))
-        self.say("The obvious picture is right there in the name. A screw propeller should bore through the air the "
-                 "way a screw bores through wood, one thread forward with every turn.")
+            .move_to(P(1.6, 0.8)).set_opacity(0.55).set_z_index(-1)     # see-through, so the screw is seen going in
+        scr = always_redraw(lambda: wood_screw(tw.get_value(), adv.get_value(), y=0.8, pitch=PITCH).set_z_index(2))
+
+        def counters():
+            t = tw.get_value()
+            a = adv.get_value()
+            return VGroup(
+                MathTex(r"\text{turns} = " + f"{t:.1f}", font_size=34, color=FG),
+                MathTex(r"\text{forward} = " + f"{a:.1f}" + r"\ \text{threads}", font_size=34,
+                        color=FG if abs(t - a) < 0.05 else CORAL)).arrange(DOWN, buff=0.18, aligned_edge=LEFT) \
+                .move_to(P(-3.6, -1.0))
+        cnt = always_redraw(counters)
+        self.say("The obvious idea is right there in the name. A screw propeller should pull itself through the air the "
+                 "way a wood screw pulls itself into a plank, one thread forward with every turn.")
         self.play(FadeOut(VGroup(fly, streaks, fwd, l1, l2, l3, nss)), FadeOut(pf), run_time=0.8)
         self.remove(pf)
-        self.play(FadeIn(wood), FadeIn(scr), run_time=0.8)
-        one = label("one turn: one thread forward", 14, FG).move_to(P(-1.6, -0.5))
-        self.fill(tw.animate.set_value(2.0), adv.animate.set_value(2.0), FadeIn(one), rate_func=linear)
-        mark = DashedLine(P(-0.4 + 4 * 0.42, 1.4), P(-0.4 + 4 * 0.42, 0.2), color=FG, stroke_width=1.5)
-        mark_l = label("where a screw in wood would be", 12).next_to(mark, UP, buff=0.1)
-        slip = label("in air it falls short: slip", 14, CORAL).move_to(P(-1.2, -0.5))
-        self.say("But air isn't wood. It gives way, so a propeller always slips back through the air it pushes. And "
-                 "a screw tells you nothing about how hard the blade pushes, or how much power it eats.")
-        self.play(FadeOut(wood), FadeOut(one), run_time=0.6)
-        self.play(tw.animate.set_value(4.0), adv.animate.set_value(3.2), FadeIn(mark), FadeIn(mark_l), FadeIn(slip),
-                  run_time=2.6, rate_func=linear)
-        self.fill(Indicate(slip, color=CORAL, scale_factor=1.08))
+        self.play(FadeIn(wood), FadeIn(scr), FadeIn(cnt), run_time=0.8)
+        self.fill(tw.animate.set_value(2.0), adv.animate.set_value(2.0), rate_func=linear)
+
+        full = DashedLine(P(-0.4 + 4 * PITCH, 1.45), P(-0.4 + 4 * PITCH, -0.05), color=FG, stroke_width=1.5)
+        full_l = label("where a full thread per turn would be", 12).next_to(full, UP, buff=0.1)
+        self.say("If air worked like wood, the Wrights could simply choose the thread and know how far each turn would "
+                 "carry them. But air isn't solid, so a propeller always moves forward less than one thread per turn.")
+        self.play(FadeOut(wood), run_time=0.6)
+        self.cue("If air worked like wood, the Wrights could simply choose the thread and know how far each turn "
+                 "would carry them.")
+        self.play(FadeIn(full), FadeIn(full_l), run_time=0.5)
+        self.fill(tw.animate.set_value(4.0), adv.animate.set_value(ADV4), rate_func=linear)
+
+        tip = P(-0.4 + ADV4 * PITCH, 0.8)
+        gap = DoubleArrow(P(tip[0], 0.15), P(-0.4 + 4 * PITCH, 0.15), buff=0, color=CORAL, stroke_width=2.5,
+                          tip_length=0.12)
+        gap_l = label("slip", 16, CORAL).next_to(gap, DOWN, buff=0.1)
+        head_x = tip[0] - 3.0 - 0.25                 # the screw's head (wood_screw: length 3, head 0.22 wide)
+        back = VGroup(*[glow(Arrow(P(head_x - 0.2, 0.8 + y), P(head_x - 1.9, 0.8 + y), buff=0, color=STRUCT_ACTIVE,
+                                   stroke_width=3, tip_length=0.14), STRUCT_ACTIVE) for y in (-0.45, 0.0, 0.45)])
+        back_l = label("air shoved backward", 13, STRUCT_ACTIVE).move_to(P(head_x - 1.05, 1.75))
+        push = glow(Arrow(tip + RIGHT * 0.15, tip + RIGHT * 1.6, buff=0, color=EMERALD, stroke_width=6,
+                          tip_length=0.22), EMERALD)
+        push_l = label("the push forward", 13, EMERALD).next_to(push, RIGHT, buff=0.15)
+        self.say("That shortfall is called slip, and it isn't a flaw. It means the blades are shoving air backward, "
+                 "and shoving air backward is what pushes the machine forward.")
+        self.play(GrowFromCenter(gap), FadeIn(gap_l), run_time=0.8)
+        self.cue("That shortfall is called slip, and it isn't a flaw.")
+        self.play(FadeIn(back, shift=LEFT * 0.3), FadeIn(back_l), run_time=1.0)
+        self.fill(FadeIn(push, shift=RIGHT * 0.2), FadeIn(push_l))
+
+        q1 = MathTex(r"\text{push} = \;?", font_size=40, color=FG)
+        q2 = MathTex(r"\text{engine power needed} = \;?", font_size=40, color=FG)
+        qs = VGroup(q1, q2).arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to(P(2.6, -1.6))
+        self.say("But the screw picture can't say how big that push is, or how much engine power it costs. That was "
+                 "the one thing the Wrights had to know, so they went looking for a better picture.")
+        self.play(FadeIn(q1, shift=UP * 0.1), Indicate(push, color=EMERALD, scale_factor=1.06), run_time=1.0)
+        self.fill(FadeIn(q2, shift=UP * 0.1))
         self.section_pause()
-        self.play(FadeOut(VGroup(mark, mark_l, slip)), FadeOut(scr), run_time=0.6)
-        self.remove(scr)
+        self.play(FadeOut(VGroup(full, full_l, gap, gap_l, back, back_l, push, push_l, qs)), FadeOut(scr),
+                  FadeOut(cnt), run_time=0.6)
+        self.remove(scr, cnt)
 
     # 2 ---------------------------------------------------------------- a spinning wing
     def spinning_wing(self):
@@ -1082,7 +1129,7 @@ class PropellerTwist(DarkScene, NarratedScene, MovingCameraScene):
             .arrange(DOWN, buff=0.08).move_to(P(0, -1.2))
         l3 = VGroup(label("some new wind-turbine blades", 13), tag("twist as they bend, to ease the load (U.S. DOE)",
                                                                     12)).arrange(DOWN, buff=0.08).move_to(P(4.4, -1.2))
-        self.say("Today the same idea is everywhere a blade meets moving air. Every aircraft propeller is a twisted "
+        self.say("Today the same idea is at work wherever blades meet moving air. Every aircraft propeller is a twisted "
                  "wing, and helicopter rotor blades are built with a twist from root to tip.")
         self.play(*[FadeIn(m) for m in ic], tt.animate.set_value(1.0), run_time=1.2, rate_func=linear)
         self.play(FadeIn(l1), tt.animate.set_value(2.6), run_time=2.4, rate_func=linear)
@@ -1140,7 +1187,7 @@ class PropellerTwist(DarkScene, NarratedScene, MovingCameraScene):
         self.play(FadeIn(steps[4]), FadeIn(up_air), FadeIn(push), FadeIn(example), run_time=0.8)
         self.fill(sp.animate.set_value(8.0), reading.animate.set_value(14.0), rate_func=linear)
         self.beat()
-        self.say("Which one pushes harder? And what happens if you twist a blade the wrong way round?")
+        self.say("Which one pushes harder? And what happens if you twist the blades the wrong way round?")
         self.fill(sp.animate.set_value(12.0), Indicate(steps[3], color=GOLD, scale_factor=1.03), rate_func=linear)
         self.beat()
         self.section_pause()

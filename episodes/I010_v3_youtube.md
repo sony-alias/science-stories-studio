@@ -1,9 +1,9 @@
 # I010 v3 Why Every Propeller Is Twisted: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I010-20261219-v3/I010_v3_propeller_twist.mp4 · Thumbnail A/B: https://github.com/sony-alias/science-stories-studio/blob/video/I010-20261219-v3/I010_v3_thumb.png and https://github.com/sony-alias/science-stories-studio/blob/video/I010-20261219-v3/I010_v3_thumb_b.png · Captions: https://github.com/sony-alias/science-stories-studio/blob/video/I010-20261219-v3/I010_v3_captions.srt · Short: https://github.com/sony-alias/science-stories-studio/blob/video/I010-20261219-v3/I010_v3_short.mp4 (cover I010_v3_short_cover.png, captions I010_v3_short_captions.srt)
-Length 9:27 (last 13 s: end-screen hold) · 1920x1080, 30 fps · -16.0 LUFS (default music bed at -46 LUFS) · narration check 48 of 48, 143 WPM
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I010-20261220-v31/I010_v31_propeller_twist.mp4 · Thumbnail A/B: https://github.com/sony-alias/science-stories-studio/blob/video/I010-20261220-v31/I010_v31_thumb.png and https://github.com/sony-alias/science-stories-studio/blob/video/I010-20261220-v31/I010_v31_thumb_b.png · Captions: https://github.com/sony-alias/science-stories-studio/blob/video/I010-20261220-v31/I010_v31_captions.srt · Short: https://github.com/sony-alias/science-stories-studio/blob/video/I010-20261220-v31/I010_v31_short.mp4 (cover I010_v31_short_cover.png, captions I010_v31_short_captions.srt)
+Length 9:57 (last 13 s: end-screen hold) · 1920x1080, 30 fps · -16.0 LUFS (default music bed at -46 LUFS) · narration check 50 of 50, 144 WPM
 
-This is v3 of I010 (owner's revision, 2026-12-19). v2 is "Why Every Propeller Is Twisted" on video/I010-20261219-v2; v1 is "The Wrights' Spinning Wing" on video/I010-20261217.
+This is v3.1 of I010 (owner's second review, 2026-12-20: glider camera, "But it wasn't" cadence, rules-of-thumb line, clearer screw and slip section, "wherever blades"). v3 (2026-12-19) is on video/I010-20261219-v3; v2 is "Why Every Propeller Is Twisted" on video/I010-20261219-v2; v1 is "The Wrights' Spinning Wing" on video/I010-20261217.
 
 ## Title
 
@@ -16,7 +16,7 @@ Look along the propeller of a small plane and the blade isn't flat: it twists, s
 
 This video follows that story through the brothers' key idea, that a propeller is simply a wing travelling in a spiral course. It builds the idea up from first principles: how a wing makes lift, why a wing swung round a shaft makes thrust, and why each slice of a spinning blade meets the air at a different angle, about fifty-six degrees near the hub of a Wright propeller and about sixteen at the tip, which is why the blade has to twist. It also covers the catch, that a fixed twist is right at only one forward speed and why many modern propellers turn their blades in the hub; the months of argument; the two hand-carved spruce propellers with one drive chain crossed; the sixty-six percent the Wrights reported; the 2003 wind-tunnel tests of replicas of the Wright propellers; and twisted blades today in aircraft, helicopters and wind turbines.
 
-Try it yourself: mount a small hobby motor and its battery on a block so the propeller blows straight up, and stand it on a kitchen scale zeroed with the motor off. Cut two propellers of the same size from a plastic lid, or carve or print them: one with flat blades, and one twisted, steep near the hub and almost flat at the tip. Switch on and read the scale, because the extra grams are the thrust. Which one pushes harder, and what happens if you twist a blade the wrong way round?
+Try it yourself: mount a small hobby motor and its battery on a block so the propeller blows straight up, and stand it on a kitchen scale zeroed with the motor off. Cut two propellers of the same size from a plastic lid, or carve or print them: one with flat blades, and one twisted, steep near the hub and almost flat at the tip. Switch on and read the scale, because the extra grams are the thrust. Which one pushes harder, and what happens if you twist the blades the wrong way round?
 
 Story after David McCullough, The Wright Brothers (2015). Sources: Orville and Wilbur Wright, "The Wright Brothers' Aeroplane", The Century Magazine (1908); Wright Brothers Aeroplane Company, "Propellers R Us", "1903 Wright Propellers", "Wagging Its Tail" and "The Last Piece of the Puzzle"; U.S. Centennial of Flight Commission, "Wright Brothers 1903, Before the Flight"; National Park Service, "The Wright Flyer" and "Road to First Flight"; NASA, "Aircraft Control, 1902 Glider"; Smithsonian National Air and Space Museum, "Wright brothers propeller, fixed-pitch, 1903 Wright Flyer"; Old Dominion University, news release on the replica propeller tests (2003); John H. Lienhard, The Engines of Our Ingenuity, episode 1867; NASA Glenn Research Center, "Propellers"; FAA, Aviation Maintenance Technician Handbook, Powerplant, chapter 7; FAA, Helicopter Flying Handbook, glossary; U.S. Department of Energy, "Bends, Twists, and Flat Edges Change the Game for Wind Energy" (2023).
 
@@ -34,28 +34,28 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 0:00 Why the twist?
 0:19 Dayton, winter 1902
 0:33 The glider: lift, pitch, roll and yaw
-0:57 Ships and rules of thumb
-1:20 Cut and try
-1:52 Nothing standing still
-2:09 The obvious answer: a screw
-2:35 A wing in a spiral course
-2:54 How a wing makes lift
-3:16 Lift turned into thrust
-3:34 Two slices, two spirals
-3:58 Unrolling the spiral
-4:36 Flat blade against twisted blade
-5:01 Adding up the slices
-5:15 The catch: one speed
-5:45 Blades that turn in the hub
-6:01 Months of argument
-6:26 Carving the propellers
-6:39 Two propellers, one crossed chain
-6:53 Sixty-six percent
-7:07 17 December 1903
-7:23 Replicas in the wind tunnel
-7:41 Twisted blades today
-8:03 Try it yourself
-8:43 Look along a blade
+0:58 Ships and rules of thumb
+1:22 Cut and try
+1:54 Nothing standing still
+2:12 The obvious answer: a screw
+3:04 A wing in a spiral course
+3:23 How a wing makes lift
+3:45 Lift turned into thrust
+4:03 Two slices, two spirals
+4:27 Unrolling the spiral
+5:05 Flat blade against twisted blade
+5:30 Adding up the slices
+5:44 The catch: one speed
+6:14 Blades that turn in the hub
+6:30 Months of argument
+6:55 Carving the propellers
+7:08 Two propellers, one crossed chain
+7:22 Sixty-six percent
+7:37 17 December 1903
+7:52 Replicas in the wind tunnel
+8:10 Twisted blades today
+8:33 Try it yourself
+9:13 Look along a blade
 
 ## Source links
 
@@ -84,9 +84,9 @@ why are propellers twisted, propeller twist, how propellers work, Wright brother
 ## Settings
 
 - Category: Education · Language: English · not made for kids · Altered or synthetic content: No. The narration is a synthetic voice but doesn't depict a real person saying something (the Wrights' and Robert Ash's words are shown as attributed quotations), and the visuals are animations; check YouTube's current wording when you upload.
-- Captions: upload I010_v3_captions.srt (Subtitles, Upload file, With timing). The Short has burnt-in captions inside the safe area; I010_v3_short_captions.srt is there for YouTube Shorts if you want closed captions as well.
+- Captions: upload I010_v31_captions.srt (Subtitles, Upload file, With timing). The Short has burnt-in captions inside the safe area; I010_v31_short_captions.srt is there for YouTube Shorts if you want closed captions as well.
 - Playlist: Engineering (with I008 The Wind Tunnel in a Bicycle Shop and I009 Wilbur Wright's Twisted Box) · End screen: the last 13 s are a quiet hold with the twisted blade parked small in the left third, so put Subscribe and one or two videos (I008, then I009) in the right two-thirds; the top band and corners are clear for cards. The spoken outro is the standard one-sentence like-and-subscribe line, with no teaser.
-- Thumbnails: A (I010_v3_thumb.png, hook "Flat Blades Push Back") and B (I010_v3_thumb_b.png, hook "One Blade, Two Winds"); template A, Split Comparison; the hook is the only variable. Upload A first; use Test & Compare if available, or swap to B after 48 hours if A's click-through rate is under the channel median.
+- Thumbnails: A (I010_v31_thumb.png, hook "Flat Blades Push Back") and B (I010_v31_thumb_b.png, hook "One Blade, Two Winds"); template A, Split Comparison; the hook is the only variable. Upload A first; use Test & Compare if available, or swap to B after 48 hours if A's click-through rate is under the channel median.
 
 ## Pinned comment
 
@@ -107,7 +107,7 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 #propellers #wrightbrothers #engineering #shorts
 ---
 
-Related video: the full video (upload it first). Cover: I010_v3_short_cover.png. Pinned comment: Near the hub the air meets the blade at about 56 degrees, at the tip about 16. One fixed blade has to work with both. How would you shape it? The full story is on the channel.
+Related video: the full video (upload it first). Cover: I010_v31_short_cover.png. Pinned comment: Near the hub the air meets the blade at about 56 degrees, at the tip about 16. One fixed blade has to work with both. How would you shape it? The full story is on the channel.
 
 ### Instagram Reel
 Caption: Look along a propeller blade and you'll see it twist, steep at the hub and almost flat at the tip. In 1903 the Wright brothers worked out why, on paper: the air meets each part of a spinning blade at a different angle. How does one blade handle them all? Full story on YouTube: Ideas, Figured Out.
