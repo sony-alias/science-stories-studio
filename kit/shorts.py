@@ -34,12 +34,17 @@ from dark_mode import DARK_SERIF, FG, FAINT, GOLD, DARK_BG
 SHORT_FRAME_W, SHORT_FRAME_H = 4.5, 8.0
 SAFE_TOP = 2.95          # nothing above this
 SAFE_BOTTOM = -2.2       # nothing below this
-SAFE_LEFT = -2.0
-SAFE_RIGHT = 1.55        # the action rail sits to the right of this
+# Symmetric about the centre line: the right action rail sets the margin, and the left mirrors it, so the picture
+# sits in the middle of the phone (an off-centre safe box made the I013 Short look shifted left; owner, 2026-12-19).
+SAFE_RIGHT = 1.6         # the action rail sits to the right of this
+SAFE_LEFT = -SAFE_RIGHT
 SAFE_W = SAFE_RIGHT - SAFE_LEFT
-SAFE_CENTER_X = (SAFE_LEFT + SAFE_RIGHT) / 2
-CAPTION_Y = -1.55        # captions sit low, but inside the safe area
-CAPTION_CHARS = 24       # per caption line at the default size
+SAFE_CENTER_X = 0.0
+CAPTION_Y = -1.75        # captions sit low, but inside the safe area
+CAPTION_CHARS = 30       # per caption line at the default size (scaled to fit SAFE_W if needed)
+# a caption never ends on one of these (it moves to the next caption), so lines break where the voice would pause
+WEAK_ENDS = {"a", "an", "the", "of", "to", "in", "on", "at", "for", "with", "and", "or", "but", "its", "his",
+             "her", "their", "whose", "that", "which", "who", "was", "is", "it", "as", "by", "from", "into"}
 
 
 def in_safe_zone(mob, tol=1e-3):
@@ -112,7 +117,7 @@ class SafeCaptions:
         for w in words:
             if cur and len(wrap(" ".join(cur + [w]))) > 2:
                 commas = [k for k, x in enumerate(cur[:-1]) if x.endswith(",")]
-                if commas and len(cur) - (commas[-1] + 1) <= 5:
+                if commas and len(cur) - (commas[-1] + 1) <= 8:
                     k = commas[-1] + 1
                     out.append(" ".join(cur[:k]))
                     cur = cur[k:]
@@ -122,12 +127,22 @@ class SafeCaptions:
             cur.append(w)
         if cur:
             out.append(" ".join(cur))
+        # no caption ends on a weak word: move it (and any weak words before it) to the next caption
+        for i in range(len(out) - 1):
+            ws = out[i].split()
+            moved = []
+            while len(ws) > 1 and ws[-1].lower().strip(",") in WEAK_ENDS and not ws[-1].endswith(","):
+                moved.insert(0, ws.pop())
+            if moved:
+                out[i] = " ".join(ws)
+                out[i + 1] = " ".join(moved) + " " + out[i + 1]
         # no orphan: if the last caption is one or two words, rebalance it with the one before
         if len(out) > 1 and len(out[-1].split()) <= 2:
             both = (out[-2] + " " + out[-1]).split()
             for k in range(len(both) // 2, 0, -1):
                 a, b = " ".join(both[:k]), " ".join(both[k:])
-                if len(wrap(a)) <= 2 and len(wrap(b)) <= 2 and len(b.split()) > 2:
+                if (len(wrap(a)) <= 2 and len(wrap(b)) <= 2 and len(b.split()) > 2
+                        and both[k - 1].lower().strip(",") not in WEAK_ENDS):
                     out[-2:] = [a, b]
                     break
         return out
@@ -161,6 +176,8 @@ def end_card(scene, title="Ideas, Figured Out", sub="the people behind the ideas
     """The dark channel card, inside the safe area."""
     card = VGroup(Text(title, font=DARK_SERIF, font_size=30, color=FG),
                   Text(" ".join(sub.upper()), font=DARK_SERIF, font_size=11, color=FAINT)).arrange(DOWN, buff=0.14)
+    if card.width > SAFE_W - 0.2:
+        card.scale_to_fit_width(SAFE_W - 0.2)
     card.move_to([SAFE_CENTER_X, 0.2, 0])
     scene.play(FadeIn(card, shift=UP * 0.1), run_time=0.8)
     return card

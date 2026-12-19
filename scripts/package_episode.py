@@ -4,7 +4,7 @@ titles, YouTube details and the optional toy.
 
 Usage:
   python3 scripts/package_episode.py <IdeaID> --video out/<file>.mp4 --thumb out/<IdeaID>_thumb.png \\
-      [--thumb-b out/<IdeaID>_thumb_b.png] --short out/<IdeaID>_short.mp4 \\
+      [--thumb-b out/<IdeaID>_thumb_b.png] --short out/<IdeaID>_short.mp4 [--short-cover out/<IdeaID>_short_cover.png] \\
       [--captions out/<IdeaID>_captions.srt] [--short-captions out/<IdeaID>_short_captions.srt] \\
       [--toy docs/toys/<IdeaID>_<name>/index.html] [--titles episodes/<IdeaID>_titles.md] \\
       [--youtube episodes/<IdeaID>_youtube.md] [--short-range 15,60] [--out out/<IdeaID>_release]
@@ -18,6 +18,7 @@ Checks
              speech (detected from the soundtrack), length reported
   thumbnails 1280x720 or 1920x1080, under 2 MB (YouTube's limit), at least 35 % near-black negative space
   short      1080x1920, 30 fps, length inside --short-range (default 15-60 s), -16 LUFS (+-1)
+  cover      (optional) the Short's cover / custom thumbnail: 1080x1920, under 2 MB, >= 35 % negative space
   captions   parse as .srt, cues in order, last cue inside the video
   titles     3-4 numbered options, exactly one marked Recommended, each under 100 characters, a "Thumbnail hook"
              and a "Why they pair" section
@@ -121,6 +122,20 @@ def check_thumb(r, path, man, key):
     (r.ok if neg >= 0.35 else r.fail)(f"{key} negative space {neg:.0%} (need >= 35%)")
 
 
+def check_cover(r, path, man):
+    from PIL import Image
+    import numpy as np
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    size = os.path.getsize(path)
+    small = np.asarray(im.resize((w // 4, h // 4)))
+    neg = float((small.max(axis=2) < 48).mean())
+    man["short_cover"] = {"width": w, "height": h, "bytes": size, "negative_space": round(neg, 3)}
+    (r.ok if (w, h) == (1080, 1920) else r.fail)(f"short cover {w}x{h}")
+    (r.ok if size < 2_000_000 else r.fail)(f"short cover {size / 1e6:.2f} MB (limit 2 MB)")
+    (r.ok if neg >= 0.35 else r.fail)(f"short cover negative space {neg:.0%} (need >= 35%)")
+
+
 def check_short(r, path, man, lo, hi):
     p = probe(path)
     man["short"] = p
@@ -212,6 +227,7 @@ def main():
     ap.add_argument("--thumb", required=True)
     ap.add_argument("--thumb-b")
     ap.add_argument("--short", required=True)
+    ap.add_argument("--short-cover")
     ap.add_argument("--captions")
     ap.add_argument("--short-captions")
     ap.add_argument("--toy")
@@ -232,6 +248,8 @@ def main():
     if a.thumb_b:
         check_thumb(r, a.thumb_b, man, "thumb_b")
     check_short(r, a.short, man, lo, hi)
+    if a.short_cover:
+        check_cover(r, a.short_cover, man)
     if a.captions:
         check_srt(r, a.captions, man, "captions", vid["duration"])
     else:
@@ -247,7 +265,7 @@ def main():
         check_toy(r, a.toy, man)
 
     os.makedirs(out, exist_ok=True)
-    files = [f for f in (a.video, a.thumb, a.thumb_b, a.short, a.captions, a.short_captions, titles, youtube, a.toy)
+    files = [f for f in (a.video, a.thumb, a.thumb_b, a.short, a.short_cover, a.captions, a.short_captions, titles, youtube, a.toy)
              if f and os.path.exists(f)]
     copied = []
     for f in files:
@@ -258,7 +276,7 @@ def main():
     man["result"] = {"fails": r.fails, "warnings": r.warns, "passed": len(r.oks)}
     with open(os.path.join(out, "manifest.json"), "w") as fh:
         json.dump(man, fh, indent=2)
-    media = [f for f in (a.video, a.thumb, a.thumb_b, a.short, a.captions, a.short_captions) if f]
+    media = [f for f in (a.video, a.thumb, a.thumb_b, a.short, a.short_cover, a.captions, a.short_captions) if f]
     print(f"\npackaged {len(copied)} files in {out}/ (manifest.json)")
     print("store:  scripts/store_video.sh " + f"{idea}-<YYYYMMDD> " + " ".join(media))
     print(f"result: {len(r.oks)} ok, {len(r.warns)} warning(s), {len(r.fails)} failure(s)")

@@ -7,8 +7,9 @@ Video (v3): https://github.com/sony-alias/science-stories-studio/blob/video/I013
 Captions (v3, .srt): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-v3/I013_v3_captions.srt
 Thumbnail A (recommended): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch/I013_v3_thumb.png
 Thumbnail B: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch/I013_v3_thumb_b.png
-Short / Reel (v3): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch/I013_v3_short.mp4
-Short captions (.srt): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch/I013_v3_short_captions.srt
+Short / Reel (v3, recentred 2026-12-19): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch-v2/I013_v3_short.mp4
+Short cover / thumbnail (1080×1920): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch-v2/I013_v3_short_cover.png
+Short captions (.srt): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch-v2/I013_v3_short_captions.srt
 Toy: docs/toys/I013_theseus/index.html (live at https://sony-alias.github.io/science-stories-studio/toys/I013_theseus/ once Pages is on; see docs/toys/README.md)
 Length 9:22 (the last 13 s are a quiet end-screen hold) · 1920×1080, 30 fps · −16 LUFS · narration check 61 of 61 lines, 138 WPM paced
 
@@ -94,7 +95,7 @@ Build a maze with the goal on an island, race the hand-on-the-wall trick against
 
 ## Short
 
-Upload the full video first, then the Short, so the Short can link to it. File: I013_v3_short.mp4 (0:32, 1080×1920, safe-zone captions burnt in; the matching .srt is there too if you'd rather use YouTube's captions).
+Upload the full video first, then the Short, so the Short can link to it. File: I013_v3_short.mp4 (0:32, 1080×1920, everything centred inside the Shorts/Reels safe area, captions burnt in; the matching .srt is there too). Cover: I013_v3_short_cover.png, hook "TRAPPED BY ITS MEMORY".
 
 ### YouTube Shorts
 
@@ -113,11 +114,13 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 Settings
 - Related video: How a Pile of Switches Learned to Solve a Maze (and Forget) (the full video).
 - Category Education · not made for kids · same "altered or synthetic content" answer as the full video.
-- Thumbnail frame: the loop with the counter at 24 (about 0:24).
+- Thumbnail: upload I013_v3_short_cover.png as the Short's thumbnail if the YouTube app offers it when you upload; if not, pick the opening frame (headline "The mouse that learned to forget" over the maze).
 
 Pinned comment: Why would a machine need to forget? The full story is in "How a Pile of Switches Learned to Solve a Maze (and Forget)" on the channel, and you can try the maze in your browser (link on the full video).
 
 ### Instagram Reel (same file)
+
+Cover: in the Reel's "Edit cover" step, choose "Add from camera roll" and pick I013_v3_short_cover.png.
 
 Caption: In 1950, Claude Shannon built a mouse with a brain of about seventy-five relays. It learned a maze in one run. Then the walls moved, and its memory trapped it in a loop, until a counter told it to forget. Full story on YouTube: Ideas, Figured Out.
 

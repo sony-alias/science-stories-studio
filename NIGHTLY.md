@@ -221,6 +221,11 @@ new episodes follow the one-accent rule.
      Short is the one place with burnt-in captions; the full episode still has none), and `end_card(self)` for the
      dark channel card ("Ideas, Figured Out"). Example: `TheseusReel` in `episodes/I013_launch.py`. A launch Short may
      live in its own file (`episodes/<IdeaID>_launch.py`) that imports the episode file without changing it.
+   - Centre everything on the frame's middle line (the safe area is symmetric: `SAFE_CENTER_X = 0`), open on a
+     headline-plus-hero frame that works as the in-app thumbnail frame, and make a **cover** still
+     (`out/<IdeaID>_short_cover.png`, 1080x1920, `manim -qh -s -r 1080,1920 ... <Name>ReelCover`): a 2-4 word hook
+     with one accent and one hero picture, centred, inside the safe area, the lower third left clear for the apps'
+     own text. It is the Short's custom thumbnail on YouTube where the app offers it, and the Reel cover on Instagram.
    - Render: `manim -ql -r 540,960 --frame_rate 30 episodes/<file>.py <Name>Short`, take a still every 3 seconds and
      fix what is wrong; then `manim -qh -r 1080,1920 --frame_rate 30 ...` and
      `scripts/finish_video.sh --music <track> --music-lufs <LUFS> media/videos/<file>/1920p30/<Name>Short.mp4 out/<IdeaID>_short.mp4`.
@@ -284,7 +289,7 @@ include the suggested title in the final message.
 ## 9. Package and store the launch kit
 
 0. **Package and check** every asset in one go:
-   `python3 scripts/package_episode.py <IdeaID> --video out/<IdeaID>_<short_name>.mp4 --thumb out/<IdeaID>_thumb.png --thumb-b out/<IdeaID>_thumb_b.png --short out/<IdeaID>_short.mp4 --captions out/<IdeaID>_captions.srt --short-captions out/<IdeaID>_short_captions.srt [--toy docs/toys/<IdeaID>_<name>/index.html]`
+   `python3 scripts/package_episode.py <IdeaID> --video out/<IdeaID>_<short_name>.mp4 --thumb out/<IdeaID>_thumb.png --thumb-b out/<IdeaID>_thumb_b.png --short out/<IdeaID>_short.mp4 --short-cover out/<IdeaID>_short_cover.png --captions out/<IdeaID>_captions.srt --short-captions out/<IdeaID>_short_captions.srt [--toy docs/toys/<IdeaID>_<name>/index.html]`
    It checks the video (1920x1080, 30 fps, -16 LUFS, a 12-15 s quiet end-screen tail), the thumbnails (size,
    under 2 MB, >= 35 % negative space), the Short (1080x1920, length, loudness), the captions, the titles file,
    the YouTube details (sections, credits, chapters, tags) and the toy (self-contained), copies everything into
