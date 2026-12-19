@@ -1,0 +1,57 @@
+1
+00:00:00,021 --> 00:00:04,146
+Five minutes from the Moon, Apollo
+11’s computer flashes a warning.
+
+2
+00:00:04,166 --> 00:00:05,268
+1202.
+
+3
+00:00:05,288 --> 00:00:08,694
+It means the computer has
+more work than it can handle.
+
+4
+00:00:09,787 --> 00:00:13,035
+Every two seconds, it had to
+run its whole landing loop,
+
+5
+00:00:13,055 --> 00:00:15,914
+with only about ten percent
+of the time to spare.
+
+6
+00:00:17,020 --> 00:00:19,732
+And a radar, left
+switched on just in case,
+
+7
+00:00:19,752 --> 00:00:22,547
+was quietly stealing
+about thirteen percent.
+
+8
+00:00:23,621 --> 00:00:28,152
+Unfinished jobs began to pile up, until
+there was nowhere to put the next one.
+
+9
+00:00:29,521 --> 00:00:32,962
+In Houston, a twenty-six-year-old
+had seconds to decide.
+
+10
+00:00:32,982 --> 00:00:37,473
+Abort the landing, or trust a
+computer that says it’s overloaded?
+
+11
+00:00:38,954 --> 00:00:41,097
+Find out what they decided, and why.
+
+12
+00:00:41,117 --> 00:00:43,020
+The full story is on the channel.
+
