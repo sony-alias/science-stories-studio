@@ -1,0 +1,682 @@
+1
+00:00:00,054 --> 00:00:04,311
+Look closely at the propeller on a small
+plane, and you’ll notice something odd.
+
+2
+00:00:04,331 --> 00:00:05,953
+The blade isn’t flat.
+
+3
+00:00:05,973 --> 00:00:09,631
+It twists, steep near the hub
+and almost flat at the tip.
+
+4
+00:00:12,154 --> 00:00:14,045
+A flat blade would be simpler to make.
+
+5
+00:00:14,065 --> 00:00:16,903
+So why does every
+propeller carry this twist?
+
+6
+00:00:19,421 --> 00:00:23,276
+In the winter of 1902, Wilbur
+Wright and Orville Wright,
+
+7
+00:00:23,296 --> 00:00:27,152
+two bicycle makers from Dayton,
+Ohio, needed the answer.
+
+8
+00:00:27,172 --> 00:00:31,098
+Their glider already flew, and now
+they wanted to give it an engine.
+
+9
+00:00:33,621 --> 00:00:36,543
+That glider already had
+what a flying machine needs.
+
+10
+00:00:36,563 --> 00:00:38,460
+Two long wings give it lift,
+
+11
+00:00:38,480 --> 00:00:42,450
+and a small elevator in front
+pitches the nose up or down.
+
+12
+00:00:45,020 --> 00:00:48,994
+At the back, a rudder works together
+with cables that twist the wingtips,
+
+13
+00:00:49,014 --> 00:00:50,580
+to roll and turn the machine.
+
+14
+00:00:50,600 --> 00:00:55,492
+The pilot lies face down on the
+lower wing, in a cradle at his hips.
+
+15
+00:00:58,020 --> 00:01:00,630
+They expected the propeller
+to be the easy part.
+
+16
+00:01:00,650 --> 00:01:03,807
+Ships had used screw
+propellers for about a century,
+
+17
+00:01:03,827 --> 00:01:06,759
+so surely the theory was
+written down somewhere.
+
+18
+00:01:09,287 --> 00:01:12,127
+But it wasn’t, at least not
+in any form they could use.
+
+19
+00:01:12,147 --> 00:01:16,721
+In their own words, the marine
+engineers had only empirical formulas,
+
+20
+00:01:16,741 --> 00:01:20,003
+which were rules of thumb
+drawn from experiments.
+
+21
+00:01:22,554 --> 00:01:24,880
+Ships’ propellers were
+found by cut and try.
+
+22
+00:01:24,899 --> 00:01:28,185
+Build one, test it,
+change it, and try again.
+
+23
+00:01:30,720 --> 00:01:32,340
+The Wrights couldn’t work that way.
+
+24
+00:01:32,360 --> 00:01:36,323
+In December, Wilbur wrote to ten
+engine makers for a light motor,
+
+25
+00:01:36,343 --> 00:01:40,815
+and in the end they built their own,
+with their mechanic, Charlie Taylor.
+
+26
+00:01:43,354 --> 00:01:47,389
+With so little power to spare, a poor
+propeller would simply mean no flight.
+
+27
+00:01:47,409 --> 00:01:51,844
+So they set out to design it on
+paper, from calculation alone.
+
+28
+00:01:54,387 --> 00:01:57,594
+And the moment they tried, the
+problem slipped through their fingers.
+
+29
+00:01:57,614 --> 00:02:03,180
+The machine moves forward, the air streams
+backward, and the blades whirl sideways.
+
+30
+00:02:05,687 --> 00:02:08,187
+In their words, there was
+nothing standing still.
+
+31
+00:02:08,207 --> 00:02:09,672
+So where do you even start?
+
+32
+00:02:12,220 --> 00:02:14,705
+The obvious idea is
+right there in the name.
+
+33
+00:02:14,725 --> 00:02:17,921
+A screw propeller should
+pull itself through the air
+
+34
+00:02:17,941 --> 00:02:20,827
+the way a wood screw
+pulls itself into a plank,
+
+35
+00:02:20,847 --> 00:02:23,011
+one thread forward with every turn.
+
+36
+00:02:25,554 --> 00:02:26,892
+If air worked like wood,
+
+37
+00:02:26,912 --> 00:02:29,495
+the Wrights could simply
+choose the thread and
+
+38
+00:02:29,515 --> 00:02:31,758
+know how far each turn would carry them.
+
+39
+00:02:31,778 --> 00:02:33,098
+But air isn’t solid,
+
+40
+00:02:33,118 --> 00:02:37,542
+so a propeller always moves forward
+less than one thread per turn.
+
+41
+00:02:40,054 --> 00:02:42,924
+That shortfall is called
+slip, and it isn’t a flaw.
+
+42
+00:02:42,944 --> 00:02:45,702
+It means the blades are
+shoving air backward,
+
+43
+00:02:45,722 --> 00:02:49,428
+and shoving air backward is
+what pushes the machine forward.
+
+44
+00:02:51,954 --> 00:02:55,158
+But the screw picture can’t
+say how big that push is,
+
+45
+00:02:55,178 --> 00:02:57,225
+or how much engine power it costs.
+
+46
+00:02:57,245 --> 00:02:59,931
+That was the one thing
+the Wrights had to know,
+
+47
+00:02:59,951 --> 00:03:02,370
+so they went looking for a better picture.
+
+48
+00:03:04,920 --> 00:03:06,491
+The brothers’ answer was this.
+
+49
+00:03:06,511 --> 00:03:10,443
+A propeller is simply a wing,
+travelling in a spiral course.
+
+50
+00:03:12,987 --> 00:03:14,762
+And wings were something they knew.
+
+51
+00:03:14,782 --> 00:03:17,561
+In 1901, they’d measured wing shapes in a
+
+52
+00:03:17,581 --> 00:03:20,653
+wind tunnel they built
+in their bicycle shop.
+
+53
+00:03:23,187 --> 00:03:25,347
+Let’s start with one small piece of wing.
+
+54
+00:03:25,367 --> 00:03:28,971
+Air meets it at a slight angle,
+called the angle of attack,
+
+55
+00:03:28,991 --> 00:03:31,673
+and the wing feels a
+push across the stream.
+
+56
+00:03:31,693 --> 00:03:33,252
+That push is lift.
+
+57
+00:03:35,820 --> 00:03:37,988
+Tilt it a little more, and the lift grows.
+
+58
+00:03:38,008 --> 00:03:42,052
+But tilt it too far, and the smooth
+flow breaks away from the top.
+
+59
+00:03:42,072 --> 00:03:43,284
+The wing stalls.
+
+60
+00:03:45,820 --> 00:03:49,091
+Now stand that wing on its end,
+and swing it around a shaft.
+
+61
+00:03:49,111 --> 00:03:52,374
+Its lift now points
+forward, along the shaft.
+
+62
+00:03:52,394 --> 00:03:54,125
+That forward lift is thrust.
+
+63
+00:03:56,654 --> 00:03:58,476
+But a spinning wing has a problem.
+
+64
+00:03:58,496 --> 00:04:01,124
+It’s one that a glider’s wing never meets.
+
+65
+00:04:03,654 --> 00:04:08,583
+Follow two small slices of one blade, one
+close to the hub and one near the tip.
+
+66
+00:04:08,603 --> 00:04:11,817
+As the propeller turns,
+each goes round its circle,
+
+67
+00:04:11,837 --> 00:04:16,594
+while the whole machine carries them
+forward at about thirty miles an hour.
+
+68
+00:04:19,120 --> 00:04:22,545
+So each slice travels a spiral,
+just as the brothers said.
+
+69
+00:04:22,565 --> 00:04:24,497
+But they aren’t the same spiral.
+
+70
+00:04:27,054 --> 00:04:30,363
+Unroll one turn of each, and
+it becomes a simple slope.
+
+71
+00:04:30,383 --> 00:04:33,275
+Both slices move forward
+the same distance,
+
+72
+00:04:33,295 --> 00:04:37,088
+but the tip sweeps a far
+bigger circle in the same time.
+
+73
+00:04:39,621 --> 00:04:41,412
+At five or six turns a second,
+
+74
+00:04:41,432 --> 00:04:45,635
+the tip of a Wright propeller moves
+at around a hundred miles an hour.
+
+75
+00:04:45,655 --> 00:04:49,405
+That’s more than three times
+the speed of the machine itself.
+
+76
+00:04:51,954 --> 00:04:54,486
+So near the hub, the air arrives steeply,
+
+77
+00:04:54,506 --> 00:04:58,034
+about fifty-six degrees off
+the plane the blade turns in.
+
+78
+00:04:58,054 --> 00:05:02,628
+At the tip, it arrives almost
+side-on, at about sixteen degrees.
+
+79
+00:05:05,154 --> 00:05:08,618
+Now give the whole blade one
+flat setting, right for the tip.
+
+80
+00:05:08,638 --> 00:05:11,914
+Near the hub, the air strikes
+the back of the blade,
+
+81
+00:05:11,934 --> 00:05:14,153
+and that part pushes the wrong way.
+
+82
+00:05:16,687 --> 00:05:18,547
+The fix is to twist the blade,
+
+83
+00:05:18,567 --> 00:05:22,182
+so every slice meets its own
+wind at the same small angle.
+
+84
+00:05:22,202 --> 00:05:25,338
+Steep near the hub,
+almost flat at the tip.
+
+85
+00:05:25,358 --> 00:05:27,839
+That’s the twist you saw at the start.
+
+86
+00:05:30,354 --> 00:05:33,938
+Each slice is a little wing, with
+its own speed and its own wind.
+
+87
+00:05:33,958 --> 00:05:37,936
+Add up their forward pushes, and
+you have the propeller’s thrust.
+
+88
+00:05:37,956 --> 00:05:42,018
+Add up their drag, and you know
+how hard the engine has to work.
+
+89
+00:05:44,554 --> 00:05:45,608
+There’s a catch, though.
+
+90
+00:05:45,628 --> 00:05:49,782
+Those angles depend on how fast
+the machine is moving forward,
+
+91
+00:05:49,802 --> 00:05:53,303
+so a fixed twist is exactly
+right at only one speed.
+
+92
+00:05:55,854 --> 00:06:00,690
+Fly slower than that, and the air meets
+every slice at a steeper angle of attack.
+
+93
+00:06:00,710 --> 00:06:03,857
+Much of the blade stalls,
+starting near the hub.
+
+94
+00:06:06,387 --> 00:06:09,625
+Go faster than the design
+speed, and the angles shrink,
+
+95
+00:06:09,645 --> 00:06:11,718
+until the tip stops pushing at all.
+
+96
+00:06:14,254 --> 00:06:19,171
+That’s why many modern aircraft have
+propellers whose blades can turn in the hub,
+
+97
+00:06:19,191 --> 00:06:23,376
+so a pilot or a governor keeps that
+small angle as the speed changes.
+
+98
+00:06:23,396 --> 00:06:28,239
+The Wrights’ blades were fixed, so they
+had to choose one speed and design for it.
+
+99
+00:06:30,787 --> 00:06:33,463
+Working all this out took
+the brothers several months.
+
+100
+00:06:33,483 --> 00:06:36,416
+Orville later wrote that
+some arguments ended
+
+101
+00:06:36,436 --> 00:06:39,566
+with each brother converted
+to the other’s side,
+
+102
+00:06:39,586 --> 00:06:41,292
+and no closer to agreeing.
+
+103
+00:06:43,821 --> 00:06:46,761
+Early in 1903, they built
+a bigger wind tunnel
+
+104
+00:06:46,781 --> 00:06:50,364
+and tested model propellers
+a little over two feet long.
+
+105
+00:06:50,384 --> 00:06:52,734
+Then they carved the real thing.
+
+106
+00:06:55,254 --> 00:06:58,056
+Each propeller was glued
+up from layers of spruce
+
+107
+00:06:58,076 --> 00:07:00,936
+and shaped by hand with a
+hatchet and a drawknife.
+
+108
+00:07:00,956 --> 00:07:05,736
+Each was about eight and a half feet from
+tip to tip, with cloth over the tips.
+
+109
+00:07:08,287 --> 00:07:12,272
+There were two of them behind the
+wings, turning in opposite directions,
+
+110
+00:07:12,292 --> 00:07:15,330
+so their twisting effects on
+the machine cancelled out.
+
+111
+00:07:15,350 --> 00:07:19,992
+To make one turn backwards, they
+simply crossed one of the drive chains.
+
+112
+00:07:22,521 --> 00:07:23,711
+By their own measure,
+
+113
+00:07:23,731 --> 00:07:28,204
+the propellers turned sixty-six percent
+of the engine’s work into useful push.
+
+114
+00:07:28,224 --> 00:07:30,846
+They wrote that this was about a third
+
+115
+00:07:30,866 --> 00:07:34,481
+more than Hiram Maxim or
+Samuel Langley had managed.
+
+116
+00:07:37,021 --> 00:07:40,783
+On the seventeenth of December,
+1903, at Kill Devil Hills,
+
+117
+00:07:40,803 --> 00:07:45,411
+the engine and two hand-carved
+propellers carried Orville into the air.
+
+118
+00:07:45,431 --> 00:07:50,098
+The flight lasted twelve seconds and
+covered a hundred and twenty feet.
+
+119
+00:07:52,621 --> 00:07:57,477
+A hundred years later, engineers at
+Old Dominion University tested replicas
+
+120
+00:07:57,497 --> 00:08:01,703
+of the Wright propellers in a
+full-scale wind tunnel in Virginia.
+
+121
+00:08:01,723 --> 00:08:03,577
+Their test manager, Robert Ash,
+
+122
+00:08:03,597 --> 00:08:07,525
+said the Wright propellers were
+twenty years ahead of their time.
+
+123
+00:08:10,054 --> 00:08:13,943
+Today the same idea is at work
+wherever blades meet moving air.
+
+124
+00:08:13,963 --> 00:08:16,904
+Every aircraft propeller
+is a twisted wing,
+
+125
+00:08:16,924 --> 00:08:21,606
+and helicopter rotor blades are
+built with a twist from root to tip.
+
+126
+00:08:24,154 --> 00:08:28,449
+And some new wind turbine blades are
+even built to twist as they bend,
+
+127
+00:08:28,469 --> 00:08:30,502
+to ease the load in strong gusts.
+
+128
+00:08:33,021 --> 00:08:35,103
+Here’s how to feel the twist for yourself.
+
+129
+00:08:35,123 --> 00:08:38,356
+Mount a small hobby motor
+and its battery on a block,
+
+130
+00:08:38,376 --> 00:08:40,505
+so its propeller blows straight up,
+
+131
+00:08:40,525 --> 00:08:44,084
+and stand it on a kitchen scale
+zeroed with the motor off.
+
+132
+00:08:46,621 --> 00:08:51,502
+Cut two propellers of the same size from
+a plastic lid, or carve or print them.
+
+133
+00:08:51,522 --> 00:08:54,234
+Give one flat blades, and twist the other,
+
+134
+00:08:54,254 --> 00:08:57,245
+steep near the hub and
+almost flat at the tip.
+
+135
+00:08:59,787 --> 00:09:01,407
+Switch it on and read the scale.
+
+136
+00:09:01,427 --> 00:09:03,507
+The extra grams are the thrust.
+
+137
+00:09:06,054 --> 00:09:07,479
+Which one pushes harder?
+
+138
+00:09:07,499 --> 00:09:10,821
+And what happens if you twist
+the blades the wrong way round?
+
+139
+00:09:13,354 --> 00:09:16,301
+So next time you see a small
+plane start its engine,
+
+140
+00:09:16,321 --> 00:09:19,154
+look along one blade, from
+the hub out to the tip.
+
+141
+00:09:19,174 --> 00:09:23,021
+That twist is the Wrights’
+puzzle, carved into the wood.
+
+142
+00:09:25,554 --> 00:09:30,361
+The machine moving forward, the air flying
+backward, the blades turning sideways.
+
+143
+00:09:30,381 --> 00:09:35,759
+Nothing stands still, but every slice of
+the blade meets its own wind, just right.
+
+144
+00:09:38,287 --> 00:09:40,040
+If this breakdown earned a like,
+
+145
+00:09:40,060 --> 00:09:43,439
+subscribe for more engineering
+stories from first principles.
+
