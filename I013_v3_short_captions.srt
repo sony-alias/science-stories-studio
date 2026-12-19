@@ -1,0 +1,32 @@
+1
+00:00:00,021 --> 00:00:05,572
+In 1950, Claude Shannon built a mouse
+whose brain was about seventy-five relays.
+
+2
+00:00:08,220 --> 00:00:12,464
+On its second run, it headed straight
+for the goal, without one false move.
+
+3
+00:00:14,520 --> 00:00:18,550
+Then Shannon moved the walls, and
+its memory sent it round in a circle.
+
+4
+00:00:19,754 --> 00:00:21,154
+So he built in a counter.
+
+5
+00:00:21,174 --> 00:00:26,149
+At the twenty-fourth count, it gave up
+on its memory and explored its way out.
+
+6
+00:00:27,721 --> 00:00:29,570
+Why does forgetting matter so much?
+
+7
+00:00:29,590 --> 00:00:31,548
+The full story is on the channel.
+
