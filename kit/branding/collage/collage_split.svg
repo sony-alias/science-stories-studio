@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ideas, Figured Out. | Archive Collage | Split: archive and drawing
+     1920 x 1080. Editable: every group has an id; photos live in the <image id="...-slot"> elements (point href at a
+     cut-out made with make_cutout.py, or any PNG/JPG). Text is live text. Source: kit/branding/collage/build_collage.py -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Ideas, Figured Out. Split: archive and drawing</title>
+  <desc>Left: an archive photo slot (halftone). A torn zigzag seam. Right: paper with a patent-style figure (stator, gear, dimension line, figure labels) or a second slot.</desc>
+  <defs><clipPath id="right-clip"><path d="M 1000.9 -19.8 L 995.7 20.4 L 1007.7 60.1 L 992.9 100.5 L 1007.3 140.2 L 1015.6 180.0 L 1020.2 219.9 L 1019.8 259.9 L 1018.2 300.0 L 1016.2 340.1 L 993.7 380.7 L 1033.2 419.7 L 1028.7 459.8 L 1023.8 500.0 L 1012.9 540.3 L 1008.2 580.5 L 1041.3 619.6 L 1023.9 660.1 L 1028.0 700.0 L 1027.4 740.1 L 1029.9 780.0 L 1040.4 819.8 L 1033.0 860.0 L 1054.5 899.5 L 1026.2 940.3 L 1027.5 980.2 L 1016.2 1020.6 L 1050.3 1059.7 L 1940 1100 L 1940 -20 Z"/></clipPath></defs>
+  <rect id="left-ground" x="0" y="0" width="1920" height="1080" fill="#141414"/>
+  <image id="archive-slot" href="slots/archive_halftone.png" x="0" y="0" width="1100" height="1080" preserveAspectRatio="xMidYMid slice"/>
+  <path id="seam-paper" d="M 978.2 -19.4 L 1002.7 20.0 L 999.8 60.1 L 997.8 100.1 L 997.8 140.2 L 1010.8 179.9 L 1028.3 219.4 L 1023.6 259.6 L 1009.5 300.0 L 1013.2 339.9 L 1013.5 379.9 L 1004.7 420.2 L 994.2 460.5 L 1021.6 499.8 L 1020.1 539.9 L 1031.3 579.6 L 1024.9 619.8 L 999.4 660.5 L 1005.6 700.4 L 1003.3 740.5 L 992.1 780.8 L 1018.1 820.1 L 1037.7 859.6 L 1025.2 900.0 L 1017.0 940.2 L 1031.8 979.9 L 1032.5 1019.9 L 1013.9 1060.4 L 1940 1100 L 1940 -20 Z" fill="#F4EFE6"/>
+  <g id="drawing-sheet" clip-path="url(#right-clip)">
+  <image id="paper" href="textures/paper_1920x1080.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+  <g id="fig-1" fill="none" stroke="#1E1B18" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="1430" cy="430" r="230"/>
+    <circle cx="1430" cy="430" r="197.8"/>
+    <circle cx="1430" cy="430" r="128.8"/>
+    <circle cx="1430" cy="430" r="115.0"/>
+    <circle cx="1430" cy="430" r="20.7"/>
+    <line x1="1563.4" y1="430.0" x2="1623.2" y2="430.0"/>
+    <line x1="1558.9" y1="464.5" x2="1616.6" y2="480.0"/>
+    <line x1="1545.5" y1="496.7" x2="1597.3" y2="526.6"/>
+    <line x1="1524.3" y1="524.3" x2="1566.6" y2="566.6"/>
+    <line x1="1496.7" y1="545.5" x2="1526.6" y2="597.3"/>
+    <line x1="1464.5" y1="558.9" x2="1480.0" y2="616.6"/>
+    <line x1="1430.0" y1="563.4" x2="1430.0" y2="623.2"/>
+    <line x1="1395.5" y1="558.9" x2="1380.0" y2="616.6"/>
+    <line x1="1363.3" y1="545.5" x2="1333.4" y2="597.3"/>
+    <line x1="1335.7" y1="524.3" x2="1293.4" y2="566.6"/>
+    <line x1="1314.5" y1="496.7" x2="1262.7" y2="526.6"/>
+    <line x1="1301.1" y1="464.5" x2="1243.4" y2="480.0"/>
+    <line x1="1296.6" y1="430.0" x2="1236.8" y2="430.0"/>
+    <line x1="1301.1" y1="395.5" x2="1243.4" y2="380.0"/>
+    <line x1="1314.5" y1="363.3" x2="1262.7" y2="333.4"/>
+    <line x1="1335.7" y1="335.7" x2="1293.4" y2="293.4"/>
+    <line x1="1363.3" y1="314.5" x2="1333.4" y2="262.7"/>
+    <line x1="1395.5" y1="301.1" x2="1380.0" y2="243.4"/>
+    <line x1="1430.0" y1="296.6" x2="1430.0" y2="236.8"/>
+    <line x1="1464.5" y1="301.1" x2="1480.0" y2="243.4"/>
+    <line x1="1496.7" y1="314.5" x2="1526.6" y2="262.7"/>
+    <line x1="1524.3" y1="335.7" x2="1566.6" y2="293.4"/>
+    <line x1="1545.5" y1="363.3" x2="1597.3" y2="333.4"/>
+    <line x1="1558.9" y1="395.5" x2="1616.6" y2="380.0"/>
+    <line x1="1318.7" y1="453.9" x2="1406.1" y2="541.3" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1316.2" y1="428.9" x2="1431.1" y2="543.8" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1318.2" y1="408.4" x2="1451.6" y2="541.8" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1323.1" y1="390.8" x2="1469.2" y2="536.9" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1330.2" y1="375.3" x2="1484.7" y2="529.8" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1339.0" y1="361.6" x2="1498.4" y2="521.0" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1349.5" y1="349.5" x2="1510.5" y2="510.5" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1361.6" y1="339.0" x2="1521.0" y2="498.4" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1375.3" y1="330.2" x2="1529.8" y2="484.7" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1390.8" y1="323.1" x2="1536.9" y2="469.2" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1408.4" y1="318.2" x2="1541.8" y2="451.6" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1428.9" y1="316.2" x2="1543.8" y2="431.1" stroke-width="1.1" stroke-opacity="0.33"/>
+    <line x1="1453.9" y1="318.7" x2="1541.3" y2="406.1" stroke-width="1.1" stroke-opacity="0.33"/>
+  </g>
+  <g id="fig-2" fill="none" stroke="#1E1B18" stroke-opacity="0.5" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M 1394.6 860.0 L 1409.6 869.6 L 1408.3 879.1 L 1391.4 884.5 L 1388.9 892.4 L 1399.7 906.5 L 1395.3 915.0 L 1377.5 914.3 L 1372.5 920.8 L 1377.8 937.8 L 1370.7 944.3 L 1354.3 937.5 L 1347.3 941.9 L 1346.5 959.7 L 1337.6 963.4 L 1324.5 951.4 L 1316.4 953.2 L 1309.6 969.6 L 1300.0 970.0 L 1291.8 954.2 L 1283.6 953.2 L 1271.5 966.3 L 1262.4 963.4 L 1260.0 945.7 L 1252.7 941.9 L 1236.9 950.1 L 1229.3 944.3 L 1233.1 926.9 L 1227.5 920.8 L 1209.9 923.1 L 1204.7 915.0 L 1214.3 900.0 L 1211.1 892.4 L 1193.7 888.5 L 1191.7 879.1 L 1205.8 868.2 L 1205.4 860.0 L 1190.4 850.4 L 1191.7 840.9 L 1208.6 835.5 L 1211.1 827.6 L 1200.3 813.5 L 1204.7 805.0 L 1222.5 805.7 L 1227.5 799.2 L 1222.2 782.2 L 1229.3 775.7 L 1245.7 782.5 L 1252.7 778.1 L 1253.5 760.3 L 1262.4 756.6 L 1275.5 768.6 L 1283.6 766.8 L 1290.4 750.4 L 1300.0 750.0 L 1308.2 765.8 L 1316.4 766.8 L 1328.5 753.7 L 1337.6 756.6 L 1340.0 774.3 L 1347.3 778.1 L 1363.1 769.9 L 1370.7 775.7 L 1366.9 793.1 L 1372.5 799.2 L 1390.1 796.9 L 1395.3 805.0 L 1385.7 820.0 L 1388.9 827.6 L 1406.3 831.5 L 1408.3 840.9 L 1394.2 851.8 Z"/>
+    <circle cx="1300" cy="860" r="35.2"/>
+    <circle cx="1300" cy="860" r="11.0"/>
+  </g>
+  <g id="fig-3" fill="none" stroke="#1E1B18" stroke-opacity="0.5" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M 1573.8 860.0 L 1584.4 869.6 L 1582.7 879.1 L 1569.3 884.4 L 1565.9 892.0 L 1570.8 905.4 L 1564.9 913.0 L 1550.6 911.5 L 1544.1 916.6 L 1542.2 930.8 L 1533.4 934.8 L 1521.5 926.8 L 1513.3 928.3 L 1505.0 940.0 L 1495.4 939.4 L 1488.5 926.8 L 1480.6 924.3 L 1467.8 930.8 L 1459.6 925.8 L 1459.4 911.5 L 1453.5 905.6 L 1439.2 905.4 L 1434.2 897.2 L 1440.7 884.4 L 1438.2 876.5 L 1425.6 869.6 L 1425.0 860.0 L 1436.7 851.7 L 1438.2 843.5 L 1430.2 831.6 L 1434.2 822.8 L 1448.4 820.9 L 1453.5 814.4 L 1452.0 800.1 L 1459.6 794.2 L 1473.0 799.1 L 1480.6 795.7 L 1485.9 782.3 L 1495.4 780.6 L 1505.0 791.2 L 1513.3 791.7 L 1524.1 782.3 L 1533.4 785.2 L 1537.0 799.1 L 1544.1 803.4 L 1558.0 800.1 L 1564.9 807.0 L 1561.6 820.9 L 1565.9 828.0 L 1579.8 831.6 L 1582.7 840.9 L 1573.3 851.7 Z"/>
+    <circle cx="1505" cy="860" r="25.6"/>
+    <circle cx="1505" cy="860" r="8.0"/>
+  </g>
+  <g id="fig-1-dimension" stroke="#1E1B18" stroke-opacity="0.7" stroke-width="2" fill="#1E1B18">
+    <line x1="1200" y1="720" x2="1660" y2="720"/>
+    <line x1="1200" y1="706" x2="1200" y2="734"/>
+    <line x1="1660" y1="706" x2="1660" y2="734"/>
+    <text x="1430.0" y="706.0" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="20" stroke="none" fill-opacity="0.7">Ø 460</text>
+  </g>
+    <text id="fig-1-label" x="1700" y="250" font-family="'C059', 'Century Schoolbook', Georgia, serif" font-style="italic" font-size="40" fill="#1E1B18">Fig. 1.</text>
+    <text id="fig-2-label" x="1640" y="900" font-family="'C059', 'Century Schoolbook', Georgia, serif" font-style="italic" font-size="40" fill="#1E1B18">Fig. 2.</text>
+    <text id="sheet-header" x="1180" y="110" font-family="'C059', 'Century Schoolbook', Georgia, serif" font-size="34" fill="#1E1B18" fill-opacity="0.8">(No Model.)   INVENTOR’S SHEET</text>
+  <g id="register" fill="none" stroke="#1E1B18" stroke-opacity="0.6" stroke-width="2">
+    <circle cx="1840" cy="1000" r="16"/>
+    <line x1="1814" y1="1000" x2="1866" y2="1000"/>
+    <line x1="1840" y1="974" x2="1840" y2="1026"/>
+  </g>
+  </g>
+</svg>

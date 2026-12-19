@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ideas, Figured Out. | Archive Collage | Thumbnail: portrait on the disc
+     1920 x 1080. Editable: every group has an id; photos live in the <image id="...-slot"> elements (point href at a
+     cut-out made with make_cutout.py, or any PNG/JPG). Text is live text. Source: kit/branding/collage/build_collage.py -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Ideas, Figured Out. Thumbnail: portrait on the disc</title>
+  <desc>Paper ground, vermilion disc, a halftone portrait cut-out over it, a patent-style stator drawing behind, and a 2-4 word headline on the left.</desc>
+  <image id="paper" href="textures/paper_1920x1080.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+  <g id="stator-drawing" fill="none" stroke="#1E1B18" stroke-opacity="0.32" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="1590" cy="820" r="330"/>
+    <circle cx="1590" cy="820" r="283.8"/>
+    <circle cx="1590" cy="820" r="184.8"/>
+    <circle cx="1590" cy="820" r="165.0"/>
+    <circle cx="1590" cy="820" r="29.7"/>
+    <line x1="1781.4" y1="820.0" x2="1867.2" y2="820.0"/>
+    <line x1="1774.9" y1="869.5" x2="1857.8" y2="891.7"/>
+    <line x1="1755.8" y1="915.7" x2="1830.1" y2="958.6"/>
+    <line x1="1725.3" y1="955.3" x2="1786.0" y2="1016.0"/>
+    <line x1="1685.7" y1="985.8" x2="1728.6" y2="1060.1"/>
+    <line x1="1639.5" y1="1004.9" x2="1661.7" y2="1087.8"/>
+    <line x1="1590.0" y1="1011.4" x2="1590.0" y2="1097.2"/>
+    <line x1="1540.5" y1="1004.9" x2="1518.3" y2="1087.8"/>
+    <line x1="1494.3" y1="985.8" x2="1451.4" y2="1060.1"/>
+    <line x1="1454.7" y1="955.3" x2="1394.0" y2="1016.0"/>
+    <line x1="1424.2" y1="915.7" x2="1349.9" y2="958.6"/>
+    <line x1="1405.1" y1="869.5" x2="1322.2" y2="891.7"/>
+    <line x1="1398.6" y1="820.0" x2="1312.8" y2="820.0"/>
+    <line x1="1405.1" y1="770.5" x2="1322.2" y2="748.3"/>
+    <line x1="1424.2" y1="724.3" x2="1349.9" y2="681.4"/>
+    <line x1="1454.7" y1="684.7" x2="1394.0" y2="624.0"/>
+    <line x1="1494.3" y1="654.2" x2="1451.4" y2="579.9"/>
+    <line x1="1540.5" y1="635.1" x2="1518.3" y2="552.2"/>
+    <line x1="1590.0" y1="628.6" x2="1590.0" y2="542.8"/>
+    <line x1="1639.5" y1="635.1" x2="1661.7" y2="552.2"/>
+    <line x1="1685.7" y1="654.2" x2="1728.6" y2="579.9"/>
+    <line x1="1725.3" y1="684.7" x2="1786.0" y2="624.0"/>
+    <line x1="1755.8" y1="724.3" x2="1830.1" y2="681.4"/>
+    <line x1="1774.9" y1="770.5" x2="1857.8" y2="748.3"/>
+    <line x1="1430.3" y1="854.4" x2="1555.6" y2="979.7" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1426.7" y1="818.4" x2="1591.6" y2="983.3" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1429.6" y1="789.0" x2="1621.0" y2="980.4" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1436.7" y1="763.7" x2="1646.3" y2="973.3" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1446.8" y1="741.5" x2="1668.5" y2="963.2" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1459.5" y1="721.8" x2="1688.2" y2="950.5" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1474.5" y1="704.5" x2="1705.5" y2="935.5" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1491.8" y1="689.5" x2="1720.5" y2="918.2" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1511.5" y1="676.8" x2="1733.2" y2="898.5" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1533.7" y1="666.7" x2="1743.3" y2="876.3" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1559.0" y1="659.6" x2="1750.4" y2="851.0" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1588.4" y1="656.7" x2="1753.3" y2="821.6" stroke-width="1.1" stroke-opacity="0.19"/>
+    <line x1="1624.4" y1="660.3" x2="1749.7" y2="785.6" stroke-width="1.1" stroke-opacity="0.19"/>
+  </g>
+  <circle id="disc" cx="1290" cy="520" r="380" fill="#C83E2B"/>
+  <g id="gear-drawing" fill="none" stroke="#1E1B18" stroke-opacity="0.38" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M 993.2 220.0 L 1009.5 230.5 L 1008.2 240.8 L 989.7 246.7 L 987.0 255.3 L 998.8 270.7 L 993.9 280.0 L 974.5 279.2 L 969.1 286.3 L 974.9 304.9 L 967.1 311.9 L 949.2 304.5 L 941.6 309.4 L 940.7 328.8 L 931.0 332.8 L 916.7 319.7 L 907.9 321.6 L 900.5 339.5 L 890.0 340.0 L 881.0 322.8 L 872.1 321.6 L 858.9 335.9 L 849.0 332.8 L 846.4 313.5 L 838.4 309.4 L 821.2 318.3 L 812.9 311.9 L 817.0 293.0 L 810.9 286.3 L 791.7 288.8 L 786.1 280.0 L 796.5 263.6 L 793.0 255.3 L 774.1 251.1 L 771.8 240.8 L 787.2 229.0 L 786.8 220.0 L 770.5 209.5 L 771.8 199.2 L 790.3 193.3 L 793.0 184.7 L 781.2 169.3 L 786.1 160.0 L 805.5 160.8 L 810.9 153.7 L 805.1 135.1 L 812.9 128.1 L 830.8 135.5 L 838.4 130.6 L 839.3 111.2 L 849.0 107.2 L 863.3 120.3 L 872.1 118.4 L 879.5 100.5 L 890.0 100.0 L 899.0 117.2 L 907.9 118.4 L 921.1 104.1 L 931.0 107.2 L 933.6 126.5 L 941.6 130.6 L 958.8 121.7 L 967.1 128.1 L 963.0 147.0 L 969.1 153.7 L 988.3 151.2 L 993.9 160.0 L 983.5 176.4 L 987.0 184.7 L 1005.9 188.9 L 1008.2 199.2 L 992.8 211.0 Z"/>
+    <circle cx="890" cy="220" r="38.4"/>
+    <circle cx="890" cy="220" r="12.0"/>
+  </g>
+  <image id="portrait-slot" href="slots/portrait_cutout.png" x="910" y="120" width="760" height="900" preserveAspectRatio="xMidYMax meet"/>
+  <g id="headline">
+    <rect id="year-tag" x="120" y="250" width="150" height="58" fill="#C83E2B"/>
+    <text id="year" x="195" y="294" text-anchor="middle" font-family="'Anton', 'Oswald', 'Bebas Neue', 'League Gothic', 'Arial Narrow', sans-serif" font-size="40" fill="#F4EFE6">1931</text>
+    <text id="line-1" x="114" y="460" font-family="'Anton', 'Oswald', 'Bebas Neue', 'League Gothic', 'Arial Narrow', sans-serif" font-size="150" fill="#1E1B18">THE MAP</text>
+    <text id="line-2" x="114" y="620" font-family="'Anton', 'Oswald', 'Bebas Neue', 'League Gothic', 'Arial Narrow', sans-serif" font-size="150" fill="#1E1B18">NOBODY</text>
+    <text id="line-3" x="114" y="780" font-family="'Anton', 'Oswald', 'Bebas Neue', 'League Gothic', 'Arial Narrow', sans-serif" font-size="150" fill="#C83E2B">ASKED FOR</text>
+  </g>
+  <g id="dimension" stroke="#1E1B18" stroke-opacity="0.7" stroke-width="2" fill="#1E1B18">
+    <line x1="120" y1="860" x2="640" y2="860"/>
+    <line x1="120" y1="846" x2="120" y2="874"/>
+    <line x1="640" y1="846" x2="640" y2="874"/>
+    <text x="380.0" y="846.0" text-anchor="middle" font-family="'DejaVu Sans Mono', 'Courier New', monospace" font-size="20" stroke="none" fill-opacity="0.7">FIG. 1 — 1 : 1</text>
+  </g>
+  <g id="register" fill="none" stroke="#1E1B18" stroke-opacity="0.6" stroke-width="2">
+    <circle cx="1820" cy="100" r="16"/>
+    <line x1="1794" y1="100" x2="1846" y2="100"/>
+    <line x1="1820" y1="74" x2="1820" y2="126"/>
+  </g>
+  <g id="register" fill="none" stroke="#1E1B18" stroke-opacity="0.6" stroke-width="2">
+    <circle cx="100" cy="980" r="16"/>
+    <line x1="74" y1="980" x2="126" y2="980"/>
+    <line x1="100" y1="954" x2="100" y2="1006"/>
+  </g>
+</svg>

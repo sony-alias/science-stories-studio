@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ideas, Figured Out. | Archive Collage | Lower third (transparent)
+     1920 x 1080. Editable: every group has an id; photos live in the <image id="...-slot"> elements (point href at a
+     cut-out made with make_cutout.py, or any PNG/JPG). Text is live text. Source: kit/branding/collage/build_collage.py -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Ideas, Figured Out. Lower third (transparent)</title>
+  <desc>A name tag for the bottom-left of a frame: vermilion bar, charcoal plate, the name in display caps and an italic line under it. Transparent elsewhere.</desc>
+  <g id="lower-third">
+    <rect id="plate" x="96" y="836" width="660" height="150" fill="#141414" fill-opacity="0.92"/>
+    <rect id="bar" x="96" y="836" width="14" height="150" fill="#C83E2B"/>
+    <text id="name" x="136" y="910" font-family="'Anton', 'Oswald', 'Bebas Neue', 'League Gothic', 'Arial Narrow', sans-serif" font-size="64" fill="#F4EFE6">HARRY BECK, 1931</text>
+    <text id="subline" x="138" y="962" font-family="'C059', 'Century Schoolbook', Georgia, serif" font-style="italic" font-size="34" fill="#F4EFE6" fill-opacity="0.85">Engineering draughtsman, London</text>
+  </g>
+</svg>
