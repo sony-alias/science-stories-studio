@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ideas, Figured Out. | Monogram | palette: Paper & Vermilion (#F4EFE6 / #C83E2B)
+     1024 x 1024, stroke-based, no text, no effects. The mark stays inside the central r=400 circle (YouTube's round
+     crop). Edit freely: each part is its own element with an id. Source: kit/branding/build_branding.py -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="t d">
+  <title id="t">Ideas, Figured Out. Monogram</title>
+  <desc id="d">A circle with a vertical stem and two bars: I, F and O drawn as one geometric mark.</desc>
+  <rect id="background" x="0" y="0" width="1024" height="1024" fill="#F4EFE6"/>
+  <g id="mark" fill="none" stroke="#C83E2B" stroke-width="56" stroke-linecap="round" stroke-linejoin="round">
+    <circle id="o-ring" cx="512" cy="512" r="300"/>
+    <path id="i-stem" d="M 444 352 V 672"/>
+    <path id="f-top-bar" d="M 444 384 H 628"/>
+    <path id="f-mid-bar" d="M 444 512 H 572"/>
+  </g>
+</svg>

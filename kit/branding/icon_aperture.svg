@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ideas, Figured Out. | Aperture | palette: Obsidian & Amber (#090B0F / #F4D06F)
+     1024 x 1024, stroke-based, no text, no effects. The mark stays inside the central r=400 circle (YouTube's round
+     crop). Edit freely: each part is its own element with an id. Source: kit/branding/build_branding.py -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="t d">
+  <title id="t">Ideas, Figured Out. Aperture</title>
+  <desc id="d">Four corner brackets framing a smaller square, with a solid anchor point at its lower left: a frame around an idea, and the point it rests on.</desc>
+  <rect id="background" x="0" y="0" width="1024" height="1024" fill="#090B0F"/>
+  <g id="mark" fill="none" stroke="#F4D06F" stroke-width="56" stroke-linecap="round" stroke-linejoin="round">
+    <path id="bracket-tl" d="M 250 350 V 250 H 350" stroke-width="39" stroke-opacity="0.60"/>
+    <path id="bracket-tr" d="M 774 350 V 250 H 674" stroke-width="39" stroke-opacity="0.60"/>
+    <path id="bracket-br" d="M 774 674 V 774 H 674" stroke-width="39" stroke-opacity="0.60"/>
+    <path id="bracket-bl" d="M 250 674 V 774 H 350" stroke-width="39" stroke-opacity="0.60"/>
+    <rect id="inner-frame" x="446" y="326" width="252" height="252" rx="16"/>
+    <circle id="anchor" cx="446" cy="578" r="50" fill="#F4D06F" stroke="none"/>
+  </g>
+</svg>
