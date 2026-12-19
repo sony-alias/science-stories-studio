@@ -22,9 +22,11 @@ kit/branding/
   icon_aperture.svg            printer's crop marks framing a square, with an anchor point   (Paper & Vermilion)
   banner_minimalist.svg        drafting grid, the disc mark, the name once, tagline, handle tag
   banner_split_editorial.svg   left: dark panel with a torn edge and a photo/vector slot; right: type
-  palettes/paper_vermilion/    all five files in Paper & Vermilion  #F4EFE6 / #C83E2B  (default)
-  palettes/obsidian_amber/     all five files in Obsidian & Amber   #090B0F / #F4D06F
-  palettes/slate_cyan/         all five files in Slate & Cyan       #0B1017 / #38BDF8
+  banner_layered.svg           the same type over switchable layers: motion streaks, an exploded drawing,
+                               a callout ring, a title block and an optional macro-photo slot
+  palettes/paper_vermilion/    all six files in Paper & Vermilion  #F4EFE6 / #C83E2B  (default)
+  palettes/obsidian_amber/     all six files in Obsidian & Amber   #090B0F / #F4D06F
+  palettes/slate_cyan/         all six files in Slate & Cyan       #0B1017 / #38BDF8
   build_branding.py            regenerates every SVG from one set of numbers
   export_branding.sh           exports PNG + PDF (guides stripped) to export/<palette>/ (not committed)
   collage/                     the Archive Collage style: cut-out tool, paper textures, people templates
@@ -63,7 +65,8 @@ Layers (top-level `<g>` groups):
 
 The guides are visible in the source files on purpose, as magenta outlines. **Hide or delete `safe-zones` before
 exporting**; `export_branding.sh` removes it for you. In all six banners, every letter of the type and the handle
-tag, and both discs, sit inside `safe-mobile` (measured on the exports).
+tag, and both discs, sit inside `safe-mobile` (measured on the exports). In the three layered banners the type,
+the disc and the FIG. 2 callout span x 565-1915, y 534-909: 0 pixels outside `safe-mobile`.
 
 - **Minimalist:** a faint drafting grid (80 px, 7 %), the disc with the path-and-node mark, then the type block:
   - a mono kicker, "STORIES · HISTORY · SCIENCE · ENGINEERING";
@@ -81,6 +84,22 @@ tag, and both discs, sit inside `safe-mobile` (measured on the exports).
   
   Keep the subject inside x 507-1060, y 509-931. The type column runs from x 1180 to 2053, with the short
   tagline "The people behind the ideas."
+
+- **Layered:** the minimalist type with a two-tier title ("IDEAS," small over "FIGURED OUT." big), a serif
+  question for the tagline ("How did they figure it out?") and the disc at x 1730. Around it sit optional layers,
+  each a top-level `<g>` you can switch off with `display="none"` (or on, by deleting that attribute):
+
+  | Layer | What it is | Borrowed from |
+  |---|---|---|
+  | `layer-macro-slot` | a faint macro photo behind everything; **off by default**. Set its `href` to a halftone cut-out (`make_cutout.py ... --rect`) and delete `display="none"` | New Mind's close-up textures |
+  | `layer-motion` | 26 thin accent streaks running up and to the right behind the disc | Mustard's speed lines |
+  | `layer-hero-drawing` | an exploded view: gear, bearing, washer and shaft pulled apart along a dash-dot centre line, with numbered balloons (`part-*`, `balloon-*`) | Real Engineering's cutaways |
+  | `layer-annotation` | a ring round the mark's node, a leader line and the label "FIG. 2 · THE TURN" | Mustard's callout circles |
+  | `layer-title-block` | a drawing title block in the bottom-right corner, seen on TVs only | engineering drawing sheets |
+
+  All of it is flat strokes and fills: no glow, gradients, filters or 3D. The drawing and streaks run off the right
+  edge, so on phones you see only their start; nothing in them carries meaning. To change the drawing, edit the
+  `layout` and axis arguments of `exploded_view()` in `build_branding.py` and rebuild.
 
 Fonts are free (OFL), with fallbacks:
 - the name and handle: **Anton**, falling back to Oswald, Bebas Neue or Arial Narrow;

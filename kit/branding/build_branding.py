@@ -317,7 +317,142 @@ def split_editorial(p):
             + safe_zone_layers() + "\n</svg>\n")
 
 
-BANNERS = {"banner_minimalist": minimalist, "banner_split_editorial": split_editorial}
+# ---------------------------------------------------------------- the layered banner (v3)
+# The v2 look plus optional layers, each its own <g id="layer-..."> that can be hidden (display="none") or deleted:
+#   layer-motion        printed speed lines streaking back from the disc       (after Mustard's motion streaks)
+#   layer-hero-drawing  an exploded technical drawing on a centre line, with numbered balloons
+#                                                                               (after Real Engineering's cutaways)
+#   layer-macro-slot    an optional close-up photo (macro texture) behind the right side, hidden by default
+#                                                                               (after New Mind's macro shots)
+#   layer-annotation    a ring round the node, a leader line and a "FIG. 2" label  (after Mustard's callout circles)
+#   layer-title-block   an engineering drawing's title block, desktop/TV only
+#   content             a two-tier title (small word over a big word, after Mustard) and a serif question
+#                       tagline (after Artem Kirsanov's titles)
+# Flat colour throughout: strokes and fills only, no glow, no gradients, no filters.
+
+def exploded_view(cx, cy, color, k=1.0, ax=0.94, ay=0.34, start=-100, end=1000,
+                  layout=((240, 150, 26, "gear"), (450, 110, 46, "bearing"), (630, 74, 10, "washer"),
+                          (740, 40, 200, "shaft"))):
+    """A shaft, a bearing, a washer and a gear pulled apart along a dash-dot centre line (drawn flat: each part is
+    a pair of ellipses joined by tangent lines, a disc seen edge-on at an angle). Returns (svg parts, balloon
+    anchor points, one per part)."""
+    # (ax, ay) is the axis direction (default: right and slightly down); `layout` places each part along it
+
+    def at(t):
+        return cx + ax * t * k, cy + ay * t * k
+
+    parts, anchors = [], []
+    x0, y0 = at(start)
+    x1, y1 = at(end)
+    parts.append(f'<path id="centre-line" d="M {x0:.0f} {y0:.0f} L {x1:.0f} {y1:.0f}" stroke-dasharray="40 10 6 10"/>')
+    for t, r, th, kind in layout:
+        px, py = at(t)
+        qx, qy = at(t + th)
+        rx, ry = r * 0.36 * k, r * k
+        g = [f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="{rx:.0f}" ry="{ry:.0f}"/>',
+             f'<ellipse cx="{qx:.0f}" cy="{qy:.0f}" rx="{rx:.0f}" ry="{ry:.0f}"/>',
+             f'<path d="M {px:.0f} {py - ry:.0f} L {qx:.0f} {qy - ry:.0f} M {px:.0f} {py + ry:.0f} L {qx:.0f} {qy + ry:.0f}"/>']
+        if kind == "gear":                                 # teeth as short ticks round the near face
+            for i in range(0, 360, 15):
+                a = math.radians(i)
+                g.append(f'<path d="M {px + rx * math.cos(a):.0f} {py + ry * math.sin(a):.0f} '
+                         f'L {px + rx * 1.12 * math.cos(a):.0f} {py + ry * 1.12 * math.sin(a):.0f}"/>')
+        if kind == "bearing":                              # inner race and the balls between the races
+            g.append(f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="{rx * 0.55:.0f}" ry="{ry * 0.55:.0f}"/>')
+            for i in range(0, 360, 30):
+                a = math.radians(i)
+                g.append(f'<circle cx="{px + rx * 0.78 * math.cos(a):.0f}" cy="{py + ry * 0.78 * math.sin(a):.0f}" '
+                         f'r="{9 * k:.0f}"/>')
+        if kind == "washer":
+            g.append(f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="{rx * 0.45:.0f}" ry="{ry * 0.45:.0f}"/>')
+        parts.append(f'<g id="part-{kind}">' + "".join(g) + "</g>")
+        anchors.append((px, py - ry, py + ry))      # x, top, bottom
+    return parts, anchors
+
+
+def balloon(n, x, y, tx, ty, color, op):
+    """A numbered drawing balloon with its leader line."""
+    return (f'<g id="balloon-{n}" opacity="{op}"><path d="M {x:.0f} {y:.0f} L {tx:.0f} {ty + (22 if ty < y else -22):.0f}" stroke="{color}" '
+            f'stroke-width="2" fill="none"/><circle cx="{tx:.0f}" cy="{ty:.0f}" r="22" fill="none" stroke="{color}" '
+            f'stroke-width="2.4"/><text x="{tx:.0f}" y="{ty + 9:.0f}" text-anchor="middle" font-family="{MONO}" '
+            f'font-size="24" fill="{color}">{n}</text></g>')
+
+
+def layered(p):
+    dcx, dcy, dr = 1730, MID, 186                       # the disc, right of centre, inside the all-devices box
+    tx = SX + 60                                        # the type column
+    grid = ("".join(f'<line x1="{x}" y1="0" x2="{x}" y2="{H}"/>' for x in range(80, W, 80))
+            + "".join(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}"/>' for y in range(80, H, 80)))
+    # motion: printed speed lines streaking back (right and up) from behind the disc; flat strokes, varied
+    rnd = random.Random(21)
+    streaks = []
+    ux, uy, nx, ny = 0.94, -0.34, 0.34, 0.94
+    for _ in range(26):
+        off = rnd.uniform(-dr * 0.95, dr * 0.95)
+        ln = rnd.uniform(260, 820)
+        sw = rnd.choice((2, 3, 4, 6))
+        lead = rnd.uniform(40, 160)
+        sx, sy = dcx + nx * off + ux * lead, dcy + ny * off + uy * lead
+        streaks.append(f'<path d="M {sx:.0f} {sy:.0f} L {sx + ux * ln:.0f} {sy + uy * ln:.0f}" stroke-width="{sw}"/>')
+    parts, anchors = exploded_view(dcx, dcy, p["line"])        # pulled apart to the right, clear of the type
+    # part 1 sits beside the disc and the FIG. 2 label, so its balloon hangs below it; the rest float above
+    balloons = [balloon(n, ax_, bot, ax_ + 46, bot + 110, p["line"], 0.6) if n == 1 else
+                balloon(n, ax_, top, ax_ + 46, top - (110 if n % 2 else 70), p["line"], 0.6)
+                for n, (ax_, top, bot) in enumerate(anchors, 1)]
+    k = dr / R
+    node_x, node_y = dcx + 150 * k, dcy - 140 * k       # the mark's node (same geometry as disc_mark)
+    ring = p["text"] if p is PALETTES["paper_vermilion"] else p["bg"]
+    macro = f'''  <!-- LAYER: macro photo slot (hidden by default). For a close-up texture behind the right side (a gear
+       face, a circuit, a page of handwriting): make it with collage/make_cutout.py (rect mode, with a tint if you like),
+       point href at it and set display="inline". Keep it quiet (opacity 0.25-0.4). -->
+  <g id="layer-macro-slot" display="none">
+    <image id="macro" href="collage/slots/archive_halftone.png" x="1300" y="0" width="1260" height="{H}" preserveAspectRatio="xMidYMid slice" opacity="0.3"/>
+  </g>
+'''
+    motion = (f'  <g id="layer-motion" fill="none" stroke="{p["accent"]}" stroke-opacity="0.32" stroke-linecap="round">\n'
+              f'    {"".join(streaks)}\n  </g>\n')
+    hero = (f'  <g id="layer-hero-drawing" fill="none" stroke="{p["line"]}" stroke-opacity="0.42" stroke-width="2.2" '
+            f'stroke-linejoin="round">\n    {"".join(parts)}\n    {"".join(balloons)}\n  </g>\n')
+    rr = 58 * k + 18                                    # callout ring radius
+    lab_x = dcx - dr - 60                               # right end of the FIG. 2 label, clear of the disc
+    annotation = f'''  <g id="layer-annotation" fill="none">
+    <circle id="callout-ring" cx="{node_x:.0f}" cy="{node_y:.0f}" r="{rr:.0f}" stroke="{ring}" stroke-width="4" stroke-opacity="0.9"/>
+    <!-- the label sits up and to the left, between the kicker and the disc, so it stays inside the mobile safe box -->
+    <path id="callout-leader" d="M {node_x - rr * 0.72:.0f} {node_y - rr * 0.72:.0f} L {node_x - rr - 40:.0f} {SY + 40:.0f} H {lab_x + 14:.0f}" stroke="{p["line"]}" stroke-width="2.5" stroke-opacity="0.75"/>
+    <text id="callout-label" x="{lab_x:.0f}" y="{SY + 48:.0f}" text-anchor="end" font-family="{MONO}" font-size="22" fill="{p["line"]}" fill-opacity="0.85" letter-spacing="3">FIG. 2 · THE TURN</text>
+  </g>
+'''
+    title_block = f'''  <!-- title block: bottom right of the sheet, where engineering drawings keep it (seen on TVs only) -->
+  <g id="layer-title-block" font-family="{MONO}" fill="{p["line"]}" fill-opacity="0.6">
+    <rect x="2020" y="1290" width="480" height="104" fill="none" stroke="{p["line"]}" stroke-opacity="0.5" stroke-width="2"/>
+    <path d="M 2020 1326 H 2500 M 2260 1326 V 1394" stroke="{p["line"]}" stroke-opacity="0.5" stroke-width="1.5" fill="none"/>
+    <text x="2036" y="1316" font-size="18" letter-spacing="3">IDEAS, FIGURED OUT. · DWG NO. 1</text>
+    <text x="2036" y="1368" font-size="16" letter-spacing="2">SCALE 1 : 1</text>
+    <text x="2276" y="1368" font-size="16" letter-spacing="2">SHEET 1 OF 1</text>
+  </g>
+'''
+    content = f'''  <g id="content">
+    <text id="kicker" x="{tx}" y="{SY + 84:.0f}" font-family="{MONO}" font-size="24" fill="{p["text"]}" fill-opacity="0.7" letter-spacing="4">STORIES · HISTORY · SCIENCE · ENGINEERING</text>
+    <text id="title-small" x="{tx - 2}" y="{SY + 168:.0f}" font-family="{DISPLAY}" font-size="72" fill="{p["text"]}" letter-spacing="2">IDEAS,</text>
+    <text id="title-big" x="{tx - 6}" y="{SY + 318:.0f}" font-family="{DISPLAY}" font-size="164" fill="{p["text"]}" letter-spacing="1">FIGURED OUT.</text>
+    <text id="tagline" x="{tx}" y="{SY + 388:.0f}" font-family="{SERIF_I}" font-style="italic" font-size="44" fill="{p["text"]}" fill-opacity="0.88">How did they figure it out?</text>
+    <rect id="handle-tag" x="{tx + 590}" y="{SY + 354:.0f}" width="330" height="48" fill="{p["accent"]}"/>
+    <text id="handle" x="{tx + 755}" y="{SY + 389:.0f}" text-anchor="middle" font-family="{DISPLAY}" font-size="30" fill="{p["bg"]}" letter-spacing="2">@IDEAS_FIGURED_OUT</text>
+  </g>
+'''
+    return (banner_head("Layered banner", "The print-and-patent look with optional layers: printed speed lines, an "
+                        "exploded technical drawing with numbered balloons, a callout ring on the mark, an engineering "
+                        "title block, an optional macro photo slot, and a two-tier title with a serif question "
+                        "tagline.", p)
+            + '  <g id="drawing">\n'
+            + f'    <g id="grid" stroke="{p["line"]}" stroke-opacity="0.06" stroke-width="1.2">{grid}</g>\n'
+            + "    " + register(SX - 120, SY + 40, 22, p["line"], op=0.55, ident="register-left") + "\n"
+            + "  </g>\n"
+            + macro + motion + hero + disc_mark(p, dcx, dcy, dr) + annotation + title_block + content
+            + safe_zone_layers() + "\n</svg>\n")
+
+
+BANNERS = {"banner_minimalist": minimalist, "banner_split_editorial": split_editorial, "banner_layered": layered}
 
 
 def main():
