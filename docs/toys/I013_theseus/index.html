@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theseus maze toy</title>
+<meta name="description" content="Play with Claude Shannon's 1950 maze-solving rule: one stored arrow per square, a hand-on-the-wall comparison, and the 24-count that breaks a vicious circle.">
+<style>
+  :root {
+    --bg: #000000; --dot: #1E222D; --fg: #D8DEE9; --faint: #6B7487; --dim: #3B4252; --active: #88C0D0;
+    --gold: #F4D06F; --coral: #FF5C5C; --emerald: #50FA7B; --violet: #BD93F9; --panel: #0B0D12;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: "Century Schoolbook", "C059", "New Century Schoolbook", Georgia, serif;
+    background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px;
+    min-height: 100vh;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-weight: normal; letter-spacing: .04em; font-size: clamp(22px, 4vw, 32px); margin: 4px 0 2px; }
+  .sub { color: var(--faint); font-style: italic; margin: 0 0 16px; font-size: 15px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+  .board { background: var(--panel); border: 1px solid var(--dim); border-radius: 10px; padding: 12px; }
+  svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+  .panel { background: var(--panel); border: 1px solid var(--dim); border-radius: 10px; padding: 14px; }
+  .panel h2 { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); font-weight: normal; margin: 14px 0 8px; }
+  .panel h2:first-child { margin-top: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    font: inherit; font-size: 14px; color: var(--fg); background: #11141B; border: 1px solid var(--dim);
+    border-radius: 7px; padding: 7px 10px; cursor: pointer;
+  }
+  button:hover { border-color: var(--active); }
+  button.on { border-color: var(--gold); color: var(--gold); }
+  button.go { border-color: var(--emerald); color: var(--emerald); }
+  button.warn { border-color: var(--coral); color: var(--coral); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+  .stat { border: 1px solid var(--dim); border-radius: 7px; padding: 6px 2px; }
+  .stat b { display: block; font-size: 22px; font-weight: normal; }
+  .stat span { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--faint); }
+  .msg { min-height: 3.2em; margin-top: 10px; font-size: 14px; line-height: 1.4; color: var(--fg); }
+  .msg .coral { color: var(--coral); } .msg .emerald { color: var(--emerald); } .msg .gold { color: var(--gold); }
+  .mode { font-size: 12px; color: var(--faint); margin-top: 6px; }
+  label { font-size: 13px; color: var(--faint); display: flex; align-items: center; gap: 8px; }
+  input[type=range] { flex: 1; accent-color: var(--active); }
+  details { margin-top: 18px; color: var(--faint); font-size: 14px; line-height: 1.5; }
+  details summary { cursor: pointer; color: var(--fg); }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--faint); margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin-right: 5px; }
+  footer { color: var(--faint); font-size: 12px; margin-top: 22px; line-height: 1.5; }
+  a { color: var(--active); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Theseus maze toy</h1>
+  <p class="sub">Claude Shannon's 1950 rule: one stored arrow per square. Build a maze, let the mouse learn it, then move a wall.</p>
+
+  <div class="layout">
+    <div class="board">
+      <svg id="svg" viewBox="-20 -20 540 540" aria-label="5 by 5 maze"></svg>
+      <div class="legend">
+        <span><i style="background:var(--active)"></i>stored arrow</span>
+        <span><i style="background:var(--emerald)"></i>goal run</span>
+        <span><i style="background:var(--coral)"></i>bump / hand on the wall</span>
+        <span><i style="background:var(--gold)"></i>start</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Mazes</h2>
+      <div class="row">
+        <button id="pEpisode">Episode maze (island)</button>
+        <button id="pTrap">Loop trap</button>
+        <button id="pOpen">Empty</button>
+      </div>
+      <h2>Edit</h2>
+      <div class="row">
+        <button id="mWalls" class="on">Toggle walls</button>
+        <button id="mGoal">Place goal</button>
+        <button id="mStart">Place start</button>
+      </div>
+      <div class="mode" id="modeHint">Tap the line between two squares to add or remove a wall.</div>
+      <h2>Shannon's mouse</h2>
+      <div class="row">
+        <button id="bStep">Step</button>
+        <button id="bRun" class="go">Run</button>
+        <button id="bReset">Back to start</button>
+        <button id="bForget" class="warn">Forget all arrows</button>
+      </div>
+      <h2>Compare</h2>
+      <div class="row">
+        <button id="bWall">Hand on the wall</button>
+      </div>
+      <h2>Counters</h2>
+      <div class="stats">
+        <div class="stat"><b id="sMoves">0</b><span>moves</span></div>
+        <div class="stat"><b id="sBumps">0</b><span>bumps</span></div>
+        <div class="stat"><b id="sLoop">0</b><span>loop count</span></div>
+      </div>
+      <label style="margin-top:12px">speed <input id="speed" type="range" min="1" max="10" value="5"></label>
+      <div class="msg" id="msg">Press <b>Run</b>. The first run explores; after the goal is found, the next run follows the arrows.</div>
+    </div>
+  </div>
+
+  <details>
+    <summary>The rules (from Shannon's 1951 description)</summary>
+    <p>Each square remembers one direction: the way the mouse last left it (two relays per square in the real machine).
+    <b>Exploring:</b> on entering a square, try the stored direction turned a quarter turn counterclockwise, skipping the way back on that first turn; on hitting a wall, go back to the centre and turn another quarter; on leaving, store the exit.
+    <b>After the goal is found:</b> try the stored direction first. If the walls have moved and the arrows lead round in a circle, a counter stops it at the 24th move and the mouse goes back to exploring, which always finds a way out of a solvable maze.
+    The starting arrows all point north here (an assumption; Shannon's paper doesn't say), so the episode maze takes 26 moves and 22 bumps on its first run and 8 moves on its second, as in the video.</p>
+    <p><b>Hand on the wall:</b> keep your right hand on the wall. It reaches every square that touches the walls it follows, but a goal on an island whose walls don't touch the outer wall is never reached: it walks the same loop forever.</p>
+  </details>
+
+  <footer>From <i>Theseus, the Mouse That Learned a Maze</i> (Ideas, Figured Out). Story after Jimmy Soni and Rob Goodman, <i>A Mind at Play</i> (2017); rules from C. E. Shannon, "Presentation of a Maze-Solving Machine" (1951). The maze is a reconstruction, not Shannon's layout. One file, no tracking, no server.</footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const N = 5, S = 100;                       // grid size, pixels per square in the viewBox
+  const DX = [[0, -1], [1, 0], [0, 1], [-1, 0]]; // N E S W (column, row), rows go down
+  const rot = d => (d + 3) % 4;               // a quarter turn counterclockwise: N -> W -> S -> E
+  const C = { fg: "#D8DEE9", dim: "#3B4252", active: "#88C0D0", gold: "#F4D06F", coral: "#FF5C5C", emerald: "#50FA7B", faint: "#6B7487" };
+
+  const EPISODE = [[[0,0],2],[[0,1],1],[[0,2],1],[[0,3],1],[[1,0],1],[[1,3],2],[[2,0],2],[[2,1],2],[[2,2],2],[[2,3],2],[[3,0],2],[[3,1],1],[[3,2],2],[[3,3],1]];
+  const TRAP = [[[0,0],1],[[0,1],1],[[0,1],2],[[0,2],1],[[0,3],2],[[1,1],2],[[1,2],1],[[1,3],2],[[2,0],1],[[2,1],2],[[2,2],1],[[2,3],2],[[3,0],1],[[3,1],1],[[3,1],2],[[3,2],1],[[3,3],1],[[3,3],2]];
+
+  // ---------------- state ----------------
+  let walls = new Set();                 // keys "c,r,d" with d = 1 (east) or 2 (south)
+  let D = [];                            // stored arrow per square
+  let start = [0, 4], goal = [2, 2];
+  let mouse, came, strategy, goalKnown, loopCount, moves, bumps, mode = "walls";
+  let timer = null, runPath = [], bumpFlash = null, wfTrace = null;
+
+  const key = (c, r, d) => {
+    if (d === 1 || d === 2) return `${c},${r},${d}`;
+    const [dc, dr] = DX[d]; return `${c + dc},${r + dr},${(d + 2) % 4}`;
+  };
+  const blocked = (c, r, d) => {
+    const [dc, dr] = DX[d], nc = c + dc, nr = r + dr;
+    if (nc < 0 || nr < 0 || nc >= N || nr >= N) return true;
+    return walls.has(key(c, r, d));
+  };
+  const eq = (a, b) => a[0] === b[0] && a[1] === b[1];
+  const freshArrows = () => { D = []; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) D[r * N + c] = { d: 0, set: false, run: false }; };
+
+  function resetRun() {
+    stop(); mouse = start.slice(); came = null; loopCount = 0; moves = 0; bumps = 0; runPath = [];
+    strategy = goalKnown ? "goal" : "explore"; wfTrace = null; bumpFlash = null;
+    D.forEach(a => a.run = false);
+  }
+  function load(list, opts = {}) {
+    walls = new Set(list.map(([[c, r], d]) => `${c},${r},${d}`));
+    start = opts.start || [0, 4]; goal = opts.goal || [2, 2];
+    freshArrows(); goalKnown = false;
+    if (opts.arrows) { for (const [c, r, d] of opts.arrows) D[r * N + c] = { d, set: true, run: false }; goalKnown = true; }
+    resetRun(); draw(); say(opts.msg || "");
+  }
+
+  // ---------------- Shannon's rules: one event per step ----------------
+  function stepOnce() {
+    if (eq(mouse, goal)) return "goal";
+    const cell = D[mouse[1] * N + mouse[0]];
+    if (cell._try === undefined) {
+      if (strategy === "goal") cell._try = cell.d;
+      else { let t = rot(cell.d); if (came !== null && t === (came + 2) % 4) t = rot(t); cell._try = t; }
+    }
+    const t = cell._try;
+    if (blocked(mouse[0], mouse[1], t)) {
+      bumps++; bumpFlash = [mouse[0], mouse[1], t]; cell._try = rot(t); return "bump";
+    }
+    delete cell._try;
+    cell.d = t; cell.set = true; if (strategy === "goal") cell.run = true;
+    runPath.push(mouse.slice());
+    mouse = [mouse[0] + DX[t][0], mouse[1] + DX[t][1]]; came = t; moves++; bumpFlash = null;
+    if (strategy === "goal") {
+      loopCount++;
+      if (!eq(mouse, goal) && loopCount >= 24) {
+        strategy = "explore"; came = null;
+        say(`<span class="gold">24th count.</span> The arrows lead round in a <span class="coral">vicious circle</span>, so the mouse stops trusting them and explores again.`);
+      }
+    }
+    if (eq(mouse, goal)) {
+      const first = !goalKnown; goalKnown = true;
+      say(first ? `<span class="emerald">Goal found</span> in ${moves} moves and ${bumps} bumps. A relay locks in: press <b>Back to start</b>, then <b>Run</b> again.`
+                : `<span class="emerald">Goal.</span> ${moves} moves, ${bumps} bumps on this run.`);
+      return "goal";
+    }
+    return "move";
+  }
+
+  // ---------------- hand on the wall ----------------
+  function wallFollow() {
+    stop(); let s = start.slice(), h = 1; const seen = new Set(), path = [s.slice()];
+    for (let i = 0; i < 400; i++) {
+      if (eq(s, goal)) break;
+      const st = `${s},${h}`; if (seen.has(st)) break; seen.add(st);
+      for (const d of [(h + 1) % 4, h, (h + 3) % 4, (h + 2) % 4]) {
+        if (!blocked(s[0], s[1], d)) { h = d; s = [s[0] + DX[d][0], s[1] + DX[d][1]]; path.push(s.slice()); break; }
+      }
+    }
+    const reached = eq(path[path.length - 1], goal);
+    let k = 1; wfTrace = [path[0]];
+    timer = setInterval(() => {
+      if (k >= path.length) {
+        stop(); draw();
+        say(reached ? `<span class="emerald">The hand reached the goal</span> in ${path.length - 1} steps. It would take exactly as long the next time: a hand remembers nothing.`
+                    : `<span class="coral">The hand never reaches the goal.</span> It is back where it started after ${path.length - 1} steps and would walk this loop forever. The goal's walls don't touch the walls the hand is following.`);
+        return;
+      }
+      wfTrace.push(path[k++]); draw();
+    }, delay() * 0.6);
+    return { reached, steps: path.length - 1 };
+  }
+
+  // ---------------- drawing ----------------
+  const svg = document.getElementById("svg");
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const cx = c => c * S + S / 2, cy = r => r * S + S / 2;
+
+  function arrow(c, r, d, color, w) {
+    const [dx, dy] = DX[d], x = cx(c), y = cy(r), L = 26;
+    el("line", { x1: x - dx * L, y1: y - dy * L, x2: x + dx * L, y2: y + dy * L, stroke: color, "stroke-width": w, "stroke-linecap": "round" });
+    const hx = x + dx * L, hy = y + dy * L, px = -dy, py = dx;
+    el("polygon", { points: `${hx + dx * 8},${hy + dy * 8} ${hx + px * 7},${hy + py * 7} ${hx - px * 7},${hy - py * 7}`, fill: color });
+  }
+
+  function draw() {
+    svg.innerHTML = "";
+    const defs = el("defs", {});
+    const f = el("filter", { id: "glow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
+    el("feGaussianBlur", { stdDeviation: 4, result: "b" }, f);
+    const m = el("feMerge", {}, f); el("feMergeNode", { in: "b" }, m); el("feMergeNode", { in: "SourceGraphic" }, m);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++)
+      el("rect", { x: c * S, y: r * S, width: S, height: S, fill: "#000", stroke: "#1E222D", "stroke-width": 1, "data-cell": `${c},${r}` });
+    // start, goal
+    el("rect", { x: start[0] * S + 6, y: start[1] * S + 6, width: S - 12, height: S - 12, fill: "none", stroke: C.gold, "stroke-width": 1.5, "stroke-dasharray": "4 5", rx: 6 });
+    const g = el("g", { filter: "url(#glow)" });
+    el("circle", { cx: cx(goal[0]), cy: cy(goal[1]), r: 24, fill: "none", stroke: C.emerald, "stroke-width": 4 }, g);
+    el("circle", { cx: cx(goal[0]), cy: cy(goal[1]), r: 8, fill: C.emerald }, g);
+    // arrows
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      if (eq([c, r], goal)) continue;
+      const a = D[r * N + c];
+      arrow(c, r, a.d, a.run ? C.emerald : a.set ? C.active : C.dim, a.set ? 3.5 : 2.5);
+    }
+    // hand-on-the-wall trace
+    if (wfTrace && wfTrace.length > 1) {
+      el("polyline", { points: wfTrace.map(p => `${cx(p[0])},${cy(p[1])}`).join(" "), fill: "none", stroke: C.coral, "stroke-width": 3, "stroke-opacity": .8, "stroke-linejoin": "round" });
+      const p = wfTrace[wfTrace.length - 1];
+      el("circle", { cx: cx(p[0]), cy: cy(p[1]), r: 9, fill: C.coral, filter: "url(#glow)" });
+    }
+    // walls: every possible internal edge gets a wide invisible hit area for tapping
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const d of [1, 2]) {
+      if ((d === 1 && c === N - 1) || (d === 2 && r === N - 1)) continue;
+      const on = walls.has(`${c},${r},${d}`);
+      const [x1, y1, x2, y2] = d === 1 ? [(c + 1) * S, r * S, (c + 1) * S, (r + 1) * S] : [c * S, (r + 1) * S, (c + 1) * S, (r + 1) * S];
+      if (on) {
+        el("line", { x1, y1, x2, y2, stroke: C.dim, "stroke-width": 11, "stroke-linecap": "square" });
+        el("line", { x1, y1, x2, y2, stroke: C.active, "stroke-width": 2, "stroke-linecap": "square" });
+      }
+      const hit = el("line", { x1, y1, x2, y2, stroke: "transparent", "stroke-width": 26, "data-edge": `${c},${r},${d}`, style: "cursor:pointer" });
+    }
+    el("rect", { x: 0, y: 0, width: N * S, height: N * S, fill: "none", stroke: C.active, "stroke-width": 4 });
+    // bump flash
+    if (bumpFlash) {
+      const [c, r, d] = bumpFlash, [dx, dy] = DX[d], x = cx(c) + dx * S / 2, y = cy(r) + dy * S / 2;
+      el("line", { x1: x - dy * 42, y1: y - dx * 42, x2: x + dy * 42, y2: y + dx * 42, stroke: C.coral, "stroke-width": 6, filter: "url(#glow)" });
+    }
+    // mouse
+    if (!wfTrace) {
+      const h = came === null ? 1 : came, ang = [-90, 0, 90, 180][h];
+      const mg = el("g", { transform: `translate(${cx(mouse[0])},${cy(mouse[1])}) rotate(${ang})` });
+      el("path", { d: "M-24,0 C-34,-6 -40,8 -48,2", fill: "none", stroke: C.active, "stroke-width": 2 }, mg);
+      el("ellipse", { cx: 0, cy: 0, rx: 23, ry: 15, fill: "#3B4252", stroke: C.active, "stroke-width": 2 }, mg);
+      el("circle", { cx: 6, cy: -13, r: 6, fill: "#3B4252", stroke: C.active, "stroke-width": 1.5 }, mg);
+      el("circle", { cx: 6, cy: 13, r: 6, fill: "#3B4252", stroke: C.active, "stroke-width": 1.5 }, mg);
+      el("circle", { cx: 22, cy: 0, r: 3, fill: C.fg }, mg);
+      el("line", { x1: 20, y1: -2, x2: 34, y2: -9, stroke: C.gold, "stroke-width": 1.2 }, mg);
+      el("line", { x1: 20, y1: 2, x2: 34, y2: 9, stroke: C.gold, "stroke-width": 1.2 }, mg);
+    }
+    document.getElementById("sMoves").textContent = moves;
+    document.getElementById("sBumps").textContent = bumps;
+    document.getElementById("sLoop").textContent = strategy === "goal" ? loopCount : "\u2013";
+  }
+
+  // ---------------- interaction ----------------
+  const msg = document.getElementById("msg");
+  function say(html) { if (html) msg.innerHTML = html; }
+  const delay = () => 520 - document.getElementById("speed").value * 48;
+  function stop() { if (timer) { clearInterval(timer); timer = null; } document.getElementById("bRun").textContent = "Run"; }
+  function run() {
+    if (timer) { stop(); return; }
+    wfTrace = null;
+    if (eq(mouse, goal)) { resetRun(); }
+    document.getElementById("bRun").textContent = "Pause";
+    timer = setInterval(() => { const r = stepOnce(); draw(); if (r === "goal" || moves > 2000) stop(); }, delay());
+  }
+  svg.addEventListener("click", ev => {
+    const t = ev.target;
+    if (mode === "walls" && t.dataset.edge) {
+      const k = t.dataset.edge; walls.has(k) ? walls.delete(k) : walls.add(k);
+      say(goalKnown ? "Wall moved. The arrows still describe the old maze: run again and see whether they still lead home." : "");
+      resetRun(); draw(); return;
+    }
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const c = Math.floor(p.x / S), r = Math.floor(p.y / S);
+    if (c < 0 || r < 0 || c >= N || r >= N) return;
+    if (mode === "goal" && !eq([c, r], start)) { goal = [c, r]; goalKnown = false; resetRun(); draw(); say("Goal moved. The mouse has to explore again."); }
+    if (mode === "start" && !eq([c, r], goal)) { start = [c, r]; resetRun(); draw(); }
+  });
+  const modes = { mWalls: ["walls", "Tap the line between two squares to add or remove a wall."], mGoal: ["goal", "Tap a square to put the goal pin there."], mStart: ["start", "Tap a square to set where the mouse starts."] };
+  for (const id in modes) document.getElementById(id).onclick = () => {
+    mode = modes[id][0]; document.getElementById("modeHint").textContent = modes[id][1];
+    for (const j in modes) document.getElementById(j).classList.toggle("on", j === id);
+  };
+  document.getElementById("bStep").onclick = () => { stop(); wfTrace = null; if (eq(mouse, goal)) resetRun(); stepOnce(); draw(); };
+  document.getElementById("bRun").onclick = run;
+  document.getElementById("bReset").onclick = () => { resetRun(); draw(); say(goalKnown ? "Back at the start. This run follows the stored arrows (loop count shows the 24-count)." : "Back at the start."); };
+  document.getElementById("bForget").onclick = () => { freshArrows(); goalKnown = false; resetRun(); draw(); say("All arrows reset to north. The next run explores from scratch."); };
+  document.getElementById("bWall").onclick = () => { resetRun(); wallFollow(); };
+  document.getElementById("pEpisode").onclick = () => load(EPISODE, { msg: "The episode's maze: the goal sits on an island. Try <b>Hand on the wall</b>, then <b>Run</b> Shannon's mouse twice." });
+  document.getElementById("pTrap").onclick = () => load(TRAP, { start: [1, 0], goal: [3, 1], arrows: [[1, 0, 1], [2, 0, 2], [2, 1, 3], [1, 1, 0]],
+    msg: "The walls have moved, but the mouse still trusts its old arrows. <b>Run</b> it and watch the loop count." });
+  document.getElementById("pOpen").onclick = () => load([], { msg: "No walls. Tap between squares to build your own maze." });
+
+  // test hook for automated checks (no effect on play)
+  window.__theseus = { load, stepOnce, wallFollow, resetRun, get state() { return { moves, bumps, loopCount, strategy, goalKnown, mouse: mouse.slice() }; }, EPISODE, TRAP };
+  load(EPISODE, { msg: "Press <b>Run</b>. The first run explores; after the goal is found, the next run follows the arrows." });
+})();
+</script>
+</body>
+</html>

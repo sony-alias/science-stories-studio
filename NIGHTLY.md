@@ -201,8 +201,12 @@ new episodes follow the one-accent rule.
    plus LaTeX, one accent, only material from the first half of the script. Claude lays out and renders both A/B
    variants as still scenes (`<Name>Thumb`, `<Name>ThumbB`, differing in one variable); an image model is used only
    for text-free hero art. Check both at phone size and note the template and the A/B variable in Run notes.
+   Render them at 16:9 (`manim -qh -s -r 1920,1080 ...`; 1280x720 is also accepted): jet-black `#000000` with the
+   faint dot grid, the hero mechanism glowing, a 2-4 word contrast hook, no portraits or clutter, at least 35 % of
+   the frame near-black negative space, under 2 MB (step 9's packager measures all of these).
 5. **Make the Short.** Every episode gets a vertical Short that sends viewers to the full video.
-   - Script, 35 to 60 seconds (about 90 to 150 words): the person and the puzzle in the first sentence, the one
+   - Script, 20 to 60 seconds, aiming for **20-35 s** around the episode's sharpest payoff (about 55 to 90 words;
+     the owner's I013 launch): the person and the puzzle in the first sentence, the one
      best visual from the episode, then end on the open question and "The full story is on the channel."
      Tease, do not resolve. Use only lines already checked for the episode. Add it to `episodes/<IdeaID>_script.md` under
      a *Short* heading.
@@ -210,8 +214,13 @@ new episodes follow the one-accent rule.
      `BellmanShort` in `episodes/I074_bellman_optimality.py` and `ExampleShort` in `episodes/TEMPLATE.py`).
      `ShortScene` sets the 4.5 x 8 vertical frame; `self.dark_setup(vertical=True)` gives the pure-black
      `dark_background_vertical()` with its finer dot grid. Style it like the main episode (same palette, glow and
-     morphs), with **no burnt-in subtitles**: keep text between `SHORT_SAFE_TOP` and `SHORT_SAFE_BOTTOM`, at most
-     3.8 units wide. End with a dark channel card ("Ideas, Figured Out").
+     morphs). Use the 9:16 helper `kit/shorts.py` (`from shorts import *`): every word inside its Shorts/Reels safe
+     area (`SAFE_TOP`, `SAFE_BOTTOM`, `SAFE_LEFT`, `SAFE_RIGHT`: clear of the top bar, the bottom caption and buttons,
+     and the right action rail; `fit_safe()`, `in_safe_zone()`), narration through `SafeCaptions(self).say(...)`,
+     which captions each beat inside the safe area at most two lines at a time (Reels have no caption upload, so the
+     Short is the one place with burnt-in captions; the full episode still has none), and `end_card(self)` for the
+     dark channel card ("Ideas, Figured Out"). Example: `TheseusReel` in `episodes/I013_launch.py`. A launch Short may
+     live in its own file (`episodes/<IdeaID>_launch.py`) that imports the episode file without changing it.
    - Render: `manim -ql -r 540,960 --frame_rate 30 episodes/<file>.py <Name>Short`, take a still every 3 seconds and
      fix what is wrong; then `manim -qh -r 1080,1920 --frame_rate 30 ...` and
      `scripts/finish_video.sh --music <track> --music-lufs <LUFS> media/videos/<file>/1920p30/<Name>Short.mp4 out/<IdeaID>_short.mp4`.
@@ -226,10 +235,15 @@ new episodes follow the one-accent rule.
 
 ## 8. Write the YouTube details
 
-Write `episodes/<IdeaID>_youtube.md` so the owner can upload by hand without writing anything. Follow
-`episodes/I049_youtube.md` as the model. It needs:
+Write `episodes/<IdeaID>_titles.md` from `templates/titles_TEMPLATE.md` and `episodes/<IdeaID>_youtube.md` from
+`templates/youtube_TEMPLATE.md` so the owner can upload by hand without writing anything (models:
+`episodes/I013_titles.md`, `episodes/I013_youtube.md`, and `episodes/I049_youtube.md` for the voice). They need:
 
-- **Title**: under 100 characters (aim for about 70), naming the person or the hook. Give two shorter options.
+- **Titles and thumbnail pairing** (`<IdeaID>_titles.md`): 3-4 honest, paradox-first options that lead with the
+  contrast or puzzle from the first half of the script, not with an unfamiliar proper noun, each under 100
+  characters, exactly one marked **(Recommended)**, the thumbnail hooks, and a "Why they pair" paragraph explaining
+  how the recommended title complements (never repeats) the 3-4 words on the thumbnail. The YouTube details file
+  carries the recommended title in its Title section.
 - **Description**, ready to paste between two `---` lines, in the owner's style (see `episodes/I049_youtube.md`):
   plain paragraphs, no bullet lists, no headings, no links.
   1. The story: two to four sentences on the person and the moment, with the concrete detail that makes the
@@ -248,10 +262,15 @@ Write `episodes/<IdeaID>_youtube.md` so the owner can upload by hand without wri
 - **Tags**: comma-separated, under 500 characters in total.
 - **Settings**: category (Education), language, not made for kids, the altered or synthetic content answer and
   why, the playlist by field, and the end-screen video to link.
-- **Pinned comment** (a question or challenge from the *Try it yourself* step).
-- **Companion link (optional).** If the episode has a zero-backend browser toy (a single static HTML/JS page, for
-  example a 5 x 5 maze to solve by hand, hosted on GitHub Pages), add its link in a "Companion" line under the
-  description's Try it yourself paragraph and in the pinned comment. No accounts, tracking or server.
+- **Credits**: a "Credits:" line in the description naming the people whose work the video tells and the
+  organisations it names (I013: Claude and Betty Shannon; IEEE Spectrum).
+- **Pinned comment** (a question or challenge from the *Try it yourself* step; when there is a toy, invite viewers
+  to it with its link).
+- **Companion toy (optional).** A zero-backend browser toy follows `docs/toys/README.md`: one self-contained file,
+  `docs/toys/<IdeaID>_<short_name>/index.html`, dark mode, no external resources, tracking or server, running the
+  episode's exact rules and checked in a headless browser against the video's numbers. Hosting is the `docs/`
+  folder on GitHub Pages or Cloudflare Pages (3 steps each in that README). Mention it in a "Companion:" line under
+  the description's Try it yourself paragraph and link it in the pinned comment.
 - **End screen:** the last 13 s of the video are a quiet hold for it (step 5); place the Subscribe element and one
   or two related videos in the empty right two-thirds.
 - **Short**: a title under 60 characters; a description in the same style but only two or three sentences (the hook,
@@ -262,8 +281,14 @@ Write `episodes/<IdeaID>_youtube.md` so the owner can upload by hand without wri
 Commit it to `main` with the episode. Send it into the run's conversation with the video, Short and thumbnail, and
 include the suggested title in the final message.
 
-## 9. Store the video
+## 9. Package and store the launch kit
 
+0. **Package and check** every asset in one go:
+   `python3 scripts/package_episode.py <IdeaID> --video out/<IdeaID>_<short_name>.mp4 --thumb out/<IdeaID>_thumb.png --thumb-b out/<IdeaID>_thumb_b.png --short out/<IdeaID>_short.mp4 --captions out/<IdeaID>_captions.srt --short-captions out/<IdeaID>_short_captions.srt [--toy docs/toys/<IdeaID>_<name>/index.html]`
+   It checks the video (1920x1080, 30 fps, -16 LUFS, a 12-15 s quiet end-screen tail), the thumbnails (size,
+   under 2 MB, >= 35 % negative space), the Short (1080x1920, length, loudness), the captions, the titles file,
+   the YouTube details (sections, credits, chapters, tags) and the toy (self-contained), copies everything into
+   `out/<IdeaID>_release/` with a `manifest.json`, and prints the store command. Fix every FAIL before storing.
 1. `scripts/store_video.sh <IdeaID>-<YYYYMMDD> out/<IdeaID>_<short_name>.mp4 out/<IdeaID>_thumb.png out/<IdeaID>_thumb_b.png out/<IdeaID>_short.mp4 out/<IdeaID>_captions.srt out/<IdeaID>_short_captions.srt`
    It puts the files on their own branch, `video/<IdeaID>-<YYYYMMDD>`, and prints a link for each file.
    GitHub releases cannot be made from a session, which is why videos live on branches.

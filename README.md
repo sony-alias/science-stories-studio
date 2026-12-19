@@ -26,6 +26,10 @@ Publishing to YouTube and Instagram is done by hand after review.
 | `SCRIPT_STYLE.md` | How every script is written: voice, five-part arc, beat and TTS rules, one voice speed, 0.7 s breaths. |
 | `scripts/check_narration.py` | Checks that every narration line is in a finished video's soundtrack, in order. Required before storing. Pass the scene name when the file also holds a Short. |
 | `scripts/make_captions.py` | Writes timed YouTube captions (.srt) for a finished video from its own soundtrack (v2 videos have no burnt-in subtitles). |
+| `scripts/package_episode.py` | Checks and packages a launch kit (video, thumbnails, Short, captions, titles, YouTube details, toy) into `out/<IdeaID>_release/` with a manifest (NIGHTLY.md step 9). |
+| `kit/shorts.py` | The 9:16 Shorts/Reels helper: the safe area clear of both apps' interface, `SafeCaptions` (safe-zone captions timed to the voice), `fit_safe()`, `end_card()`. |
+| `templates/` | `titles_TEMPLATE.md` (paradox-first titles + thumbnail pairing) and `youtube_TEMPLATE.md` (the release metadata the packager checks). |
+| `docs/toys/` | Zero-backend companion toys, one self-contained `index.html` per episode, hosted from `docs/` on GitHub Pages or Cloudflare Pages (see `docs/toys/README.md`). |
 | `scripts/store_video.sh` | Stores a finished video on its own `video/...` branch and prints its link. |
 | `scripts/make_episode.py` | Joins several narrated parts with crossfades and exact audio sync. |
 | `NIGHTLY.md` | The step-by-step procedure each nightly run follows. |

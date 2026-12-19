@@ -1,21 +1,22 @@
-# I013 Theseus, the Mouse That Learned a Maze: YouTube details
+# I013 Theseus, the Mouse That Learned a Maze: YouTube details (v3 launch kit)
 
-**Upload v3** (see episodes/I013_release.md). v1 and v2 are kept for reference only.
+**Upload v3** (episodes/I013_release.md). v1 and v2 are kept for reference only. Titles and the thumbnail pairing:
+episodes/I013_titles.md.
 
 Video (v3): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-v3/I013_theseus_mouse_v3.mp4
 Captions (v3, .srt): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-v3/I013_v3_captions.srt
-Thumbnail A: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_thumb.png
-Thumbnail B: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_thumb_b.png
-Length 9:22 (the last 13 s are a quiet end-screen hold) · 1920×1080, 30 fps · loudness −16 LUFS · narration check passed (61 of 61 lines, 138 WPM paced)
-Short: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219/I013_short.mp4 (0:40 · 1080×1920 · narration check passed, 6 of 6 lines)
+Thumbnail A (recommended): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch/I013_v3_thumb.png
+Thumbnail B: https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch/I013_v3_thumb_b.png
+Short / Reel (v3): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch/I013_v3_short.mp4
+Short captions (.srt): https://github.com/sony-alias/science-stories-studio/blob/video/I013-20261219-launch/I013_v3_short_captions.srt
+Toy: docs/toys/I013_theseus/index.html (live at https://sony-alias.github.io/science-stories-studio/toys/I013_theseus/ once Pages is on; see docs/toys/README.md)
+Length 9:22 (the last 13 s are a quiet end-screen hold) · 1920×1080, 30 fps · −16 LUFS · narration check 61 of 61 lines, 138 WPM paced
 
-## Title (66 characters, the limit is 100)
+## Title (59 characters, the limit is 100)
 
-A Mouse Made of Wood Learned a Maze in 1950. Its Brain Was 75 Relays
+How a Pile of Switches Learned to Solve a Maze (and Forget)
 
-Shorter options:
-- Claude Shannon's Mouse That Learned a Maze
-- Theseus: The Mouse That Never Made the Same Mistake Twice
+Other options and why this one pairs with the thumbnail: episodes/I013_titles.md.
 
 ## Description (copy everything between the lines)
 
@@ -26,7 +27,11 @@ This video follows that story through the trick most of us learn as children, a 
 
 Try it yourself: draw a five by five maze on squared paper and put the goal on an island in the middle. Trace it first with one finger kept on the wall and watch it fail. Then sketch Shannon's rule with a pencil: keep one arrow in each square for the way you last left it, and on entering a square try that arrow turned a quarter turn counterclockwise, skipping the way you came. Count your moves on the first run, then follow the arrows on the second.
 
+Companion: play with the same maze in your browser, move the walls and watch the 24-count break the loop. The link is in the pinned comment.
+
 Story after Jimmy Soni and Rob Goodman, A Mind at Play (2017). Sources: Claude Shannon, "Presentation of a Maze-Solving Machine", Transactions of the Eighth Conference on Cybernetics (1951); Time, "Science: Mouse with a Memory" (1952); MIT Technology Review, "Mighty Mouse" (2018); MIT Museum, "Claude Elwood Shannon with 'Theseus'"; IEEE Spectrum, "The Amazing Micromouse Contest" (2014); Wikipedia, "Macy conferences" and "Micromouse".
+
+Credits: Claude Shannon designed and built Theseus; Betty Shannon, a mathematician at Bell Labs, helped him build it. The Micromouse contest was started by IEEE Spectrum.
 
 The maze on screen is our own reconstruction running Shannon's rules exactly, not the layout in his film; the four-square loop, the relay patterns and the flood fill are illustrations, and the silhouettes are stylised, not likenesses.
 
@@ -35,7 +40,9 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 #robotics #claudeshannon #engineering #artificialintelligence
 ---
 
-## Chapters (optional: paste at the end of the description if you want chapter markers)
+(The description doesn't carry links, in the owner's style; the toy link goes in the pinned comment. If you prefer it in the description, add it at the end of the "Companion:" line.)
+
+## Chapters (synced to the shipped v3 render; paste at the end of the description if you want chapter markers)
 
 0:00 A mouse that learns
 1:21 Theseus and the thread
@@ -50,7 +57,7 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 8:20 Try it yourself
 8:53 The thread in the floor
 
-## Source links (for your records or a pinned comment; not in the description)
+## Source links (for your records; not in the description)
 
 - https://aitopics.org/download/classics:9CD65266
 - https://time.com/archive/6618783/science-mouse-with-a-memory
@@ -62,9 +69,9 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 - https://en.wikipedia.org/wiki/Micromouse
 - https://www.thinkbrg.com/insights/publications/nervous-system-claude-shannons-magic-mouse/
 
-## Tags (about 360 characters, the limit is 500)
+## Tags (about 370 characters, the limit is 500)
 
-Claude Shannon, Theseus, maze solving, maze-solving mouse, Bell Labs, relays, machine learning history, artificial intelligence history, Micromouse, wall follower, robotics, cybernetics, Macy conferences, Betty Shannon, A Mind at Play, engineering history, science story, how machines learn, maze algorithm, Manim
+Claude Shannon, Theseus, maze solving, maze-solving mouse, Bell Labs, relays, machine learning history, artificial intelligence history, exploration vs exploitation, reinforcement learning, Micromouse, wall follower, robotics, cybernetics, Macy conferences, Betty Shannon, A Mind at Play, engineering history, science story, how machines learn, maze algorithm, Manim
 
 ## Settings
 
@@ -76,36 +83,42 @@ Claude Shannon, Theseus, maze solving, maze-solving mouse, Bell Labs, relays, ma
 - Playlist: Engineering (alongside I011 Shannon's Switches and I012 Inventing the Bit)
 - Licence: Standard YouTube Licence
 - End screen: the last 13 s (from about 9:09) are a quiet hold with the maze in the left third; put the Subscribe element and I012 Inventing the Bit (plus one more related video if wanted) in the empty right two-thirds
-- Thumbnails: A (I013_thumb.png, hook "One Arrow Per Square") and B (I013_thumb_b.png, hook "Second Run: No Mistakes"); the hook is the only variable. Template D (pure visual). Upload A first; use Test & Compare if available, or swap to B after 48 hours if A's click-through rate is under the channel median.
+- Thumbnails: A (I013_v3_thumb.png, hook "75 RELAYS / NO CODE") and B (I013_v3_thumb_b.png, hook "ZERO WRONG / TURNS"); the hook is the only variable. Template D (pure visual). Upload A first; use Test & Compare if available, or swap to B after 48 hours if A's click-through rate is under the channel median.
 
-## Pinned comment (optional)
+## Pinned comment
 
-Draw a 5 × 5 maze with the goal on an island and try the hand-on-the-wall trick, then Shannon's one-arrow rule. How many moves did your first run take, and your second?
+Try Shannon's maze yourself, no install: https://sony-alias.github.io/science-stories-studio/toys/I013_theseus/
+Build a maze with the goal on an island, race the hand-on-the-wall trick against Shannon's one-arrow rule, then move a wall and watch the 24-count break the vicious circle. How many moves did your mouse need on its first run, and on its second?
+
+(Use the link once GitHub Pages or Cloudflare Pages is on; docs/toys/README.md has the 3 steps. With Cloudflare, the link is https://<project>.pages.dev/toys/I013_theseus/.)
 
 ## Short
 
-Upload the full video first, then the Short, so the Short can link to it.
+Upload the full video first, then the Short, so the Short can link to it. File: I013_v3_short.mp4 (0:32, 1080×1920, safe-zone captions burnt in; the matching .srt is there too if you'd rather use YouTube's captions).
 
-Title (44 characters): A Wooden Mouse That Learned a Maze in 1950
+### YouTube Shorts
+
+Title (51 characters): A 1950 Mouse Made of Relays, and How It Got Unstuck
 
 Description (copy everything between the lines)
 
 ---
-In 1950, Claude Shannon built a wooden mouse whose brain was about seventy-five relays under the floor. After one bumpy run, it went straight to the goal, with each square of the maze remembering just one thing. How can that be enough? The full story is in "A Mouse Made of Wood Learned a Maze in 1950" on the channel.
+In 1950, Claude Shannon built a mouse whose brain was about seventy-five relays. It learned a maze, but when the walls moved, its memory sent it round in a circle, until a counter made it forget. The full story is in "How a Pile of Switches Learned to Solve a Maze (and Forget)" on the channel.
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
-#robotics #claudeshannon #engineering #shorts
+#claudeshannon #robotics #engineering #shorts
 ---
 
 Settings
-- Related video: A Mouse Made of Wood Learned a Maze in 1950 (the full video). This shows a link to it on the Short.
+- Related video: How a Pile of Switches Learned to Solve a Maze (and Forget) (the full video).
 - Category Education · not made for kids · same "altered or synthetic content" answer as the full video.
-- Thumbnail: pick the frame with the arrows and "one arrow per square" (around 0:15).
+- Thumbnail frame: the loop with the counter at 24 (about 0:24).
 
-Pinned comment: One arrow per square, and the mouse never takes a wrong turn on its second run. Why does that work? The full story is in "A Mouse Made of Wood Learned a Maze in 1950" on the channel.
+Pinned comment: Why would a machine need to forget? The full story is in "How a Pile of Switches Learned to Solve a Maze (and Forget)" on the channel, and you can try the maze in your browser (link on the full video).
 
-## Instagram Reel (the same Short file works)
+### Instagram Reel (same file)
 
-Caption: In 1950, Claude Shannon built a wooden mouse with a brain of about seventy-five relays. After one bumpy run, it found the goal without a single wrong turn. Full story on YouTube: Ideas, Figured Out.
-Hashtags: #robotics #claudeshannon #engineering #sciencehistory #ai
+Caption: In 1950, Claude Shannon built a mouse with a brain of about seventy-five relays. It learned a maze in one run. Then the walls moved, and its memory trapped it in a loop, until a counter told it to forget. Full story on YouTube: Ideas, Figured Out.
+
+Hashtags: #claudeshannon #robotics #engineering #sciencehistory #ai #maze #stem
