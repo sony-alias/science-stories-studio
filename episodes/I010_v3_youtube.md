@@ -31,6 +31,9 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 
 ## Chapters
 
+Paste these into the description, each on its own line (YouTube needs every timestamp at the start of a line, the first at 0:00). Copy from inside the box so the line breaks are kept.
+
+```text
 0:00 Why the twist?
 0:19 Dayton, winter 1902
 0:33 The glider: lift, pitch, roll and yaw
@@ -56,6 +59,7 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 8:10 Twisted blades today
 8:33 Try it yourself
 9:13 Look along a blade
+```
 
 ## Source links
 
