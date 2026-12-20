@@ -1,0 +1,650 @@
+1
+00:00:00,054 --> 00:00:03,399
+Here’s a strip of silicon about
+the size of a razor blade.
+
+2
+00:00:03,419 --> 00:00:08,781
+It has no fuel, no moving parts, and no
+wire running back to a power station.
+
+3
+00:00:10,587 --> 00:00:13,932
+Put it in the sunlight, and an
+electric current flows out of it.
+
+4
+00:00:13,952 --> 00:00:18,036
+It’s enough to keep a small toy
+wheel turning, all on its own.
+
+5
+00:00:19,854 --> 00:00:23,507
+So how does a sliver of crystal
+turn light into electricity?
+
+6
+00:00:25,821 --> 00:00:30,358
+People had known for more than a century
+that light can make a little electricity.
+
+7
+00:00:30,378 --> 00:00:34,697
+In 1839, the French physicist
+Edmond Becquerel saw a small
+
+8
+00:00:34,717 --> 00:00:39,130
+voltage appear when light fell
+on metal plates in a liquid.
+
+9
+00:00:41,154 --> 00:00:43,751
+The trouble was never whether
+light could make a current.
+
+10
+00:00:43,771 --> 00:00:44,897
+It was how much.
+
+11
+00:00:44,917 --> 00:00:47,010
+And in 1953, at Bell Labs,
+
+12
+00:00:47,030 --> 00:00:52,474
+that question landed on the desk
+of an engineer named Daryl Chapin.
+
+13
+00:00:55,220 --> 00:00:59,826
+Chapin was trying to power telephone
+equipment in remote, humid places.
+
+14
+00:00:59,846 --> 00:01:04,740
+Out there, ordinary dry cell
+batteries degraded far too quickly.
+
+15
+00:01:06,520 --> 00:01:08,166
+He weighed other options,
+
+16
+00:01:08,186 --> 00:01:12,097
+from small thermoelectric
+generators to tiny steam engines.
+
+17
+00:01:12,117 --> 00:01:13,794
+Then he tried sunlight.
+
+18
+00:01:15,720 --> 00:01:19,780
+The best light-to-electricity devices
+of the day were selenium cells.
+
+19
+00:01:19,800 --> 00:01:22,474
+At best, they turned about one percent of
+
+20
+00:01:22,494 --> 00:01:25,714
+the sunlight that hit them
+into electrical power.
+
+21
+00:01:27,487 --> 00:01:28,800
+Let’s see what that means.
+
+22
+00:01:28,820 --> 00:01:32,122
+Picture a hundred units of
+sunlight landing on the cell.
+
+23
+00:01:32,142 --> 00:01:35,718
+Ninety-nine of them never
+become electricity at all.
+
+24
+00:01:37,520 --> 00:01:41,124
+Chapin worked to make a better
+selenium cell, and it didn’t work.
+
+25
+00:01:41,144 --> 00:01:46,419
+At that rate, a panel big enough to run
+his equipment would have to be very large.
+
+26
+00:01:48,220 --> 00:01:51,248
+So what happens to the other
+ninety-nine units of sunlight?
+
+27
+00:01:53,620 --> 00:01:57,982
+To answer that, let’s shrink the
+problem down to one particle of light,
+
+28
+00:01:58,002 --> 00:02:01,273
+called a photon, and one
+electron inside the crystal.
+
+29
+00:02:03,054 --> 00:02:06,893
+In silicon, each electron is
+held in the bonds between atoms.
+
+30
+00:02:06,913 --> 00:02:09,964
+To carry a current, it
+has to be knocked loose,
+
+31
+00:02:09,984 --> 00:02:13,054
+up to a higher energy,
+where it’s free to move.
+
+32
+00:02:14,820 --> 00:02:17,870
+Picture it as lifting a
+heavy ball up onto a shelf.
+
+33
+00:02:17,890 --> 00:02:21,174
+The height of that shelf is
+a fixed amount of energy.
+
+34
+00:02:21,194 --> 00:02:22,794
+It’s called the band gap.
+
+35
+00:02:24,587 --> 00:02:29,016
+If a photon has less energy than the
+gap, it can’t lift the electron at all.
+
+36
+00:02:29,036 --> 00:02:31,362
+It passes straight through the silicon.
+
+37
+00:02:33,154 --> 00:02:38,125
+If it has more, the electron jumps up, and
+the extra energy is shaken off as heat.
+
+38
+00:02:38,145 --> 00:02:41,059
+Only the height of the shelf is ever kept.
+
+39
+00:02:42,854 --> 00:02:47,428
+In silicon, that shelf is about as
+high as the energy of infrared light,
+
+40
+00:02:47,448 --> 00:02:49,617
+just beyond what our eyes can see.
+
+41
+00:02:51,387 --> 00:02:53,685
+Red light clears the shelf
+with a little to spare.
+
+42
+00:02:53,705 --> 00:02:57,699
+Blue light clears it easily,
+and wastes the rest as heat.
+
+43
+00:02:59,620 --> 00:03:01,073
+But here’s the real catch.
+
+44
+00:03:01,093 --> 00:03:05,637
+Even once the electron is free, it
+leaves a gap behind in the bonds,
+
+45
+00:03:05,657 --> 00:03:07,872
+a missing electron called a hole.
+
+46
+00:03:09,687 --> 00:03:13,894
+The free electron wanders, and sooner
+or later it falls back into a hole.
+
+47
+00:03:13,914 --> 00:03:18,782
+Its energy turns into heat, and no
+current ever leaves the crystal.
+
+48
+00:03:20,587 --> 00:03:21,711
+That’s the bottleneck.
+
+49
+00:03:21,731 --> 00:03:23,941
+Light can free electrons easily.
+
+50
+00:03:23,961 --> 00:03:27,028
+What’s hard is getting them
+out before they fall back.
+
+51
+00:03:28,987 --> 00:03:32,362
+The way out had turned
+up by accident, in 1940.
+
+52
+00:03:32,382 --> 00:03:34,890
+A Bell Labs researcher, Russell Ohl,
+
+53
+00:03:34,910 --> 00:03:38,842
+was testing a silicon sample
+with a crack in the middle.
+
+54
+00:03:40,887 --> 00:03:44,839
+The crack marked a border between two
+regions with different impurities.
+
+55
+00:03:44,859 --> 00:03:49,686
+On one side the silicon was doped
+positive, and on the other, negative.
+
+56
+00:03:51,487 --> 00:03:54,430
+Ohl had made a p-n junction
+without meaning to.
+
+57
+00:03:54,450 --> 00:03:58,975
+His cell was about one percent
+efficient, no better than selenium.
+
+58
+00:04:00,787 --> 00:04:04,082
+So what does a junction
+actually do inside the crystal?
+
+59
+00:04:05,854 --> 00:04:06,903
+Let’s build one.
+
+60
+00:04:06,923 --> 00:04:10,008
+Add a trace of an element
+like arsenic to silicon,
+
+61
+00:04:10,028 --> 00:04:13,051
+and you get spare electrons
+that can move around.
+
+62
+00:04:13,071 --> 00:04:14,691
+That’s called n-type.
+
+63
+00:04:16,487 --> 00:04:18,264
+Add a trace of boron instead,
+
+64
+00:04:18,284 --> 00:04:21,734
+and you get missing electrons,
+holes, that can move too.
+
+65
+00:04:21,754 --> 00:04:22,946
+That’s p-type.
+
+66
+00:04:24,720 --> 00:04:26,169
+Now press the two together.
+
+67
+00:04:26,189 --> 00:04:30,196
+Near the border, spare electrons
+drift across and fill holes,
+
+68
+00:04:30,216 --> 00:04:32,526
+and the region between empties out.
+
+69
+00:04:34,321 --> 00:04:38,525
+That leaves a fixed charge on each side,
+and between them an electric field.
+
+70
+00:04:38,545 --> 00:04:42,391
+It acts like a slope, always
+pointing the same way.
+
+71
+00:04:44,187 --> 00:04:47,227
+Now let a photon free an
+electron near that border.
+
+72
+00:04:47,247 --> 00:04:50,144
+The field sweeps the
+electron to the n side,
+
+73
+00:04:50,164 --> 00:04:53,810
+and the hole to the p side,
+before they can meet again.
+
+74
+00:04:55,621 --> 00:04:58,036
+Connect a wire from one side to the other,
+
+75
+00:04:58,056 --> 00:05:01,051
+and the electrons flow
+around it, back to the holes.
+
+76
+00:05:01,071 --> 00:05:02,930
+That flow is the current.
+
+77
+00:05:04,721 --> 00:05:08,207
+So the junction is the one-way
+gate the crystal was missing.
+
+78
+00:05:08,227 --> 00:05:10,714
+And it has to sit close to the surface,
+
+79
+00:05:10,734 --> 00:05:14,269
+because light fades as it
+goes deeper into the silicon.
+
+80
+00:05:16,221 --> 00:05:19,885
+Meanwhile, two other Bell Labs
+scientists were working with silicon.
+
+81
+00:05:19,905 --> 00:05:24,923
+They were Calvin Fuller, a chemist,
+and Gerald Pearson, a physicist.
+
+82
+00:05:26,687 --> 00:05:30,108
+Fuller gave Pearson a piece
+of silicon containing gallium.
+
+83
+00:05:30,128 --> 00:05:34,840
+Pearson dipped it in lithium, which
+made a junction close to the surface.
+
+84
+00:05:36,621 --> 00:05:39,292
+Then he connected a meter
+and shone a light on it.
+
+85
+00:05:39,312 --> 00:05:41,545
+To their surprise, the needle jumped.
+
+86
+00:05:43,321 --> 00:05:47,156
+Pearson went to Chapin and told
+him to stop working on selenium.
+
+87
+00:05:47,176 --> 00:05:49,269
+Chapin switched to silicon.
+
+88
+00:05:51,221 --> 00:05:54,107
+Their first problem was that
+lithium wouldn’t stay put.
+
+89
+00:05:54,127 --> 00:05:57,767
+Even at room temperature, it
+crept deeper into the silicon,
+
+90
+00:05:57,787 --> 00:06:00,764
+and it carried the junction
+away from the light.
+
+91
+00:06:02,554 --> 00:06:04,079
+So they changed the recipe.
+
+92
+00:06:04,099 --> 00:06:06,907
+They started with silicon
+containing arsenic,
+
+93
+00:06:06,927 --> 00:06:09,692
+and they treated its
+surface with boron gas.
+
+94
+00:06:11,487 --> 00:06:15,648
+The boron formed a layer less than
+one ten-thousandth of an inch thick.
+
+95
+00:06:15,667 --> 00:06:17,869
+That’s far thinner than a human hair.
+
+96
+00:06:19,654 --> 00:06:23,662
+Getting good electrical contacts onto
+the silicon was another struggle.
+
+97
+00:06:23,682 --> 00:06:27,706
+But with the arsenic and boron
+cells, they finally managed it.
+
+98
+00:06:29,654 --> 00:06:35,261
+Bell Labs announced the solar cell in
+April 1954, at Murray Hill, New Jersey.
+
+99
+00:06:37,321 --> 00:06:40,506
+A panel of the new cells turned
+a small toy Ferris wheel.
+
+100
+00:06:40,526 --> 00:06:43,138
+It also powered a radio transmitter.
+
+101
+00:06:44,954 --> 00:06:49,102
+The cells turned about six percent of
+the sunlight into electrical power.
+
+102
+00:06:49,122 --> 00:06:53,070
+That’s roughly fifteen times
+better than the earlier devices.
+
+103
+00:06:54,854 --> 00:06:56,742
+Back to our hundred units of sunlight.
+
+104
+00:06:56,762 --> 00:06:58,867
+Selenium kept about one of them.
+
+105
+00:06:58,887 --> 00:07:00,955
+The silicon cell kept six.
+
+106
+00:07:02,721 --> 00:07:05,782
+The New York Times carried
+the story on its front page.
+
+107
+00:07:05,802 --> 00:07:10,578
+The paper wrote that the silicon cell
+may mark the beginning of a new era.
+
+108
+00:07:12,354 --> 00:07:15,890
+Bell’s scientists believed the figure
+could be raised to ten percent.
+
+109
+00:07:15,910 --> 00:07:21,295
+By one estimate, cells covering a square
+yard could produce about fifty watts.
+
+110
+00:07:23,254 --> 00:07:25,174
+But the cells were expensive to make.
+
+111
+00:07:25,194 --> 00:07:28,051
+For years, they made sense only in places
+
+112
+00:07:28,071 --> 00:07:31,719
+with no other practical way
+to get electrical power.
+
+113
+00:07:33,487 --> 00:07:38,969
+One of the first field trials powered a
+rural telephone relay in Americus, Georgia.
+
+114
+00:07:38,989 --> 00:07:42,683
+That was exactly the kind
+of job Chapin had in mind.
+
+115
+00:07:44,487 --> 00:07:49,487
+In 1958, Vanguard 1 became the
+first satellite powered by sunlight.
+
+116
+00:07:49,507 --> 00:07:53,538
+Within a few years, solar cells
+were common on satellites.
+
+117
+00:07:55,587 --> 00:07:59,941
+They also found a niche in small
+electronics, like transistor radios.
+
+118
+00:08:01,721 --> 00:08:05,701
+So why not keep improving silicon
+until it keeps all hundred units?
+
+119
+00:08:07,487 --> 00:08:08,698
+Go back to the shelf.
+
+120
+00:08:08,718 --> 00:08:11,438
+Photons below the gap
+pass straight through,
+
+121
+00:08:11,458 --> 00:08:14,821
+and photons above it waste
+their extra energy as heat.
+
+122
+00:08:16,621 --> 00:08:18,715
+Sunlight is a mix of every color,
+
+123
+00:08:18,735 --> 00:08:22,045
+so a single junction always
+loses some at both ends.
+
+124
+00:08:22,065 --> 00:08:25,988
+Today, the best research cells
+have passed forty percent.
+
+125
+00:08:27,954 --> 00:08:32,926
+You can test the junction yourself, with a
+small solar panel and a cheap multimeter.
+
+126
+00:08:32,946 --> 00:08:38,622
+Measure its voltage and its current in
+full sun, in shade, and under a desk lamp.
+
+127
+00:08:40,421 --> 00:08:45,288
+Then cover part of it with card, or tilt
+it away from the light, one step at a time.
+
+128
+00:08:45,308 --> 00:08:49,291
+Write down both readings, and
+see which one changes most.
+
+129
+00:08:51,087 --> 00:08:52,942
+Every reading tells the same story.
+
+130
+00:08:52,962 --> 00:08:55,580
+Each photon that clears the gap near the
+
+131
+00:08:55,600 --> 00:08:58,964
+junction can push one
+electron around your circuit.
+
+132
+00:09:01,021 --> 00:09:05,223
+Chapin wanted a power source for
+telephone equipment far from any wire,
+
+133
+00:09:05,243 --> 00:09:07,186
+in places where batteries failed.
+
+134
+00:09:07,206 --> 00:09:11,286
+What he got was a strip of
+silicon that only needed the sky.
+
+135
+00:09:13,087 --> 00:09:16,426
+Most solar panels on roofs
+today still work the same way.
+
+136
+00:09:16,446 --> 00:09:21,119
+A junction sits close to the
+surface, waiting for the next photon.
+
+137
+00:09:22,921 --> 00:09:24,674
+If this breakdown earned a like,
+
+138
+00:09:24,694 --> 00:09:28,073
+subscribe for more engineering
+stories from first principles.
+

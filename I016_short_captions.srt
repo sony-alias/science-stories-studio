@@ -1,0 +1,31 @@
+1
+00:00:00,021 --> 00:00:02,609
+In 1953, Daryl Chapin at Bell Labs
+
+2
+00:00:02,629 --> 00:00:06,752
+needed power for telephone
+equipment in remote places.
+
+3
+00:00:06,772 --> 00:00:12,267
+The best solar cells of the day kept
+only about one percent of the sunlight.
+
+4
+00:00:13,854 --> 00:00:17,583
+Then two colleagues tried a sliver
+of silicon treated with lithium.
+
+5
+00:00:17,603 --> 00:00:19,703
+Under a light, the meter jumped.
+
+6
+00:00:21,287 --> 00:00:23,198
+What was hiding inside that crystal?
+
+7
+00:00:23,218 --> 00:00:25,136
+The full story is on the channel.
+
