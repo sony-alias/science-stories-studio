@@ -17,6 +17,13 @@ where they are more specific.
 - **Zero lecturing.** No "it is important to note", no moralising, no rhetorical "now, class". Show the thing, then
   name it.
 
+**Owner's rules (2026-12-22):**
+
+- **Report what happened.** Don't tell viewers what to learn, remember or ask.
+- **Don't explain well-known names** such as MIT.
+- **No sign-off after the like-and-subscribe line.**
+- **No tag endings** such as "isn't it?" or "though".
+
 ## 2. Narrative arc
 
 1. **Cold open (0:00–0:45).** Start in media res on a concrete anomaly, failure mode or paradox: a person facing a
