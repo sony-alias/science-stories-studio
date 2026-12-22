@@ -1180,7 +1180,15 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         earth = always_redraw(lambda: VGroup(
             Circle(radius=0.085, stroke_color=STRUCT_ACTIVE, stroke_width=1.6, fill_color="#1F3B4D", fill_opacity=1),
             Arc(radius=0.085, start_angle=PI * 0.2, angle=PI * 0.5, color=EMERALD, stroke_width=2)).move_to(earth_at()))
-        ang.add_updater(lambda m, dt: m.increment_value(0.25 * dt))
+        orbit = {"t": 0.0, "on": False}
+
+        def spin(m, dt):
+            # Earth waits until it and the arrows have faded in (a fade pauses their own redraws, so a moving Earth
+            # would jump when the fade ends), then starts its orbit with a one-second ramp
+            if orbit["on"]:
+                orbit["t"] += dt
+                m.increment_value(0.25 * min(1.0, orbit["t"]) * dt)
+        ang.add_updater(spin)
         e_lab = caps("Earth", 12, STRUCT_ACTIVE)
         e_lab.add_updater(lambda m: m.next_to(earth_at(), UR, buff=0.42), call_updater=True)
         ss = VGroup(orbits, sun)
@@ -1192,10 +1200,12 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
                                   color=EMERALD, stroke_width=1.8, buff=0, tip_length=0.12)
                             for a in np.linspace(0, TAU, 16, endpoint=False)])
         self.add(ang)
+        self.play(FadeIn(ss), FadeIn(earth), run_time=0.5)     # inside the breath before the line: no still gap
         self.say("That's why the hiss came from everywhere, at every hour and in every season.")
-        self.play(FadeIn(ss), FadeIn(earth), FadeIn(e_lab), FadeIn(ss_tag), run_time=0.8)
+        self.play(FadeIn(e_lab), FadeIn(ss_tag), run_time=0.8)
         arrows = always_redraw(converge)
         self.play(FadeIn(arrows), run_time=0.8)
+        orbit["on"] = True
         self.vo_wait()
         self.wait(1.2)
         self.say("We're sitting inside the leftover light of that fog, and it reaches us from every side.")

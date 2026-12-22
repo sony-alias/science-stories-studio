@@ -1,9 +1,9 @@
 # I015 The Hiss That Was the Big Bang: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_big_bang_hiss.mp4 · Thumbnail A/B: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_thumb.png and https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_thumb_b.png · Captions: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_captions.srt · Short: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_short.mp4 (cover I015_short_cover.png, captions burnt in for Reels)
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3-1/I015_big_bang_hiss.mp4 · Thumbnail A/B: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_thumb.png and https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_thumb_b.png · Captions: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_captions.srt · Short: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_short.mp4 (cover I015_short_cover.png, captions burnt in for Reels)
 Length 10:40 (last 13 s: end-screen hold) · 1920x1080, 30 fps · -16 LUFS, music bed "default" at -46 LUFS · narration check 65 of 65, 142 WPM · Short 0:28, 1080x1920, 3 of 3, 145 WPM
 
-Version 3 (2026-12-22), after the owner's second review: upload this one, not v2 (video/I015-20261222-v2) or the 2026-12-20 draft (video/I015-20261220).
+Version 3.1 (2026-12-22): v3 with the Earth-scene jump at 7:09-7:10 fixed by a spliced re-render of 7:07.7-7:16.7 (video on video/I015-20261222-v3-1; thumbnails, Short and captions unchanged on video/I015-20261222-v3). Upload this one, not v2 (video/I015-20261222-v2) or the 2026-12-20 draft (video/I015-20261220).
 
 ## Title
 

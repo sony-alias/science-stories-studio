@@ -8,6 +8,17 @@ Scene file: `episodes/I015_big_bang_hiss.py` (scenes `BigBangHiss`, `BigBangHiss
 `BigBangHissReelCover`, `BigBangHissThumb`, `BigBangHissThumbB`). Voice speed 0.93, no per-line overrides.
 65 narration lines, 1479 words (version 3).
 
+## Version 3.1 (2026-12-22)
+
+The owner spotted a glitch at about 7:08-7:10: Earth jumped about 70 px along its orbit when its fade-in ended, and
+the arrows jumped about 48 px when theirs ended (a fade pauses an always_redraw object's own updates while the orbit
+angle kept advancing), plus a 0.6 s fully still gap before the solar system appeared. Fixed in the scene file by
+holding Earth still until both fades finish and then ramping its orbit up over a second, and by fading the solar
+system in during the breath before the line; no durations changed. Only 7:07.7-7:16.7 was re-rendered (manim -n) and
+spliced into the v3 video with ffmpeg; frames outside the window match v3 (mean difference 0.1 of 255, re-encoding
+only), the soundtrack is byte-identical, the narration check still passes (65 of 65, 142 WPM) and loudness is
+-16.0 LUFS. Video on video/I015-20261222-v3-1.
+
 ## Version 3 (2026-12-22, owner's second review in the run's session)
 
 Changes from version 2 (video/I015-20261222-v2): nothing freezes during pauses any more (a time-based updater keeps
