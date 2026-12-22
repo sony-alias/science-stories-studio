@@ -1,0 +1,557 @@
+1
+00:00:00,054 --> 00:00:02,964
+Here’s a steel rod, a little
+thicker than your thumb,
+
+2
+00:00:02,984 --> 00:00:04,733
+with a nut screwed onto its end.
+
+3
+00:00:04,753 --> 00:00:10,124
+The nut sits under a steel box beam,
+and the box beam holds up a walkway.
+
+4
+00:00:11,954 --> 00:00:15,243
+In the wreckage of one collapse,
+rods like this weren’t broken,
+
+5
+00:00:15,263 --> 00:00:17,397
+and the nuts were still on their threads.
+
+6
+00:00:17,417 --> 00:00:22,488
+The beams had split open along their
+welds, and pulled right off the nuts.
+
+7
+00:00:24,287 --> 00:00:26,965
+Here are two ways to hang
+that walkway from the ceiling.
+
+8
+00:00:26,985 --> 00:00:29,622
+On paper, they look almost the same.
+
+9
+00:00:31,454 --> 00:00:34,796
+How could two shorter rods,
+in place of one long rod,
+
+10
+00:00:34,816 --> 00:00:36,909
+double the force on a single nut?
+
+11
+00:00:40,887 --> 00:00:44,976
+The building was the Hyatt Regency
+hotel in Kansas City, Missouri.
+
+12
+00:00:44,996 --> 00:00:49,610
+It opened in July 1980, with an
+atrium about fifty feet high,
+
+13
+00:00:49,630 --> 00:00:51,984
+crossed by walkways in the air.
+
+14
+00:00:54,054 --> 00:00:58,086
+The fourth-floor walkway hung directly
+above the one on the second floor.
+
+15
+00:00:58,106 --> 00:01:02,167
+The third ran alongside them,
+a few yards to one side.
+
+16
+00:01:03,987 --> 00:01:07,067
+On the evening of Friday, July 17, 1981,
+
+17
+00:01:07,087 --> 00:01:11,948
+about sixteen hundred people
+filled the atrium for a tea dance.
+
+18
+00:01:11,968 --> 00:01:14,967
+Dozens more stood on
+the walkways above them.
+
+19
+00:01:17,020 --> 00:01:20,549
+Just after seven o’clock, the
+fourth-floor walkway gave way.
+
+20
+00:01:20,569 --> 00:01:25,519
+It fell onto the second-floor walkway,
+and both fell to the crowded floor below.
+
+21
+00:01:28,087 --> 00:01:31,996
+A hundred and fourteen people died,
+and more than two hundred were injured.
+
+22
+00:01:33,987 --> 00:01:35,891
+For the city, it was a tragedy.
+
+23
+00:01:35,911 --> 00:01:39,407
+For engineers, it became a
+question that had to be answered.
+
+24
+00:01:42,720 --> 00:01:45,734
+Within days, the Kansas
+City Star had an engineer,
+
+25
+00:01:45,754 --> 00:01:49,637
+Wayne Lischka, helping its reporters
+work out what had happened.
+
+26
+00:01:51,454 --> 00:01:53,637
+He studied photographs of the wreckage,
+
+27
+00:01:53,657 --> 00:01:56,179
+and the design drawings
+the city had on file.
+
+28
+00:01:56,199 --> 00:01:58,891
+What had been built wasn’t
+what had been drawn.
+
+29
+00:02:00,954 --> 00:02:03,528
+In the design, each
+hanger was one long rod,
+
+30
+00:02:03,548 --> 00:02:07,478
+from the ceiling through the
+fourth-floor beam, down to the second.
+
+31
+00:02:07,498 --> 00:02:10,756
+In the building, there were
+two shorter rods instead.
+
+32
+00:02:12,587 --> 00:02:14,609
+The Star published the finding that week.
+
+33
+00:02:14,629 --> 00:02:20,398
+The next spring, the paper won a Pulitzer
+Prize for its coverage of the disaster,
+
+34
+00:02:20,418 --> 00:02:22,634
+and for identifying its causes.
+
+35
+00:02:24,454 --> 00:02:28,110
+Why would two separate rods be
+any weaker than a continuous one?
+
+36
+00:02:29,954 --> 00:02:34,306
+The walkways weighed the same either way,
+and so did the people standing on them.
+
+37
+00:02:37,620 --> 00:02:40,050
+Let’s shrink the problem
+to two people on a rope.
+
+38
+00:02:40,070 --> 00:02:42,209
+The rope hangs from a strong hook,
+
+39
+00:02:42,229 --> 00:02:45,404
+and each person holds on
+with their own two hands.
+
+40
+00:02:47,220 --> 00:02:50,342
+Each pair of hands only has
+to carry its own person.
+
+41
+00:02:50,362 --> 00:02:53,769
+The rope carries both of
+them, but the rope is strong.
+
+42
+00:02:55,587 --> 00:02:56,933
+Now change one thing.
+
+43
+00:02:56,953 --> 00:02:59,150
+The lower person lets go of the rope,
+
+44
+00:02:59,170 --> 00:03:02,167
+and holds on to the upper
+person’s ankles instead.
+
+45
+00:03:03,987 --> 00:03:05,448
+Nothing else is different.
+
+46
+00:03:05,468 --> 00:03:08,047
+The same two people
+hang from the same hook.
+
+47
+00:03:09,887 --> 00:03:13,778
+But now the upper person’s hands
+are holding two bodies, not one.
+
+48
+00:03:15,587 --> 00:03:17,656
+That’s the idea behind a load path.
+
+49
+00:03:17,676 --> 00:03:20,895
+Follow every force from where
+it begins to where it ends,
+
+50
+00:03:20,915 --> 00:03:22,847
+and notice which piece carries it.
+
+51
+00:03:25,987 --> 00:03:29,157
+Engineers make this exact
+with a free-body diagram.
+
+52
+00:03:29,177 --> 00:03:33,771
+You cut out one piece of the structure,
+and draw every force acting on it.
+
+53
+00:03:35,587 --> 00:03:38,891
+Say each hanger carries one
+share of load from each walkway.
+
+54
+00:03:38,911 --> 00:03:40,496
+In the original design,
+
+55
+00:03:40,516 --> 00:03:44,982
+the fourth-floor beam rests on a
+nut threaded onto the long rod.
+
+56
+00:03:46,820 --> 00:03:48,437
+Cut out that beam and its nut.
+
+57
+00:03:48,457 --> 00:03:53,177
+The walkway pushes down with one share,
+so the nut pushes up with one share.
+
+58
+00:03:53,197 --> 00:03:56,847
+The second walkway’s share
+travels straight up the rod,
+
+59
+00:03:56,867 --> 00:03:58,869
+past the beam, to the ceiling.
+
+60
+00:04:00,687 --> 00:04:02,277
+Now the version that was built.
+
+61
+00:04:02,297 --> 00:04:04,958
+The upper rod stops at
+the fourth-floor beam,
+
+62
+00:04:04,978 --> 00:04:07,599
+and the lower rod hangs
+from that same beam.
+
+63
+00:04:09,420 --> 00:04:10,644
+Cut out the beam again.
+
+64
+00:04:10,664 --> 00:04:13,188
+Its own walkway pushes
+down with one share,
+
+65
+00:04:13,208 --> 00:04:15,692
+and the lower rod pulls down with another.
+
+66
+00:04:17,520 --> 00:04:20,816
+So the nut underneath it has
+to push upward with two shares.
+
+67
+00:04:20,836 --> 00:04:24,205
+The change doubled the load
+on that one connection.
+
+68
+00:04:26,020 --> 00:04:30,703
+The investigators at the National Bureau
+of Standards reached the same conclusion.
+
+69
+00:04:30,723 --> 00:04:32,764
+The change in the hanger rods had
+
+70
+00:04:32,784 --> 00:04:36,596
+essentially doubled the load on
+the fourth-floor connections.
+
+71
+00:04:39,321 --> 00:04:41,832
+Doubling a load doesn’t
+always break something.
+
+72
+00:04:41,852 --> 00:04:43,622
+Engineers build in a margin,
+
+73
+00:04:43,642 --> 00:04:47,352
+so that a part can carry much
+more than its everyday load.
+
+74
+00:04:49,187 --> 00:04:51,067
+For a connection like this one,
+
+75
+00:04:51,087 --> 00:04:54,070
+the Kansas City building
+code expected a strength
+
+76
+00:04:54,090 --> 00:04:57,154
+of about one and two-thirds
+times the design load.
+
+77
+00:04:58,987 --> 00:05:01,273
+The Bureau tested copies
+of the connection.
+
+78
+00:05:01,293 --> 00:05:04,293
+Even the original design
+would have reached only
+
+79
+00:05:04,313 --> 00:05:07,710
+about sixty percent of the
+strength the code expected.
+
+80
+00:05:09,554 --> 00:05:11,131
+With the load on it doubled,
+
+81
+00:05:11,151 --> 00:05:14,609
+the connection that was built
+had roughly half of that again,
+
+82
+00:05:14,629 --> 00:05:17,309
+about thirty percent of
+what the code required.
+
+83
+00:05:19,121 --> 00:05:22,853
+The Bureau estimated the load on
+the failed connection that evening.
+
+84
+00:05:22,873 --> 00:05:27,238
+It was less than a third of what a connection
+built to the code should have carried.
+
+85
+00:05:29,987 --> 00:05:32,618
+How did a dangerous change
+like that get approved?
+
+86
+00:05:34,454 --> 00:05:39,024
+Havens Steel, the company making the
+steelwork, proposed the two-rod version.
+
+87
+00:05:39,044 --> 00:05:43,653
+The original meant cutting screw
+threads along a very long rod.
+
+88
+00:05:45,487 --> 00:05:48,548
+Accounts differ about a phone
+call between the two companies.
+
+89
+00:05:48,568 --> 00:05:51,731
+But Jack Gillum’s firm,
+the engineers of record,
+
+90
+00:05:51,751 --> 00:05:55,068
+put their seal on drawings
+that showed the change.
+
+91
+00:05:56,887 --> 00:06:00,900
+A Missouri commission later
+found Gillum, and Daniel Duncan,
+
+92
+00:06:00,920 --> 00:06:03,790
+an engineer at his
+firm, grossly negligent.
+
+93
+00:06:03,810 --> 00:06:07,014
+Both of them lost their
+engineering licenses.
+
+94
+00:06:10,287 --> 00:06:15,683
+In 1985, the engineer Henry Petroski
+wrote about this collapse in his book,
+
+95
+00:06:15,703 --> 00:06:17,199
+To Engineer Is Human.
+
+96
+00:06:17,219 --> 00:06:22,598
+Its subtitle names his theme: the
+role of failure in successful design.
+
+97
+00:06:24,687 --> 00:06:27,898
+Follow the second-floor
+walkway’s load in each version.
+
+98
+00:06:27,917 --> 00:06:31,844
+In one, it bypasses the
+fourth-floor beam entirely.
+
+99
+00:06:31,864 --> 00:06:36,013
+In the other, it has to go through
+that beam, and through one nut.
+
+100
+00:06:37,821 --> 00:06:41,528
+Today the collapse is a case study
+taught to engineering students.
+
+101
+00:06:41,548 --> 00:06:46,178
+Its lesson is that a detail changed
+on a shop drawing is a new design,
+
+102
+00:06:46,198 --> 00:06:49,253
+and it needs the same
+checks as the first one.
+
+103
+00:06:51,987 --> 00:06:56,101
+You can build both versions with
+string, card, washers and coins.
+
+104
+00:06:56,121 --> 00:07:00,973
+Punch a hole in two strips of stiff
+card, and hang them one above the other.
+
+105
+00:07:02,787 --> 00:07:06,525
+In the first version, one long
+string runs through both holes,
+
+106
+00:07:06,545 --> 00:07:09,010
+with a knot and a washer under each card.
+
+107
+00:07:09,030 --> 00:07:12,188
+In the second, a short
+string holds the top card,
+
+108
+00:07:12,208 --> 00:07:14,932
+and another hangs the bottom card from it.
+
+109
+00:07:16,754 --> 00:07:19,909
+Add the same coins to both
+cards, a few at a time,
+
+110
+00:07:19,929 --> 00:07:22,512
+and watch the hole under each top washer.
+
+111
+00:07:22,532 --> 00:07:25,706
+See which version’s top
+card rips through first.
+
+112
+00:07:28,787 --> 00:07:30,789
+One long rod, or two short ones.
+
+113
+00:07:30,809 --> 00:07:34,684
+On paper, the difference was a
+few inches between two holes.
+
+114
+00:07:36,521 --> 00:07:40,711
+In the steel, it was the difference
+between a nut supporting one walkway,
+
+115
+00:07:40,731 --> 00:07:42,173
+and a nut supporting two.
+
+116
+00:07:43,987 --> 00:07:47,058
+If you enjoyed this story,
+please like the video,
+
+117
+00:07:47,078 --> 00:07:51,599
+and subscribe for more of the
+lesser-known human stories behind science,
+
+118
+00:07:51,619 --> 00:07:52,943
+engineering and math.
+
