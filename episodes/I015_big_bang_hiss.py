@@ -335,8 +335,12 @@ class Horn3D:
             g.add(glow(line, EMERALD))
         return g
 
-    def view(self, opacity=1.0):
-        return always_redraw(lambda: self.render(opacity))
+    def view(self, opacity=1.0, drift=0.0):
+        """drift: a slow, steady camera turn in degrees per second (time-based, so it never jumps or freezes)."""
+        v = always_redraw(lambda: self.render(opacity))
+        if drift:
+            v.add_updater(lambda m, dt: self.cam.yaw.increment_value(drift * dt), call_updater=False)
+        return v
 
     def still(self):
         return self.render()
@@ -459,12 +463,18 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         fam = set()
         for k in keep:
             fam |= set(k.get_family())
-        gone = [m for m in self.mobjects if m is not self.dots and m is not self.tracker and m not in fam]
+        gone = [m for m in self.mobjects if m is not self.dots and m is not self.tracker and m not in fam
+                and m is not getattr(self, "ticker", None)]
         if gone:
             self.play(*[FadeOut(m) for m in gone], run_time=run_time)
 
     def construct(self):
         self.dark_setup()
+        # a no-op time-based updater on the dot grid (never removed), so self.wait() renders every frame and anything
+        # alive (noise traces, particles, orbits) keeps moving through pauses instead of freezing (NIGHTLY.md step 5)
+        self.ticker = Dot(radius=0.001, fill_opacity=0, stroke_opacity=0)
+        self.ticker.add_updater(lambda m, dt: None)
+        self.add(self.ticker)
         self.the_hiss()
         self.noise_in_degrees()
         self.suspects()
@@ -478,7 +488,7 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
     def the_hiss(self):
         self.chapter(0)
         hz = Horn3D(scale=0.36, center=(-2.7, -0.2, 0), yaw=-28, pitch=15, el=-30)
-        h = hz.view()
+        h = hz.view(drift=-0.6)
         amp = ValueTracker(0.0)
         tr = hiss_trace(4.2, amp, center=P(3.6, 0.9))
         tr_lab = caps("what the receiver hears", 11, FAINT).move_to(P(3.6, 1.85))
@@ -512,7 +522,7 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         oldest = caps("the oldest light", 16, EMERALD).next_to(glowline, DOWN, buff=0.2)
         self.play(ReplacementTransform(q, glowline), FadeIn(oldest), run_time=1.0)
         self.cue("The answer was the oldest light in the universe.")
-        self.fill(VGroup(glowline, oldest).animate.set_opacity(0.35), hz.cam.yaw.animate.set_value(-36))
+        self.fill(VGroup(glowline, oldest).animate.set_opacity(0.35))
         self.section_pause()
 
         # the people, the place
@@ -523,12 +533,12 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         place = VGroup(caps("Holmdel, New Jersey", 14, FG), MathTex(r"1964", font_size=34, color=FG)) \
             .arrange(DOWN, buff=0.12).move_to(P(-3.1, 2.6))
         hz2 = Horn3D(scale=0.3, center=(3.5, 0.0, 0), yaw=-30, pitch=15, el=-25)
-        h2 = hz2.view()
+        h2 = hz2.view(drift=-1.5)
         self.say("The men were Arno Penzias and Robert Wilson, radio astronomers at Bell Labs in Holmdel, New "
                  "Jersey. Their antenna was a twenty-foot horn.")
         self.play(FadeIn(pen), FadeIn(wil), FadeIn(tg), FadeIn(place, shift=DOWN * 0.1), run_time=1.2)
         self.cue("The men were Arno Penzias and Robert Wilson, radio astronomers at Bell Labs in Holmdel, New Jersey.")
-        self.fill(FadeIn(h2), hz2.cam.yaw.animate.set_value(-40))
+        self.fill(FadeIn(h2))
 
         echo = Circle(radius=0.28, stroke_color=FG, stroke_width=1.4).move_to(P(5.6, 3.1))
         echo_t = VGroup(caps("Echo", 12, FG), MathTex(r"1960", font_size=26, color=FAINT)).arrange(RIGHT, buff=0.15) \
@@ -543,7 +553,7 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         # anatomy of the horn-reflector, big and in 3D
         self.clear(run_time=0.7)
         hz = Horn3D(scale=0.5, center=(0.3, 0.0, 0), yaw=-24, pitch=14, el=-28)
-        big = hz.view()
+        big = hz.view(drift=-0.8)
         L, B = hz.L, hz.B
 
         def lab(text, local, rot=True, color=FG, off=(0.0, 0.0, 0.0)):
@@ -586,7 +596,7 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         self.play(FadeOut(VGroup(l_ap, l_rf, l_hn, l_cb, l_wh, l_tr)), run_time=0.8)
         stars = VGroup(*[Dot(P(-5.6 + 0.7 * i, 2.9 + 0.25 * np.sin(i * 1.7)), radius=0.025, color=STRUCT_ACTIVE)
                          for i in range(8)])
-        self.fill(LaggedStart(*[FadeIn(s_) for s_ in stars], lag_ratio=0.2), hz.cam.yaw.animate.set_value(-34))
+        self.fill(LaggedStart(*[FadeIn(s_) for s_ in stars], lag_ratio=0.2))
 
         cab_mark = always_redraw(lambda: Circle(radius=0.55, stroke_color=CORAL, stroke_width=2)
                                  .move_to(hz.point((-0.9, 0, 0), rot=False)))
@@ -797,7 +807,7 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
             .move_to(P(-3.6, 0.3))
         head = caps("suspects", 13, FAINT).next_to(cards, UP, buff=0.4, aligned_edge=LEFT)
         hz = Horn3D(scale=0.27, center=(2.6, -0.3, 0), yaw=-30, pitch=15, el=-30)
-        h = hz.view()
+        h = hz.view(drift=-0.8)
         self.add(h)
         city = VGroup(*[Rectangle(width=0.22, height=hh, stroke_color=CORAL, stroke_width=1.2, fill_color=DARK_BG,
                                   fill_opacity=1).move_to(P(5.0 + 0.26 * i, -1.9 + hh / 2))
@@ -961,29 +971,85 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
     def fog(self):
         self.chapter(4)
         self.clear(run_time=0.7)
+
+        # ---- A. a region of space in 3D: a cube with galaxies at fixed (comoving) places, shrinking as we go back
+        cam = Cam3D(yaw=-30, pitch=18, dist=40.0, scale=0.75, center=(-1.2, 0.0, 0.0))
+        cam.yaw.add_updater(lambda m, dt: m.increment_value(5.0 * dt))      # slow, steady turn (never a jump)
+        self.add(cam.yaw)
+        sz = ValueTracker(1.0)        # size of the region: 1 = today
+        heat = ValueTracker(0.0)      # 0 = cool cyan, 1 = hot coral
+        grng = np.random.default_rng(5)
+        lattice = [np.array([x, y, z]) + grng.uniform(-0.25, 0.25, 3)
+                   for x in (-1.5, -0.5, 0.5, 1.5) for y in (-1.5, -0.5, 0.5, 1.5) for z in (-1.5, -0.5, 0.5, 1.5)]
+        corners = [np.array([x, y, z]) * 2.0 for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+        edges = [(a, b) for a in range(8) for b in range(a + 1, 8)
+                 if np.sum(np.abs(corners[a] - corners[b]) > 0) == 1]
+
+        def space():
+            k = sz.get_value()
+            col = interpolate_color(ManimColor(STRUCT_ACTIVE), ManimColor(CORAL), heat.get_value())
+            g = VGroup(*[Line(cam.project(corners[a] * k), cam.project(corners[b] * k), color=STRUCT_DIM,
+                              stroke_width=1.3) for a, b in edges])
+            for p_ in lattice:
+                g.add(Dot(cam.project(p_ * k), radius=0.035 + 0.02 * heat.get_value(), color=col))
+            return g
+        cube = always_redraw(space)
+        cube_t = tag("a region of space, schematic: galaxies stay put while space itself stretches", 11) \
+            .move_to(P(-1.2, -3.15))
+        clock = caps("today", 14, FG).move_to(P(-1.2, 3.2))
+
+        cur = [clock]
+
+        def set_clock(word, color=FG):
+            new = caps(word, 14, color).move_to(P(-1.2, 3.2))
+            old, cur[0] = cur[0], new
+            return FadeTransform(old, new)
+        self.say("Here's how a glow from the early universe ends up as a hiss in New Jersey. To see the connection, "
+                 "we'll run the clock backward.")
+        self.play(FadeIn(cube), FadeIn(cube_t), FadeIn(clock), run_time=1.0)
+        self.play(sz.animate.set_value(1.12), run_time=1.4)
+        self.fill(sz.animate.set_value(0.55), set_clock("earlier"))
+
+        t_up = MathTex(r"T \uparrow", font_size=40, color=CORAL).move_to(P(4.6, 1.2))
+        pump = VGroup(Rectangle(width=0.5, height=1.6, stroke_color=STRUCT_ACTIVE, stroke_width=1.4),
+                      Line(P(0, 0.9), P(0, 1.5), color=STRUCT_ACTIVE, stroke_width=1.6),
+                      Line(P(-0.3, 1.5), P(0.3, 1.5), color=STRUCT_ACTIVE, stroke_width=2.2)).move_to(P(4.9, -0.9))
+        pump_t = caps("bicycle pump", 10, FAINT).next_to(pump, DOWN, buff=0.2)
+        self.say("The universe is expanding, so in the past everything was packed closer together. And squeezed gas "
+                 "heats up, like the air in a bicycle pump.")
+        self.play(sz.animate.set_value(0.32), heat.animate.set_value(0.6), set_clock("much earlier", CORAL),
+                  run_time=2.2)
+        self.cue("The universe is expanding, so in the past everything was packed closer together.")
+        self.play(FadeIn(pump), FadeIn(pump_t), FadeIn(t_up), run_time=0.6)
+        self.fill(pump[1:].animate.shift(DOWN * 0.7), heat.animate.set_value(0.85))
+
+        # ---- B. zoom into the hot gas
         box = Rectangle(width=7.2, height=4.6, stroke_color=STRUCT_DIM, stroke_width=1.3).move_to(P(-1.2, 0.2))
         rng = np.random.default_rng(11)
-        state = {"mode": "fog", "squeeze": 1.0}
-        cx, cy = box.get_center()[0], box.get_center()[1]
+        state = {"mode": "fog", "speed": 1.0}
         W, H = 3.4, 2.1
         n_nuc, n_ph = 18, 26
         nuc_pos = [P(rng.uniform(-W, W), rng.uniform(-H, H)) for _ in range(n_nuc)]
-        el_pos = [p + P(rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6)) for p in nuc_pos]
+        el_pos = [p_ + P(rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6)) for p_ in nuc_pos]
         el_vel = [P(*rng.normal(0, 1.2, 2)) for _ in range(n_nuc)]
+        el_ph = [rng.uniform(0, TAU) for _ in range(n_nuc)]
+        el_om = [rng.uniform(3.0, 5.5) * rng.choice([-1, 1]) for _ in range(n_nuc)]
         ph_pos = [P(rng.uniform(-W, W), rng.uniform(-H, H)) for _ in range(n_ph)]
         ph_vel = []
         for _ in range(n_ph):
             a = rng.uniform(0, TAU)
             ph_vel.append(P(np.cos(a), np.sin(a)) * 2.2)
+        ELEC = "#A3ABBA"
         nuclei = VGroup(*[Dot(radius=0.07, color=FG) for _ in range(n_nuc)])
-        elecs = VGroup(*[Dot(radius=0.035, color=FAINT) for _ in range(n_nuc)])
+        elecs = VGroup(*[Dot(radius=0.04, color=ELEC) for _ in range(n_nuc)])
         phots = VGroup(*[Dot(radius=0.04, color=STRUCT_ACTIVE) for _ in range(n_ph)])
-        rings = VGroup(*[Circle(radius=0.14, stroke_color=EMERALD, stroke_width=1.3, stroke_opacity=0)
+        rings = VGroup(*[Circle(radius=0.17, stroke_color=EMERALD, stroke_width=1.1, stroke_opacity=0)
                          for _ in range(n_nuc)])
-        origin = P(cx, cy)
+        origin = box.get_center()
+        ORB = 0.17
 
         def step(dt):
-            sq = state["squeeze"]
+            dt = dt * state["speed"]
             for i in range(n_nuc):
                 if state["mode"] == "fog":
                     el_pos[i] = el_pos[i] + el_vel[i] * dt
@@ -993,8 +1059,10 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
                         if abs(el_pos[i][k]) > lim:
                             el_vel[i][k] *= -1
                             el_pos[i][k] = np.sign(el_pos[i][k]) * lim
-                else:
-                    el_pos[i] = el_pos[i] + (nuc_pos[i] + P(0.14, 0) - el_pos[i]) * min(1, 3.0 * dt)
+                else:                       # captured: settle onto an orbit and keep circling
+                    el_ph[i] += el_om[i] * dt
+                    tgt = nuc_pos[i] + ORB * P(np.cos(el_ph[i]), np.sin(el_ph[i]))
+                    el_pos[i] = el_pos[i] + (tgt - el_pos[i]) * min(1, 5.0 * dt)
             for j in range(n_ph):
                 ph_pos[j] = ph_pos[j] + ph_vel[j] * dt
                 if state["mode"] == "fog":
@@ -1006,90 +1074,145 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
                         if abs(ph_pos[j][k]) > lim:
                             ph_vel[j][k] *= -1
                             ph_pos[j][k] = np.sign(ph_pos[j][k]) * lim
-            return sq
 
         def place(_m, dt):
-            sq = step(dt)
+            step(dt)
             for i in range(n_nuc):
-                nuclei[i].move_to(origin + nuc_pos[i] * sq)
-                elecs[i].move_to(origin + el_pos[i] * sq)
-                rings[i].move_to(origin + nuc_pos[i] * sq)
+                nuclei[i].move_to(origin + nuc_pos[i])
+                elecs[i].move_to(origin + el_pos[i])
+                rings[i].move_to(origin + nuc_pos[i])
             for j in range(n_ph):
-                p = origin + ph_pos[j] * sq
-                inside = abs(ph_pos[j][0] * sq) < W + 0.05 and abs(ph_pos[j][1] * sq) < H + 0.05
-                phots[j].move_to(p).set_opacity(1 if inside else 0)
+                inside = abs(ph_pos[j][0]) < W + 0.05 and abs(ph_pos[j][1]) < H + 0.05
+                phots[j].move_to(origin + ph_pos[j]).set_opacity(1 if inside else 0)
         world = VGroup(nuclei, elecs, phots, rings)
         world.add_updater(place)
         place(world, 0)
 
-        # first: run the clock backward (squeeze)
-        gal = VGroup(*[Dot(origin + P(rng.uniform(-W, W), rng.uniform(-H, H)), radius=0.05, color=STRUCT_ACTIVE)
-                       for _ in range(20)])
-        gal_t = caps("today: galaxies flying apart", 11, FAINT).next_to(box, UP, buff=0.15)
-        self.say("Here's how a glow from the early universe ends up as a hiss in New Jersey. To see the connection, "
-                 "we'll run the clock backward.")
-        self.play(Create(box), FadeIn(gal), FadeIn(gal_t), run_time=1.0)
-        self.play(*[d.animate.move_to(origin + (d.get_center() - origin) * 1.12) for d in gal], run_time=1.4)
-        self.fill(*[d.animate.move_to(origin + (d.get_center() - origin) * 0.3) for d in gal])
-
-        heat = MathTex(r"T \uparrow", font_size=40, color=CORAL).move_to(P(4.2, 1.0))
-        pump = VGroup(Rectangle(width=0.5, height=1.6, stroke_color=STRUCT_ACTIVE, stroke_width=1.4),
-                      Line(P(0, 0.9), P(0, 1.5), color=STRUCT_ACTIVE, stroke_width=1.6),
-                      Line(P(-0.3, 1.5), P(0.3, 1.5), color=STRUCT_ACTIVE, stroke_width=2.2)).move_to(P(4.9, -1.0))
-        pump[1:].shift(DOWN * 0.0)
-        self.say("The universe is expanding, so in the past everything was packed closer together. And squeezed gas "
-                 "heats up, like the air in a bicycle pump.")
-        self.play(gal.animate.set_color(CORAL), run_time=1.0)
-        self.cue("The universe is expanding, so in the past everything was packed closer together.")
-        self.play(FadeIn(pump), FadeIn(heat), run_time=0.6)
-        self.fill(pump[1:].animate.shift(DOWN * 0.7))
-
-        self.say("Go back far enough, and the universe was a hot, glowing gas, so hot that atoms couldn't hold "
-                 "together. Electrons and nuclei flew around separately.")
-        self.play(FadeOut(gal), FadeOut(gal_t), FadeOut(pump), run_time=0.6)
         nl = VGroup(VGroup(Dot(radius=0.07, color=FG), caps("nucleus", 10, FG)).arrange(RIGHT, buff=0.15),
-                    VGroup(Dot(radius=0.035, color=FAINT), caps("electron", 10, FG)).arrange(RIGHT, buff=0.15),
+                    VGroup(Dot(radius=0.04, color=ELEC), caps("electron", 10, FG)).arrange(RIGHT, buff=0.15),
                     VGroup(Dot(radius=0.04, color=STRUCT_ACTIVE), caps("light", 10, FG)).arrange(RIGHT, buff=0.15)) \
-            .arrange(DOWN, buff=0.22, aligned_edge=LEFT).move_to(P(4.4, -1.4))
+            .arrange(DOWN, buff=0.22, aligned_edge=LEFT).move_to(P(4.6, -1.6))
+        self.say("Go back far enough, and the universe was a hot, glowing gas. It was so hot that atoms couldn't hold "
+                 "together. Electrons and nuclei flew around separately.")
+        win = Square(0.5, stroke_color=GOLD, stroke_width=2).move_to(cam.project(np.zeros(3)))
+        self.play(FadeOut(VGroup(pump, pump_t)), sz.animate.set_value(0.18), heat.animate.set_value(1.0),
+                  FadeIn(win), run_time=1.4)
+        zoom_t = caps("zoom in", 10, GOLD).next_to(win, UP, buff=0.12)
+        self.play(FadeIn(zoom_t), run_time=0.4)
+        self.play(ReplacementTransform(win, box), FadeOut(zoom_t), FadeOut(cube), FadeOut(cube_t), FadeOut(cur[0]),
+                  run_time=1.1)
         self.add(world)
-        self.play(FadeIn(nuclei), FadeIn(elecs), FadeIn(nl[:2]), run_time=1.0)
-        self.fill(heat.animate.scale(1.15))
+        self.play(FadeIn(nuclei), FadeIn(elecs), FadeIn(nl[:2]), run_time=0.8)
+        free_t = caps("free electrons", 10, ELEC).move_to(P(4.6, 0.3))
+        self.fill(FadeIn(free_t), t_up.animate.scale(1.15))
 
+        # one photon's zigzag, traced
+        hero = Dot(radius=0.055, color=STRUCT_ACTIVE)
+        hero.add_updater(lambda m: m.move_to(phots[0].get_center()))
+        trail = TracedPath(hero.get_center, stroke_color=STRUCT_ACTIVE, stroke_width=1.6, dissipating_time=2.2,
+                           stroke_opacity=[0, 0.9])
+        zig_t = caps("light, scattered again and again", 10, STRUCT_ACTIVE).move_to(P(4.6, 0.9))
         self.say("Free electrons are very good at scattering light. Light couldn't travel far before bouncing off "
                  "one, so the universe was like a fog.")
-        self.play(FadeIn(phots), FadeIn(nl[2]), run_time=0.8)
-        fogc = callout("a fog", STRUCT_ACTIVE, 30).move_to(P(4.4, 2.4))
+        self.add(trail, hero)
+        self.play(FadeIn(phots), FadeIn(nl[2]), FadeIn(zig_t), run_time=0.8)
+        fogc = callout("a fog", STRUCT_ACTIVE, 30).move_to(P(4.6, 2.4))
         self.cue("Free electrons are very good at scattering light.")
         self.fill(FadeIn(fogc))
         self.section_pause()
 
-        temp = MathTex(r"\approx 3000\ \text{degrees}", font_size=34, color=FG).move_to(P(-1.2, 3.05))
-        yrs = MathTex(r"\approx 400{,}000\ \text{years after the Big Bang}", font_size=26, color=FAINT) \
-            .move_to(P(-1.2, -2.6))
+        # ---- C. fast-forward to 400,000 years
+        x0, x1 = -4.6, 2.2
+        marks = [(0.0, "1 second"), (np.log10(3600), "1 hour"), (np.log10(3.156e7), "1 year"),
+                 (np.log10(3.156e10), "1,000 years"), (np.log10(1.262e13), "400,000 years")]
+        lmax = marks[-1][0]
+
+        def xpos(l):
+            return x0 + (x1 - x0) * l / lmax
+        tl_y = 3.15
+        tl = Line(P(x0, tl_y), P(x1, tl_y), color=STRUCT_DIM, stroke_width=1.4)
+        ticks = VGroup()
+        for l, lab in marks:
+            ticks.add(Line(P(xpos(l), tl_y - 0.07), P(xpos(l), tl_y + 0.07), color=STRUCT_DIM, stroke_width=1.2))
+            ticks.add(caps(lab, 9, FAINT).next_to(P(xpos(l), tl_y), DOWN, buff=0.12))
+        tl_t = tag("time since the Big Bang, log scale", 10).next_to(tl, UP, buff=0.1)
+        head = ValueTracker(0.0)
+        play_dot = always_redraw(lambda: glow_dot(P(xpos(head.get_value()), tl_y), GOLD, 0.06))
+        ff = Text("\u25B6\u25B6", font_size=20, color=GOLD).move_to(P(x1 + 0.55, tl_y))
+        temp = MathTex(r"\approx 3000\ \text{degrees}", font_size=32, color=FG).move_to(P(4.6, 3.0))
+        self.play(FadeOut(VGroup(fogc, zig_t, free_t, t_up)), FadeIn(tl), FadeIn(ticks), FadeIn(tl_t),
+                  FadeIn(play_dot), FadeIn(ff), run_time=0.6)
         self.say("Then, about four hundred thousand years after the Big Bang, the gas had cooled to nearly three "
                  "thousand degrees. Electrons settled onto nuclei, and atoms formed.")
-        self.play(FadeOut(heat), FadeOut(fogc), FadeIn(yrs), FadeIn(temp), run_time=0.9)
+        state["speed"] = 4.0
+        self.play(head.animate.set_value(lmax), ff.animate.set_opacity(0.3), run_time=3.0, rate_func=rate_functions.ease_in_out_sine)
+        state["speed"] = 1.0
+        self.play(Indicate(ticks[-1], color=GOLD), FadeIn(temp), run_time=0.6)
         self.cue("Then, about four hundred thousand years after the Big Bang, the gas had cooled to nearly three "
                  "thousand degrees.")
         state["mode"] = "clear"
-        self.fill(*[r.animate.set_stroke(opacity=0.9) for r in rings])
+        self.remove(trail, hero)
+        self.fill(*[r.animate.set_stroke(opacity=0.8) for r in rings])
 
+        free2 = caps("atoms form", 11, EMERALD).move_to(P(4.6, 1.6))
+        free3 = caps("light flies free", 11, EMERALD).move_to(P(4.6, 1.2))
+        orb_tag = tag("electron orbits drawn schematically", 10).next_to(box, DOWN, buff=0.12)
         self.say("Atoms barely scatter that light. So the fog cleared, and the light flew off in every direction. "
                  "It's been flying ever since.")
-        self.wait(2.2)
+        self.play(FadeIn(free2), FadeIn(orb_tag), run_time=0.8)
+        self.wait(1.4)
+        self.play(FadeIn(free3), run_time=0.6)
         self.fill(phots.animate.set_color(EMERALD))
 
+        # ---- D. Earth, in the solar system, inside the leftover light
         world.clear_updaters()
-        self.play(FadeOut(VGroup(world, box, nl, yrs, temp)), run_time=0.8)
-        me = Dot(P(0, 0), radius=0.08, color=FG)
-        me_t = caps("us", 11, FG).next_to(me, DOWN, buff=0.15)
-        rays = VGroup(*[Arrow(P(3.4 * np.cos(a), 3.4 * np.sin(a) * 0.85), P(0.45 * np.cos(a), 0.45 * np.sin(a)),
-                              color=EMERALD, stroke_width=2, buff=0, tip_length=0.14)
-                        for a in np.linspace(0, TAU, 16, endpoint=False)])
-        self.say("That's why the hiss came from everywhere. We're sitting inside the leftover light of that fog, and "
-                 "it reaches us from every side.")
-        self.play(FadeIn(me), FadeIn(me_t), run_time=0.6)
-        self.fill(LaggedStart(*[GrowArrow(r) for r in rays], lag_ratio=0.08))
+        self.play(FadeOut(VGroup(world, box, nl, temp, free2, free3, orb_tag, tl, ticks, tl_t, play_dot, ff)),
+                  run_time=0.8)
+        sun = glow(Circle(radius=0.16, stroke_color=GOLD, stroke_width=2, fill_color=GOLD, fill_opacity=0.35), GOLD)
+        orbits = VGroup(*[Ellipse(width=2 * r, height=2 * r * 0.42, stroke_color=STRUCT_DIM, stroke_width=1.1)
+                          for r in (0.8, 1.35, 1.9, 2.7)])
+        ang = ValueTracker(0.6)
+        earth_r = 1.9
+
+        def earth_at():
+            a = ang.get_value()
+            return P(earth_r * np.cos(a), earth_r * 0.42 * np.sin(a))
+        earth = always_redraw(lambda: VGroup(
+            Circle(radius=0.085, stroke_color=STRUCT_ACTIVE, stroke_width=1.6, fill_color="#1F3B4D", fill_opacity=1),
+            Arc(radius=0.085, start_angle=PI * 0.2, angle=PI * 0.5, color=EMERALD, stroke_width=2)).move_to(earth_at()))
+        ang.add_updater(lambda m, dt: m.increment_value(0.25 * dt))
+        e_lab = caps("Earth", 12, STRUCT_ACTIVE)
+        e_lab.add_updater(lambda m: m.next_to(earth_at(), UR, buff=0.42), call_updater=True)
+        ss = VGroup(orbits, sun)
+        ss_tag = tag("the Sun and the inner planets' orbits, schematic", 11).move_to(P(0, -1.75))
+
+        def converge():
+            e = earth_at()
+            return VGroup(*[Arrow(e + P(3.2 * np.cos(a), 2.6 * np.sin(a)), e + P(0.3 * np.cos(a), 0.3 * np.sin(a)),
+                                  color=EMERALD, stroke_width=1.8, buff=0, tip_length=0.12)
+                            for a in np.linspace(0, TAU, 16, endpoint=False)])
+        self.add(ang)
+        self.say("That's why the hiss came from everywhere, at every hour and in every season.")
+        self.play(FadeIn(ss), FadeIn(earth), FadeIn(e_lab), FadeIn(ss_tag), run_time=0.8)
+        arrows = always_redraw(converge)
+        self.play(FadeIn(arrows), run_time=0.8)
+        self.vo_wait()
+        self.wait(1.2)
+        self.say("We're sitting inside the leftover light of that fog, and it reaches us from every side.")
+        # pull back: the whole solar system shrinks to a point inside the sphere where the fog cleared
+        shell = glow(Circle(radius=3.0, stroke_color=EMERALD, stroke_width=1.8), EMERALD)
+        shell_t = tag("where the fog cleared, as seen from here (schematic, far from scale)", 11) \
+            .next_to(shell, DOWN, buff=0.08)
+        rays = VGroup(*[Arrow(P(2.95 * np.cos(a), 2.95 * np.sin(a)), P(0.25 * np.cos(a), 0.25 * np.sin(a)),
+                              color=EMERALD, stroke_width=1.6, buff=0, tip_length=0.12)
+                        for a in np.linspace(0, TAU, 20, endpoint=False)])
+        here = VGroup(Dot(radius=0.05, color=STRUCT_ACTIVE), caps("us", 9, STRUCT_ACTIVE))
+        here[1].next_to(here[0], DOWN, buff=0.08)
+        self.play(FadeOut(arrows), FadeOut(e_lab), FadeOut(ss_tag), run_time=0.5)
+        ang.clear_updaters()
+        self.play(FadeOut(VGroup(ss, earth), scale=0.08), FadeIn(here), Create(shell), FadeIn(shell_t), run_time=1.6)
+        self.fill(LaggedStart(*[GrowArrow(r) for r in rays], lag_ratio=0.05))
+        self.remove(ang)
         self.section_pause()
 
     # 5 ---------------------------------------------------------------- the curve
@@ -1291,14 +1414,14 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         self.chapter(7)
         self.clear(run_time=0.8)
         hz = Horn3D(scale=0.36, center=(-1.4, -1.0, 0), yaw=-30, pitch=15, el=-30)
-        h = hz.view()
+        h = hz.view(drift=-0.8)
         amp = ValueTracker(0.0)
         tr = hiss_trace(3.4, amp, seed=13, center=P(3.6, 1.8))
         self.add(tr)
         self.say("So the next time a radio hisses between stations, think of that horn in New Jersey. Two men "
                  "scrubbed it clean and chased off the pigeons, and the hiss stayed.")
         self.play(FadeIn(h), amp.animate.set_value(0.3), run_time=1.2)
-        self.fill(hz.el.animate.set_value(0), hz.cam.yaw.animate.set_value(-38))
+        self.fill(hz.el.animate.set_value(0))
 
         frozen = hz.still()                    # a plain picture from here on, so the end-screen hold can move it
         self.remove(h)
@@ -1315,7 +1438,8 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         self.section_pause()
 
         final = VGroup(frozen, rays)
-        self.say("If this breakdown earned a like, subscribe for more engineering stories from first principles.")
+        self.say("If you enjoyed this story, please like the video, and subscribe for more of the lesser-known human "
+                 "stories behind science, engineering and math.")
         self.fill(rays.animate.set_opacity(0.7))
         self.end_screen_hold(keep=final)
 
@@ -1332,6 +1456,9 @@ class BigBangHissShort(DarkScene, ShortScene):
 
     def construct(self):
         self.dark_setup(vertical=True)
+        tick = Dot(radius=0.001, fill_opacity=0, stroke_opacity=0)
+        tick.add_updater(lambda m, dt: None)              # no frozen frames in pauses
+        self.add(tick)
         if self.GUIDES:
             self.add(safe_guides().set_z_index(50))
         cap = SafeCaptions(self)

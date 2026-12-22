@@ -6,7 +6,22 @@ against the sources at the end; numbers are asserted in the scene file.
 
 Scene file: `episodes/I015_big_bang_hiss.py` (scenes `BigBangHiss`, `BigBangHissShort`, `BigBangHissShortSafeCheck`,
 `BigBangHissReelCover`, `BigBangHissThumb`, `BigBangHissThumbB`). Voice speed 0.93, no per-line overrides.
-64 narration lines, 1461 words (version 2).
+65 narration lines, 1479 words (version 3).
+
+## Version 3 (2026-12-22, owner's second review in the run's session)
+
+Changes from version 2 (video/I015-20261222-v2): nothing freezes during pauses any more (a time-based updater keeps
+every frame rendering, so the noise traces and particles move continuously); the horn turns with a slow, steady
+camera drift instead of a quick swing at "a twenty-foot horn"; "so hot" now starts its own sentence ("It was so hot
+that atoms couldn't hold together."); the fog chapter is rebuilt: a 3D region of space with galaxies at fixed
+places, shrinking as the clock runs backward and turning hot, a zoom into the hot gas, labels for free electrons and
+for light scattered again and again with one light particle's zigzag traced, a fast-forward timeline from one second
+to 400,000 years (time marks only, log scale), electrons that settle onto orbits and keep circling ("electron orbits
+drawn schematically"), and Earth on its orbit in a schematic solar system with the light converging on it, then a
+pull-back to the sphere where the fog cleared; the "everywhere" line is split in two ("That's why the hiss came from
+everywhere, at every hour and in every season." / "We're sitting inside the leftover light of that fog, and it
+reaches us from every side."); the outro is the new standard line: "If you enjoyed this story, please like the
+video, and subscribe for more of the lesser-known human stories behind science, engineering and math."
 
 ## Version 2 (2026-12-22, owner's review in the run's session)
 
@@ -93,11 +108,12 @@ In July 1965, the two groups published their papers together, in the same issue 
 ### The Fog
 Here's how a glow from the early universe ends up as a hiss in New Jersey. To see the connection, we'll run the clock backward.
 The universe is expanding, so in the past everything was packed closer together. And squeezed gas heats up, like the air in a bicycle pump.
-Go back far enough, and the universe was a hot, glowing gas, so hot that atoms couldn't hold together. Electrons and nuclei flew around separately.
+Go back far enough, and the universe was a hot, glowing gas. It was so hot that atoms couldn't hold together. Electrons and nuclei flew around separately.
 Free electrons are very good at scattering light. Light couldn't travel far before bouncing off one, so the universe was like a fog.
 Then, about four hundred thousand years after the Big Bang, the gas had cooled to nearly three thousand degrees. Electrons settled onto nuclei, and atoms formed.
 Atoms barely scatter that light. So the fog cleared, and the light flew off in every direction. It's been flying ever since.
-That's why the hiss came from everywhere. We're sitting inside the leftover light of that fog, and it reaches us from every side.
+That's why the hiss came from everywhere, at every hour and in every season.
+We're sitting inside the leftover light of that fog, and it reaches us from every side.
 
 ### The Curve
 But here's the puzzle. That light left a gas at nearly three thousand degrees.
@@ -122,7 +138,7 @@ Some hiss will remain whatever you do. Most of it comes from your radio's own wa
 ### The Horn
 So the next time a radio hisses between stations, think of that horn in New Jersey. Two men scrubbed it clean and chased off the pigeons, and the hiss stayed.
 It stayed because it wasn't in the horn at all. It was the light of the early universe, arriving from every direction at once.
-If this breakdown earned a like, subscribe for more engineering stories from first principles.
+If you enjoyed this story, please like the video, and subscribe for more of the lesser-known human stories behind science, engineering and math.
 
 ## Short
 

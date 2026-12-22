@@ -1,9 +1,9 @@
 # I015 The Hiss That Was the Big Bang: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v2/I015_big_bang_hiss.mp4 · Thumbnail A/B: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v2/I015_thumb.png and https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v2/I015_thumb_b.png · Captions: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v2/I015_captions.srt · Short: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v2/I015_short.mp4 (cover I015_short_cover.png, captions burnt in for Reels)
-Length 10:30 (last 13 s: end-screen hold) · 1920x1080, 30 fps · -16 LUFS, music bed "default" at -46 LUFS · narration check 64 of 64, 142 WPM · Short 0:28, 1080x1920, 3 of 3, 145 WPM
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_big_bang_hiss.mp4 · Thumbnail A/B: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_thumb.png and https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_thumb_b.png · Captions: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_captions.srt · Short: https://github.com/sony-alias/science-stories-studio/blob/video/I015-20261222-v3/I015_short.mp4 (cover I015_short_cover.png, captions burnt in for Reels)
+Length 10:40 (last 13 s: end-screen hold) · 1920x1080, 30 fps · -16 LUFS, music bed "default" at -46 LUFS · narration check 65 of 65, 142 WPM · Short 0:28, 1080x1920, 3 of 3, 145 WPM
 
-Version 2 (2026-12-22), after the owner's review: upload this one, not the 2026-12-20 draft (video/I015-20261220).
+Version 3 (2026-12-22), after the owner's second review: upload this one, not v2 (video/I015-20261222-v2) or the 2026-12-20 draft (video/I015-20261220).
 
 ## Title
 
@@ -22,7 +22,7 @@ Story after Jon Gertner, The Idea Factory: Bell Labs and the Great Age of Americ
 
 Credits: Arno Penzias and Robert Wilson; Bernard Burke; Jim Peebles, Robert Dicke and the Princeton group; John Mather, George Smoot and the COBE team; Bell Labs, NASA and the Nobel Foundation.
 
-The 3D horn-reflector (drawn to approximate proportions), the switch, the noise budget, the fog, the sky map and the radio are schematic drawings, the blackbody curves are computed from Planck's law but the COBE points are an illustration rather than the data, and the silhouettes are stylised, not likenesses.
+The 3D horn-reflector (drawn to approximate proportions), the switch, the noise budget, the region of space, the fog and its timeline, the atoms with their circling electrons, the solar system, the sky map and the radio are schematic drawings, the blackbody curves are computed from Planck's law but the COBE points are an illustration rather than the data, and the silhouettes are stylised, not likenesses.
 
 Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, physics, engineering and art.
 
@@ -35,18 +35,20 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 0:36 Penzias, Wilson and the horn
 0:55 Inside the horn-reflector
 1:35 Noise measured in degrees
-2:29 The cold load and the noise budget
-3:29 The suspects
-4:25 The pigeons
-5:10 The phone call
-5:50 Two letters, July 1965
-6:04 Running the clock backward
-6:44 The fog clears
-7:15 Why only a few degrees?
-7:54 The blackbody curve and COBE
-8:43 Two Nobel Prizes and the ripples
-9:06 Try it yourself
-9:50 The horn, one more time
+2:30 The cold load and the noise budget
+3:30 The suspects
+4:26 The pigeons
+5:12 The phone call
+5:51 Two letters, July 1965
+6:05 Running the clock backward
+6:25 Inside the cosmic fog
+6:46 Fast-forward: the fog clears
+7:08 Light from every side
+7:21 Why only a few degrees?
+8:00 The blackbody curve and COBE
+8:49 Two Nobel Prizes and the ripples
+9:12 Try it yourself
+9:56 The horn, one more time
 
 ## Source links
 
