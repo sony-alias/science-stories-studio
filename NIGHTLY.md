@@ -99,13 +99,38 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 
 ## 5. Build the scenes
 
-- **Nothing freezes during a pause.** Manim renders a single repeated frame during `self.wait()` unless some mobject has
-  a time-based updater, so anything meant to keep moving (a noise trace, a jiggle, an orbit) uses an updater that takes
-  `dt` (`m.add_updater(lambda m, dt: ...)`), not only `always_redraw`. Check stills inside the pauses too (owner,
-  I015 v2 review, 2026-12-22).
+- **Nothing freezes during a pause.** Manim renders a single repeated frame during `self.wait()` unless something on
+  screen has a time-based updater. `DarkScene.dark_setup()` now handles this (a no-op `dt` updater on the chapter
+  tracker, or on a tiny invisible dot in a Short), so don't remove the tracker mid-episode. Anything meant to keep
+  moving (a noise trace, a jiggle, an orbit) still needs a `dt` updater or `always_redraw`, not a one-off animation.
+  `scripts/motion_qa.py` checks it (STALL) (owner, I015 v2 review, 2026-12-22).
 - **Real machines in 3D from real dimensions.** Draw a real machine with `kit/proj3d.py` from its documented
   dimensions and layout (with a source), label it "schematic, proportions approximate", and move its camera slowly
   over several seconds rather than in the last moment of a line (owner, I015 reviews, 2026-12-22).
+
+- **Animation checklist** (owner's I015 reviews, 2026-12-22; each item is a bug that reached a draft):
+  - *Fades and live objects.* `FadeIn`/`FadeOut`/`Create` pause an object's own updaters while they run. Never fade in
+    an `always_redraw` object (or one with an updater) while the thing it follows keeps moving: it snaps into place
+    when the fade ends. Hold the motion until the fade finishes and then ease it in (ramp the speed over about a
+    second), or fade by an opacity value read inside the redraw.
+  - *Ease motion in and out.* Start and stop orbits, drifts and camera moves with a ramp or a smooth rate function;
+    nothing goes from still to full speed in one frame. A camera move or a large reposition lasts at least 1.5 s, or
+    use a slow `dt` drift (`Horn3D.view(drift=...)` in `episodes/I015_big_bang_hiss.py`); never squeeze one into the
+    last fraction of a line with `fill()`.
+  - *Changing labels.* Replace a label whose words change with `FadeTransform` (not `Transform`, which scrambles
+    letters) and keep a handle to the label now on screen, so the later fade-out removes the right one (I015's
+    "earlier / much earlier" labels piled up because the old handle was faded instead).
+  - *Labels that follow something.* Build the `Text` once and move it with an updater; never rebuild `Text` inside
+    `always_redraw` (it renders about ten times slower). Keep moving labels clear of arrowheads and lines at every
+    frame, not just in one still.
+  - *Redraws with a fixed shape.* An `always_redraw` curve keeps the same number of points every frame (sample a
+    fixed range), or Manim crashes mid-render when it changes.
+  - *No blank gaps between scenes.* Fade the next picture in during the breath before its line rather than leaving
+    a black screen; a fully still, empty frame for more than about half a second reads as a glitch.
+  - *Physical motion is shown moving.* Particles drift, electrons circle, planets orbit, signals travel (with a
+    "schematic" tag where the picture simplifies the physics).
+  - *Render speed.* Labels made with `Text` inside redraws, and updaters on the big dot grid, make renders crawl;
+    run low-quality passes with `--disable_caching` when a scene has many live objects.
 
 - Create `episodes/<IdeaID>_<short_name>.py` from `episodes/TEMPLATE.py`. The default look is the **v2 dark-mode
   engine, `kit/dark_mode.py`** (reference episode: `episodes/I074_bellman_optimality.py`, scene `BellmanOptimality`):
@@ -214,6 +239,25 @@ new episodes follow the one-accent rule.
    - **Cue drift.** `python3 scripts/cue_drift.py episodes/<file>.py out/<IdeaID>_<short_name>.mp4 <Scene>` measures
      how far the sentence boundaries that `cue()` and the captions use land from the real pauses in the soundtrack;
      it fails if the median is over 150 ms. Write the median and the worst in Self-check notes.
+   - **Motion check (required).** `python3 scripts/motion_qa.py out/<IdeaID>_<short_name>.mp4` (and the Short). It
+     finds what stills can't show: a STALL (moving parts of the picture all stop dead and then move again, as in a
+     frozen pause) and a JUMP (something moving smoothly leaps in one frame, as when a fade ends). It must end with
+     0 failures; look at each reported time in the video. Write the result in Self-check notes.
+   - **Fixing a small glitch in a finished video (surgical patch).** When a fix changes no durations (no line, wait
+     or `run_time` gets longer or shorter), re-render only the affected stretch instead of the whole video:
+     1. Fix the scene file so a full render would give the fixed video, and keep every duration the same.
+     2. `manim -qh --disable_caching --frame_rate 30 -n <first>,<last> --media_dir <scratch> episodes/<file>.py <Scene>`
+        for an animation range that covers the glitch with a few seconds to spare (Manim's numbering can differ from
+        the render log, so check where the segment lands before splicing).
+     3. Align it by frame matching against the finished video: the segment's later frames must match the old ones
+        exactly, which proves no timing moved. Choose splice points where both versions match.
+     4. Re-encode three pieces one after another (old before the window, new window, old after; libx264 CRF 21,
+        30 fps, so the file stays under the 60 MB storage limit; one ffmpeg run that reads the old file twice ran
+        out of memory), join them with the concat demuxer, and copy the old soundtrack in unchanged.
+     5. Check: the same frame count; frames outside the window match the old video (only re-encoding noise); the
+        soundtrack is byte-identical, so captions, chapters and cue timings still hold; `check_narration.py` and
+        `motion_qa.py` pass. Store it on a new branch (`video/<IdeaID>-<date>-<version>`) and log a new row.
+     Worked example: I015 v3.1 (Log row 72), 2 minutes of rendering instead of 37.
 4. **Make the thumbnails** (`out/<IdeaID>_thumb.png` and `out/<IdeaID>_thumb_b.png`) by following the skill
    `.claude/skills/dark-mode-math-thumbnail/SKILL.md`: one of the four dark-mode templates (Split Comparison, Single
    Anomaly + Arrow, Silhouette/Portrait + Blueprint, Pure Visual Paradox, rotated between episodes), a concrete

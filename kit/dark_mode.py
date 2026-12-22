@@ -267,6 +267,16 @@ class DarkScene:
             frame = getattr(self.camera, "frame", None)
             self.tracker = chapter_tracker(self.CHAPTERS, frame)
             self.add(self.tracker)
+        # No frozen frames: Manim repeats one frame during self.wait() unless something on screen has a time-based
+        # (dt) updater, so live pictures (noise traces, particles, orbits) would stop in every pause. A no-op dt
+        # updater on an object that stays on screen keeps every frame rendering (the chapter tracker in 16:9, a tiny
+        # invisible dot in a Short). Checked by scripts/motion_qa.py (STALL). Owner's I015 review, 2026-12-22.
+        holder = self.tracker
+        if holder is None:
+            holder = Dot(radius=0.001, fill_opacity=0, stroke_opacity=0)
+            self.add(holder)
+        holder.add_updater(lambda m, dt: None)
+        self._frame_ticker = holder
         return self
 
     def chapter(self, k):
