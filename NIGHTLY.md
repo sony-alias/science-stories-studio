@@ -45,9 +45,7 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
 - **Adult audience.** No safety notes, warnings or "ask an adult" lines, in narration or on screen (owner, 2026-12-19:
   the channel's audience is adult). Describe the experiment plainly and leave the judgement to the viewer.
 - **Outro.** After the closing image, one calm sentence asking viewers to like and subscribe. Standard wording (owner,
-  2026-12-19): "If this breakdown earned a like, subscribe for more engineering stories from first principles."
-  (I013's "If you enjoyed this, liking the video and subscribing helps more people find these stories." is the
-  accepted alternative.) Said once, at the very end, never before the closing image, with no sound effect and no
+  2026-12-22, replacing the 2026-12-19 line "If this breakdown earned a like, ..."): "If you enjoyed this story, please like the video, and subscribe for more of the lesser-known human stories behind science, engineering and math." Said once, at the very end, never before the closing image, with no sound effect and no
   bouncing or flashing graphic.
 - Spoken English, contractions, varied sentence lengths, no jargon without a picture. One beat per narration call:
   2–3 related sentences, at least 4 words, ending on `.` or `?`, each paired with a picture change.
@@ -100,6 +98,14 @@ Set its Status to *In production*. Read its Book row in **Books** for the human 
    adjust the pauses and render again. Write both rates in Self-check notes.
 
 ## 5. Build the scenes
+
+- **Nothing freezes during a pause.** Manim renders a single repeated frame during `self.wait()` unless some mobject has
+  a time-based updater, so anything meant to keep moving (a noise trace, a jiggle, an orbit) uses an updater that takes
+  `dt` (`m.add_updater(lambda m, dt: ...)`), not only `always_redraw`. Check stills inside the pauses too (owner,
+  I015 v2 review, 2026-12-22).
+- **Real machines in 3D from real dimensions.** Draw a real machine with `kit/proj3d.py` from its documented
+  dimensions and layout (with a source), label it "schematic, proportions approximate", and move its camera slowly
+  over several seconds rather than in the last moment of a line (owner, I015 reviews, 2026-12-22).
 
 - Create `episodes/<IdeaID>_<short_name>.py` from `episodes/TEMPLATE.py`. The default look is the **v2 dark-mode
   engine, `kit/dark_mode.py`** (reference episode: `episodes/I074_bellman_optimality.py`, scene `BellmanOptimality`):
