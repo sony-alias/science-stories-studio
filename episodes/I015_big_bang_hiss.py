@@ -25,6 +25,7 @@ import worlds_of_flow as wof  # noqa: E402
 from worlds_of_flow import *  # noqa: E402,F401,F403  narration, PRONOUNCE, NarratedScene, ShortScene
 from dark_mode import *  # noqa: E402,F401,F403  dark palette (GOLD is the dark gold here), glow, tracker
 from shorts import *  # noqa: E402,F401,F403  Shorts safe area, SafeCaptions, end_card
+from proj3d import Cam3D  # noqa: E402,F401  small perspective camera for the 3D horn
 
 wof.VOICE_SPEED = 0.93   # NIGHTLY.md step 4b
 
@@ -147,24 +148,198 @@ def hatch_poly(poly, step=0.14, color=STRUCT_ACTIVE, opacity=0.28, width=0.8):
     return lines
 
 
-def horn(s=1.0):
-    """Schematic horn-reflector antenna, side view. Index map: [0] support, [1] horn body, [2] hatching,
-    [3] reflector, [4] aperture (dashed, faces the sky), [5] cab (receiver), [6] throat point."""
-    body = Polygon(P(1.9, 0.05), P(1.9, -0.25), P(-1.0, -0.95), P(-1.0, 0.95),
-                   stroke_color=STRUCT_ACTIVE, stroke_width=1.6, fill_color="#20242D", fill_opacity=1)
-    hat = hatch_poly(body)
-    refl = ArcBetweenPoints(P(-1.0, 0.95), P(-1.0, -0.95), angle=PI * 0.42, color=STRUCT_ACTIVE, stroke_width=1.8)
-    refl_fill = Polygon(*[refl.point_from_proportion(t) for t in np.linspace(0, 1, 16)], stroke_width=0,
-                        fill_color="#20242D", fill_opacity=1)
-    aperture = DashedLine(P(-1.0, 0.95), P(-1.62, 0.0), dash_length=0.09, color=FG, stroke_width=1.4)
-    cab = Rectangle(width=0.7, height=0.55, stroke_color=STRUCT_ACTIVE, stroke_width=1.5, fill_color=STRUCT_DIM,
-                    fill_opacity=0.8).move_to(P(2.25, -0.1))
-    supp = VGroup(Line(P(-0.6, -0.8), P(-0.9, -1.55), color=STRUCT_ACTIVE, stroke_width=1.3),
-                  Line(P(0.4, -0.55), P(0.7, -1.55), color=STRUCT_ACTIVE, stroke_width=1.3),
-                  Line(P(1.6, -0.2), P(1.9, -1.55), color=STRUCT_ACTIVE, stroke_width=1.3),
-                  Line(P(-1.4, -1.55), P(2.7, -1.55), color=STRUCT_ACTIVE, stroke_width=1.8))
-    throat = Dot(P(1.7, -0.1), radius=0.001, fill_opacity=0)
-    return VGroup(supp, VGroup(refl_fill, body), hat, refl, aperture, cab, throat).scale(s)
+class Horn3D:
+    """The Holmdel horn-reflector in real 3D through a small perspective camera (kit/proj3d.py Cam3D), drawn as a
+    technical blueprint: slate faces, thin cyan outlines, the panel joints as rings along the horn.
+
+    Geometry (schematic proportions, not a survey drawing): a square pyramidal horn from the throat (x = 0) to the
+    mouth (x = L); past the mouth, a curved reflector (a section of a paraboloid) turns the beam through a right
+    angle, so the square aperture opens on the side of the large end. The horn turns about its own axis for
+    elevation, on a large bearing ring at the reflector end and a small one at the throat, where it enters the
+    receiver cab. Cab, frame and horn ride on a turntable that runs on a circular rail for azimuth.
+
+    Trackers: az (degrees, about the vertical axis), el (degrees about the horn axis; 0 = aperture to the zenith),
+    cut (0..1, faces become see-through near the throat), tape (0..N, joints taped one by one), sig (0..1, the
+    signal path glows from aperture to receiver). view() is an always_redraw mobject; still() is a one-off frame."""
+
+    L, A, B, NSEG = 6.0, 0.2, 2.0, 6     # 50 ft long overall, 20 ft square aperture (units of 5 ft)
+
+    def __init__(self, scale=0.42, center=(0.0, 0.0, 0.0), yaw=-32.0, pitch=16.0, az=0.0, el=-35.0):
+        from proj3d import Cam3D
+        self.cam = Cam3D(yaw=yaw, pitch=pitch, dist=60.0, scale=scale, center=center)
+        self.az, self.el = ValueTracker(az), ValueTracker(el)
+        self.cut, self.tape, self.sig = ValueTracker(0.0), ValueTracker(0.0), ValueTracker(0.0)
+        L, B = self.L, self.B
+        self.XW = 0.55 * L                   # the elevation wheel round the horn's midsection
+        self.R = 3.0                         # its radius: 30 ft diameter
+        self.G = -self.R - 0.35              # ground level (the wheel rides on rollers on the base frame)
+        self.xc = self.XW                    # turntable centre: the 30 ft track sits under the wheel
+
+    # -------- geometry in the horn's own frame (x along the axis, aperture opening toward +z at el = 0)
+    def h(self, x):
+        return self.A + (self.B - self.A) * x / self.L
+
+    def refl_z(self, x):
+        """Reflector profile beyond the mouth: from the horn floor at x = L up to the aperture lip at x = L + 2B."""
+        u = (x - self.L) / (2 * self.B)
+        return -self.B + 2 * self.B * u * u
+
+    def to_world(self, p, rot=True):
+        x, y, z = p
+        if rot:
+            e = np.radians(self.el.get_value())
+            y, z = y * np.cos(e) - z * np.sin(e), y * np.sin(e) + z * np.cos(e)
+        a = np.radians(self.az.get_value())
+        x0 = x - self.xc
+        return np.array([x0 * np.cos(a) - y * np.sin(a), x0 * np.sin(a) + y * np.cos(a), z])
+
+    def point(self, p, rot=True):
+        """Screen position of a point given in the horn's frame (rot=False for parts that don't turn in elevation)."""
+        return self.cam.project(self.to_world(p, rot))
+
+    def aperture_center(self, lift=0.0):
+        return self.point((self.L + self.B, 0, self.B + lift))
+
+    def throat(self):
+        return self.point((0.25, 0, 0))
+
+    # -------- parts: (kind, group, points in horn frame, rotates?)
+    def parts(self):
+        L, B, N = self.L, self.B, self.NSEG
+        out = []
+        xs = np.linspace(0, L, N + 1)
+        for i in range(N):
+            x0, x1 = xs[i], xs[i + 1]
+            h0, h1 = self.h(x0), self.h(x1)
+            out.append(("face", "horn", [(x0, -h0, -h0), (x1, -h1, -h1), (x1, h1, -h1), (x0, h0, -h0)], True))  # floor
+            out.append(("face", "horn", [(x0, -h0, h0), (x1, -h1, h1), (x1, h1, h1), (x0, h0, h0)], True))      # roof
+            out.append(("face", "horn", [(x0, h0, -h0), (x1, h1, -h1), (x1, h1, h1), (x0, h0, h0)], True))      # side
+            out.append(("face", "horn", [(x0, -h0, -h0), (x1, -h1, -h1), (x1, -h1, h1), (x0, -h0, h0)], True))  # side
+        # reflector: curved strips and two flat side walls
+        rx = np.linspace(L, L + 2 * B, 9)
+        for i in range(8):
+            a, b = rx[i], rx[i + 1]
+            out.append(("face", "refl", [(a, -B, self.refl_z(a)), (b, -B, self.refl_z(b)), (b, B, self.refl_z(b)),
+                                         (a, B, self.refl_z(a))], True))
+        for sy in (-1, 1):
+            wall = [(x, sy * B, self.refl_z(x)) for x in rx] + [(L, sy * B, B)]
+            out.append(("face", "refl", wall, True))
+        out.append(("rim", "aperture", [(L, -B, B), (L + 2 * B, -B, B), (L + 2 * B, B, B), (L, B, B), (L, -B, B)], True))
+        # bearing rings (split into short arcs so they sort in depth with the horn)
+        for xr, r, grp in ((self.XW, self.R, "ring"), (self.XW + 0.12, self.R, "ring"), (0.05, 0.42, "ring")):
+            t = np.linspace(0, TAU, 21)
+            for k in range(20):
+                out.append(("line", grp, [(xr, r * np.cos(t[k]), r * np.sin(t[k])),
+                                          (xr, r * np.cos(t[k + 1]), r * np.sin(t[k + 1]))], True))
+        # receiver cab (turns only in azimuth)
+        cx0, cx1, cw, cz0, cz1 = -1.7, -0.05, 0.75, -0.75, 0.8
+        def box(x0, x1, y0, y1, z0, z1, grp):
+            v = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1),
+                 (x0, y1, z1)]
+            for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (0, 3, 7, 4)):
+                out.append(("face", grp, [v[i] for i in f], False))
+        box(cx0, cx1, -cw, cw, cz0, cz1, "cab")
+        # turntable frame: a deck at ground level, posts up to the two bearings, rollers under the big ring
+        G = self.G
+        XW, R = self.XW, self.R
+        deck = [(-1.9, -2.2, G), (XW + 1.6, -2.2, G), (XW + 1.6, 2.2, G), (-1.9, 2.2, G), (-1.9, -2.2, G)]
+        out.append(("rim", "frame", deck, False))
+        yr, zr = 1.5, -np.sqrt(R * R - 1.5 * 1.5)
+        for sy in (-1, 1):
+            t = np.linspace(0, TAU, 11)       # rollers under the wheel
+            out.append(("rim", "frame", [(XW + 0.06 + 0.25 * np.cos(a), sy * (yr + 0.12) + 0.25 * np.sin(a) * sy,
+                                          zr - 0.15 + 0.25 * np.sin(a)) for a in t], False))
+            out.append(("line", "frame", [(XW - 1.1, sy * 2.2, G), (XW + 0.06, sy * (yr + 0.12), zr - 0.4)], False))
+            out.append(("line", "frame", [(XW + 1.2, sy * 2.2, G), (XW + 0.06, sy * (yr + 0.12), zr - 0.4)], False))
+            out.append(("line", "frame", [(0.05, sy * 1.2, G), (0.05, sy * 0.3, -0.36)], False))
+            out.append(("line", "frame", [(-1.9, sy * 2.2, G), (XW + 1.6, sy * 2.2, G)], False))
+            for xw in (-1.6, XW + 1.3):
+                t = np.linspace(0, TAU, 9)
+                out.append(("rim", "frame", [(xw + 0.22 * np.cos(a), sy * 1.7, G + 0.22 + 0.22 * np.sin(a)) for a in t],
+                            False))
+        return out
+
+    def rail(self):
+        """The circular rail on the ground (fixed in the world)."""
+        r = 3.0                              # 30 ft diameter track
+        t = np.linspace(0, TAU, 49)
+        segs = []
+        for rr in (r - 0.12, r + 0.12):
+            for k in range(48):
+                a = np.array([rr * np.cos(t[k]), rr * np.sin(t[k]), self.G - 0.01])
+                b = np.array([rr * np.cos(t[k + 1]), rr * np.sin(t[k + 1]), self.G - 0.01])
+                segs.append((a, b))
+        return segs
+
+    def render(self, opacity=1.0, labels=False):
+        cam = self.cam
+        cut = self.cut.get_value()
+        items = []
+        r = 3.0
+        t = np.linspace(0, TAU, 49)
+        base = VGroup(*[VMobject(stroke_color=STRUCT_DIM, stroke_width=1.1, stroke_opacity=opacity).set_points_as_corners(
+            [cam.project(np.array([rr * np.cos(a), rr * np.sin(a), self.G - 0.01])) for a in t])
+            for rr in (r - 0.12, r + 0.12)])            # the rail lies on the ground, so it is always drawn first
+        for kind, grp, pts, rot in self.parts():
+            w = [self.to_world(p, rot) for p in pts]
+            scr = [cam.project(q) for q in w]
+            d = float(np.mean([cam.depth(q) for q in w]))
+            if kind == "face":
+                fo = 0.94
+                if grp == "horn" and cut > 0:
+                    xm = np.mean([p[0] for p in pts])
+                    fo = 0.94 * (1 - cut * np.clip(1.25 - xm / (0.55 * self.L), 0, 1))
+                col = STRUCT_ACTIVE
+                fill = "#262B36" if grp != "cab" else "#2E3440"
+                m = Polygon(*scr, stroke_color=col, stroke_width=1.25, stroke_opacity=opacity,
+                            fill_color=fill, fill_opacity=fo * opacity)
+            elif kind == "rim":
+                col = FG if grp == "aperture" else STRUCT_ACTIVE
+                m = VMobject(stroke_color=col, stroke_width=1.6 if grp == "aperture" else 1.2,
+                             stroke_opacity=opacity).set_points_as_corners(scr)
+                if grp == "aperture":
+                    d -= 0.5
+            else:
+                m = Line(scr[0], scr[1], color=STRUCT_ACTIVE, stroke_width=1.5 if grp == "ring" else 1.2,
+                         stroke_opacity=opacity)
+            items.append((d, m))
+        # aluminium tape over the panel joints (rings round the horn at the segment boundaries)
+        tp = self.tape.get_value()
+        if tp > 0:
+            xs = np.linspace(0, self.L, self.NSEG + 1)[1:]
+            for k, x in enumerate(xs):
+                f = np.clip(tp - k, 0, 1)
+                if f <= 0:
+                    continue
+                hh = self.h(x) + 0.01
+                loop = [(x, -hh, -hh), (x, hh, -hh), (x, hh, hh), (x, -hh, hh), (x, -hh, -hh)]
+                pts = []
+                for i in range(4):
+                    for t in np.linspace(0, 1, 6)[:-1]:
+                        pts.append(np.array(loop[i]) * (1 - t) + np.array(loop[i + 1]) * t)
+                pts.append(np.array(loop[0]))
+                n = max(2, int(round(f * (len(pts) - 1))) + 1)
+                for i in range(n - 1):
+                    wa, wb = self.to_world(pts[i]), self.to_world(pts[i + 1])
+                    d = 0.5 * (cam.depth(wa) + cam.depth(wb)) - 0.05
+                    items.append((d, Line(cam.project(wa), cam.project(wb), color="#E5E9F0", stroke_width=3.2,
+                                          stroke_opacity=opacity)))
+        items.sort(key=lambda t: -t[0])
+        g = VGroup(base, *[m for _, m in items])
+        sg = self.sig.get_value()
+        if sg > 0:
+            L, B = self.L, self.B
+            path = [self.point((L + B, 0, B + 2.2)), self.point((L + B, 0, self.refl_z(L + B))), self.point((0.3, 0, 0))]
+            line = VMobject(stroke_color=EMERALD, stroke_width=2.4, stroke_opacity=opacity).set_points_as_corners(path)
+            line.pointwise_become_partial(line.copy(), 0, sg)
+            g.add(glow(line, EMERALD))
+        return g
+
+    def view(self, opacity=1.0):
+        return always_redraw(lambda: self.render(opacity))
+
+    def still(self):
+        return self.render()
 
 
 def hiss_trace(width=4.0, amp=None, color=STRUCT_ACTIVE, n=90, seed=0, center=ORIGIN):
@@ -232,7 +407,7 @@ def _xy(x, y):
 
 
 def bb_axes(w=7.6, h=4.2):
-    ax = Axes(x_range=[0, X_RANGE[1] - X_RANGE[0], 1], y_range=[0, Y_RANGE[1] - Y_RANGE[0], 3], x_length=w,
+    ax = Axes(x_range=[0, X_RANGE[1] - X_RANGE[0] + 0.45, 1], y_range=[0, Y_RANGE[1] - Y_RANGE[0], 3], x_length=w,
               y_length=h,
               axis_config={"color": STRUCT_DIM, "stroke_width": 1.4, "include_ticks": False, "tip_length": 0.16})
     xl = caps("wavelength, log scale", 11, FAINT).next_to(ax.x_axis, DOWN, buff=0.18)
@@ -302,77 +477,124 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
     # 0 ---------------------------------------------------------------- the puzzle first
     def the_hiss(self):
         self.chapter(0)
-        h = horn(1.15).move_to(P(-2.6, -0.4))
+        hz = Horn3D(scale=0.36, center=(-2.7, -0.2, 0), yaw=-28, pitch=15, el=-30)
+        h = hz.view()
         amp = ValueTracker(0.0)
-        tr = hiss_trace(4.2, amp, center=P(3.4, 0.9))
-        tr_lab = caps("what the receiver hears", 11, FAINT).move_to(P(3.4, 1.85))
+        tr = hiss_trace(4.2, amp, center=P(3.6, 0.9))
+        tr_lab = caps("what the receiver hears", 11, FAINT).move_to(P(3.6, 1.85))
         sky = VGroup(*[Dot(P(x, y), radius=0.02, color=FAINT) for x, y in
                        [(-5.6, 3.2), (-4.1, 2.7), (-2.2, 3.3), (-0.8, 2.5), (0.9, 3.1), (-3.3, 2.1), (-6.2, 2.0)]])
         self.add(tr)
         self.say("Point a very quiet antenna at an empty patch of sky, and it should hear almost nothing. This one "
                  "heard a faint, steady hiss.")
-        self.play(FadeIn(h, shift=UP * 0.1), FadeIn(sky), run_time=1.2)
+        self.play(FadeIn(h), FadeIn(sky), run_time=1.2)
         self.cue("Point a very quiet antenna at an empty patch of sky, and it should hear almost nothing.")
-        self.play(FadeIn(tr_lab), amp.animate.set_value(0.32), run_time=0.8)
+        self.play(FadeIn(tr_lab), amp.animate.set_value(0.32), hz.sig.animate.set_value(1.0), run_time=1.2)
         self.fill(Indicate(tr_lab, color=FG, scale_factor=1.02))
 
         self.say("Turn it to another patch of sky, and the hiss is still there. Day or night, summer or winter, it "
                  "never changes.")
-        self.play(Rotate(h, -0.35, about_point=h[0][3].get_center()), run_time=1.6)
+        self.play(hz.az.animate.set_value(-40), hz.el.animate.set_value(15), run_time=2.0)
         sun = Circle(radius=0.22, stroke_color=FG, stroke_width=1.4).move_to(P(-5.6, 2.8))
         moon = Arc(radius=0.2, start_angle=PI / 2, angle=PI, color=FG, stroke_width=1.4).move_to(P(-5.6, 2.8))
         self.play(FadeIn(sun), run_time=0.5)
         self.play(Transform(sun, moon), run_time=0.8)
-        self.fill(Rotate(h, 0.35, about_point=h[0][3].get_center()))
+        self.fill(hz.az.animate.set_value(0), hz.el.animate.set_value(-30))
 
-        q = MathTex(r"?", font_size=96, color=GOLD).move_to(P(3.4, -1.2))
+        q = MathTex(r"?", font_size=96, color=GOLD).move_to(P(3.6, -1.2))
         self.say("If the sky is empty, and the antenna is quiet, then where is that noise coming from?")
         self.fill(FadeIn(q, scale=1.3))
         self.beat()
 
         self.say("The answer was the oldest light in the universe. But that's not where the story starts. The two "
                  "men who found it spent about a year trying to scrub it out of their antenna.")
-        glowline = glow(Line(P(1.6, -1.2), P(5.2, -1.2), color=EMERALD, stroke_width=2), EMERALD)
+        glowline = glow(Line(P(1.8, -1.2), P(5.4, -1.2), color=EMERALD, stroke_width=2), EMERALD)
         oldest = caps("the oldest light", 16, EMERALD).next_to(glowline, DOWN, buff=0.2)
         self.play(ReplacementTransform(q, glowline), FadeIn(oldest), run_time=1.0)
         self.cue("The answer was the oldest light in the universe.")
-        self.fill(VGroup(glowline, oldest).animate.set_opacity(0.35), Indicate(h[3], color=FG, scale_factor=1.03))
+        self.fill(VGroup(glowline, oldest).animate.set_opacity(0.35), hz.cam.yaw.animate.set_value(-36))
         self.section_pause()
 
-        # the people, the place, the horn
+        # the people, the place
         self.clear(run_time=0.7)
         pen = person("Arno Penzias", "Bell Labs").move_to(P(-4.6, 0.6))
         wil = person("Robert Wilson", "Bell Labs").move_to(P(-1.6, 0.6))
         tg = tag("silhouettes stylised, not likenesses", 11).move_to(P(-3.1, -1.6))
         place = VGroup(caps("Holmdel, New Jersey", 14, FG), MathTex(r"1964", font_size=34, color=FG)) \
             .arrange(DOWN, buff=0.12).move_to(P(-3.1, 2.6))
-        h2 = horn(0.95).move_to(P(3.4, 0.2))
-        ft = MathTex(r"20\ \text{ft}", font_size=30, color=FG).next_to(h2, UP, buff=0.3)
+        hz2 = Horn3D(scale=0.3, center=(3.5, 0.0, 0), yaw=-30, pitch=15, el=-25)
+        h2 = hz2.view()
         self.say("The men were Arno Penzias and Robert Wilson, radio astronomers at Bell Labs in Holmdel, New "
                  "Jersey. Their antenna was a twenty-foot horn.")
         self.play(FadeIn(pen), FadeIn(wil), FadeIn(tg), FadeIn(place, shift=DOWN * 0.1), run_time=1.2)
         self.cue("The men were Arno Penzias and Robert Wilson, radio astronomers at Bell Labs in Holmdel, New Jersey.")
-        self.fill(FadeIn(h2), FadeIn(ft))
+        self.fill(FadeIn(h2), hz2.cam.yaw.animate.set_value(-40))
 
-        echo = Circle(radius=0.28, stroke_color=FG, stroke_width=1.4).move_to(P(5.4, 3.0))
+        echo = Circle(radius=0.28, stroke_color=FG, stroke_width=1.4).move_to(P(5.6, 3.1))
         echo_t = VGroup(caps("Echo", 12, FG), MathTex(r"1960", font_size=26, color=FAINT)).arrange(RIGHT, buff=0.15) \
             .next_to(echo, LEFT, buff=0.2)
-        bounce = VGroup(Line(P(1.0, 2.9), echo.get_left(), color=STRUCT_DIM, stroke_width=1.2),
-                        Line(echo.get_bottom(), h2[4].get_center(), color=STRUCT_ACTIVE, stroke_width=1.4))
+        bounce = VGroup(Line(P(1.0, 3.0), echo.get_left(), color=STRUCT_DIM, stroke_width=1.2),
+                        Line(echo.get_bottom(), hz2.aperture_center(), color=STRUCT_ACTIVE, stroke_width=1.4))
         self.say("It was built in 1960, for signals bounced off a balloon satellite called Echo.")
-        self.play(FadeOut(ft), FadeIn(echo), FadeIn(echo_t), run_time=0.8)
+        self.play(FadeIn(echo), FadeIn(echo_t), run_time=0.8)
         self.fill(Create(bounce[0]), Create(bounce[1]))
+        self.section_pause()
+
+        # anatomy of the horn-reflector, big and in 3D
+        self.clear(run_time=0.7)
+        hz = Horn3D(scale=0.5, center=(0.3, 0.0, 0), yaw=-24, pitch=14, el=-28)
+        big = hz.view()
+        L, B = hz.L, hz.B
+
+        def lab(text, local, rot=True, color=FG, off=(0.0, 0.0, 0.0)):
+            t = caps(text, 11, color)            # built once; an updater only moves it (Text is slow to rebuild)
+            t.add_updater(lambda m: m.move_to(hz.point(local, rot) + np.array(off)))
+            return t.update()
+
+        def lead(local, off, rot=True):
+            return always_redraw(lambda: Line(hz.point(local, rot), hz.point(local, rot) + np.array(off) * 0.8,
+                                              color=FAINT, stroke_width=1))
+        l_ap = VGroup(lead((L + B, 0, B), (0.6, 0.9, 0)), lab("square opening, 20 ft", (L + B, 0, B), off=(1.2, 1.1, 0)))
+        l_rf = VGroup(lead((L + 1.6 * B, 0, hz.refl_z(L + 1.6 * B)), (1.1, -0.5, 0)),
+                      lab("curved reflector", (L + 1.6 * B, 0, hz.refl_z(L + 1.6 * B)), off=(1.9, -0.65, 0)))
+        l_hn = VGroup(lead((L * 0.3, 0, hz.h(L * 0.3)), (0.2, 1.3, 0)),
+                      lab("aluminum horn, 50 ft", (L * 0.3, 0, hz.h(L * 0.3)), off=(0.3, 1.55, 0)))
+        l_cb = VGroup(lead((-1.7, 0, 0.0), (-0.9, 0.0, 0), rot=False),
+                      lab("receiver cab", (-1.7, 0, 0.0), rot=False, off=(-1.75, 0.0, 0)))
+        l_wh = VGroup(lead((hz.XW, 0, -hz.R), (-1.4, -0.4, 0)),
+                      lab("elevation wheel", (hz.XW, 0, -hz.R), off=(-2.3, -0.5, 0)))
+        l_tr = VGroup(lead((hz.XW, -3.0, hz.G), (0.2, -0.9, 0), rot=False),
+                      lab("circular track", (hz.XW, -3.0, hz.G), rot=False, off=(0.3, -1.05, 0)))
+        sch = tag("schematic, after the 1960 horn-reflector; proportions approximate", 11).move_to(P(3.4, -3.3))
+        self.say("Radio waves enter a square opening, bounce off a curved reflector, and travel down the horn. At its "
+                 "narrow end, they reach a receiver in a small cab.")
+        self.play(FadeIn(big), FadeIn(sch), run_time=1.0)
+        self.play(FadeIn(l_ap), hz.sig.animate.set_value(0.35), run_time=1.0)
+        self.play(FadeIn(l_rf), hz.sig.animate.set_value(0.55), run_time=1.0)
+        self.cue("Radio waves enter a square opening, bounce off a curved reflector, and travel down the horn.")
+        self.play(FadeIn(l_hn), hz.sig.animate.set_value(1.0), run_time=1.2)
+        self.fill(FadeIn(l_cb))
+
+        self.say("The whole structure turns on a circular track, and a big wheel tilts the opening up and down the "
+                 "sky.")
+        self.play(FadeIn(l_tr), hz.az.animate.set_value(-35), run_time=2.0)
+        self.play(FadeIn(l_wh), hz.el.animate.set_value(10), run_time=1.6)
+        self.fill(hz.az.animate.set_value(0), hz.el.animate.set_value(-28))
 
         self.say("By 1963, the satellite work was done, and the horn was free. Penzias and Wilson wanted to turn it on "
                  "the sky, to measure faint radio signals from space.")
-        self.play(FadeOut(VGroup(echo, echo_t, bounce)), run_time=0.8)
-        stars = VGroup(*[Dot(P(1.6 + 0.6 * i, 2.6 + 0.3 * np.sin(i * 1.7)), radius=0.025, color=STRUCT_ACTIVE)
+        self.play(FadeOut(VGroup(l_ap, l_rf, l_hn, l_cb, l_wh, l_tr)), run_time=0.8)
+        stars = VGroup(*[Dot(P(-5.6 + 0.7 * i, 2.9 + 0.25 * np.sin(i * 1.7)), radius=0.025, color=STRUCT_ACTIVE)
                          for i in range(8)])
-        self.fill(LaggedStart(*[FadeIn(s_) for s_ in stars], lag_ratio=0.2))
+        self.fill(LaggedStart(*[FadeIn(s_) for s_ in stars], lag_ratio=0.2), hz.cam.yaw.animate.set_value(-34))
 
+        cab_mark = always_redraw(lambda: Circle(radius=0.55, stroke_color=CORAL, stroke_width=2)
+                                 .move_to(hz.point((-0.9, 0, 0), rot=False)))
+        cab_t = caps("their own noise?", 11, CORAL).next_to(hz.point((-0.9, 0, 0), rot=False), LEFT, buff=0.75)
         self.say("To do that, they had to know exactly how much noise their own equipment made. And that's where the "
                  "trouble started.")
-        self.fill(stars.animate.set_color(CORAL).set_opacity(0.6), Indicate(h2[5], color=CORAL, scale_factor=1.1))
+        self.play(Create(cab_mark), FadeIn(cab_t), run_time=0.9)
+        self.fill(stars.animate.set_color(CORAL).set_opacity(0.6))
         self.section_pause()
 
     # 1 ---------------------------------------------------------------- noise measured in degrees
@@ -393,21 +615,48 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
                 d.move_to(b + P(rng.normal(0, a), rng.normal(0, a)))
         dots.add_updater(jiggle)
         amp = ValueTracker(0.0)
-        tr = hiss_trace(4.0, amp, seed=2, center=P(3.2, 0.4))
+        trng = np.random.default_rng(2)
+        txs = np.linspace(-2.0, 2.0, 110)
+        tc = P(3.2, 0.4)
+
+        def hot_trace():
+            # noise amplitude follows the temperature: coral when hot, cyan when cold, with its envelope dashed
+            a = amp.get_value()
+            col = interpolate_color(ManimColor(STRUCT_ACTIVE), ManimColor(CORAL), np.clip((temp.get_value() - 1) / 2, 0, 1))
+            ys = np.clip(trng.normal(0, 1, len(txs)) * a * 0.42, -a, a)
+            w = VMobject(stroke_color=col, stroke_width=1.8).set_points_as_corners([tc + P(x, y) for x, y in zip(txs, ys)])
+            env = VGroup(*[DashedLine(tc + P(-2.0, sg * a), tc + P(2.0, sg * a), dash_length=0.08, color=FAINT,
+                                      stroke_width=1) for sg in (-1, 1)]) if a > 0.05 else VGroup()
+            return VGroup(env, w)
+        tr = always_redraw(hot_trace)
+        words = {k: caps(k, 13, CORAL if k == "hot" else STRUCT_ACTIVE).move_to(P(-3.4, -1.0))
+                 for k in ("hot", "warm", "cold")}
+        t_read = words["warm"].copy()
+
+        def read_state(m):
+            v = temp.get_value()
+            k = "hot" if v > 1.6 else ("cold" if v < 0.6 else "warm")
+            if getattr(m, "_k", "warm") != k:
+                m.become(words[k])
+                m._k = k
+        t_read.add_updater(read_state)
         self.add(tr)
         self.say("Here's the idea we need. Anything warm is full of jiggling electrons, and jiggling charges send "
                  "out a little radio noise.")
         self.play(Create(block), FadeIn(blab), run_time=0.8)
         self.play(FadeIn(dots), run_time=0.6)
-        self.fill(amp.animate.set_value(0.35))
+        self.fill(amp.animate.set_value(0.45), FadeIn(t_read))
 
         self.say("Heat it up, and the jiggling gets stronger, so the noise gets louder. Cool it down, and the noise "
                  "fades.")
-        self.play(temp.animate.set_value(3.0), amp.animate.set_value(0.75), block.animate.set_stroke(CORAL),
-                  run_time=2.2)
-        self.fill(temp.animate.set_value(0.25), amp.animate.set_value(0.15), block.animate.set_stroke(STRUCT_ACTIVE))
+        self.play(temp.animate.set_value(3.0), amp.animate.set_value(1.3), block.animate.set_stroke(CORAL),
+                  run_time=1.6)
+        self.cue("Heat it up, and the jiggling gets stronger, so the noise gets louder.")
+        self.play(temp.animate.set_value(0.2), amp.animate.set_value(0.12), block.animate.set_stroke(STRUCT_ACTIVE),
+                  run_time=1.6)
+        self.vo_wait()
 
-        law = MathTex(r"P", r"=", r"k", r"\,T", r"\,B", font_size=52, color=FG).move_to(P(3.2, -1.6))
+        law = MathTex(r"P", r"=", r"k", r"\,T", r"\,B", font_size=52, color=FG).move_to(P(3.2, -2.3))
         law[3].set_color(GOLD)
         law_t = VGroup(caps("noise power", 10, FAINT).next_to(law[0], DOWN, buff=0.2),
                        caps("temperature", 10, GOLD).next_to(law[3], UP, buff=0.2))
@@ -415,7 +664,7 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
                  "double the noise.")
         self.play(Write(law), FadeIn(law_t), run_time=1.2)
         self.cue("In fact, the noise power rises in step with the temperature.")
-        self.play(temp.animate.set_value(2.0), amp.animate.set_value(0.6), run_time=1.0)
+        self.play(temp.animate.set_value(2.0), amp.animate.set_value(0.9), run_time=1.0)
         self.fill(Indicate(law[3], color=GOLD))
 
         self.say("So radio engineers do something clever. They measure noise in degrees.")
@@ -426,7 +675,7 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
 
         # the kelvin scale
         dots.clear_updaters()
-        self.play(FadeOut(VGroup(block, blab, dots, law, law_t, deg)), amp.animate.set_value(0.0), run_time=0.8)
+        self.play(FadeOut(VGroup(block, blab, dots, law, law_t, deg, t_read)), amp.animate.set_value(0.0), run_time=0.8)
         self.remove(tr)
         scale = NumberLine(x_range=[0, 300, 50], length=10.5, color=STRUCT_DIM, include_numbers=False,
                            stroke_width=1.6).move_to(P(0, -0.4))
@@ -458,14 +707,15 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
 
         # the switch: sky vs cold load
         self.clear(run_time=0.6)
-        h = horn(0.75).move_to(P(-4.2, 0.9))
+        hz = Horn3D(scale=0.2, center=(-4.0, 1.1, 0), yaw=-30, pitch=15, el=-30)
+        h = hz.still()
         ld = load.copy().move_to(P(-4.2, -1.7))
         rx = VGroup(Rectangle(width=1.6, height=0.9, stroke_color=STRUCT_ACTIVE, stroke_width=1.5,
                               fill_color=STRUCT_DIM, fill_opacity=0.5), caps("receiver", 11, FG))
         rx[1].move_to(rx[0])
         rx.move_to(P(1.4, -0.4))
         piv = P(-0.6, -0.4)
-        to_sky = Line(piv, h[5].get_right() + RIGHT * 0.05, color=FAINT, stroke_width=1.2)
+        to_sky = Line(piv, hz.point((-0.9, 0, -0.75), rot=False), color=FAINT, stroke_width=1.2)
         to_load = Line(piv, ld.get_right(), color=FAINT, stroke_width=1.2)
         arm = Line(piv, piv + P(-0.7, 0.55), color=GOLD, stroke_width=3)
         wire = Line(piv, rx.get_left(), color=STRUCT_ACTIVE, stroke_width=1.4)
@@ -495,13 +745,14 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
             .arrange(DOWN, buff=0.08).next_to(atm, LEFT, buff=0.3)
         wal_t = VGroup(caps("walls and ground", 10, FG), MathTex(r"\approx 1\,\text{K}", font_size=24, color=FG)) \
             .arrange(DOWN, buff=0.08).next_to(wal, LEFT, buff=0.3)
-        h_up = horn(0.55).rotate(-PI / 2).move_to(P(-4.8, 0.2))
-        h_up[0].set_stroke(opacity=0)
+        hu = Horn3D(scale=0.2, center=(-4.8, 0.4, 0), yaw=-30, pitch=15, el=0)
+        hu.sig.set_value(1.0)
+        h_up = hu.still()
         up_t = caps("pointing straight up", 10, FAINT).next_to(h_up, DOWN, buff=0.2)
-        self.say("Now let's add up what the antenna should hear, pointing straight up. Start with the atmosphere. "
-                 "It glows faintly, and that's worth a little over two kelvin.")
+        self.say("So let's build the antenna's noise budget, with the opening facing straight up. The first item is "
+                 "the atmosphere. It glows faintly, and that's worth a little over two kelvin.")
         self.play(FadeIn(h_up), FadeIn(up_t), Create(ax_line), run_time=0.9)
-        self.cue("Now let's add up what the antenna should hear, pointing straight up.")
+        self.cue("So let's build the antenna's noise budget, with the opening facing straight up.")
         self.fill(GrowFromEdge(atm, DOWN), FadeIn(atm_t))
 
         exp_line = DashedLine(P(-0.6, base_y + EXPECTED_K * unit), P(4.8, base_y + EXPECTED_K * unit),
@@ -520,8 +771,8 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
                       MathTex(r"3.5 \pm 1\,\text{K}", font_size=30, color=CORAL)).arrange(DOWN, buff=0.08) \
             .next_to(m_ex, RIGHT, buff=0.25)
         meas_t = caps("measured", 10, FG).next_to(VGroup(m_atm), DOWN, buff=0.15)
-        self.say("What they measured was more than that, by about three and a half kelvin. Give or take one degree, "
-                 "it was always there.")
+        self.say("What they measured was more than that, by about three and a half kelvin. The figure was uncertain "
+                 "by about a degree either way, but the extra noise never went away.")
         self.play(FadeIn(m_atm), FadeIn(m_wal), FadeIn(meas_t), exp_t.animate.shift(RIGHT * 0.0), run_time=0.8)
         self.play(GrowFromEdge(m_ex, DOWN), run_time=1.2)
         self.fill(FadeIn(ex_glow), FadeIn(ex_t))
@@ -545,7 +796,8 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         cards = VGroup(*[caps(n, 15, FG) for n in names]).arrange(DOWN, buff=0.42, aligned_edge=LEFT) \
             .move_to(P(-3.6, 0.3))
         head = caps("suspects", 13, FAINT).next_to(cards, UP, buff=0.4, aligned_edge=LEFT)
-        h = horn(0.85).move_to(P(3.0, -0.6))
+        hz = Horn3D(scale=0.27, center=(2.6, -0.3, 0), yaw=-30, pitch=15, el=-30)
+        h = hz.view()
         self.add(h)
         city = VGroup(*[Rectangle(width=0.22, height=hh, stroke_color=CORAL, stroke_width=1.2, fill_color=DARK_BG,
                                   fill_opacity=1).move_to(P(5.0 + 0.26 * i, -1.9 + hh / 2))
@@ -556,8 +808,9 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         self.fill(FadeIn(city))
 
         self.say("They pointed the horn toward the city and around the horizon. The hiss didn't follow the city.")
-        self.play(Rotate(h, -0.5, about_point=h[0][3].get_center()), run_time=1.4)
-        self.play(Rotate(h, 0.5, about_point=h[0][3].get_center()), run_time=1.2)
+        self.play(hz.az.animate.set_value(-150), hz.el.animate.set_value(-75), run_time=1.6)
+        self.play(hz.az.animate.set_value(60), run_time=1.6)
+        self.play(hz.az.animate.set_value(0), hz.el.animate.set_value(-30), run_time=1.0)
         self.fill(Create(strike(cards[0])), city.animate.set_opacity(0.25))
 
         band = VGroup(*[Dot(P(1.0 + 0.32 * i + 0.1 * np.sin(i), 2.5 + 0.35 * np.sin(i * 0.8)), radius=0.03 + 0.01 * (i % 3),
@@ -595,16 +848,20 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
 
         # the antenna itself: the pigeons
         self.play(FadeOut(VGroup(globe, belt, yr, sun, orbit, earth, band, city)), run_time=0.6)
-        h = horn(1.25).move_to(P(2.8, -0.3))
-        throat = h[1][1].get_vertices()[0] * 0 + h.get_right() + P(-1.05, 0.05)
-        birds = VGroup(pigeon(0.8), pigeon(0.72).flip()).arrange(RIGHT, buff=0.05).move_to(throat + P(-1.0, 0.08))
+        hz = Horn3D(scale=0.44, center=(2.3, -0.3, 0), yaw=-20, pitch=22, el=0)
+        h = hz.view()
+        nest = hz.point((1.9, 0, -hz.h(1.9) + 0.32))
+        birds = VGroup(pigeon(0.5), pigeon(0.46).flip()).arrange(RIGHT, buff=0.03).move_to(nest)
+        throat_t = caps("the narrow end", 10, FAINT).next_to(hz.point((1.2, 0, hz.h(1.2))), UP, buff=0.5)
         self.say("That left the antenna itself. And inside the horn, they found a pair of pigeons.")
         self.play(FadeIn(cards[4], shift=RIGHT * 0.1), FadeIn(h), run_time=0.9)
         self.cue("That left the antenna itself.")
+        self.play(hz.cut.animate.set_value(0.85), FadeIn(throat_t), run_time=1.0)
         self.fill(FadeIn(birds, scale=0.8))
 
-        coat = VGroup(*[Dot(throat + P(-1.6 + 0.11 * i, -0.2 + 0.05 * np.sin(i * 2.3)),
-                            radius=0.03, color=FG, fill_opacity=0.8) for i in range(14)])
+        crng = np.random.default_rng(3)
+        coat = VGroup(*[Dot(hz.point((x, crng.uniform(-0.6, 0.6) * hz.h(x), -hz.h(x) + 0.02)), radius=0.022,
+                            color=FG, fill_opacity=0.85) for x in np.linspace(1.0, 3.2, 22)])
         q = quote("a white material familiar to all city dwellers", 20, FG).move_to(P(1.6, 2.6))
         who = caps("Robert Wilson, Nobel lecture, 1978", 10, FAINT).next_to(q, DOWN, buff=0.15)
         self.say("The birds had been roosting in the narrow end of the horn. Wilson later described what they'd left "
@@ -618,17 +875,16 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         self.add(tr)
         self.say("The pigeons were trapped and removed, though they kept flying back. The droppings were cleaned "
                  "out, and the hiss dropped only a little.")
-        self.play(FadeOut(VGroup(q, who)), birds.animate.shift(P(-4.0, 3.0)).set_opacity(0), run_time=1.4)
+        self.play(FadeOut(VGroup(q, who, throat_t)), birds.animate.shift(P(-1.5, 3.0)).set_opacity(0), run_time=1.4)
         self.play(FadeOut(coat, lag_ratio=0.1), run_time=1.0)
         self.fill(amp.animate.set_value(0.4))
 
-        tape = VGroup(*[Line(P(x, -0.9 + 0.23 * (x - 1.5)), P(x, 0.9 - 0.23 * (x - 1.5)), color=FG, stroke_width=1.2,
-                             stroke_opacity=0.6) for x in np.linspace(1.6, 3.8, 6)])
-        tape.move_to(h[1]).shift(RIGHT * 0.2)
-        yr = MathTex(r"\text{spring } 1965", font_size=28, color=FG).move_to(P(2.8, 2.4))
+        yr = MathTex(r"\text{spring } 1965", font_size=28, color=FG).move_to(P(2.3, 2.9))
+        tape_t = caps("aluminum tape over the riveted joints", 10, FG).move_to(P(2.3, 2.45))
         self.say("In the spring of 1965, they cleaned the whole horn and taped over its riveted joints with "
                  "aluminum. Again, it made only a small difference.")
-        self.play(FadeIn(yr), Create(tape, lag_ratio=0.2), run_time=1.6)
+        self.play(FadeIn(yr), hz.cut.animate.set_value(0.0), run_time=1.0)
+        self.play(FadeIn(tape_t), hz.tape.animate.set_value(hz.NSEG), run_time=3.0, rate_func=linear)
         self.fill(amp.animate.set_value(0.37), Create(strike(cards[4])))
 
         self.say("So the hiss wasn't coming from the antenna, or the city, or the galaxy. Where else is there?")
@@ -645,10 +901,10 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         tg = tag("silhouettes stylised, not likenesses", 11).move_to(P(0, -3.2))
         talk = DashedLine(pen[0].get_right(), bur[0].get_left(), dash_length=0.08, color=STRUCT_ACTIVE,
                           stroke_width=1.5)
-        self.say("The answer came by way of a conversation. Penzias mentioned the problem to a fellow radio "
-                 "astronomer, Bernard Burke, of M.I.T.")
+        self.say("Help came from an ordinary chat between colleagues. Penzias told a fellow radio astronomer, "
+                 "Bernard Burke of M.I.T., about the noise he couldn't explain.")
         self.play(FadeIn(pen), FadeIn(tg), run_time=0.8)
-        self.cue("The answer came by way of a conversation.")
+        self.cue("Help came from an ordinary chat between colleagues.")
         self.fill(FadeIn(bur), Create(talk))
 
         pee = person("Jim Peebles", "Princeton", 0.42).move_to(P(1.6, 0.9))
@@ -669,7 +925,7 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         self.play(FadeIn(dic), run_time=0.8)
         self.fill(Create(call_g))
 
-        sc = serif("they\u2019d been scooped", 24, CORAL, italic=True).move_to(P(3.2, 2.9))
+        sc = serif("they\u2019d been scooped", 24, CORAL, italic=True).move_to(P(3.4, -2.35))
         told = tag("as the story is usually told", 11).next_to(sc, DOWN, buff=0.1)
         self.say("As the story is usually told, Dicke hung up the phone and told his colleagues they'd been scooped.")
         self.play(FadeIn(told), run_time=0.6)
@@ -692,10 +948,11 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         l2 = letter("Princeton", "what it might mean", EMERALD).move_to(P(1.8, 0.0))
         jr = VGroup(caps("Astrophysical Journal", 13, FG), MathTex(r"\text{July } 1965", font_size=30, color=FG)) \
             .arrange(DOWN, buff=0.1).move_to(P(0, 2.7))
-        self.say("In July 1965, the two groups published side by side in the Astrophysical Journal. One letter gave "
-                 "the measurement, and the other explained what it might mean.")
+        self.say("In July 1965, the two groups published their papers together, in the same issue of the "
+                 "Astrophysical Journal. One letter gave the measurement, and the other explained what it might mean.")
         self.play(FadeIn(jr, shift=DOWN * 0.1), run_time=0.8)
-        self.cue("In July 1965, the two groups published side by side in the Astrophysical Journal.")
+        self.cue("In July 1965, the two groups published their papers together, in the same issue of the "
+                 "Astrophysical Journal.")
         self.play(FadeIn(l1, shift=UP * 0.15), run_time=0.8)
         self.fill(FadeIn(l2, shift=UP * 0.15))
         self.section_pause()
@@ -990,16 +1247,17 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         tr_t = caps("the hiss between stations", 10, FAINT).next_to(tr, UP, buff=0.6)
         self.add(tr)
         head = caps("try it yourself", 14, EMERALD).move_to(P(0, 3.1))
-        self.say("You can run Penzias and Wilson's hunt yourself, with a cheap radio. Tune it between stations, turn "
-                 "the volume up, and capture the hiss with your phone.")
+        self.say("Here's a way to repeat their search at home, with nothing more than a cheap radio. Tune it between "
+                 "stations, turn the volume up, and capture the hiss with your phone.")
         self.play(FadeIn(head), FadeIn(rd), run_time=0.9)
-        self.cue("You can run Penzias and Wilson's hunt yourself, with a cheap radio.")
+        self.cue("Here's a way to repeat their search at home, with nothing more than a cheap radio.")
         self.play(rd[2][1].animate.shift(RIGHT * 0.25), run_time=0.8)
         self.fill(amp.animate.set_value(0.4), FadeIn(tr_t))
 
-        charger = VGroup(Rectangle(width=0.8, height=0.5, stroke_color=CORAL, stroke_width=1.4),
-                         caps("charger", 9, CORAL)).move_to(P(-0.8, -1.9))
-        charger[1].move_to(charger[0])
+        ch_t = caps("charger", 10, CORAL)
+        charger = VGroup(Rectangle(width=ch_t.width + 0.4, height=ch_t.height + 0.3, stroke_color=CORAL,
+                                   stroke_width=1.4), ch_t).move_to(P(-0.6, -1.9))
+        ch_t.move_to(charger[0])
         a0 = rd[3].copy()
         self.say("Then change one thing at a time. Pull in the antenna, then stretch it out. Move the radio next to a "
                  "laptop charger, then far away from everything.")
@@ -1021,8 +1279,8 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
         self.play(FadeIn(sheet, lag_ratio=0.2), run_time=1.2)
         self.fill(LaggedStart(*[Create(t) for t in ticks], lag_ratio=0.3))
 
-        self.say("Be honest about what's left. Most of it is your radio's own warm electronics. Hearing the Big Bang "
-                 "took a horn, a maser and a bath of liquid helium.")
+        self.say("Some hiss will remain whatever you do. Most of it comes from your radio's own warm electronics. "
+                 "Hearing the Big Bang took a horn, a maser and a bath of liquid helium.")
         self.play(Indicate(rd[0], color=CORAL, scale_factor=1.03), run_time=1.0)
         self.fill(amp.animate.set_value(0.3))
         self.section_pause()
@@ -1032,26 +1290,31 @@ class BigBangHiss(DarkScene, NarratedScene, MovingCameraScene):
     def the_horn(self):
         self.chapter(7)
         self.clear(run_time=0.8)
-        h = horn(1.1).move_to(P(-1.2, -0.5))
+        hz = Horn3D(scale=0.36, center=(-1.4, -1.0, 0), yaw=-30, pitch=15, el=-30)
+        h = hz.view()
         amp = ValueTracker(0.0)
         tr = hiss_trace(3.4, amp, seed=13, center=P(3.6, 1.8))
         self.add(tr)
         self.say("So the next time a radio hisses between stations, think of that horn in New Jersey. Two men "
                  "scrubbed it clean and chased off the pigeons, and the hiss stayed.")
         self.play(FadeIn(h), amp.animate.set_value(0.3), run_time=1.2)
-        self.fill(Indicate(h[3], color=FG, scale_factor=1.02))
+        self.fill(hz.el.animate.set_value(0), hz.cam.yaw.animate.set_value(-38))
 
-        rays = VGroup(*[Line(h[4].get_center() + P(2.6 * np.cos(a), 2.6 * np.sin(a)),
-                             h[4].get_center() + P(0.5 * np.cos(a), 0.5 * np.sin(a)), color=EMERALD,
-                             stroke_width=1.6) for a in np.linspace(0.15 * PI, 0.85 * PI, 9)])
+        frozen = hz.still()                    # a plain picture from here on, so the end-screen hold can move it
+        self.remove(h)
+        self.add(frozen)
+        ap = hz.aperture_center()
+        rays = VGroup(*[Line(ap + P(2.4 * np.cos(a), 2.4 * np.sin(a)), ap + P(0.45 * np.cos(a), 0.45 * np.sin(a)),
+                             color=EMERALD, stroke_width=1.6) for a in np.linspace(0.12 * PI, 0.88 * PI, 9)])
         self.say("It stayed because it wasn't in the horn at all. It was the light of the early universe, arriving "
                  "from every direction at once.")
         self.play(amp.animate.set_value(0.0), run_time=1.0)
         self.remove(tr)
-        self.fill(LaggedStart(*[Create(glow(r, EMERALD)) for r in rays], lag_ratio=0.12))
+        rays = VGroup(*[glow(r, EMERALD) for r in rays])
+        self.fill(LaggedStart(*[Create(r) for r in rays], lag_ratio=0.12))
         self.section_pause()
 
-        final = VGroup(h, rays)
+        final = VGroup(frozen, rays)
         self.say("If this breakdown earned a like, subscribe for more engineering stories from first principles.")
         self.fill(rays.animate.set_opacity(0.7))
         self.end_screen_hold(keep=final)
@@ -1080,8 +1343,8 @@ class BigBangHissShort(DarkScene, ShortScene):
         if hook.width > SAFE_W - 0.3:
             hook.scale_to_fit_width(SAFE_W - 0.3)
         hook.move_to([SAFE_CENTER_X, HOOK_Y, 0])
-        h = horn(1.0)
-        h.scale_to_fit_width(SAFE_W - 0.3).move_to([SAFE_CENTER_X, HERO_Y, 0])
+        hz = Horn3D(scale=0.29, center=(SAFE_CENTER_X + 0.05, HERO_Y - 0.25, 0), yaw=-28, pitch=15, el=-30)
+        h = hz.view()
         amp = ValueTracker(0.0)
         tr = hiss_trace(2.8, amp, seed=3, center=np.array([SAFE_CENTER_X, HERO_Y + 1.25, 0]))
         self.add(hook, h, tr)
@@ -1089,14 +1352,14 @@ class BigBangHissShort(DarkScene, ShortScene):
         cap.say("In 1964, two astronomers at Bell Labs couldn't get rid of a hiss in their antenna. It came from every "
                 "direction, day and night.")
         self.play(amp.animate.set_value(0.25), run_time=1.0)
-        self.fill(Rotate(h, -0.3, about_point=h.get_center()))
+        self.fill(hz.az.animate.set_value(-35), hz.el.animate.set_value(10))
         self.vo_wait()
         self.wait(2.3)
 
         birds = VGroup(pigeon(0.4), pigeon(0.36).flip()).arrange(RIGHT, buff=0.04) \
-            .move_to(h.get_center() + RIGHT * 0.35)
+            .move_to(hz.point((2.2, 0, 0)))
         cap.say("They ruled out the city, the galaxy and the Sun. They even evicted a pair of pigeons from the horn.")
-        self.play(Rotate(h, 0.3, about_point=h.get_center()), run_time=0.8)
+        self.play(hz.az.animate.set_value(0), hz.el.animate.set_value(-30), run_time=0.8)
         self.play(FadeIn(birds, scale=0.8), run_time=0.6)
         self.fill(birds.animate.shift(P(-2.5, 2.5)).set_opacity(0))
         self.vo_wait()
@@ -1134,8 +1397,9 @@ class BigBangHissReelCover(ShortScene):
             words.scale_to_fit_width(SAFE_W - 0.2)
         ul = Line(l2.get_corner(DL), l2.get_corner(DR), color=GOLD, stroke_width=5).shift(DOWN * 0.12)
         head = VGroup(words, ul).move_to([SAFE_CENTER_X, 2.3, 0])
-        h = horn(1.0)
-        h.scale_to_fit_width(SAFE_W - 0.2).move_to([SAFE_CENTER_X, -0.35, 0])
+        hz = Horn3D(scale=0.27, center=(SAFE_CENTER_X, -0.45, 0), yaw=-28, pitch=15, el=-30)
+        hz.sig.set_value(1.0)
+        h = hz.still()
         rng = np.random.default_rng(1)
         xs = np.linspace(-1.3, 1.3, 60)
         tr = VMobject(stroke_color=EMERALD, stroke_width=2.2).set_points_as_corners(
@@ -1149,7 +1413,9 @@ def _thumb(hook_lines):
     only on the active part, the hiss trace (emerald) coming out of the receiver. One accent: the cyan underline is
     not gold, the single gold element is the key number/word underline. Material from the first minute."""
     g = VGroup()
-    h = horn(1.6).move_to(P(3.2, -0.7))
+    hz = Horn3D(scale=0.5, center=(3.0, -0.9, 0), yaw=-28, pitch=15, el=-30)
+    hz.sig.set_value(1.0)
+    h = hz.still()
     rng = np.random.default_rng(1)
     xs = np.linspace(1.2, 6.0, 70)
     tr = VMobject(stroke_color=EMERALD, stroke_width=4).set_points_as_corners(
@@ -1190,3 +1456,4 @@ class BigBangHissThumbB(Scene):
     def construct(self):
         self.camera.background_color = DARK_BG
         self.add(dot_grid(), _thumb(["Not the", "Pigeons"]))
+
