@@ -1,0 +1,32 @@
+1
+00:00:00,021 --> 00:00:05,757
+In 1964, two astronomers at Bell Labs
+couldn’t get rid of a hiss in their antenna.
+
+2
+00:00:05,777 --> 00:00:08,865
+It came from every
+direction, day and night.
+
+3
+00:00:11,587 --> 00:00:14,347
+They ruled out the city,
+the galaxy and the Sun.
+
+4
+00:00:14,367 --> 00:00:17,544
+They even evicted a pair
+of pigeons from the horn.
+
+5
+00:00:20,254 --> 00:00:21,165
+The hiss stayed.
+
+6
+00:00:21,185 --> 00:00:22,079
+So what was it?
+
+7
+00:00:22,099 --> 00:00:24,012
+The full story is on the channel.
+

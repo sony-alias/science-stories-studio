@@ -1,0 +1,713 @@
+1
+00:00:00,054 --> 00:00:03,048
+Point a very quiet antenna
+at an empty patch of sky,
+
+2
+00:00:03,068 --> 00:00:05,018
+and it should hear almost nothing.
+
+3
+00:00:05,038 --> 00:00:07,732
+This one heard a faint, steady hiss.
+
+4
+00:00:09,554 --> 00:00:12,708
+Turn it to another patch of sky,
+and the hiss is still there.
+
+5
+00:00:12,728 --> 00:00:16,395
+Day or night, summer or
+winter, it never changes.
+
+6
+00:00:18,221 --> 00:00:23,255
+If the sky is empty, and the antenna is
+quiet, then where is that noise coming from?
+
+7
+00:00:25,054 --> 00:00:27,639
+The answer was the oldest
+light in the universe.
+
+8
+00:00:27,659 --> 00:00:29,785
+But that’s not where the story starts.
+
+9
+00:00:29,805 --> 00:00:34,834
+The two men who found it spent about a year
+trying to scrub it out of their antenna.
+
+10
+00:00:36,854 --> 00:00:39,880
+The men were Arno Penzias
+and Robert Wilson,
+
+11
+00:00:39,900 --> 00:00:43,619
+radio astronomers at Bell
+Labs in Holmdel, New Jersey.
+
+12
+00:00:43,639 --> 00:00:46,192
+Their antenna was a twenty-foot horn.
+
+13
+00:00:48,020 --> 00:00:53,272
+It was built in 1960, for signals bounced
+off a balloon satellite called Echo.
+
+14
+00:00:55,354 --> 00:00:57,520
+Radio waves enter a square opening,
+
+15
+00:00:57,540 --> 00:01:01,018
+bounce off a curved reflector,
+and travel down the horn.
+
+16
+00:01:01,038 --> 00:01:05,006
+At its narrow end, they reach
+a receiver in a small cab.
+
+17
+00:01:06,820 --> 00:01:09,448
+The whole structure turns
+on a circular track,
+
+18
+00:01:09,468 --> 00:01:12,575
+and a big wheel tilts the
+opening up and down the sky.
+
+19
+00:01:14,387 --> 00:01:18,828
+By 1963, the satellite work was
+done, and the horn was free.
+
+20
+00:01:18,848 --> 00:01:22,382
+Penzias and Wilson wanted
+to turn it on the sky,
+
+21
+00:01:22,402 --> 00:01:25,512
+to measure faint radio signals from space.
+
+22
+00:01:27,587 --> 00:01:31,777
+To do that, they had to know exactly
+how much noise their own equipment made.
+
+23
+00:01:31,797 --> 00:01:33,879
+And that’s where the trouble started.
+
+24
+00:01:35,920 --> 00:01:37,315
+Here’s the idea we need.
+
+25
+00:01:37,335 --> 00:01:40,340
+Anything warm is full
+of jiggling electrons,
+
+26
+00:01:40,360 --> 00:01:43,867
+and jiggling charges send
+out a little radio noise.
+
+27
+00:01:45,687 --> 00:01:49,332
+Heat it up, and the jiggling gets
+stronger, so the noise gets louder.
+
+28
+00:01:49,352 --> 00:01:51,530
+Cool it down, and the noise fades.
+
+29
+00:01:53,354 --> 00:01:56,855
+In fact, the noise power rises
+in step with the temperature.
+
+30
+00:01:56,875 --> 00:01:59,863
+Double the temperature,
+and you double the noise.
+
+31
+00:02:01,687 --> 00:02:04,023
+So radio engineers do something clever.
+
+32
+00:02:04,043 --> 00:02:06,005
+They measure noise in degrees.
+
+33
+00:02:07,820 --> 00:02:09,610
+They count from absolute zero,
+
+34
+00:02:09,630 --> 00:02:13,049
+the coldest anything can be,
+in a unit called the kelvin.
+
+35
+00:02:13,069 --> 00:02:16,469
+Room temperature is about
+three hundred kelvin.
+
+36
+00:02:18,287 --> 00:02:20,686
+Penzias built a reference
+to compare against.
+
+37
+00:02:20,706 --> 00:02:23,152
+It sat in a bath of liquid helium,
+
+38
+00:02:23,172 --> 00:02:28,394
+only a few degrees above absolute
+zero, so its noise was tiny and known.
+
+39
+00:02:30,287 --> 00:02:34,638
+A switch flipped the receiver back and
+forth between the sky and the cold load.
+
+40
+00:02:34,658 --> 00:02:38,336
+Any difference between the two
+would show up on the receiver.
+
+41
+00:02:40,154 --> 00:02:44,557
+So let’s build the antenna’s noise budget,
+with the opening facing straight up.
+
+42
+00:02:44,578 --> 00:02:47,014
+The first item is the atmosphere.
+
+43
+00:02:47,034 --> 00:02:50,829
+It glows faintly, and that’s
+worth a little over two kelvin.
+
+44
+00:02:52,687 --> 00:02:56,194
+The antenna’s own walls and the
+ground nearby add about one more.
+
+45
+00:02:56,214 --> 00:02:59,731
+So the budget comes to a
+little over three kelvin.
+
+46
+00:03:01,554 --> 00:03:05,158
+What they measured was more than that,
+by about three and a half kelvin.
+
+47
+00:03:05,178 --> 00:03:08,747
+The figure was uncertain by
+about a degree either way,
+
+48
+00:03:08,767 --> 00:03:11,159
+but the extra noise never went away.
+
+49
+00:03:12,954 --> 00:03:16,054
+Three and a half degrees
+is a tiny amount of energy.
+
+50
+00:03:16,074 --> 00:03:18,149
+So why didn’t they simply ignore it?
+
+51
+00:03:19,954 --> 00:03:24,129
+Because a careful measurement can’t
+have a leftover nobody understands.
+
+52
+00:03:24,149 --> 00:03:28,182
+Either the antenna was faulty,
+or something out there was real.
+
+53
+00:03:30,154 --> 00:03:32,736
+So they went hunting,
+one suspect at a time.
+
+54
+00:03:32,756 --> 00:03:36,096
+First, New York City,
+with all its radio noise,
+
+55
+00:03:36,116 --> 00:03:39,191
+sits not far away, just
+beyond the horizon.
+
+56
+00:03:41,020 --> 00:03:44,338
+They pointed the horn toward
+the city and around the horizon.
+
+57
+00:03:44,358 --> 00:03:46,422
+The hiss didn’t follow the city.
+
+58
+00:03:48,254 --> 00:03:50,528
+Next, our own galaxy, the Milky Way.
+
+59
+00:03:50,548 --> 00:03:54,910
+But the hiss came just as strongly
+from directions far away from it.
+
+60
+00:03:56,754 --> 00:03:58,495
+What about the Sun and the planets?
+
+61
+00:03:58,515 --> 00:04:03,074
+As the Earth swung around the Sun through
+the seasons, the hiss didn’t budge.
+
+62
+00:04:04,887 --> 00:04:06,637
+There was a stranger suspect too.
+
+63
+00:04:06,657 --> 00:04:09,598
+In 1962, a high-altitude nuclear test had
+
+64
+00:04:09,618 --> 00:04:13,282
+filled space near the Earth
+with charged particles,
+
+65
+00:04:13,302 --> 00:04:15,830
+and they were slowly draining away.
+
+66
+00:04:17,887 --> 00:04:21,391
+If those particles were the cause,
+the hiss should gradually fade.
+
+67
+00:04:21,411 --> 00:04:24,168
+But a year later, it
+hadn’t changed at all.
+
+68
+00:04:26,087 --> 00:04:27,669
+That left the antenna itself.
+
+69
+00:04:27,689 --> 00:04:30,878
+And inside the horn, they
+found a pair of pigeons.
+
+70
+00:04:32,687 --> 00:04:35,701
+The birds had been roosting
+in the narrow end of the horn.
+
+71
+00:04:35,721 --> 00:04:39,091
+Wilson later described
+what they’d left behind as
+
+72
+00:04:39,111 --> 00:04:42,363
+a white material familiar
+to all city dwellers.
+
+73
+00:04:44,187 --> 00:04:47,657
+The pigeons were trapped and removed,
+though they kept flying back.
+
+74
+00:04:47,677 --> 00:04:51,564
+The droppings were cleaned out,
+and the hiss dropped only a little.
+
+75
+00:04:53,387 --> 00:04:54,810
+In the spring of 1965,
+
+76
+00:04:54,830 --> 00:04:59,794
+they cleaned the whole horn and taped
+over its riveted joints with aluminum.
+
+77
+00:04:59,814 --> 00:05:02,889
+Again, it made only a small difference.
+
+78
+00:05:04,954 --> 00:05:09,063
+So the hiss wasn’t coming from the
+antenna, or the city, or the galaxy.
+
+79
+00:05:09,083 --> 00:05:10,257
+Where else is there?
+
+80
+00:05:12,087 --> 00:05:14,989
+Help came from an ordinary
+chat between colleagues.
+
+81
+00:05:15,009 --> 00:05:17,822
+Penzias told a fellow radio astronomer,
+
+82
+00:05:17,842 --> 00:05:22,274
+Bernard Burke of M.I.T., about
+the noise he couldn’t explain.
+
+83
+00:05:24,087 --> 00:05:27,388
+Burke had heard about a theorist
+at Princeton, Jim Peebles.
+
+84
+00:05:27,408 --> 00:05:31,633
+Peebles had worked out that the early
+universe should have left a glow,
+
+85
+00:05:31,653 --> 00:05:33,207
+still filling space today.
+
+86
+00:05:35,021 --> 00:05:37,769
+Penzias called Peebles’s
+boss, Robert Dicke.
+
+87
+00:05:37,789 --> 00:05:42,751
+Dicke’s group was preparing an experiment
+to search for exactly that glow.
+
+88
+00:05:44,587 --> 00:05:46,172
+As the story is usually told,
+
+89
+00:05:46,192 --> 00:05:49,956
+Dicke hung up the phone and told
+his colleagues they’d been scooped.
+
+90
+00:05:51,787 --> 00:05:55,982
+In July 1965, the two groups
+published their papers together,
+
+91
+00:05:56,002 --> 00:05:59,229
+in the same issue of the
+Astrophysical Journal.
+
+92
+00:05:59,249 --> 00:06:03,866
+One letter gave the measurement, and
+the other explained what it might mean.
+
+93
+00:06:05,954 --> 00:06:10,341
+Here’s how a glow from the early
+universe ends up as a hiss in New Jersey.
+
+94
+00:06:10,361 --> 00:06:13,378
+To see the connection, we’ll
+run the clock backward.
+
+95
+00:06:15,221 --> 00:06:19,650
+The universe is expanding, so in the past
+everything was packed closer together.
+
+96
+00:06:19,670 --> 00:06:23,693
+And squeezed gas heats up,
+like the air in a bicycle pump.
+
+97
+00:06:25,521 --> 00:06:29,093
+Go back far enough, and the
+universe was a hot, glowing gas.
+
+98
+00:06:29,113 --> 00:06:31,933
+It was so hot that atoms
+couldn’t hold together.
+
+99
+00:06:31,953 --> 00:06:35,295
+Electrons and nuclei
+flew around separately.
+
+100
+00:06:37,121 --> 00:06:39,821
+Free electrons are very
+good at scattering light.
+
+101
+00:06:39,841 --> 00:06:44,898
+Light couldn’t travel far before bouncing
+off one, so the universe was like a fog.
+
+102
+00:06:46,787 --> 00:06:50,273
+Then, about four hundred thousand
+years after the Big Bang,
+
+103
+00:06:50,293 --> 00:06:53,362
+the gas had cooled to nearly
+three thousand degrees.
+
+104
+00:06:53,382 --> 00:06:57,304
+Electrons settled onto
+nuclei, and atoms formed.
+
+105
+00:06:59,121 --> 00:07:00,915
+Atoms barely scatter that light.
+
+106
+00:07:00,935 --> 00:07:04,603
+So the fog cleared, and the light
+flew off in every direction.
+
+107
+00:07:04,623 --> 00:07:06,616
+It’s been flying ever since.
+
+108
+00:07:08,454 --> 00:07:12,692
+That’s why the hiss came from everywhere,
+at every hour and in every season.
+
+109
+00:07:14,521 --> 00:07:17,384
+We’re sitting inside the
+leftover light of that fog,
+
+110
+00:07:17,404 --> 00:07:19,288
+and it reaches us from every side.
+
+111
+00:07:21,321 --> 00:07:22,486
+But here’s the puzzle.
+
+112
+00:07:22,506 --> 00:07:25,868
+That light left a gas at
+nearly three thousand degrees.
+
+113
+00:07:27,687 --> 00:07:32,085
+So why does that same light, arriving
+today, look like just a few degrees?
+
+114
+00:07:33,921 --> 00:07:37,000
+While the light has been traveling,
+space itself has stretched.
+
+115
+00:07:37,020 --> 00:07:41,684
+Since the fog cleared, the universe
+has grown about a thousand times.
+
+116
+00:07:43,487 --> 00:07:47,762
+The light’s waves have stretched with it,
+each one about a thousand times longer.
+
+117
+00:07:47,782 --> 00:07:50,181
+And longer waves mean cooler light.
+
+118
+00:07:51,987 --> 00:07:56,601
+Divide nearly three thousand degrees by
+a thousand, and you land at about three.
+
+119
+00:07:56,621 --> 00:07:58,399
+That’s the hiss in the horn.
+
+120
+00:08:00,387 --> 00:08:02,762
+There’s one more test,
+and it’s the strongest.
+
+121
+00:08:02,782 --> 00:08:08,173
+Light from a hot, glowing body has a very
+particular shape across its wavelengths,
+
+122
+00:08:08,193 --> 00:08:10,041
+called a blackbody spectrum.
+
+123
+00:08:11,887 --> 00:08:16,416
+Heat or cool the body, and the whole
+curve slides, but it keeps the same shape.
+
+124
+00:08:16,436 --> 00:08:19,532
+The cosmic glow should
+have exactly this shape.
+
+125
+00:08:21,354 --> 00:08:24,316
+Penzias and Wilson had
+measured just one point,
+
+126
+00:08:24,336 --> 00:08:28,587
+at waves about seven centimeters
+long, far out on the curve’s tail.
+
+127
+00:08:30,421 --> 00:08:35,573
+In 1989, NASA launched a satellite
+called COBE to measure the whole curve.
+
+128
+00:08:35,593 --> 00:08:40,665
+It found a blackbody, matching the
+prediction to about fifty parts in a million.
+
+129
+00:08:42,754 --> 00:08:47,063
+Today, that glow is measured at just
+under two and three quarter kelvin.
+
+130
+00:08:49,021 --> 00:08:54,007
+Penzias and Wilson shared the
+Nobel Prize in physics for 1978.
+
+131
+00:08:54,027 --> 00:08:58,205
+In 2006, the prize went to
+John Mather and George Smoot,
+
+132
+00:08:58,225 --> 00:09:00,848
+for the curve and its tiny ripples.
+
+133
+00:09:02,921 --> 00:09:06,083
+Those ripples are about a
+hundred-thousandth of a degree.
+
+134
+00:09:06,103 --> 00:09:10,870
+Cosmologists see in them the first hints
+of where galaxies would later form.
+
+135
+00:09:12,854 --> 00:09:17,332
+Here’s a way to repeat their search at
+home, with nothing more than a cheap radio.
+
+136
+00:09:17,352 --> 00:09:22,369
+Tune it between stations, turn the volume
+up, and capture the hiss with your phone.
+
+137
+00:09:24,187 --> 00:09:25,979
+Then change one thing at a time.
+
+138
+00:09:25,999 --> 00:09:28,373
+Pull in the antenna, then stretch it out.
+
+139
+00:09:28,393 --> 00:09:33,525
+Move the radio next to a laptop
+charger, then far away from everything.
+
+140
+00:09:35,354 --> 00:09:39,730
+Write down every suspect, and cross off
+each one that doesn’t change the hiss.
+
+141
+00:09:39,750 --> 00:09:42,199
+That’s a noise budget, done by ear.
+
+142
+00:09:44,021 --> 00:09:46,128
+Some hiss will remain whatever you do.
+
+143
+00:09:46,148 --> 00:09:49,836
+Most of it comes from your
+radio’s own warm electronics.
+
+144
+00:09:49,856 --> 00:09:54,673
+Hearing the Big Bang took a horn, a
+maser and a bath of liquid helium.
+
+145
+00:09:56,754 --> 00:10:01,797
+So the next time a radio hisses between
+stations, think of that horn in New Jersey.
+
+146
+00:10:01,817 --> 00:10:06,552
+Two men scrubbed it clean and chased
+off the pigeons, and the hiss stayed.
+
+147
+00:10:08,387 --> 00:10:10,741
+It stayed because it
+wasn’t in the horn at all.
+
+148
+00:10:10,761 --> 00:10:15,728
+It was the light of the early universe,
+arriving from every direction at once.
+
+149
+00:10:17,554 --> 00:10:20,625
+If you enjoyed this story,
+please like the video,
+
+150
+00:10:20,645 --> 00:10:25,166
+and subscribe for more of the
+lesser-known human stories behind science,
+
+151
+00:10:25,186 --> 00:10:26,510
+engineering and math.
+
