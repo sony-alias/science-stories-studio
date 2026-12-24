@@ -1,0 +1,631 @@
+1
+00:00:00,054 --> 00:00:05,047
+Here’s a glider, twenty-two feet from tip
+to tip, flying as a kite on a sand dune.
+
+2
+00:00:05,067 --> 00:00:10,006
+It was designed with the best published
+numbers to lift itself and a pilot.
+
+3
+00:00:11,854 --> 00:00:12,836
+By those numbers,
+
+4
+00:00:12,856 --> 00:00:17,080
+a fifteen mile an hour wind should
+hold up two hundred and fifty pounds.
+
+5
+00:00:17,100 --> 00:00:20,663
+In that wind, it could
+barely lift its own hundred.
+
+6
+00:00:22,487 --> 00:00:25,347
+Two careful builders, the
+best numbers available.
+
+7
+00:00:25,367 --> 00:00:26,886
+So where did the lift go?
+
+8
+00:00:28,721 --> 00:00:32,782
+The glider belonged to two
+bicycle makers from Dayton, Ohio.
+
+9
+00:00:32,802 --> 00:00:35,627
+Wilbur and Orville
+Wright had built it from
+
+10
+00:00:35,647 --> 00:00:39,287
+the same tables every designer
+of flying machines used.
+
+11
+00:00:41,121 --> 00:00:46,102
+Finding the mistake took them a single
+autumn, and a wooden box about six feet long.
+
+12
+00:00:48,187 --> 00:00:53,558
+This was the summer of 1901, at Kill
+Devil Hills, on the North Carolina coast.
+
+13
+00:00:53,578 --> 00:00:57,352
+The brothers came for the
+steady wind and the soft sand.
+
+14
+00:00:59,420 --> 00:01:01,142
+It wasn’t the first disappointment.
+
+15
+00:01:01,162 --> 00:01:05,684
+Their 1900 glider had also lifted
+less than their sums promised,
+
+16
+00:01:05,704 --> 00:01:08,330
+and they’d flown it mostly as a kite.
+
+17
+00:01:10,420 --> 00:01:14,496
+In 1901 they made the wing bigger
+and gave it a deeper curve,
+
+18
+00:01:14,516 --> 00:01:17,450
+about one in twelve,
+like Otto Lilienthal’s.
+
+19
+00:01:17,470 --> 00:01:21,179
+On the dunes, they flattened
+it back toward one in eighteen.
+
+20
+00:01:23,254 --> 00:01:26,813
+It still lifted only about a
+third of what they’d calculated.
+
+21
+00:01:28,620 --> 00:01:31,338
+Years later, Orville
+remembered his brother saying
+
+22
+00:01:31,358 --> 00:01:33,657
+that men wouldn’t fly in a thousand years.
+
+23
+00:01:35,720 --> 00:01:38,834
+To see what went wrong, let’s
+look at the sums they trusted.
+
+24
+00:01:38,854 --> 00:01:42,300
+Every designer worked from
+one equation for lift.
+
+25
+00:01:44,120 --> 00:01:46,769
+Lift is a constant, times the wing’s area,
+
+26
+00:01:46,789 --> 00:01:49,946
+times the speed squared,
+times a lift coefficient.
+
+27
+00:01:49,966 --> 00:01:54,825
+The coefficient depends on the wing’s
+shape and its angle to the wind.
+
+28
+00:01:56,654 --> 00:02:00,661
+The lift coefficients came from
+tables, most famously Lilienthal’s.
+
+29
+00:02:00,681 --> 00:02:05,074
+The constant came from a value
+used since the seventeen hundreds,
+
+30
+00:02:05,094 --> 00:02:08,217
+named after the English
+engineer John Smeaton.
+
+31
+00:02:11,254 --> 00:02:13,193
+To feel what that constant means,
+
+32
+00:02:13,213 --> 00:02:17,903
+take a square of card one foot on each
+side, and hold it flat against the wind.
+
+33
+00:02:19,754 --> 00:02:23,965
+The constant says how hard the air pushes
+on that square at one mile an hour.
+
+34
+00:02:23,985 --> 00:02:27,038
+The old value was five
+thousandths of a pound.
+
+35
+00:02:28,854 --> 00:02:30,771
+Speed it up to twenty miles an hour,
+
+36
+00:02:30,791 --> 00:02:33,354
+and the push grows with
+the square of the speed.
+
+37
+00:02:33,374 --> 00:02:38,299
+Twenty times twenty is four hundred,
+so the push becomes two pounds.
+
+38
+00:02:40,120 --> 00:02:41,870
+That square of card will come back.
+
+39
+00:02:41,890 --> 00:02:44,982
+It’s the key to how the
+Wrights escaped the problem.
+
+40
+00:02:46,820 --> 00:02:48,012
+Here’s the bottleneck.
+
+41
+00:02:48,032 --> 00:02:49,554
+If the glider falls short,
+
+42
+00:02:49,574 --> 00:02:53,053
+the fault could be the constant,
+the tables, or the glider.
+
+43
+00:02:53,073 --> 00:02:56,055
+From the dunes, there’s
+no way to tell which.
+
+44
+00:02:58,154 --> 00:03:02,362
+Octave Chanute, an engineer and the
+leading writer on flying machines,
+
+45
+00:03:02,382 --> 00:03:03,872
+urged them to keep going.
+
+46
+00:03:03,892 --> 00:03:08,906
+That August, he invited Wilbur
+to speak to engineers in Chicago.
+
+47
+00:03:10,720 --> 00:03:12,815
+In September, Wilbur told them that the
+
+48
+00:03:12,835 --> 00:03:15,688
+published figures didn’t
+match what their glider did.
+
+49
+00:03:15,708 --> 00:03:19,604
+Back in Dayton, he and Orville
+set out to find out why.
+
+50
+00:03:21,554 --> 00:03:23,529
+Their first test used a bicycle.
+
+51
+00:03:23,549 --> 00:03:26,612
+They fixed a spare wheel
+flat on the handlebars,
+
+52
+00:03:26,632 --> 00:03:30,936
+with a small curved wing on one
+side and a flat plate on the other.
+
+53
+00:03:32,787 --> 00:03:35,751
+Ride into still air, and
+the wind pushes on both.
+
+54
+00:03:35,771 --> 00:03:39,846
+If Lilienthal’s table was right,
+the wheel should hold still.
+
+55
+00:03:41,687 --> 00:03:43,677
+Instead it swung round toward the plate.
+
+56
+00:03:43,697 --> 00:03:47,234
+The wing was giving far less
+lift than the table said.
+
+57
+00:03:49,054 --> 00:03:51,818
+But a bumpy street and gusts
+made a poor laboratory.
+
+58
+00:03:51,838 --> 00:03:54,038
+They needed wind they could control.
+
+59
+00:03:56,120 --> 00:04:00,874
+So in the autumn of 1901 they built
+a wooden box in the bicycle shop,
+
+60
+00:04:00,894 --> 00:04:04,560
+about six feet long and
+sixteen inches square inside.
+
+61
+00:04:06,620 --> 00:04:09,323
+A fan at one end, driven
+by the shop’s engine,
+
+62
+00:04:09,343 --> 00:04:13,406
+pushed air through it at roughly
+twenty-five to thirty miles an hour.
+
+63
+00:04:13,426 --> 00:04:16,150
+A honeycomb straightener
+smoothed the flow.
+
+64
+00:04:17,954 --> 00:04:21,509
+Inside sat small test wings
+cut from thin sheet steel,
+
+65
+00:04:21,529 --> 00:04:26,692
+each one mounted on a balance made from
+bicycle spokes and old hacksaw blades.
+
+66
+00:04:28,820 --> 00:04:30,288
+Here is the clever part.
+
+67
+00:04:30,308 --> 00:04:32,773
+The balance never measured
+the lift in pounds.
+
+68
+00:04:34,587 --> 00:04:36,907
+Instead, it set the lift of the test wing
+
+69
+00:04:36,927 --> 00:04:39,418
+against the push of the
+wind on flat plates,
+
+70
+00:04:39,438 --> 00:04:40,788
+like our square of card.
+
+71
+00:04:40,808 --> 00:04:43,964
+The two forces turned a
+pointer until they matched.
+
+72
+00:04:45,787 --> 00:04:48,158
+Write both forces with the same equation.
+
+73
+00:04:48,178 --> 00:04:51,492
+The wing’s lift has the
+constant and the speed squared,
+
+74
+00:04:51,512 --> 00:04:53,634
+and so does the push on the plates.
+
+75
+00:04:55,454 --> 00:04:58,354
+Divide one by the other,
+and the constant cancels.
+
+76
+00:04:58,374 --> 00:04:59,588
+So does the speed.
+
+77
+00:05:01,421 --> 00:05:03,486
+What’s left is the lift coefficient,
+
+78
+00:05:03,506 --> 00:05:08,137
+read straight from the pointer’s angle
+and the sizes of the wing and the plates.
+
+79
+00:05:09,954 --> 00:05:13,584
+The doubtful constant had dropped
+out of the experiment entirely.
+
+80
+00:05:15,721 --> 00:05:18,583
+In about two months,
+toward the end of 1901,
+
+81
+00:05:18,603 --> 00:05:21,400
+they tested more than
+two hundred surfaces.
+
+82
+00:05:21,420 --> 00:05:26,143
+Nearly fifty were measured at every
+angle from zero to forty-five degrees,
+
+83
+00:05:26,163 --> 00:05:27,894
+in steps of two and a half.
+
+84
+00:05:29,954 --> 00:05:32,036
+Curve by curve, a pattern emerged.
+
+85
+00:05:32,056 --> 00:05:37,038
+A long, narrow wing lifted more than
+a short, wide one of the same area.
+
+86
+00:05:38,854 --> 00:05:41,310
+Thin wings had less drag than thick ones,
+
+87
+00:05:41,330 --> 00:05:45,256
+and a curve with its high point
+near the front beat a simple arc.
+
+88
+00:05:47,321 --> 00:05:49,652
+Now the bicycle shop
+could answer the dunes.
+
+89
+00:05:49,672 --> 00:05:54,970
+Lilienthal’s tables, it turned out, were
+largely sound for the wing he had measured.
+
+90
+00:05:56,787 --> 00:05:59,094
+But his test wing was long and narrow,
+
+91
+00:05:59,114 --> 00:06:01,911
+its span about six and
+a half times its depth.
+
+92
+00:06:01,931 --> 00:06:07,603
+The Wrights’ 1901 wing was a little
+over three times, and it lifted less.
+
+93
+00:06:09,654 --> 00:06:12,372
+Engineers call that
+ratio the aspect ratio.
+
+94
+00:06:12,392 --> 00:06:16,811
+The old tables only held for
+wings shaped like Lilienthal’s.
+
+95
+00:06:18,621 --> 00:06:20,375
+And the old constant was too big.
+
+96
+00:06:20,395 --> 00:06:23,227
+Working back from their
+own glider measurements,
+
+97
+00:06:23,247 --> 00:06:27,228
+the brothers put the true value at
+about two-thirds of the old one.
+
+98
+00:06:29,054 --> 00:06:32,956
+That alone made every prediction
+about one and a half times too high.
+
+99
+00:06:34,754 --> 00:06:37,232
+Years later they wrote that they’d set out
+
+100
+00:06:37,252 --> 00:06:40,324
+with absolute faith in the
+existing scientific data.
+
+101
+00:06:40,344 --> 00:06:43,665
+Then they were driven to
+doubt one thing after another.
+
+102
+00:06:45,787 --> 00:06:50,594
+In 1902 they went back to the dunes with
+a glider built from their own tables.
+
+103
+00:06:50,614 --> 00:06:54,014
+Its wings spanned thirty-two
+feet, long and narrow.
+
+104
+00:06:56,087 --> 00:06:58,965
+Between September and
+October they made somewhere
+
+105
+00:06:58,985 --> 00:07:01,568
+between seven hundred
+and a thousand glides.
+
+106
+00:07:01,588 --> 00:07:06,461
+The longest went more than six hundred
+and twenty feet, in twenty-six seconds.
+
+107
+00:07:08,287 --> 00:07:12,209
+On the seventeenth of December,
+1903, they flew under power.
+
+108
+00:07:14,287 --> 00:07:15,955
+The box is the part that stuck.
+
+109
+00:07:15,975 --> 00:07:21,258
+NASA’s Ames research center has the
+largest wind tunnels in the world,
+
+110
+00:07:21,278 --> 00:07:22,697
+now run by the U.S.
+
+111
+00:07:22,717 --> 00:07:23,517
+Air Force.
+
+112
+00:07:25,087 --> 00:07:28,913
+Its biggest test section is eighty
+by a hundred and twenty feet,
+
+113
+00:07:28,933 --> 00:07:32,098
+wide enough for a full-size
+Boeing seven three seven.
+
+114
+00:07:32,118 --> 00:07:35,932
+Its opening is more than five
+thousand times the Wrights’.
+
+115
+00:07:38,721 --> 00:07:41,769
+In Formula One, wind
+tunnel time is rationed.
+
+116
+00:07:41,789 --> 00:07:45,189
+The teams at the top of the
+championship get less of it,
+
+117
+00:07:45,209 --> 00:07:47,468
+and the teams at the bottom get more.
+
+118
+00:07:49,287 --> 00:07:53,842
+And the Burj Khalifa was reshaped
+after each round of wind tunnel tests,
+
+119
+00:07:53,862 --> 00:07:56,468
+to break up the wind’s push on the tower.
+
+120
+00:07:58,287 --> 00:08:00,526
+Each of them still uses
+the brothers’ trick.
+
+121
+00:08:00,546 --> 00:08:05,396
+Measure the model in wind you control,
+and trust the measurement over the table.
+
+122
+00:08:07,487 --> 00:08:09,376
+You can build the same test yourself.
+
+123
+00:08:09,396 --> 00:08:13,420
+Tape a cardboard box open at
+both ends in front of a box fan,
+
+124
+00:08:13,440 --> 00:08:14,965
+and that’s your tunnel.
+
+125
+00:08:16,787 --> 00:08:19,316
+Balance a ruler on a
+pencil across the top.
+
+126
+00:08:19,336 --> 00:08:21,751
+Hang a curved card wing from one end,
+
+127
+00:08:21,771 --> 00:08:24,865
+and a flat card facing
+the wind from the other.
+
+128
+00:08:26,687 --> 00:08:28,887
+Tilt the wing, or swap in a longer,
+
+129
+00:08:28,907 --> 00:08:33,157
+narrower wing of the same area,
+and watch which way the ruler tips.
+
+130
+00:08:35,287 --> 00:08:38,637
+A box six feet long, a fan,
+and a few hacksaw blades.
+
+131
+00:08:38,657 --> 00:08:43,277
+That was enough to find the error in
+the numbers every designer trusted.
+
+132
+00:08:45,087 --> 00:08:48,158
+If you enjoyed this story,
+please like the video,
+
+133
+00:08:48,178 --> 00:08:52,699
+and subscribe for more of the
+lesser-known human stories behind science,
+
+134
+00:08:52,719 --> 00:08:54,043
+engineering and math.
+
