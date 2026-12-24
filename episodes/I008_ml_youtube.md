@@ -1,7 +1,7 @@
 # I008 v2 The Wind Tunnel in a Bicycle Shop, Malayalam version: YouTube details
 
-Video: https://github.com/sony-alias/science-stories-studio/blob/video/I008-20261224-ml/I008_wind_tunnel_v2_ml.mp4 · Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I008-20261224-ml/I008_ml_thumb.png · Captions (Malayalam): https://github.com/sony-alias/science-stories-studio/blob/video/I008-20261224-ml/I008_ml_captions.srt
-Length 11:23 (last 13 s: end-screen hold) · 1920x1080, 30 fps · -16 LUFS, music bed "default" at -46 LUFS · narration check 55 of 55 · motion QA 0 failures
+Video: https://github.com/sony-alias/science-stories-studio/blob/video/I008-20261224-ml-v2/I008_wind_tunnel_v2_ml.mp4 · Thumbnail: https://github.com/sony-alias/science-stories-studio/blob/video/I008-20261224-ml-v2/I008_ml_thumb.png · Captions (Malayalam): https://github.com/sony-alias/science-stories-studio/blob/video/I008-20261224-ml-v2/I008_ml_captions.srt
+Length 11:35 (last 13 s: end-screen hold) · 1920x1080, 30 fps · -16 LUFS, music bed "default" at -46 LUFS · narration check 55 of 55 · motion QA 0 failures
 
 Upload as its own video (it is longer than the English one, so it can't be an extra audio track on the English
 upload). The English thumbnail art is reused with a Malayalam hook.
@@ -37,17 +37,17 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 ## Chapters
 
 0:00 മൂന്നിൽ രണ്ട് ലിഫ്റ്റും കാണാനില്ല
-1:05 കിൽ ഡെവിൾ ഹിൽസ്, 1900, 1901
-2:04 ലിഫ്റ്റ് സമവാക്യവും ഒരടി കാർഡും
-3:42 ഷന്യൂട്ട്, ഷിക്കാഗോ, ഒരു സൈക്കിൾ ചക്രം
-4:57 സൈക്കിൾ കടയിലെ പെട്ടി
-5:39 സ്ഥിരാങ്കത്തെ റദ്ദാക്കുന്ന തുലാസ്
-6:35 ഇരുനൂറിലധികം ചിറകുകൾ
-7:19 ഉത്തരം: ആസ്പെക്റ്റ് റേഷ്യോയും പഴയ സ്ഥിരാങ്കവും
-8:31 1902-ലെ ഗ്ലൈഡർ
-9:04 വിൻഡ് ടണലുകൾ ഇന്ന്
-10:10 സ്വയം പരീക്ഷിക്കൂ
-10:45 വീണ്ടും പെട്ടി
+1:03 കിൽ ഡെവിൾ ഹിൽസ്, 1900, 1901
+2:03 ലിഫ്റ്റ് സമവാക്യവും ഒരടി കാർഡും
+3:49 ഷന്യൂട്ട്, ഷിക്കാഗോ, ഒരു സൈക്കിൾ ചക്രം
+5:02 സൈക്കിൾ കടയിലെ പെട്ടി
+5:43 സ്ഥിരാങ്കത്തെ റദ്ദാക്കുന്ന തുലാസ്
+6:44 ഇരുനൂറിലധികം ചിറകുകൾ
+7:27 ഉത്തരം: ആസ്പെക്റ്റ് റേഷ്യോയും പഴയ സ്ഥിരാങ്കവും
+8:42 1902-ലെ ഗ്ലൈഡർ
+9:15 വിൻഡ് ടണലുകൾ ഇന്ന്
+10:24 സ്വയം പരീക്ഷിക്കൂ
+10:58 വീണ്ടും പെട്ടി
 
 ## Tags
 
@@ -55,7 +55,7 @@ Ideas, Figured Out: the people behind the ideas. New explainers on mathematics, 
 
 ## Settings
 
-- Category: Education · Language: Malayalam · not made for kids · altered or synthetic content: yes (synthetic Malayalam voice; schematic reconstructions)
+- Category: Education · Language: Malayalam · not made for kids · altered or synthetic content: yes (AI-generated Malayalam narration, ElevenLabs; schematic reconstructions)
 - Captions: upload I008_ml_captions.srt (Malayalam)
 - Playlist: Engineering (Malayalam) · End screen: the last 13 s are a quiet hold; Subscribe and the English version in the right two-thirds
 - Thumbnail: I008_ml_thumb.png ("മൂന്നിൽ രണ്ടും കാണാനില്ല", two-thirds missing)

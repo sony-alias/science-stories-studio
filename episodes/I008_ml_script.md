@@ -4,13 +4,16 @@ Owner's request (2026-12-24). Scene `WindTunnelV2ML` in `episodes/I008_wind_tunn
 English v2 episode (`episodes/I008_wind_tunnel_v2.py`, unchanged) and swaps in Malayalam narration and on-screen text.
 The facts, sources and fact check are those of the English script (`episodes/I008_script.md`); nothing was added.
 
-- **Voice:** Piper `ml_IN-meera-medium` (female; Indic TTS Malayalam corpus), from the sherpa-onnx `tts-models`
-  release on GitHub (Hugging Face is blocked from this workspace), installed in `kit/ml_voice/` (gitignored) and
-  spoken through the kit's `speak_ml()` at its default pace (length scale 1.05). Years and numbers are written out in
-  Malayalam words in the narration.
+- **Voice (v2, owner's request):** ElevenLabs `eleven_v3`, library voice "Aadhira - Calm, Engaging Storyteller"
+  (`I49vHoYJqfW4Cd49rhna`, Malayalam), generated through the ElevenLabs connector one chapter per request (12
+  requests, about 4,300 credits) and cut into the 55 beats at the gaps between words, using ElevenLabs' own word
+  timings (every chapter came back with exactly the words sent). The clips and timings are in `kit/narration_cache`
+  (gitignored, manifest `el_I008_ml.json`); the 12 source MP3s and their word timings are stored on the video branch.
+  `cue()` uses the word timings to land picture changes on the right sentence. The first draft's offline Piper
+  `ml_IN-meera-medium` voice is still available with `ML_TTS=piper`.
 - **Type:** Noto Serif Malayalam (Ubuntu package `fonts-noto-core`) for every Malayalam word on screen; numbers,
   units and formulas stay in LaTeX. Labels are set larger than the English ones so the Malayalam stays legible.
-- **Pacing:** Malayalam speech runs about 40 % longer than the English at this voice's pace, so the silence between
+- **Pacing:** Malayalam speech runs about 45 % longer than the English, so the silence between
   beats is 1.1 s (1.3 s after a year) instead of the English 1.75 s; the English 135-145 WPM target doesn't carry
   over to Malayalam words.
 - **Cues:** each Malayalam beat keeps the English beat's sentence count, so `cue()` times a picture change from the
@@ -21,7 +24,10 @@ The facts, sources and fact check are those of the English script (`episodes/I00
 
 ## Result
 
-Episode 11:23 (55 Malayalam beats; narration check 55 of 55 in order, run through the Malayalam clips; motion QA 0 failures; last line ends at 11:10, then a 13.4 s end-screen tail; 145 Malayalam caption cues). Thumbnail `WindTunnelV2MLThumb` (the English template-B art, hook മൂന്നിൽ രണ്ടും കാണാനില്ല). Video branch: `video/I008-20261224-ml`. Music: default at -46 LUFS. No Malayalam Short this time.
+ElevenLabs version (v2): 11:35 (55 Malayalam beats; narration check 55 of 55 in order, run through the ElevenLabs
+clips; motion QA 0 failures; last line ends at 11:22, then a 13.4 s end-screen tail; 145 Malayalam caption cues).
+Video branch `video/I008-20261224-ml-v2`. The Piper draft (11:23) stays on `video/I008-20261224-ml`. Thumbnail
+`WindTunnelV2MLThumb` (hook മൂന്നിൽ രണ്ടും കാണാനില്ല). Music: default at -46 LUFS. No Malayalam Short.
 
 ## Narration (Malayalam, with the English beat it replaces)
 

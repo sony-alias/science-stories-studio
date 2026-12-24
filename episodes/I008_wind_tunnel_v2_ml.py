@@ -1,8 +1,8 @@
 """I008 v2 The Wind Tunnel in a Bicycle Shop, Malayalam version (owner's request, 2026-12-24).
 
 The same picture as episodes/I008_wind_tunnel_v2.py (which this file imports and does not change), with every
-narration beat and on-screen word in Malayalam. Narration: the kit's Malayalam path (WOF_LANG=ml): Piper's ml_IN
-"meera" voice (medium), installed from the sherpa-onnx tts-models release into kit/ml_voice (gitignored). On-screen
+narration beat and on-screen word in Malayalam. Narration: ElevenLabs eleven_v3, voice "Aadhira" (see "the voice"
+below; ML_TTS=piper uses the offline Piper ml_IN "meera" voice of the first draft instead). On-screen
 Malayalam is set in Noto Serif Malayalam; numbers and formulas stay in LaTeX. Translation by Claude, for the owner's
 review: names keep their usual Malayalam spellings, and the terms lift (ലിഫ്റ്റ്), aspect ratio and wind tunnel stay
 as loanwords, each with a picture.
@@ -31,6 +31,34 @@ _spec.loader.exec_module(v2)
 
 ML_SERIF = "Noto Serif Malayalam"
 assert wof.LANG == "ml"
+
+# ---------------------------------------------------------------- the voice
+# Default (owner's request, 2026-12-24): ElevenLabs eleven_v3, voice "Aadhira - Calm, Engaging Storyteller"
+# (I49vHoYJqfW4Cd49rhna, Malayalam), generated one chapter per request through the ElevenLabs connector and cut into
+# the 55 beats at the gaps between words using ElevenLabs' own word timings. The clips and their word timings live in
+# kit/narration_cache (gitignored; el_I008_ml.json is the manifest; the source MP3s are stored on the video branch).
+# ML_TTS=piper falls back to the offline Piper ml_IN 'meera' voice of the first Malayalam draft.
+import hashlib  # noqa: E402
+import json  # noqa: E402
+
+USE_EL = os.environ.get("ML_TTS", "elevenlabs") == "elevenlabs"
+_EL = {}
+if USE_EL:
+    _EL = json.load(open(os.path.join(_EP, "..", "kit", "narration_cache", "el_I008_ml.json")))
+
+
+def el_key(text):
+    return hashlib.sha1(("el|" + text).encode()).hexdigest()[:16]
+
+
+def speak_el(text, length_scale=None):
+    """A Malayalam beat's ElevenLabs clip (path, seconds); fails loudly if the beat was never generated."""
+    m = _EL[el_key(text)]
+    return os.path.join(_EP, "..", m["path"]), m["dur"]
+
+
+if USE_EL:
+    wof.speak_ml = speak_el
 
 # ---------------------------------------------------------------- narration (English key -> Malayalam beat)
 # Each translation keeps the English beat's sentence count, so cue() can time a picture change to the same sentence.
@@ -299,6 +327,13 @@ class WindTunnelV2ML(v2.WindTunnelV2):
         """As DarkScene.cue, timed from the same number of opening sentences of the Malayalam beat."""
         import soundfile as sf
         n = len(re.findall(r"[.?!](?=\s|$)", upto.strip()))
+        if USE_EL:      # ElevenLabs' word timings give the end of the n-th sentence directly
+            words = _EL[el_key(NARRATION[self._beat_en])]["words"]
+            ends = [w["end"] for w in words if w["text"][-1] in ".?!"]
+            t = getattr(self, "_line_start", self.renderer.time) + ends[max(1, n) - 1] + 0.05
+            if t - self.renderer.time > 0.03:
+                self.wait(t - self.renderer.time)
+            return
         sents = re.split(r"(?<=[.?!])\s+", NARRATION[self._beat_en].strip())
         prefix = " ".join(sents[:max(1, n)])
         path, _ = wof.speak_ml(prefix)
